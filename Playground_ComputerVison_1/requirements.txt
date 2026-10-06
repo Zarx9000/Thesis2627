@@ -1,0 +1,8 @@
+# Versions this project was tested with (Python 3.12, CPU only).
+# Install with:  pip install -r requirements.txt
+torch>=2.11
+transformers>=5.18
+pillow>=10.4
+numpy>=2.0
+matplotlib>=3.10
+opencv-python>=4.13
