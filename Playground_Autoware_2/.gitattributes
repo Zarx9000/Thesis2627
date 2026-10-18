@@ -1,0 +1,4 @@
+# Everything here runs inside Linux (WSL / Docker): keep Unix line endings
+# even when Git on Windows would convert to CRLF on checkout.
+* text=auto eol=lf
+*.png binary
