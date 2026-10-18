@@ -237,6 +237,12 @@ def colorize(bev):
     return STATE_COLORS[bev]
 
 
+def outline(mask, width=1):
+    """Ring of cells just around the True cells of mask (to draw one map's obstacles over another)."""
+    k = np.ones((2 * width + 1, 2 * width + 1), np.uint8)
+    return cv2.dilate(mask.astype(np.uint8), k).astype(bool) & ~mask
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Metrics: predicted BEV vs LiDAR BEV
 # ─────────────────────────────────────────────────────────────────────────────

@@ -6,3 +6,6 @@ pillow>=10.4
 numpy>=2.0
 matplotlib>=3.10
 opencv-python>=4.13
+pyyaml>=6.0
+pandas>=2.2
+ultralytics>=8.4      # smart_sensor_thesis/ (YOLO11n)

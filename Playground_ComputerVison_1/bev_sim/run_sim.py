@@ -28,6 +28,7 @@ PLAYER CONTROLS (buttons and sliders at the bottom of the window, or keys):
     home         restart from frame 1
     1 2 3 4      node mode raw / full / grid64 / polar
     - / +        slower / faster
+    l            LiDAR obstacle outline on the predicted BEV on / off
     frame slider jump to any frame
 
 Pass 1 runs the models once per frame and caches the result in bev_sim/cache/
@@ -187,6 +188,9 @@ def build_gui(plt, img_shape, fov, n_frames, controls):
     style_bev_ax(ax_pred, "", fov)
     h["ax_pred"] = ax_pred
     h["im_pred"] = ax_pred.imshow(dummy_bev, extent=extent, origin="upper", zorder=0, interpolation="nearest")
+    # LiDAR obstacle outline drawn over the prediction (transparent except the ring)
+    h["im_pred_gt"] = ax_pred.imshow(np.zeros((bev.NZ, bev.NX, 4), np.uint8), extent=extent, origin="upper",
+                                     zorder=1, interpolation="nearest")
 
     ax_gt = fig.add_subplot(gs[1, 1])
     style_bev_ax(ax_gt, "BEV ground truth  (LiDAR, same field of view)", fov)
@@ -220,6 +224,7 @@ def build_gui(plt, img_shape, fov, n_frames, controls):
 
     patches = [mpatches.Patch(color=bev.STATE_COLORS[s] / 255, label=bev.STATE_NAMES[s])
                for s in range(1, len(bev.STATE_NAMES))]
+    patches.append(mpatches.Patch(facecolor="none", edgecolor=FG, label="LiDAR obstacle outline"))
     fig.legend(handles=patches, loc="lower center", bbox_to_anchor=(0.5, bottom - 0.065),
                ncol=len(patches), fontsize=8, framealpha=0, labelcolor=FG)
 
@@ -235,8 +240,11 @@ def shrink(img, factor=DISPLAY_SHRINK, nearest=False):
                       interpolation=cv2.INTER_NEAREST if nearest else cv2.INTER_AREA)
 
 
-def update_gui(h, mode, frame, cached, n_bytes, view, pred, gt, m, hist, n_frames, args, status):
-    """Update every panel for one frame. hist = per-frame metric arrays of the current mode (NaN = not computed yet)."""
+def update_gui(h, mode, frame, cached, n_bytes, view, pred, gt, m, hist, n_frames, args, status, lidar_outline=True):
+    """
+    Update every panel for one frame. hist = per-frame metric arrays of the current mode
+    (NaN = not computed yet). lidar_outline draws the LiDAR obstacles over the predicted BEV.
+    """
     rgb = shrink(frame.rgb)
     seg = SEG_COLORS[shrink(cached["classes"], nearest=True)]
     depth = shrink(cached["depth"])
@@ -265,7 +273,14 @@ def update_gui(h, mode, frame, cached, n_bytes, view, pred, gt, m, hist, n_frame
     # ── BEV maps ─────────────────────────────────────────────────────────────
     h["im_pred"].set_data(bev.colorize(pred))
     h["im_gt"].set_data(bev.colorize(gt))
-    h["ax_pred"].set_title(f"BEV from node output  (mode: {mode})", color=FG, fontsize=8, pad=4)
+    ring = np.zeros((bev.NZ, bev.NX, 4), np.uint8)
+    if lidar_outline:
+        ring[bev.outline(np.isin(gt, bev.OCCUPIED))] = (255, 255, 255, 255)
+    h["im_pred_gt"].set_data(ring)
+    title = f"BEV from node output  (mode: {mode})"
+    if lidar_outline:
+        title += "   white outline = LiDAR obstacles"
+    h["ax_pred"].set_title(title, color=FG, fontsize=8, pad=4)
 
     # ── chart ────────────────────────────────────────────────────────────────
     xs = np.arange(1, n_frames + 1)
@@ -337,14 +352,15 @@ class Player:
         self.skip_s = 1.0
         self.playing = True
         self.dropped = 0
+        self.lidar_outline = True         # LiDAR obstacles outlined on the predicted BEV
         self.memo = {}                    # (mode, idx) -> (n_bytes, pred, metrics, view)
         self.gt = {}                      # idx -> LiDAR BEV
         self.hist = {md: {k: np.full(n, np.nan) for k in METRIC_KEYS} for md in MODES}
         self._syncing = False             # True while the code (not the user) moves the slider
 
-        # Free the arrow / home keys from matplotlib's built-in navigation shortcuts
-        for key in ("keymap.back", "keymap.forward", "keymap.home"):
-            plt.rcParams[key] = [k for k in plt.rcParams[key] if k not in ("left", "right", "home")]
+        # Free the arrow / home / l keys from matplotlib's built-in shortcuts
+        for key in ("keymap.back", "keymap.forward", "keymap.home", "keymap.yscale"):
+            plt.rcParams[key] = [k for k in plt.rcParams[key] if k not in ("left", "right", "home", "l")]
 
         self.h = build_gui(plt, stream.img_shape, fov, n, controls=True)
         self.fig = self.h["fig"]
@@ -419,6 +435,8 @@ class Player:
         self.speed_slider = self._slider([0.17, 0.015, 0.40, 0.022], "speed", SPEED_MIN, SPEED_MAX,
                                          self.speed, 0.05, "x%.2f", self.set_speed)
 
+        self.b_outline = self._button([0.64, 0.010, 0.13, 0.034], "", self.toggle_outline)
+
         self.fig.text(
             0.80, 0.012,
             "keys:\n"
@@ -427,7 +445,8 @@ class Player:
             "  down/up     skip -/+\n"
             "  home        restart\n"
             "  1-4         node mode\n"
-            "  - / +       speed",
+            "  - / +       speed\n"
+            "  l           LiDAR outline",
             color=GREY, fontsize=8, fontfamily="monospace", va="bottom",
         )
         self._update_labels()
@@ -439,6 +458,7 @@ class Player:
             self.b_play: "||  pause" if self.playing else ("replay" if at_end else ">  play"),
             self.b_back: f"<<  {self.skip_s:g} s",
             self.b_fwd:  f"{self.skip_s:g} s  >>",
+            self.b_outline: f"LiDAR outline: {'on' if self.lidar_outline else 'off'}",
         }
         changed = False
         for button, text in new.items():
@@ -450,7 +470,7 @@ class Player:
     # ── blitting ─────────────────────────────────────────────────────────────
     def _dynamic_artists(self, all_modes=False):
         h, s = self.h, self.frame_slider
-        arts = [h["im_cam"], h["im_depth"], h["im_pred"], h["im_gt"], *h["lines"].values(),
+        arts = [h["im_cam"], h["im_depth"], h["im_pred"], h["im_pred_gt"], h["im_gt"], *h["lines"].values(),
                 h["cursor"], h["stats"], h["title"]]
         if all_modes or self.mode == "polar":
             arts += list(h["bars"])
@@ -510,6 +530,10 @@ class Player:
         target_t = self.t[self.idx] + sign * self.skip_s
         self.seek(int(np.argmin(np.abs(self.t - target_t))))
 
+    def toggle_outline(self):
+        self.lidar_outline = not self.lidar_outline
+        self.render(self.idx, full=True)         # panel title changes
+
     def set_mode(self, mode):
         self.mode = mode
         self.render(self.idx, full=True)         # panel titles and payload axes change
@@ -553,6 +577,8 @@ class Player:
             self.restart()
         elif k in ("1", "2", "3", "4"):
             self.radio.set_active(int(k) - 1)    # triggers set_mode
+        elif k == "l":
+            self.toggle_outline()
         elif k in ("+", "="):
             self.speed_slider.set_val(min(SPEED_MAX, self.speed * 2))
         elif k == "-":
@@ -598,7 +624,7 @@ class Player:
             status += f"\nframes skipped to keep up: {self.dropped}"
 
         update_gui(self.h, self.mode, frame, cached, n_bytes, view, pred, self.gt[idx], m,
-                   self.hist[self.mode], self.n, self.args, status)
+                   self.hist[self.mode], self.n, self.args, status, self.lidar_outline)
 
         self._syncing = True
         self.frame_slider.set_val(idx + 1)

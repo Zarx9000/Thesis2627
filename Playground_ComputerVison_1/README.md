@@ -18,6 +18,7 @@ Playground_ComputerVison_1/
 ├── depth/                    depth estimation: tutorials, live viewer, first thesis experiment
 ├── segmentation/             semantic segmentation: tutorial, live viewer
 ├── bev_sim/                  camera stream -> smart node -> bird's-eye-view simulation
+├── smart_sensor_thesis/      node representations (RGB, events, objects, occupancy, ...) -> central unit benchmark
 └── output/                   (not in git) figures written by the depth/ and segmentation/ scripts
 ```
 
@@ -73,6 +74,7 @@ Suggested order if you are new to the topic: 1 → 2 → 4 → 5 → 3 → 6 →
 | 5 | `segmentation/learn_seg_kitti.py` | tutorial, figures | how semantic segmentation differs from depth, mIoU explained | a few min |
 | 6 | `segmentation/seg_live.py` | live viewer | segmentation frame by frame with class statistics | ~1 s / frame |
 | 7 | `bev_sim/run_sim.py` | **interactive simulation** | camera stream -> node output -> bird's-eye-view map, scored vs LiDAR | ~8 min once, then real time |
+| 8 | `smart_sensor_thesis/main.py` | **architecture simulation** | same scene as R0 RGB / R1 events / R2 objects / R3 occupancy (+ mask, features): bytes, latency, fidelity, central compute; where the node/central cut sits | ~0.9 s / frame |
 
 Every script prints its options with `--help`.
 
@@ -181,10 +183,12 @@ for drive 0005) and caches it in `bev_sim/cache/`. After that the player starts 
 | restart | home |
 | node mode raw / full / grid64 / polar | 1 / 2 / 3 / 4 |
 | half / double speed (x0.1 to x4) | - / + |
+| LiDAR obstacle outline on the predicted map on / off (`LiDAR outline` button) | l |
 | jump to a frame | frame slider |
 
 The window shows: camera + segmentation, predicted depth, the payload the node sends, the BEV
-map built from it, the LiDAR BEV map, accuracy per frame, and bytes / link time / model time.
+map built from it (with the LiDAR obstacles outlined in white on top), the LiDAR BEV map,
+accuracy per frame, and bytes / link time / model time.
 
 **Scores** (against the LiDAR map, inside the camera's field of view):
 - *obstacle F1 (1 m)*: obstacle cells that match a LiDAR obstacle within 1 m (precision and recall combined)
@@ -209,6 +213,17 @@ Output: `bev_sim/output/compare_<drive>.csv`, `calib_check_<drive>.png`, videos.
 | `node.py` | the four node modes: encode on the node, decode on the central unit |
 | `bev.py` | BEV map from depth + classes or from LiDAR, and the scores |
 | `selftest.py` | checks the geometry on a synthetic scene (flat road + one car) |
+
+---
+
+### 8. `smart_sensor_thesis/`: which representation should the node send?
+
+Separate project with its own README: `smart_sensor_thesis/README.md`.
+```
+python smart_sensor_thesis/main.py               # live dashboard
+python smart_sensor_thesis/main.py --no-gui      # benchmark, CSV + figures
+python smart_sensor_thesis/main.py --pipelines   # node/central cut-point figure
+```
 
 ---
 

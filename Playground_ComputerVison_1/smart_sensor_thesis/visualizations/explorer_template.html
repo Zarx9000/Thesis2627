@@ -1,0 +1,649 @@
+<title>Where the Node Stops</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column of five parts, a sticky frame bar on top; node = blue, central unit = amber, the link = ink. */
+:root {
+  --bg: #edf0f4; --surface: #ffffff; --surface-2: #f6f8fa; --ink: #142131; --muted: #5b6b7c; --line: #d2dae3;
+  --node: #1f5bd0; --node-soft: #dde7fb; --central: #b0600b; --central-soft: #fbeedc;
+  --good: #1c7a47; --good-soft: #dcf1e5; --bad: #bf3329; --bad-soft: #fbe2df; --off: #9aa7b4;
+  --grid-unknown: #26303c; --grid-free: #d9dee6; --grid-occ: #e0364c; --grid-gt: #19c3e0;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e141b; --surface: #162029; --surface-2: #1b2632; --ink: #e5ecf3; --muted: #92a2b3; --line: #2a3745;
+  --node: #6f9dff; --node-soft: #1b2b48; --central: #f0a64c; --central-soft: #3a2a15;
+  --good: #4cc48b; --good-soft: #15342a; --bad: #ff7266; --bad-soft: #3d1d1b; --off: #5d6b79;
+  --grid-unknown: #0b1016; --grid-free: #8792a0; --grid-occ: #ff4d63; --grid-gt: #3fe0ff; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e141b; --surface: #162029; --surface-2: #1b2632; --ink: #e5ecf3; --muted: #92a2b3; --line: #2a3745;
+  --node: #6f9dff; --node-soft: #1b2b48; --central: #f0a64c; --central-soft: #3a2a15;
+  --good: #4cc48b; --good-soft: #15342a; --bad: #ff7266; --bad-soft: #3d1d1b; --off: #5d6b79;
+  --grid-unknown: #0b1016; --grid-free: #8792a0; --grid-occ: #ff4d63; --grid-gt: #3fe0ff; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); padding-inline: 16px; padding-block: 0 64px; }
+.wrap { max-width: 1160px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 85%; text-wrap: balance; margin: 0; line-height: 1.08; }
+h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 750; }
+h3 { font-size: 18px; font-weight: 700; font-stretch: 95%; }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--muted); }
+.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--mono); }
+.num { font-variant-numeric: tabular-nums; }
+section { display: grid; gap: 20px; min-width: 0; }
+.lede { font-size: 17px; }
+.node-t { color: var(--node); font-weight: 600; } .central-t { color: var(--central); font-weight: 600; }
+
+/* sticky frame bar */
+.framebar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; margin-inline: -16px; padding: 10px 16px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.framebar .in { max-width: 1160px; margin: 0 auto; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.framebar .brand { font: 750 15px/1 var(--display); font-stretch: 85%; letter-spacing: 0.02em; margin-right: auto; }
+.framebar input[type=range] { width: min(280px, 50vw); }
+button, .pill { font: 500 13px/1 var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+button:hover { border-color: var(--ink); }
+button:focus-visible, input:focus-visible, .card:focus-visible { outline: 2px solid var(--node); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+input[type=range] { accent-color: var(--node); }
+
+/* hero */
+header.hero { display: grid; gap: 18px; padding-top: 40px; }
+.hero .q { font: 500 clamp(18px, 2.2vw, 22px)/1.4 var(--body); max-width: 60ch; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; background: var(--c); }
+
+/* panels */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.cuts { display: flex; gap: 8px; flex-wrap: wrap; }
+.cuts button { display: inline-flex; gap: 8px; align-items: center; }
+.cuts b { font-family: var(--mono); font-weight: 500; font-size: 12px; opacity: 0.75; }
+.diagram { overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 720px; height: auto; }
+.split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+.viz { position: relative; background: var(--surface-2); border-radius: 10px; overflow: hidden; display: grid; place-items: center; min-height: 120px; }
+.viz img { display: block; width: 100%; }
+.viz img.pix { image-rendering: pixelated; }
+.viz svg.ov { position: absolute; inset: 0; width: 100%; height: 100%; }
+.viz canvas { display: block; width: min(100%, 340px); height: auto; image-rendering: pixelated; }
+.caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.stats { display: grid; gap: 14px; }
+.big { font: 750 44px/1 var(--display); font-stretch: 80%; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; font-family: var(--mono); font-size: 13px; text-align: right; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { font: 500 12px/1 var(--mono); padding: 6px 10px; border-radius: 999px; background: var(--c-soft); color: var(--c); }
+.chip.yes { --c: var(--good); --c-soft: var(--good-soft); } .chip.no { --c: var(--bad); --c-soft: var(--bad-soft); }
+.note { border-left: 3px solid var(--line); padding-left: 12px; font-size: 14px; }
+.objlist { font: 12px/1.6 var(--mono); color: var(--muted); max-height: 9.6em; overflow: auto; margin-top: 8px; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+.card:hover { border-color: var(--ink); }
+.card[aria-current="true"] { border-color: var(--node); box-shadow: 0 0 0 1px var(--node); }
+.card .viz { aspect-ratio: 3.3 / 1; }
+.card .viz img { height: 100%; object-fit: cover; }
+.card .viz canvas { height: 100%; width: auto; }
+.card .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.card .code { font: 500 12px/1 var(--mono); color: var(--muted); }
+.logbar { height: 8px; border-radius: 4px; background: var(--surface-2); position: relative; overflow: hidden; }
+.logbar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--ink); }
+.scale { display: flex; justify-content: space-between; font: 11px var(--mono); color: var(--muted); }
+
+/* controls */
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px 24px; }
+.ctl { display: grid; gap: 6px; }
+.ctl label { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.ctl label output { font-family: var(--mono); color: var(--ink); }
+.ctl input[type=range] { width: 100%; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pills button { padding: 6px 11px; font-size: 12px; }
+
+/* charts */
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { fill: var(--muted); font: 11px var(--mono); }
+.chart .lbl { fill: var(--ink); font: 12px var(--body); }
+.status { font: 600 11px var(--mono); }
+.verdict { display: inline-flex; gap: 8px; align-items: center; font: 600 14px var(--body); padding: 8px 14px; border-radius: 999px; }
+.verdict.ok { background: var(--good-soft); color: var(--good); } .verdict.bad { background: var(--bad-soft); color: var(--bad); }
+.meters { display: grid; gap: 12px; }
+.meter { display: grid; gap: 4px; }
+.meter .top { display: flex; justify-content: space-between; font-size: 13px; }
+.meter .bar { position: relative; height: 10px; background: var(--surface-2); border-radius: 5px; }
+.meter .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--c, var(--node)); }
+.meter .bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+
+/* findings */
+.findings { display: grid; gap: 14px; counter-reset: f; }
+.finding { display: grid; grid-template-columns: 40px 1fr; gap: 12px; }
+.finding::before { counter-increment: f; content: counter(f); font: 750 28px/1 var(--display); color: var(--node); }
+details { border-top: 1px solid var(--line); padding-block: 12px; }
+details summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: 8px; color: var(--muted); }
+.glossary { columns: 2 340px; column-gap: 32px; }
+.glossary details { break-inside: avoid; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="framebar"><div class="in">
+  <span class="brand">Where the Node Stops</span>
+  <button id="play" aria-pressed="false" aria-label="Play frames">Play</button>
+  <input id="frame" type="range" min="0" max="0" value="0" aria-label="Frame">
+  <span id="frameinfo" class="mono num muted" style="font-size:13px"></span>
+</div></div>
+
+<div class="wrap">
+<header class="hero">
+  <span class="eyebrow" id="srcline"></span>
+  <h1>Where should the smart sensor node stop?</h1>
+  <p class="q">A camera node can send its pixels and let the central computer do everything, or do the perception itself and send only the answer. Every choice in between is a <em>cut point</em> in the same chain. This page lets you move that cut on a real KITTI drive and see what it costs in bytes, time and quality.</p>
+  <div class="legend">
+    <span style="--c: var(--node)">runs on the smart sensor node (MCU with NPU: STM32N6, GAP9, ...)</span>
+    <span style="--c: var(--central)">runs on the central unit (Orin class)</span>
+    <span style="--c: var(--ink)">crosses the link</span>
+    <span style="--c: var(--off)">not computed for this choice</span>
+  </div>
+</header>
+
+<!-- PART 1 -->
+<section id="cut">
+  <span class="eyebrow">Part 1 · the cut point</span>
+  <h2>Pick what the node sends</h2>
+  <p class="muted">Each button is one representation. Watch which boxes turn blue (node) and amber (central), and where the thick line crosses from one to the other: that is the link.</p>
+  <div class="cuts" id="cutbtns" role="group" aria-label="Representation"></div>
+  <div class="panel diagram"><svg id="chain" viewBox="0 0 1000 250" role="img" aria-label="Perception chain"></svg></div>
+  <div class="split">
+    <div>
+      <div class="viz" id="cutviz"></div>
+      <div class="caption" id="cutcap"></div>
+    </div>
+    <div class="stats panel">
+      <div><span class="eyebrow">on the link, this frame</span><div class="big num" id="cutbytes"></div><div class="muted" id="cutratio"></div></div>
+      <dl class="kv" id="cutkv"></dl>
+      <div class="chips" id="cutprod"></div>
+      <p class="note" id="cutnote"></p>
+    </div>
+  </div>
+</section>
+
+<!-- PART 2 -->
+<section id="gallery">
+  <span class="eyebrow">Part 2 · one scene, every message</span>
+  <h2>The same moment, sent seven ways</h2>
+  <p class="muted">Every card is what actually goes over the cable for the current frame, decoded on the central side. The bar is bytes on a log scale from 10 B to 10 MB. Click a card to load it into Part 1.</p>
+  <div class="gallery" id="cards"></div>
+</section>
+
+<!-- PART 3 -->
+<section id="link">
+  <span class="eyebrow">Part 3 · bandwidth</span>
+  <h2>Does it fit the cable?</h2>
+  <p class="muted">The link has a budget per frame: bit rate × efficiency ÷ 8 ÷ frame rate. Several cameras sharing one link split that budget. Bars to the right of the red line do not fit.</p>
+  <div class="panel controls">
+    <div class="ctl"><label>Link</label><div class="pills" id="linkpills"></div><span class="caption" id="linkdesc"></span></div>
+    <div class="ctl"><label for="fps">Frame rate <output id="fpsv"></output></label><input id="fps" type="range" min="1" max="30" value="10"></div>
+    <div class="ctl"><label for="cams">Cameras on this link <output id="camsv"></output></label><input id="cams" type="range" min="1" max="6" value="1"></div>
+  </div>
+  <div class="panel chart" id="linkchart"></div>
+</section>
+
+<!-- PART 4 -->
+<section id="sweep">
+  <span class="eyebrow">Part 4 · node compute</span>
+  <h2>How small can the node network be?</h2>
+  <p class="muted">Bandwidth turned out to be easy. The hard part is running the networks on the node inside the frame period. Shrink the network input, set how fast you think the node is, and see what quality you keep. Quality comes from a sweep over all frames of this drive.</p>
+  <div class="panel controls">
+    <div class="ctl"><label for="segw">Segmentation input width (R3/R4) <output id="segwv"></output></label><input id="segw" type="range" min="0" max="0" value="0"></div>
+    <div class="ctl"><label for="dets">Detector input size (R2) <output id="detsv"></output></label><input id="dets" type="range" min="0" max="0" value="0"></div>
+    <div class="ctl"><label>Node MCU (not chosen yet)</label><div class="pills" id="hwpills"></div><span class="caption" id="hwdesc"></span></div>
+    <div class="ctl"><label for="util">Share of peak a real network reaches <output id="utilv"></output></label><input id="util" type="range" min="2" max="60" value="20"><span class="caption">Effective throughput: <b id="gopsv" class="mono"></b>. Peak numbers are for int8 operations the NPU supports; layers it cannot run fall back to the CPU core and are much slower. Replace with a measured number.</span></div>
+    <div class="ctl" id="customctl" hidden><label for="gops">Custom peak <output id="gopspk"></output></label><input id="gops" type="range" min="0" max="100" value="50"></div>
+  </div>
+  <div class="two">
+    <div class="panel stats">
+      <div class="chips" style="justify-content:space-between;align-items:center"><h3>Node time per frame</h3><span id="verdict" class="verdict"></span></div>
+      <div class="chart" id="timechart"></div>
+      <p class="note" id="timenote"></p>
+    </div>
+    <div class="panel stats">
+      <h3>Quality you keep</h3>
+      <div class="meters" id="meters"></div>
+      <p class="caption">Black tick = baseline (JPEG to the central unit, which runs the largest setting). Occupancy is scored against the LiDAR; masks and objects against much bigger reference networks, so read those as agreement, not accuracy.</p>
+    </div>
+  </div>
+  <div class="two">
+    <div class="panel chart"><h3>Segmentation: quality vs compute</h3><div id="segchart"></div></div>
+    <div class="panel chart"><h3>Detection: quality vs compute</h3><div id="detchart"></div></div>
+  </div>
+</section>
+
+<!-- PART 5 -->
+<section id="findings">
+  <span class="eyebrow">Part 5 · what the data says so far</span>
+  <h2>Findings to take into the thesis</h2>
+  <div class="findings panel" id="findlist"></div>
+  <h3>Before you quote any number</h3>
+  <div class="panel">
+    <details open><summary>Times are laptop CPU times or GFLOPs estimates</summary><p>Part 1 shows measured times on a laptop CPU. Part 4 estimates node time as GFLOPs divided by an assumed throughput. Both change the conclusions; a measured number on the chosen MCU (STM32N6 is the front-runner, GAP9 the alternative) replaces the assumption.</p></details>
+    <details><summary>Detection and mask scores are agreement with bigger networks</summary><p>KITTI raw has no box or mask labels. YOLO11x at 1280 px and Mask2Former stand in as references. Good for comparing settings, not for absolute accuracy. BDD100K or the KITTI object benchmark gives real labels.</p></details>
+    <details><summary>The occupancy grid assumes a flat road</summary><p>The grid comes from the class mask and the camera height, without a depth network. Distance errors grow with the square of the distance, which caps the occupancy score near 0.4 for every representation. Depth or the 8×8 ToF sensor would lift that cap.</p></details>
+    <details><summary>Events are emulated from 10 Hz video</summary><p>A real event camera sees far more temporal detail and adds noise. The numbers show the idea, not a real sensor.</p></details>
+    <details><summary>One short drive</summary><p>About 15 seconds of urban driving. Check the trends on more data before calling them results.</p></details>
+  </div>
+  <h3>Glossary</h3>
+  <div class="glossary">
+    <details><summary>Representation</summary><p>The form of the data the node sends: pixels, events, objects, a grid, a mask or feature maps.</p></details>
+    <details><summary>Cut point / split</summary><p>Where the chain of processing steps is divided between the node and the central unit.</p></details>
+    <details><summary>Occupancy grid</summary><p>A top-down map in cells of 25 cm: free road, occupied, or unknown (not visible). 40 × 40 m in front of the car here.</p></details>
+    <details><summary>Class mask (segmentation)</summary><p>A label for every pixel: road, car, building, person and 15 more Cityscapes classes.</p></details>
+    <details><summary>Feature maps</summary><p>The internal numbers a network computes halfway. Sending them is called split computing.</p></details>
+    <details><summary>Event camera</summary><p>A sensor whose pixels report only brightness changes, each with a timestamp and polarity (brighter or darker).</p></details>
+    <details><summary>GFLOPs</summary><p>Billions of arithmetic operations per frame. Hardware independent; divide by the hardware's real throughput to get time.</p></details>
+    <details><summary>mIoU</summary><p>Mean intersection over union: overlap between predicted and true areas, averaged over classes. 1 is perfect.</p></details>
+    <details><summary>mAP50</summary><p>Mean average precision for object detection, where a box counts as found if it overlaps the true box by at least 50 %.</p></details>
+    <details><summary>Recall (small / large)</summary><p>Share of objects found. Small means under 25 px tall, large 40 px or more, as in KITTI's difficulty levels.</p></details>
+    <details><summary>Frame budget</summary><p>The time between two frames: 100 ms at 10 Hz. Node processing has to fit inside it to keep up.</p></details>
+    <details><summary>JPEG baseline</summary><p>The fair comparison: a compressed image sent to the central unit, which runs the full networks.</p></details>
+  </div>
+</section>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+
+const MODES = {
+  RGB:       { code: "R0", name: "Raw RGB", short: "raw pixels", node: ["cam"], central: ["enc","head","grid","yolo","nms"], prod: { objects: true, occupancy: true },
+               note: "The centralised baseline. Nothing is decided on the node, so the central unit can run any network it likes, but it carries all the compute and all the bandwidth." },
+  JPEG:      { code: "R0j", name: "JPEG RGB", short: "compressed pixels", node: ["cam"], central: ["enc","head","grid","yolo","nms"], prod: { objects: true, occupancy: true },
+               note: "The fair baseline: compression costs the node almost nothing and cuts bytes 10×. Smart nodes have to beat this, mostly on central compute and scaling to many cameras." },
+  EVENT:     { code: "R1", name: "Event stream", short: "brightness changes", node: ["cam"], central: [], prod: { objects: false, occupancy: false },
+               note: "Sensor-native and sparse when the scene is still, but a moving car changes nearly every pixel, so the stream grows larger than the image. The central unit would need event-specific networks." },
+  FEATURES:  { code: "R5", name: "Feature maps", short: "network internals", node: ["cam","enc"], central: ["head","grid"], prod: { objects: false, occupancy: true },
+               note: "Split computing. The encoder's feature maps are almost as big as the raw image here, so the node spends compute without saving bandwidth." },
+  MASK:      { code: "R4", name: "Class mask", short: "label per pixel", node: ["cam","enc","head"], central: ["grid"], prod: { objects: false, occupancy: true },
+               note: "The node does all the learned work; the central unit keeps the geometry (calibration, map building) and can change it without touching the node." },
+  OCCUPANCY: { code: "R3", name: "Occupancy grid", short: "free / occupied map", node: ["cam","enc","head","grid"], central: [], prod: { objects: false, occupancy: true },
+               note: "The node sends the answer for free space. The central unit no longer knows what the obstacles are, only where." },
+  OBJECTS:   { code: "R2", name: "Object list", short: "class + box", node: ["cam","yolo","nms"], central: [], prod: { objects: true, occupancy: false },
+               note: "Smallest message by far. But the central unit learns nothing about free road, and boxes in pixels still lack a distance." },
+  BUNDLE:    { code: "R2+R3", name: "Objects + grid", short: "both answers", node: ["cam","enc","head","grid","yolo","nms"], central: [], prod: { objects: true, occupancy: true },
+               note: "The reference architecture: both products at a few KB. The price is running two networks on the node, which Part 4 shows is the real bottleneck." },
+};
+const ORDER = ["RGB","JPEG","EVENT","FEATURES","MASK","OCCUPANCY","OBJECTS","BUNDLE"];
+const STAGES = {
+  cam:  { x: 20,  y: 110, label: "Camera", sub: "image sensor" },
+  enc:  { x: 230, y: 40,  label: "SegFormer encoder", sub: "features" },
+  head: { x: 440, y: 40,  label: "SegFormer head", sub: "class per pixel" },
+  grid: { x: 650, y: 40,  label: "Mask → grid", sub: "flat-road geometry" },
+  yolo: { x: 230, y: 180, label: "YOLO11n", sub: "detector" },
+  nms:  { x: 440, y: 180, label: "NMS", sub: "keep best boxes" },
+};
+const W_BOX = 170, H_BOX = 52;
+const EDGES = [["cam","enc"],["enc","head"],["head","grid"],["grid","OCC"],["cam","yolo"],["yolo","nms"],["nms","OBJ"]];
+const OUTS = { OCC: { x: 860, y: 40, label: "occupancy" }, OBJ: { x: 860, y: 180, label: "objects" } };
+
+const S = { frame: 0, mode: "BUNDLE", link: "100base-t1", fps: 10, cams: 1, playing: false };
+const $ = (id) => document.getElementById(id);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const F = () => DATA.frames[S.frame];
+const img = (tag, kind) => `frames/${tag}_${kind}.${kind === "mask" ? "png" : "jpg"}`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function fmtB(n) {
+  if (n == null || isNaN(n)) return "-";
+  if (n >= 1e6) return (n / 1e6).toFixed(2) + " MB";
+  if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1) + " KB";
+  return Math.round(n) + " B";
+}
+const fmtMs = (ms) => ms >= 100 ? ms.toFixed(0) + " ms" : ms >= 1 ? ms.toFixed(1) + " ms" : ms.toFixed(2) + " ms";
+const f2 = (v) => v == null || isNaN(v) ? "n/a" : v.toFixed(2);
+
+function bytesOf(mode, f = F()) {
+  if (mode === "BUNDLE") return f.bytes.OBJECTS + f.bytes.OCCUPANCY;
+  return f.bytes[mode];
+}
+function linkMs(bytes, name = S.link) { const l = DATA.links[name]; return l.lat + bytes * 8 / (l.rate * l.eff) * 1000; }
+function sumStages(list) { return (list || []).reduce((a, s) => a + s[1], 0); }
+function nodeStages(mode, f = F()) {
+  if (mode === "BUNDLE") return [...f.node.OBJECTS.slice(0, -1), ...f.node.OCCUPANCY];
+  if (mode === "JPEG") return [["JPEG encode", 4]];
+  return f.node[mode];
+}
+function centralStages(mode, f = F()) {
+  if (mode === "BUNDLE") return [["decode", 0.2]];
+  if (mode === "JPEG") return f.central.RGB;
+  return f.central[mode];
+}
+
+/* ---------- occupancy canvas ---------- */
+function decodeGrid(b64) {
+  const bin = atob(b64), n = DATA.grid.nx * DATA.grid.nz, out = new Int8Array(n);
+  for (let i = 0; i < n; i++) { const c = (bin.charCodeAt(i >> 2) >> ((i & 3) * 2)) & 3; out[i] = c === 2 ? -1 : c; }
+  return out;
+}
+function hex(c) { const d = document.createElement("canvas").getContext("2d"); d.fillStyle = c; const h = d.fillStyle; return [1,3,5].map(i => parseInt(h.slice(i, i+2), 16)); }
+function gridCanvas(f, withGt = true) {
+  const { nx, nz } = DATA.grid, c = document.createElement("canvas");
+  c.width = nx; c.height = nz;
+  const ctx = c.getContext("2d"), im = ctx.createImageData(nx, nz);
+  const g = decodeGrid(f.occ), gt = withGt && f.gt ? decodeGrid(f.gt) : null;
+  const cu = hex(css("--grid-unknown")), cf = hex(css("--grid-free")), co = hex(css("--grid-occ")), cg = hex(css("--grid-gt"));
+  for (let i = 0; i < nx * nz; i++) {
+    let col = g[i] === 1 ? co : g[i] === 0 ? cf : cu;
+    if (gt && gt[i] === 1 && g[i] !== 1) col = cg;
+    im.data.set([...col, 255], i * 4);
+  }
+  ctx.putImageData(im, 0, 0);
+  const cx = Math.round(-DATA.grid.x_min / DATA.grid.res);
+  ctx.fillStyle = css("--good"); ctx.fillRect(cx - 2, nz - 4, 5, 4);
+  c.setAttribute("role", "img"); c.setAttribute("aria-label", "Occupancy grid, top-down view");
+  return c;
+}
+
+/* ---------- representation visual ---------- */
+function repViz(mode, f, el, compact = false) {
+  el.innerHTML = "";
+  const [W, H] = DATA.orig;
+  if (mode === "RGB" || mode === "JPEG") el.innerHTML = `<img src="${img(f.tag, "rgb")}" alt="Camera image">`;
+  else if (mode === "EVENT") el.innerHTML = `<img src="${img(f.tag, "events")}" alt="Events: blue brighter, red darker">`;
+  else if (mode === "FEATURES") el.innerHTML = `<img class="pix" src="${img(f.tag, "feat")}" alt="Feature map heat">`;
+  else if (mode === "MASK") el.innerHTML = `<img class="pix" src="${img(f.tag, "mask")}" alt="Class mask">`;
+  else if (mode === "OCCUPANCY") el.appendChild(gridCanvas(f));
+  else if (mode === "OBJECTS" || mode === "BUNDLE") {
+    const boxes = f.objects.map(o => `<rect x="${o.b[0]}" y="${o.b[1]}" width="${o.b[2]}" height="${o.b[3]}" fill="none" stroke="#ffd23f" stroke-width="${W / 300}"/>` +
+      (compact ? "" : `<text x="${o.b[0]}" y="${o.b[1] - 4}" fill="#ffd23f" font-size="${W / 75}" font-family="IBM Plex Mono, monospace">${esc(o.c)} ${o.p.toFixed(2)}</text>`)).join("");
+    const pic = `<div class="viz" style="width:100%"><img src="${img(f.tag, "rgb")}" alt="Camera image with detected objects" style="filter:brightness(.45) saturate(.6)"><svg class="ov" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${boxes}</svg></div>`;
+    if (mode === "BUNDLE" && !compact) {
+      el.innerHTML = `<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;width:100%;align-items:center">${pic}<div class="gslot" style="display:grid;place-items:center"></div></div>`;
+      el.querySelector(".gslot").appendChild(gridCanvas(f));
+    } else if (mode === "BUNDLE") {
+      el.innerHTML = `<div style="display:grid;grid-template-columns:2fr 1fr;width:100%;height:100%">${pic}<div class="gslot" style="display:grid;place-items:center;height:100%"></div></div>`;
+      el.querySelector(".gslot").appendChild(gridCanvas(f));
+    } else el.innerHTML = pic;
+  }
+}
+function repCaption(mode, f) {
+  const fs = f.feat_shapes;
+  switch (mode) {
+    case "RGB": return `${DATA.orig[0]} × ${DATA.orig[1]} pixels × 3 colours × 1 byte, uncompressed.`;
+    case "JPEG": return `The same image as JPEG quality 90: ${fmtB(f.bytes.JPEG)}, about ${(f.bytes.RGB / f.bytes.JPEG).toFixed(0)}× smaller than raw.`;
+    case "EVENT": return `${f.n_events.toLocaleString()} emulated events since the previous frame, 8 bytes each. Blue = got brighter, red = got darker.`;
+    case "FEATURES": return `Shown: average activation of the first of four tensors (${fs.map(s => s.join("×")).join(", ")}), sent as int8.`;
+    case "MASK": return `${f.mask_shape[1]} × ${f.mask_shape[0]} labels (1/4 resolution), zlib-compressed. Colours are Cityscapes classes: purple road, grey building, blue car, green vegetation.`;
+    case "OCCUPANCY": return `${DATA.grid.nx} × ${DATA.grid.nz} cells of ${DATA.grid.res * 100} cm, 2 bits each. Light = free, red = occupied, dark = unknown, cyan = LiDAR obstacles the node missed. Occupancy mIoU vs LiDAR: ${f2(f.occ_miou)}.`;
+    case "OBJECTS": return `${f.objects.length} objects, 10 bytes each: class, confidence, box in pixels. No distance.`;
+    case "BUNDLE": return `${f.objects.length} objects (${fmtB(f.bytes.OBJECTS)}) plus the occupancy grid (${fmtB(f.bytes.OCCUPANCY)}).`;
+  }
+}
+
+/* ---------- Part 1: chain diagram ---------- */
+function drawChain() {
+  const m = MODES[S.mode], onNode = new Set(m.node), onCen = new Set(m.central);
+  const side = (id) => onNode.has(id) ? "node" : onCen.has(id) ? "central" : "off";
+  const nodeC = css("--node"), cenC = css("--central"), offC = css("--off"), ink = css("--ink");
+  const fill = { node: css("--node-soft"), central: css("--central-soft"), off: css("--surface-2") };
+  const stroke = { node: nodeC, central: cenC, off: offC };
+  let s = "";
+  const center = (id) => { const b = STAGES[id] || OUTS[id]; return [b.x + W_BOX / 2, b.y + H_BOX / 2]; };
+  const bytesLbl = fmtB(bytesOf(S.mode));
+  let labelled = false;
+  for (const [a, b] of EDGES) {
+    const A = STAGES[a], out = OUTS[b];
+    const B = STAGES[b] || out;
+    const sa = side(a);
+    const prodOk = out ? m.prod[b === "OCC" ? "occupancy" : "objects"] : false;
+    const sb = out ? (prodOk ? "central" : "off") : side(b);
+    const x1 = A.x + W_BOX, y1 = A.y + H_BOX / 2, x2 = B.x, y2 = B.y + H_BOX / 2;
+    const crosses = sa === "node" && sb === "central";
+    const active = sa !== "off" && sb !== "off";
+    const mid = (x1 + x2) / 2;
+    const path = y1 === y2 ? `M${x1},${y1} L${x2 - 6},${y2}` : `M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2 - 6},${y2}`;
+    s += `<path d="${path}" fill="none" stroke="${crosses ? ink : active ? (sa === "node" ? nodeC : cenC) : offC}" stroke-width="${crosses ? 6 : 2}" ${active ? "" : 'stroke-dasharray="4 5"'} marker-end="url(#ah)" opacity="${active ? 1 : 0.5}"/>`;
+    if (crosses) {
+      s += `<g transform="translate(${mid},${(y1 + y2) / 2})"><rect x="-38" y="-30" width="76" height="20" rx="10" fill="${ink}"/><text x="0" y="-16" text-anchor="middle" fill="${css("--bg")}" font-size="11" font-family="IBM Plex Mono, monospace">LINK</text></g>`;
+      if (!labelled && S.mode !== "BUNDLE") { s += `<text x="${mid}" y="${(y1 + y2) / 2 + 26}" text-anchor="middle" fill="${ink}" font-size="12" font-family="IBM Plex Mono, monospace">${bytesLbl}</text>`; labelled = true; }
+    }
+  }
+  for (const [id, b] of Object.entries(STAGES)) {
+    let sd = side(id);
+    let label = b.label;
+    if (id === "cam" && S.mode === "EVENT") label = "Event pixels";
+    if (id === "cam" && S.mode === "JPEG") label = "Camera + JPEG";
+    s += `<g opacity="${sd === "off" ? 0.55 : 1}"><rect x="${b.x}" y="${b.y}" width="${W_BOX}" height="${H_BOX}" rx="10" fill="${fill[sd]}" stroke="${stroke[sd]}" stroke-width="${sd === "off" ? 1 : 1.6}"/>` +
+      `<text x="${b.x + 14}" y="${b.y + 22}" fill="${css("--ink")}" font-size="14" font-weight="600" font-family="IBM Plex Sans, sans-serif">${label}</text>` +
+      `<text x="${b.x + 14}" y="${b.y + 40}" fill="${css("--muted")}" font-size="11.5" font-family="IBM Plex Mono, monospace">${sd === "off" ? "not computed" : b.sub}</text></g>`;
+  }
+  for (const [id, o] of Object.entries(OUTS)) {
+    const ok = m.prod[id === "OCC" ? "occupancy" : "objects"];
+    s += `<g><rect x="${o.x}" y="${o.y + 6}" width="${120}" height="${H_BOX - 12}" rx="20" fill="${ok ? css("--good-soft") : css("--bad-soft")}" stroke="${ok ? css("--good") : css("--bad")}"/>` +
+      `<text x="${o.x + 60}" y="${o.y + 31}" text-anchor="middle" fill="${ok ? css("--good") : css("--bad")}" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif">${o.label} ${ok ? "✓" : "✗"}</text></g>`;
+  }
+  s += `<text x="860" y="20" fill="${css("--muted")}" font-size="11" font-family="IBM Plex Mono, monospace">CENTRAL GETS</text>`;
+  $("chain").innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${css("--muted")}"/></marker></defs>` + s;
+}
+
+function renderCut() {
+  const f = F(), m = MODES[S.mode];
+  document.querySelectorAll("#cutbtns button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.mode));
+  drawChain();
+  repViz(S.mode, f, $("cutviz"));
+  $("cutcap").textContent = repCaption(S.mode, f);
+  const bytes = bytesOf(S.mode);
+  $("cutbytes").textContent = fmtB(bytes);
+  $("cutratio").textContent = `${(f.bytes.RGB / bytes).toFixed(bytes > f.bytes.RGB / 10 ? 1 : 0)}× smaller than raw RGB · ${(f.bytes.JPEG / bytes).toFixed(1)}× vs JPEG`.replace(/(\d+(\.\d)?)× smaller than raw RGB/, (x, n) => +n < 1 ? `${(1 / n).toFixed(1)}× larger than raw RGB` : x);
+  const node = sumStages(nodeStages(S.mode)), cen = sumStages(centralStages(S.mode)), lk = linkMs(bytes);
+  const budget = 1000 / S.fps;
+  $("cutkv").innerHTML = [
+    ["Node compute (laptop)", fmtMs(node)],
+    [`Link (${S.link})`, fmtMs(lk)],
+    ["Central compute (laptop)", fmtMs(cen)],
+    ["End to end", fmtMs(node + lk + cen)],
+    [`Fits link at ${S.fps} Hz`, lk <= budget ? "yes" : "no"],
+  ].map(([k, v]) => `<dt>${k}</dt><dd class="num">${v}</dd>`).join("");
+  $("cutprod").innerHTML = `<span class="chip ${m.prod.objects ? "yes" : "no"}">objects ${m.prod.objects ? "available" : "lost"}</span><span class="chip ${m.prod.occupancy ? "yes" : "no"}">free space ${m.prod.occupancy ? "available" : "lost"}</span>`;
+  $("cutnote").textContent = m.note;
+}
+
+/* ---------- Part 2: gallery ---------- */
+function buildCards() {
+  $("cards").innerHTML = ORDER.map(k => `<button class="card" data-m="${k}" aria-label="${MODES[k].name}">
+    <div class="head"><h3>${MODES[k].name}</h3><span class="code">${MODES[k].code}</span></div>
+    <div class="viz"></div>
+    <div class="head"><span class="mono num" data-b></span><span class="muted" style="font-size:13px">${MODES[k].short}</span></div>
+    <div class="logbar"><i></i></div>
+    <div class="chips" data-p></div></button>`).join("");
+  $("cards").querySelectorAll(".card").forEach(c => c.addEventListener("click", () => { S.mode = c.dataset.m; renderAll(); $("cut").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }));
+}
+function renderCards() {
+  const f = F();
+  $("cards").querySelectorAll(".card").forEach(c => {
+    const k = c.dataset.m, b = bytesOf(k, f), m = MODES[k];
+    c.setAttribute("aria-current", k === S.mode);
+    repViz(k, f, c.querySelector(".viz"), true);
+    c.querySelector("[data-b]").textContent = fmtB(b);
+    const pct = Math.max(2, (Math.log10(b) - 1) / 6 * 100);
+    const bar = c.querySelector(".logbar i");
+    bar.style.width = pct + "%";
+    bar.style.background = b > DATA.frames[0].bytes.JPEG * 2 ? css("--bad") : b < 1e4 ? css("--good") : css("--central");
+    c.querySelector("[data-p]").innerHTML = `<span class="chip ${m.prod.objects ? "yes" : "no"}">objects</span><span class="chip ${m.prod.occupancy ? "yes" : "no"}">free space</span>`;
+  });
+}
+
+/* ---------- Part 3: link chart ---------- */
+function renderLink() {
+  document.querySelectorAll("#linkpills button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === S.link));
+  $("linkdesc").textContent = DATA.links[S.link].desc;
+  $("fpsv").textContent = S.fps + " Hz"; $("camsv").textContent = S.cams;
+  const l = DATA.links[S.link], budget = l.rate * l.eff / 8 / S.fps / S.cams;
+  const rows = ORDER.map(k => ({ k, b: bytesOf(k) }));
+  const W = 900, rowH = 34, top = 34, left = 170, right = 150, H = top + rows.length * rowH + 30;
+  const lo = 1, hi = 8, x = (v) => left + (Math.log10(Math.max(v, 10)) - lo) / (hi - lo) * (W - left - right);
+  let s = "";
+  for (let e = lo; e <= hi; e++) {
+    s += `<line x1="${x(10 ** e)}" x2="${x(10 ** e)}" y1="${top - 8}" y2="${H - 24}" stroke="${css("--line")}"/>` +
+      `<text x="${x(10 ** e)}" y="${H - 8}" text-anchor="middle">${["10 B","100 B","1 KB","10 KB","100 KB","1 MB","10 MB","100 MB"][e - 1]}</text>`;
+  }
+  rows.forEach((r, i) => {
+    const y = top + i * rowH, fits = r.b <= budget;
+    s += `<text class="lbl" x="${left - 12}" y="${y + 17}" text-anchor="end">${MODES[r.k].code} ${MODES[r.k].name}</text>` +
+      `<rect x="${left}" y="${y + 5}" width="${Math.max(2, x(r.b) - left)}" height="18" rx="4" fill="${fits ? css("--node") : css("--bad")}" opacity="${r.k === S.mode ? 1 : 0.75}"/>` +
+      `<text x="${x(r.b) + 8}" y="${y + 18}">${fmtB(r.b)}</text>` +
+      `<text class="status" x="${W - 8}" y="${y + 18}" text-anchor="end" fill="${fits ? css("--good") : css("--bad")}">${fits ? "fits" : "too big"} · ${fmtMs(linkMs(r.b) * S.cams)}</text>`;
+  });
+  const bx = x(budget);
+  if (bx > left && bx < W - right + 60)
+    s += `<line x1="${bx}" x2="${bx}" y1="${top - 14}" y2="${H - 24}" stroke="${css("--bad")}" stroke-width="2" stroke-dasharray="5 4"/><text x="${bx + 6}" y="${top - 16}" fill="${css("--bad")}">budget ${fmtB(budget)} per camera per frame</text>`;
+  else s += `<text x="${left}" y="${top - 16}" fill="${css("--bad")}">budget ${fmtB(budget)} per camera per frame</text>`;
+  $("linkchart").innerHTML = `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="min-width:620px" role="img" aria-label="Bytes per frame against the link budget">${s}</svg></div>` +
+    `<p class="caption">Time on the link shown for all ${S.cams} camera${S.cams > 1 ? "s" : ""} together. The link also needs headroom for retransmissions and other traffic, so a bar just left of the line is already tight.</p>`;
+}
+
+/* ---------- Part 4: sweep ---------- */
+let SEG = [], DET = [], BASE = null;
+function gopsFromSlider(v) { return Math.round(5 * Math.pow(1000 / 5, v / 100)); }
+const HW = {
+  "STM32N6": { peak: 600, ram: 4.2, desc: "ST STM32N6: Cortex-M55 at 800 MHz with the Neural-ART NPU, about 600 GOPS int8 peak, 4.2 MB on-chip RAM. Current front-runner." },
+  "GAP9":    { peak: 150, ram: 1.6, desc: "GreenWaves GAP9: RISC-V cluster with NE16 accelerator, about 150 GOPS peak, 1.6 MB L2 RAM." },
+  "custom":  { peak: null, ram: null, desc: "Set your own peak throughput, e.g. from a datasheet or a benchmark." },
+};
+S.hw = "STM32N6";
+function effGops() {
+  const peak = S.hw === "custom" ? gopsFromSlider(+$("gops").value) : HW[S.hw].peak;
+  return Math.max(1, Math.round(peak * +$("util").value / 100));
+}
+function sliderFromGops(g) { return Math.round(Math.log(g / 5) / Math.log(30) * 100); }
+function setupSweep() {
+  const sw = DATA.sweep;
+  if (!sw.length) { $("sweep").insertAdjacentHTML("beforeend", `<p class="panel">No sweep results found. Run sweep.py, then export_explorer.py again.</p>`); return false; }
+  BASE = sw.find(r => r.family === "both");
+  SEG = sw.filter(r => r.rep === "R3 grid").map(r => ({ ...r, mask_agree_miou: (sw.find(q => q.rep === "R4 mask" && q.setting === r.setting) || {}).mask_agree_miou, mask_bytes: (sw.find(q => q.rep === "R4 mask" && q.setting === r.setting) || {}).bytes })).sort((a, b) => a.gflops - b.gflops);
+  DET = sw.filter(r => r.family === "det").sort((a, b) => a.gflops - b.gflops);
+  $("segw").max = SEG.length; $("dets").max = DET.length;
+  $("segw").value = SEG.findIndex(r => r.setting === 384) + 1 || 3;
+  $("dets").value = DET.findIndex(r => r.setting === 320) + 1 || 3;
+  return true;
+}
+function lineChart(el, rows, series, sel, xlab) {
+  const W = 520, H = 260, l = 44, r = 16, t = 16, b = 44;
+  const xs = rows.map(d => d.gflops), lx0 = Math.log10(Math.min(...xs)) - 0.1, lx1 = Math.log10(Math.max(...xs)) + 0.1;
+  const X = (v) => l + (Math.log10(v) - lx0) / (lx1 - lx0) * (W - l - r), Y = (v) => t + (1 - v) * (H - t - b);
+  let s = "";
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => s += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--line")}"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(2)}</text>`);
+  [0.1, 0.3, 1, 3, 10, 30].filter(v => Math.log10(v) >= lx0 && Math.log10(v) <= lx1).forEach(v => s += `<text x="${X(v)}" y="${H - b + 16}" text-anchor="middle">${v}</text>`);
+  s += `<text x="${(W + l) / 2}" y="${H - 8}" text-anchor="middle">${xlab}</text>`;
+  series.forEach(se => {
+    const pts = rows.filter(d => d[se.key] != null).map(d => `${X(d.gflops)},${Y(d[se.key])}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="${se.color}" stroke-width="2" ${se.dash ? 'stroke-dasharray="5 4"' : ""}/>`;
+    rows.forEach(d => d[se.key] != null && (s += `<circle cx="${X(d.gflops)}" cy="${Y(d[se.key])}" r="3" fill="${se.color}"/>`));
+    if (BASE && BASE[se.key] != null) s += `<line x1="${l}" x2="${W - r}" y1="${Y(BASE[se.key])}" y2="${Y(BASE[se.key])}" stroke="${se.color}" stroke-dasharray="2 4" opacity=".8"/>`;
+    if (sel && sel[se.key] != null) s += `<circle cx="${X(sel.gflops)}" cy="${Y(sel[se.key])}" r="7" fill="none" stroke="${css("--ink")}" stroke-width="2"/>`;
+  });
+  rows.forEach(d => s += `<text x="${X(d.gflops)}" y="${t + 10}" text-anchor="middle" opacity="${sel && d.setting === sel.setting ? 1 : 0.55}">${d.setting}</text>`);
+  const leg = series.map((se, i) => `<span style="display:inline-flex;gap:6px;align-items:center;margin-right:14px"><svg width="18" height="6"><line x1="0" x2="18" y1="3" y2="3" stroke="${se.color}" stroke-width="2" ${se.dash ? 'stroke-dasharray="4 3"' : ""}/></svg>${se.label}</span>`).join("");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Quality vs compute">${s}</svg><div class="caption">${leg}<br>Numbers on top: input size in px. Dotted lines: baseline. Ring: your setting.</div>`;
+}
+function renderSweep() {
+  if (!SEG.length) return;
+  const gops = effGops(), budget = 1000 / S.fps;
+  document.querySelectorAll("#hwpills button").forEach(b => b.setAttribute("aria-pressed", b.dataset.h === S.hw));
+  $("hwdesc").textContent = HW[S.hw].desc; $("customctl").hidden = S.hw !== "custom";
+  $("utilv").textContent = $("util").value + " %"; $("gopspk").textContent = gopsFromSlider(+$("gops").value) + " GOPS peak";
+  const si = +$("segw").value, di = +$("dets").value;
+  const seg = si ? SEG[si - 1] : null, det = di ? DET[di - 1] : null;
+  $("segwv").textContent = seg ? `${seg.setting} px · ${seg.gflops.toFixed(2)} GFLOPs` : "off";
+  $("detsv").textContent = det ? `${det.setting} px · ${det.gflops.toFixed(2)} GFLOPs` : "off";
+  $("gopsv").textContent = `${gops} GOPS`;
+  const ram = HW[S.hw].ram, wMB = (seg ? 3.7 : 0) + (det ? 2.6 : 0);
+  const ts = seg ? seg.gflops / gops * 1000 : 0, td = det ? det.gflops / gops * 1000 : 0, tot = ts + td;
+  const W = 520, H = 92, l = 10, r = 10, max = Math.max(budget * 1.6, tot * 1.1), X = (v) => l + v / max * (W - l - r);
+  let s = `<rect x="${l}" y="20" width="${X(ts) - l}" height="34" rx="4" fill="${css("--occ") || css("--node")}"/>`;
+  s = `<rect x="${l}" y="20" width="${Math.max(0, X(ts) - l)}" height="34" fill="${css("--node")}"/>` +
+      `<rect x="${X(ts)}" y="20" width="${Math.max(0, X(tot) - X(ts))}" height="34" fill="${css("--central")}"/>` +
+      `<line x1="${X(budget)}" x2="${X(budget)}" y1="8" y2="66" stroke="${css("--bad")}" stroke-width="2" stroke-dasharray="5 4"/>` +
+      `<text x="${X(budget) + 6}" y="14" fill="${css("--bad")}">${budget.toFixed(0)} ms at ${S.fps} Hz</text>` +
+      `<text x="${l}" y="80">segmentation ${fmtMs(ts)}</text><text x="${W - r}" y="80" text-anchor="end">detection ${fmtMs(td)}</text>`;
+  $("timechart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Estimated node time against the frame budget">${s}</svg>`;
+  const ok = tot <= budget;
+  $("verdict").className = "verdict " + (ok ? "ok" : "bad");
+  $("verdict").textContent = !seg && !det ? "nothing on the node" : ok ? `fits: ${fmtMs(tot)} of ${budget.toFixed(0)} ms` : `${fmtMs(tot - budget)} too slow`;
+  const products = [seg ? "free space" : null, det ? "objects" : null].filter(Boolean).join(" + ") || "nothing";
+  $("timenote").innerHTML = `Node sends <b>${products}</b> in ${fmtB((seg ? seg.bytes : 0) + (det ? det.bytes : 0))} per frame. ` +
+    (seg && det ? "Two separate networks add up: this is why a shared backbone with two heads is worth investigating." : "Turn both on to see the cost of sending objects and free space together.") +
+    (ram && wMB ? ` Int8 weights: about ${wMB.toFixed(1)} MB against ${ram} MB on-chip RAM${wMB > ram ? ", so they would stream from external memory" : ""}.` : "") +
+    (seg ? " SegFormer uses attention layers, which NPUs built for convolutions may not run natively: check this on the chosen MCU." : "");
+  const meter = (label, v, base, color) => `<div class="meter"><div class="top"><span>${label}</span><span class="mono num">${v == null ? "off" : f2(v)}${base != null ? ` <span class="muted">/ ${f2(base)}</span>` : ""}</span></div><div class="bar" style="--c:${color}"><i style="width:${(v || 0) * 100}%"></i>${base != null ? `<b style="left:${base * 100}%"></b>` : ""}</div></div>`;
+  $("meters").innerHTML =
+    meter("Occupancy mIoU vs LiDAR", seg ? seg.occ_miou : null, BASE.occ_miou, css("--node")) +
+    meter("Mask agreement vs Mask2Former", seg ? seg.mask_agree_miou : null, BASE.mask_agree_miou, css("--node")) +
+    meter("Detection mAP50 vs YOLO11x", det ? det.map50_vs_ref : null, BASE.map50_vs_ref, css("--central")) +
+    meter("Recall, large objects (≥ 40 px)", det ? det.recall_large : null, BASE.recall_large, css("--central")) +
+    meter("Recall, small objects (< 25 px)", det ? det.recall_small : null, BASE.recall_small, css("--central"));
+  lineChart($("segchart"), SEG, [{ key: "occ_miou", label: "occupancy mIoU", color: css("--node") }, { key: "mask_agree_miou", label: "mask agreement", color: css("--node"), dash: true }], seg, "node GFLOPs per frame (log)");
+  lineChart($("detchart"), DET, [{ key: "map50_vs_ref", label: "mAP50", color: css("--central") }, { key: "recall_large", label: "recall large", color: css("--good"), dash: true }, { key: "recall_small", label: "recall small", color: css("--bad"), dash: true }], det, "node GFLOPs per frame (log)");
+}
+
+/* ---------- Part 5: findings (numbers from the data) ---------- */
+function renderFindings() {
+  const f0 = DATA.frames.map(f => f.bytes), mean = (k) => f0.reduce((a, b) => a + b[k], 0) / f0.length;
+  const raw = mean("RGB"), jpg = mean("JPEG"), bun = mean("OBJECTS") + mean("OCCUPANCY"), ev = mean("EVENT"), ft = mean("FEATURES");
+  const items = [
+    `<b>Bandwidth is easy once the node does anything.</b> Raw RGB is ${fmtB(raw)} per frame and JPEG ${fmtB(jpg)}; objects plus occupancy together are ${fmtB(bun)}, about ${Math.round(jpg / bun)}× smaller than JPEG.`,
+    `<b>The fair baseline is JPEG, not raw.</b> JPEG fits 100BASE-T1 at 10 Hz for one camera. The case for smart nodes rests on central compute and on scaling to several cameras (try 6 cameras in Part 3).`,
+    `<b>Split computing does not pay here.</b> SegFormer's feature maps are ${fmtB(ft)} per frame, ${(ft / jpg).toFixed(0)}× more than JPEG.`,
+    `<b>Emulated events are the biggest message.</b> ${fmtB(ev)} per frame on a moving car, because almost every pixel changes. Keep events as future work.`,
+  ];
+  if (SEG.length) {
+    const s384 = SEG.find(r => r.setting === 384), d640 = DET.find(r => r.setting === 640), d320 = DET.find(r => r.setting === 320);
+    const fitBoth = (g) => { const p = [...SEG].reverse().find((s, i) => { const d = [...DET].reverse()[i]; return d && (s.gflops + d.gflops) / g * 1000 <= 100; }); return p ? p.setting + " px" : "no setting"; };
+    items.push(`<b>Node compute is the real bottleneck, and the MCU choice decides how hard.</b> Running segmentation and detection together within 100 ms works up to about ${fitBoth(30)} at an effective 30 GOPS (GAP9 at 20 % of peak) and up to about ${fitBoth(120)} at 120 GOPS (STM32N6 at 20 % of peak). Measure the real utilisation first, and check which layers the NPU supports.`);
+    if (d640 && d320) items.push(`<b>Small objects disappear first (H3).</b> Halving the detector input from 640 to 320 px drops agreement from ${f2(d640.map50_vs_ref)} to ${f2(d320.map50_vs_ref)}; small-object recall falls from ${f2(d640.recall_small)} to ${f2(d320.recall_small)}.`);
+  }
+  items.push(`<b>The flat-road grid caps occupancy quality near 0.4</b> for every representation. Better distance (depth network or the 8×8 ToF sensor, H1) is where the next gain is.`);
+  $("findlist").innerHTML = items.map(t => `<div class="finding"><p>${t}</p></div>`).join("");
+}
+
+/* ---------- wiring ---------- */
+function renderAll() { renderCut(); renderCards(); renderLink(); renderSweep(); updateFrameInfo(); }
+function updateFrameInfo() { const f = F(); $("frameinfo").textContent = `frame ${f.idx} of ${DATA.n_frames} · t = ${f.t.toFixed(1)} s`; $("frame").value = S.frame; }
+
+function init() {
+  if (!DATA) { document.querySelector(".wrap").innerHTML = "<p>No data. Run export_explorer.py.</p>"; return; }
+  $("srcline").textContent = `${DATA.source.replace(/_/g, " ")} · ${DATA.frames.length} sample frames · ${DATA.fps} Hz`;
+  $("frame").max = DATA.frames.length - 1;
+  $("cutbtns").innerHTML = ORDER.map(k => `<button data-m="${k}" aria-pressed="false"><b>${MODES[k].code}</b>${MODES[k].name}</button>`).join("");
+  $("cutbtns").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S.mode = b.dataset.m; renderCut(); renderCards(); renderLink(); }));
+  $("linkpills").innerHTML = Object.keys(DATA.links).map(k => `<button data-l="${k}">${k}</button>`).join("");
+  $("linkpills").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S.link = b.dataset.l; renderLink(); renderCut(); }));
+  $("fps").addEventListener("input", e => { S.fps = +e.target.value; renderLink(); renderCut(); renderSweep(); });
+  $("cams").addEventListener("input", e => { S.cams = +e.target.value; renderLink(); });
+  ["segw", "dets", "gops", "util"].forEach(id => $(id).addEventListener("input", renderSweep));
+  $("hwpills").innerHTML = Object.keys(HW).map(k => `<button data-h="${k}">${k}</button>`).join("");
+  $("hwpills").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S.hw = b.dataset.h; renderSweep(); }));
+  $("frame").addEventListener("input", e => { S.frame = +e.target.value; renderAll(); });
+  let timer = null;
+  $("play").addEventListener("click", () => {
+    S.playing = !S.playing;
+    $("play").setAttribute("aria-pressed", S.playing); $("play").textContent = S.playing ? "Pause" : "Play";
+    clearInterval(timer);
+    if (S.playing) timer = setInterval(() => { S.frame = (S.frame + 1) % DATA.frames.length; renderCut(); renderCards(); updateFrameInfo(); }, 1200);
+  });
+  buildCards();
+  setupSweep();
+  renderAll();
+  renderFindings();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
+  new MutationObserver(renderAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
+init();
+</script>

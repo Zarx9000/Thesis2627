@@ -1,0 +1,105 @@
+# Default configuration of the smart sensor node simulation.
+# Every key can be overridden with --config my.yaml (only the keys you change) or with CLI flags.
+# Paths are relative to the smart_sensor_thesis/ folder.
+
+source:
+  type: kitti_raw          # kitti_raw | cityscapes | bdd100k | image_folder | dsec | carla
+  max_frames: null         # null = all frames of the source
+
+  kitti_raw:
+    seq_dir: null          # null = first drive found in datasets/kitti_raw/ or ../data/kitti_raw/
+  cityscapes:
+    root: datasets/cityscapes
+    split: val
+    city: null             # e.g. frankfurt; null = all cities of the split
+    hood_rows: 200         # bottom image rows that show the ego vehicle (of 1024)
+  bdd100k:
+    root: datasets/bdd100k
+    split: val
+    labels: null           # null = search labels/det_20/det_<split>.json and older names
+    hfov_deg: 70           # BDD100K has no calibration: assumed camera
+    cam_height: 1.4
+  image_folder:
+    path: datasets/my_images
+    fps: 10
+    is_video: true         # consecutive frames (needed for emulated events)
+    hfov_deg: 60
+    cam_height: 1.4
+  dsec:
+    seq_dir: datasets/dsec/zurich_city_00_a
+  carla:                   # phase 2: replaces the dataset images, everything downstream stays the same
+    host: localhost
+    port: 2000
+    width: 1242
+    height: 375
+    fov_deg: 81
+    fps: 10
+    cam_height: 1.65
+
+node:
+  # Which representations the smart sensor node produces (all six = full comparison).
+  # R0 RGB, R1 EVENT, R2 OBJECTS, R3 OCCUPANCY, R4 MASK, R5 FEATURES
+  modes: [RGB, EVENT, OBJECTS, OCCUPANCY, MASK, FEATURES]
+  # Measured stage times are laptop times. Multiply them to emulate the node hardware
+  # (e.g. 8.0 if the node MCU turns out 8x slower than this laptop for the same network).
+  compute_scale: 1.0
+
+  rgb:
+    codec: raw             # raw | jpeg | png
+    jpeg_quality: 90
+  events:
+    threshold: 0.25        # log-intensity contrast threshold C of the emulated event pixel
+    max_per_pixel: 8       # cap on events per pixel between two frames
+    scale: 1.0             # event sensor resolution relative to the RGB image (0.5 = quarter pixels)
+  objects:
+    weights: weights/yolo11n.pt      # downloaded automatically on first use
+    imgsz: 640
+    conf: 0.25
+    classes: [person, bicycle, car, motorcycle, bus, train, truck, traffic light, stop sign]
+  segmentation:
+    model: nvidia/segformer-b0-finetuned-cityscapes-1024-1024
+    input_width: 1024      # image is resized to this width (height keeps the aspect, multiple of 32)
+  occupancy:
+    x_range: [-20.0, 20.0] # lateral extent (m)
+    z_range: [0.0, 40.0]   # forward extent (m)
+    res: 0.25              # cell size (m)
+    codec: 2bit            # int8 | 2bit | 2bit_zlib
+    col_bin: 4             # image columns per ray
+    min_obstacle_rows: 3   # a non-free run must be this many pixels tall to end free space
+    obstacle_thickness: 1.0
+  mask:
+    downsample: 4          # class mask sent at 1/4 resolution
+    codec: zlib            # raw | zlib
+  features:
+    bits: 8                # int8 quantisation of the encoder feature maps
+
+central:
+  # Run the remaining perception stages on what was received, so every representation
+  # is scored on the objects / occupancy the central unit really ends up with.
+  complete_products: true
+  # Same idea as node.compute_scale: e.g. 0.3 if the Orin is ~3x faster than this laptop.
+  compute_scale: 1.0
+
+link:
+  preset: 100base-t1       # can-fd | spi-50 | 100base-t1 | usb2 | 1000base-t1 | gmsl2
+
+bus: inprocess             # inprocess | ros2 (needs a ROS 2 Humble environment with rclpy)
+
+sweep:                     # python sweep.py: node network size vs quality (see README)
+  seg_widths: [1024, 768, 512, 384, 256, 192, 128]   # SegFormer-B0 input width (px)
+  det_sizes: [640, 512, 416, 320, 256, 192, 160]     # YOLO11n input size (px)
+  baseline_jpeg_quality: 90  # baseline: node sends JPEG, central runs the largest setting of both
+  reference:                 # stand-in ground truth where the dataset has none (cached after the first run)
+    detector: weights/yolo11x.pt
+    det_imgsz: 1280
+    det_conf: 0.4
+    segmenter: facebook/mask2former-swin-tiny-cityscapes-semantic
+  # Rough node time estimate: GFLOPs / effective throughput. The MCU is not chosen yet:
+  # STM32N6 (front-runner) peaks near 600 GOPS int8, GAP9 near 150 GOPS;
+  # 30 = GAP9 at ~20 % utilisation (conservative), ~120 would be STM32N6 at 20 %. Replace with a measured number as soon as you have one.
+  node_effective_gops: 30
+  frame_budget_ms: 100
+
+metrics:
+  out_dir: output
+  run_name: null           # null = <source>_<date>_<time>
