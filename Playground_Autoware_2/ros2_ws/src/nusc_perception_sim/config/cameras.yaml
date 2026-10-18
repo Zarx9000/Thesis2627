@@ -1,0 +1,28 @@
+# Camera naming used by every node in this package.
+#
+# Autoware names cameras camera0..N under /sensing/camera/. We number them clockwise
+# starting at the front, so neighbours in the list are neighbours on the car.
+# `grid` is the tile position (row, col) in the dashboard, laid out as seen from above:
+#    FRONT_LEFT  FRONT  FRONT_RIGHT
+#    BACK_LEFT   BACK   BACK_RIGHT
+cameras:
+  camera0: {nuscenes_channel: CAM_FRONT,       grid: [0, 1]}
+  camera1: {nuscenes_channel: CAM_FRONT_RIGHT, grid: [0, 2]}
+  camera2: {nuscenes_channel: CAM_BACK_RIGHT,  grid: [1, 2]}
+  camera3: {nuscenes_channel: CAM_BACK,        grid: [1, 1]}
+  camera4: {nuscenes_channel: CAM_BACK_LEFT,   grid: [1, 0]}
+  camera5: {nuscenes_channel: CAM_FRONT_LEFT,  grid: [0, 0]}
+
+# Typical object sizes [length, width, height] in metres, used by the 2D->3D lifter
+# because a single 2D box does not tell you how long an object is.
+# Values are rounded nuScenes class means.
+size_priors:
+  unknown:    [1.0, 1.0, 1.0]
+  car:        [4.6, 1.95, 1.75]
+  truck:      [6.9, 2.5, 2.8]
+  bus:        [11.0, 2.9, 3.5]
+  trailer:    [12.0, 2.9, 3.9]
+  motorcycle: [2.1, 0.8, 1.5]
+  bicycle:    [1.7, 0.6, 1.3]
+  pedestrian: [0.7, 0.7, 1.75]
+  animal:     [0.9, 0.4, 0.7]

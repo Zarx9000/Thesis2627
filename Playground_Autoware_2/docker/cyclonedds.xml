@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  DDS = the middleware that moves ROS 2 messages between processes.
+  One raw 1600x900 camera image is 4.3 MB; at 6 cameras x 12 Hz that is ~310 MB/s
+  over the loopback interface. The default socket buffer is too small for that and
+  messages get dropped silently, so we ask for a bigger one. The kernel of the Docker
+  Desktop VM caps it at 8 MB (net.core.rmem_max); asking for more makes CycloneDDS
+  refuse to start. Same fix as ~/dds-fix.sh used for the planning simulator.
+-->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain Id="any">
+    <General>
+      <Interfaces>
+        <NetworkInterface name="lo" priority="default" multicast="default"/>
+      </Interfaces>
+      <AllowMulticast>default</AllowMulticast>
+      <MaxMessageSize>65500B</MaxMessageSize>
+    </General>
+    <Discovery><ParticipantIndex>none</ParticipantIndex></Discovery>
+    <Internal>
+      <SocketReceiveBufferSize min="8MB"/>
+      <Watermarks><WhcHigh>500kB</WhcHigh></Watermarks>
+    </Internal>
+  </Domain>
+</CycloneDDS>

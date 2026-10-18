@@ -1,0 +1,46 @@
+# One container runs everything: bag replay, Autoware nodes, our nodes and the dashboard.
+# Start it from WSL (needed for the WSLg display used by RViz):
+#   cd /mnt/d/Uni/Thesis/Playground_Autoware_2 && ./run.sh
+#
+# Paths:
+#   ../               -> /home/aw/Playground_Autoware_2   (code, colcon workspace)
+#   ../data           -> /home/aw/data                    (nuScenes, bags, results; on D:)
+#   ../data/ml_models -> /home/aw/autoware_data/ml_models (Autoware's default model dir)
+# Data lives on D: on purpose: the Ubuntu WSL disk sits on C:, which is nearly full.
+services:
+  autoware:
+    build: .
+    image: nusc-perception-sim:jazzy-cuda
+    privileged: true          # lets the entrypoint tune kernel network buffers for DDS
+    stdin_open: true
+    tty: true
+    shm_size: 2gb
+    ports:
+      - "8080:8080"           # live dashboard -> http://localhost:8080 in the Windows browser
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0}
+      - XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - NVIDIA_VISIBLE_DEVICES=all
+      - HOST_UID=${HOST_UID:-1000}
+      - HOST_GID=${HOST_GID:-1000}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=42
+      - CYCLONEDDS_URI=file:///home/aw/Playground_Autoware_2/docker/cyclonedds.xml
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /mnt/wslg:/mnt/wslg
+      - ..:/home/aw/Playground_Autoware_2
+      - ../data:/home/aw/data
+      - ../data/ml_models:/home/aw/autoware_data/ml_models
+    working_dir: /home/aw/Playground_Autoware_2
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: bash

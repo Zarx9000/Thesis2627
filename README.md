@@ -11,6 +11,7 @@ outputs (depth, segmentation, obstacle lists) to a central computer instead of r
 | Folder | What |
 |---|---|
 | [`Playground_ComputerVison_1/`](Playground_ComputerVison_1/) | Computer vision experiments on KITTI: depth estimation, semantic segmentation, and an interactive camera-node to bird's-eye-view simulation. See its [README](Playground_ComputerVison_1/README.md). |
+| [`Playground_Autoware_2/`](Playground_Autoware_2/) | nuScenes 6-camera replay through Autoware perception (YOLOX, tracker) to planning-ready objects and an occupancy grid, with a live web dashboard. See its [README](Playground_Autoware_2/README.md). |
 
 ## Getting started
 

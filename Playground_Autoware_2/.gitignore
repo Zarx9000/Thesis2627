@@ -1,0 +1,7 @@
+# datasets, bags, models, results (large, not ours to redistribute)
+data/
+
+# colcon build output
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/

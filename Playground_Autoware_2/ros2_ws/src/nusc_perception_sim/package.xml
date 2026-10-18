@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypenamespace="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>nusc_perception_sim</name>
+  <version>0.1.0</version>
+  <description>Replay nuScenes surround cameras through Autoware perception, with a live web dashboard.</description>
+  <maintainer email="mfdejong6@gmail.com">Michiel De Jong</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>rosbag2_py</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>tf2_msgs</exec_depend>
+  <exec_depend>autoware_perception_msgs</exec_depend>
+  <exec_depend>tier4_perception_msgs</exec_depend>
+  <exec_depend>autoware_tensorrt_yolox</exec_depend>
+  <exec_depend>autoware_multi_object_tracker</exec_depend>
+  <exec_depend>autoware_image_transport_decompressor</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

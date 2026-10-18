@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perception Pipeline Live</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="dot" id="conn-dot" title="connection to the ROS backend"></span>
+    <div class="brand-text">
+      <h1>nuScenes &rarr; Autoware perception</h1>
+      <div class="sub" id="scene-desc">connecting...</div>
+    </div>
+  </div>
+  <div class="controls">
+    <select id="scene" title="nuScenes scene"></select>
+    <button id="play" title="pause / resume the replay (space)">&#10074;&#10074;</button>
+    <button id="restart" title="restart the scene from the beginning">&#8634;</button>
+    <label class="rate" title="replay speed">rate <input id="rate" type="range" min="0.1" max="2" step="0.1" value="1"><span id="rate-v">1.0x</span></label>
+    <label class="chk"><input id="loop" type="checkbox" checked> loop</label>
+    <div class="timeline"><input id="seek" type="range" min="0" max="20" step="0.1" value="0" title="jump to a moment in the scene"><span id="time-v">0.0 / 0.0 s</span></div>
+    <span class="status" id="status"></span>
+  </div>
+</header>
+
+<main>
+  <section class="panel" id="cams-panel">
+    <div class="panel-head">
+      <h2>Cameras <small>6 surround views, laid out as seen from above</small></h2>
+      <div class="chips" id="cam-layers"></div>
+    </div>
+    <div id="cams"></div>
+  </section>
+
+  <section class="panel" id="kpi-panel">
+    <div class="panel-head"><h2>Live scores <small id="kpi-sub">compared with nuScenes ground truth</small></h2></div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="panel" id="bev-panel">
+    <div class="panel-head">
+      <h2>Bird's-eye view <small>car-centred, forward is up</small></h2>
+      <div class="chips" id="bev-layers"></div>
+    </div>
+    <div class="bev-wrap">
+      <canvas id="bev"></canvas>
+      <div class="bev-zoom"><button data-zoom="0.8" title="zoom out">&minus;</button><span id="bev-range">50 m</span><button data-zoom="1.25" title="zoom in">+</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="pipe-panel">
+    <div class="panel-head">
+      <h2>Pipeline <small>live rate, age of the data and output bandwidth per stage. Click a stage to learn what it does.</small></h2>
+      <div class="legend"><span class="lg aw">Autoware node</span><span class="lg ours">our node</span></div>
+    </div>
+    <div id="pipeline"><div id="pipe-inner"><svg id="pipe-svg"></svg></div></div>
+  </section>
+
+  <section class="panel" id="metrics-panel">
+    <div class="panel-head"><h2>Metrics <small>accumulated since the scene started</small></h2></div>
+    <div class="charts">
+      <div class="chart-box"><h3>Recall by distance <small>share of real objects found</small></h3><div class="chart-area"><canvas id="ch-recall"></canvas></div></div>
+      <div class="chart-box"><h3>Position error by distance <small>metres, found objects</small></h3><div class="chart-area"><canvas id="ch-error"></canvas></div></div>
+      <div class="chart-box"><h3>Age of the data per stage <small>ms since camera capture</small></h3><div class="chart-area"><canvas id="ch-latency"></canvas></div></div>
+      <div class="chart-box"><h3>Bandwidth per representation <small>all 6 cameras</small></h3><table id="bw-table"></table></div>
+    </div>
+  </section>
+</main>
+
+<aside id="drawer" aria-hidden="true">
+  <button id="drawer-close" title="close (Esc)">&times;</button>
+  <div id="drawer-body"></div>
+</aside>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

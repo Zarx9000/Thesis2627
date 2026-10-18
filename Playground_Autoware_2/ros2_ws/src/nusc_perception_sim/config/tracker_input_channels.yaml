@@ -1,0 +1,20 @@
+# Input channel description for autoware_multi_object_tracker.
+# The tracker can fuse many detectors; for each one it needs to know how far to trust it.
+# Our camera lifter gives a decent position and class, but its box size is a class prior
+# and its orientation is a guess, so we tell the tracker not to trust those.
+/**:
+  ros__parameters:
+    input_channels:
+      camera_lifted:
+        # polar association gates in range/bearing, suited to camera detections whose
+        # range error is much larger than their bearing error
+        associator_type: polar
+        flags:
+          can_spawn_new_tracker: true
+          can_trust_existence_probability: true
+          can_trust_extension: false
+          can_trust_classification: true
+          can_trust_orientation: false
+        optional:
+          name: "camera_lifted"
+          short_name: "CamL"
