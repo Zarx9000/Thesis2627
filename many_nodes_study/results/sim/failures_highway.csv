@@ -1,0 +1,51 @@
+config,case,near_frac_p90
+nuscenes_rig,k=0,0.9556
+nuscenes_rig,k=1,0.9462
+nuscenes_rig,k=2,0.9213
+nuscenes_rig,k=3,0.8915
+nuscenes_rig,k=4,0.8529
+nuscenes_rig,dirt on low sensors,0.9468
+nuscenes_rig,worst single failure,0.8719
+cameras_only_6,k=0,0.8015
+cameras_only_6,k=1,0.6812
+cameras_only_6,k=2,0.5563
+cameras_only_6,k=3,0.4275
+cameras_only_6,k=4,0.2901
+cameras_only_6,dirt on low sensors,0.8015
+cameras_only_6,worst single failure,0.6521
+nodes_12,k=0,0.0989
+nodes_12,k=1,0.0899
+nodes_12,k=2,0.0813
+nodes_12,k=3,0.0728
+nodes_12,k=4,0.0638
+nodes_12,dirt on low sensors,0.0
+nodes_12,worst single failure,0.0878
+nodes_12,"segment lost, contiguous wiring",0.0315
+nodes_12,"segment lost, interleaved wiring",0.0446
+nodes_24,k=0,0.4008
+nodes_24,k=1,0.3828
+nodes_24,k=2,0.3656
+nodes_24,k=3,0.3481
+nodes_24,k=4,0.3296
+nodes_24,dirt on low sensors,0.0
+nodes_24,worst single failure,0.3779
+nodes_24,"segment lost, contiguous wiring",0.2511
+nodes_24,"segment lost, interleaved wiring",0.2524
+nodes_48,k=0,0.848
+nodes_48,k=1,0.8344
+nodes_48,k=2,0.8193
+nodes_48,k=3,0.8067
+nodes_48,k=4,0.7925
+nodes_48,dirt on low sensors,0.1656
+nodes_48,worst single failure,0.819
+nodes_48,"segment lost, contiguous wiring",0.6406
+nodes_48,"segment lost, interleaved wiring",0.7071
+hybrid,k=0,0.4815
+hybrid,k=1,0.468
+hybrid,k=2,0.4539
+hybrid,k=3,0.4417
+hybrid,k=4,0.4266
+hybrid,dirt on low sensors,0.1453
+hybrid,worst single failure,0.4597
+hybrid,"segment lost, contiguous wiring",0.3365
+hybrid,"segment lost, interleaved wiring",0.3533

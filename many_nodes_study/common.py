@@ -187,25 +187,38 @@ def detect_model(group="person", source=None):
     sys.exit("No detection model found: run emulation/kitti_recall_vs_pixels.py first.")
 
 
-def p_detect(h_px, model):
+def p_detect(h_px, model, ceiling=False):
+    """Recall-vs-pixels curve. ceiling=False gives the curve normalised to 1 at many pixels (used by the
+    analytic models and the simulator); ceiling=True multiplies by the measured plateau pmax."""
     h = np.maximum(np.asarray(h_px, float), 1e-6)
-    return 1 / (1 + np.exp(-(model["a"] + model["b"] * np.log(h))))
+    p = 1 / (1 + np.exp(-(model["a"] + model["b"] * np.log(h))))
+    return p * model.get("pmax", 1.0) if ceiling else p
 
 
 def fit_logistic(h_px, hit):
-    """Maximum-likelihood fit of P = sigmoid(a + b ln h). Returns dict(a, b, h50, h90, n)."""
+    """Maximum-likelihood fit of P = pmax * sigmoid(a + b ln h).
+
+    pmax is the plateau that recall reaches with ample pixels (below 1 on real data: occlusion, night,
+    label noise). h50 and h90 are the heights at 50 % and 90 % OF THE PLATEAU, i.e. where the detector
+    stops being limited by pixels. Returns dict(a, b, pmax, h50, h90, n).
+    """
     from scipy.optimize import minimize
     x, y = np.log(np.maximum(np.asarray(h_px, float), 1e-6)), np.asarray(hit, float)
 
     def nll(p):
-        z = np.clip(p[0] + p[1] * x, -30, 30)
-        q = 1 / (1 + np.exp(-z))
+        pmax = 1 / (1 + np.exp(-p[2]))
+        q = pmax / (1 + np.exp(-np.clip(p[0] + p[1] * x, -30, 30)))
         return -np.sum(y * np.log(q + 1e-12) + (1 - y) * np.log(1 - q + 1e-12))
 
-    r = minimize(nll, [-5.0, 1.5], method="Nelder-Mead", options={"xatol": 1e-4, "fatol": 1e-6, "maxiter": 4000})
-    a, b = map(float, r.x)
+    best = None
+    for start in ([-5.0, 1.5, 2.0], [-8.0, 3.0, 0.5], [-3.0, 1.0, 0.0]):
+        r = minimize(nll, start, method="Nelder-Mead", options={"xatol": 1e-4, "fatol": 1e-7, "maxiter": 8000})
+        if best is None or r.fun < best.fun:
+            best = r
+    a, b = float(best.x[0]), float(best.x[1])
+    pmax = float(1 / (1 + np.exp(-best.x[2])))
     inv = lambda p: float(np.exp((math.log(p / (1 - p)) - a) / b)) if b > 0 else float("nan")   # noqa: E731
-    return {"a": a, "b": b, "h50": inv(0.5), "h90": inv(0.9), "n": int(len(y))}
+    return {"a": a, "b": b, "pmax": pmax, "h50": inv(0.5), "h90": inv(0.9), "n": int(len(y))}
 
 
 def optics(cfg):

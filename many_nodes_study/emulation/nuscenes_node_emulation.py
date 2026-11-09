@@ -144,7 +144,7 @@ def main():
             if not gts:
                 continue
 
-            hits = {}
+            hits, hits30 = {}, {}             # IoU 0.5 and IoU 0.3 (projected cuboids are loose boxes)
             # node variants: all tiles of one network size in one batch
             for v, (n, nw, nh) in VARIANTS.items():
                 rects = tiles_for(n, nw, nh, W, H, K[1, 2])
@@ -157,14 +157,17 @@ def main():
                 for (x0, y0, w, h), r in zip(rects, res):
                     preds += to_objects(r, x0, y0, w / nw, h / nh)
                 hits[v] = matched_gt(preds, gts)
+                hits30[v] = matched_gt(preds, gts, thr=0.3)
             if not a.no_baseline:
                 r = model.predict(bgr, imgsz=1280, conf=CONF, classes=class_ids, device=device, verbose=False)[0]
                 hits["full1280"] = matched_gt(to_objects(r), gts)
+                hits30["full1280"] = matched_gt(to_objects(r), gts, thr=0.3)
 
             for j, g in enumerate(gts):
                 rows.append(dict(sample=stok, cam=ch, ann=g["token"], group=g["class"], category=g["category"],
                                  dist_m=g["dist"], vis=g["vis"], lidar_pts=g["lidar_pts"], h_img_px=g["bbox"][3],
-                                 w_img_px=g["bbox"][2], **{f"hit_{v}": int(h[j]) for v, h in hits.items()}))
+                                 w_img_px=g["bbox"][2], **{f"hit_{v}": int(h[j]) for v, h in hits.items()},
+                                 **{f"hit30_{v}": int(h[j]) for v, h in hits30.items()}))
         done = si + 1
         print(f"sample {done}/{len(samples)}  ETA {(time.perf_counter() - t0) / done * (len(samples) - done) / 60:4.1f} min",
               end="\r")

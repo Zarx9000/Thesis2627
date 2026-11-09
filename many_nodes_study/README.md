@@ -1,31 +1,75 @@
 # Many-nodes study
 
-**Question:** can many cheap low-resolution smart camera nodes (STM32N6-class MCU with NPU)
-replace a conventional SDV sensor suite without losing perception or end-to-end driving
-performance?
+**Question:** can many cheap low-resolution smart sensor nodes (STM32N6-class MCU with NPU,
+model input 256x256 or smaller, a few KB per frame) replace a conventional SDV sensor suite
+(nuScenes rig: 6 cameras 1600x900, 1 LiDAR, 5 radars) without losing perception or end-to-end
+driving performance?
+
+Start with `meeting_brief.md` (2 pages), then `report.md` (methods, all numbers, references).
+`PROGRESS.md` is the running log, `INVENTORY.md` lists the earlier work this study builds on.
 
 ## Layout
 
-| Folder | Contents |
+| Path | Contents |
 |---|---|
-| `configs/` | YAML configs for every run (node count, resolution, model, placement) |
-| `analytic/` | Closed-form models: coverage, pixels per object vs distance, bandwidth, cost |
-| `sim/` | Simulation of node layouts on recorded data (KITTI, nuScenes mini) |
-| `emulation/` | Low-resolution model runs that emulate what one node would compute |
-| `figures/` | Generated plots for the thesis text |
-| `results/` | Raw outputs (CSV, JSON), one subfolder per run |
+| `configs/sensor_configs.yaml` | The single description of all sensor configurations (types, poses, FOV, resolution, fps, bytes, cost, power). Baseline `nuscenes_rig` included. |
+| `configs/constants.yaml` | Every constant with its label MEASURED / SOURCED [n] / ASSUMED, a low/high range, and the IEEE reference list. |
+| `common.py` | Config loading, sensor placement generators, pinhole helpers, recall-curve fit. |
+| `analytic/` | Phase 1: one closed-form model per hypothesis (`h1` to `h8`) and disadvantage (`d1` to `d3`). |
+| `sim/` | Phase 2: CPU-only geometric Monte Carlo simulator (ray casting, coverage, failure injection). |
+| `emulation/` | Phase 3 and calibration: small YOLO11n runs at node resolution on KITTI and nuScenes mini, scored against real labels. |
+| `results/` | CSV and JSON outputs, one folder per phase. |
+| `figures/` | Generated plots. |
+| `data/` | Downloaded label files (git-ignored). |
 
-`INVENTORY.md` lists the earlier work and data this study builds on. `PROGRESS.md` is the
-running log. Existing files outside this folder are read-only: scripts here import or
-reference them by path, never copy them.
+Existing files outside this folder are read-only. Scripts import earlier code by path
+(`common.SST`, `common.NUSC_SIM`), they never copy it.
+
+## Environment
+
+Python 3.12 venv in `many_nodes_study/.venv` with CUDA PyTorch (see `requirements.txt`).
+Only the two `emulation/*_emulation.py` / `kitti_recall_vs_pixels.py` scripts use the GPU
+(YOLO11n, well under 1 GB VRAM). Everything else is CPU only.
+
+```
+python -m venv many_nodes_study/.venv
+many_nodes_study/.venv/Scripts/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+many_nodes_study/.venv/Scripts/python -m pip install ultralytics numpy pandas scipy matplotlib pyyaml opencv-python
+```
+
+Data needed (not in git):
+- nuScenes v1.0-mini in `Playground_Autoware_2/data/nuscenes/` (already there).
+- KITTI raw drive 2011_09_26_0005 in `Playground_ComputerVison_1/data/kitti_raw/` (already there).
+- KITTI tracklet labels for that drive: download `2011_09_26_drive_0005_tracklets.zip` from the KITTI raw data page and unzip into `many_nodes_study/data/kitti_tracklets/`.
 
 ## How to run
 
-Run scripts from the repository root, for example:
+All commands from the repository root, with `PY=many_nodes_study/.venv/Scripts/python`.
 
 ```
-python many_nodes_study/<area>/<script>.py --config many_nodes_study/configs/<name>.yaml
+# calibration and dataset emulation (GPU, small)
+$PY many_nodes_study/emulation/kitti_recall_vs_pixels.py        # about 1 min
+$PY many_nodes_study/emulation/nuscenes_node_emulation.py       # about 30 to 40 min
+$PY many_nodes_study/emulation/nuscenes_analyse.py              # CPU, seconds; writes the detection model
+
+# Phase 1 analytic models (CPU, seconds each)
+for s in h1_pixels_on_target h2_triangulation h3_bandwidth_compute h4_degradation h5_wiring \
+         h6_occlusion h7_cost_power h8_latency d1_range_vs_speed d2_reliability d3_sync_calibration; do
+  $PY many_nodes_study/analytic/$s.py
+done
+
+# Phase 2 simulator (CPU, under a minute per layout)
+$PY many_nodes_study/sim/run_mc.py --layout urban
+$PY many_nodes_study/sim/run_mc.py --layout highway
 ```
 
-Each script writes to `many_nodes_study/results/<script>_<timestamp>/` and its figures to
-`many_nodes_study/figures/`.
+Every script accepts `--config <yaml>` to use another sensor configuration file. To test a
+new idea, add a configuration to `configs/sensor_configs.yaml` and rerun; to test another
+assumption, change the value in `configs/constants.yaml`.
+
+## Reading the numbers
+
+Every number in the brief and the report carries one of three labels:
+- **MEASURED**: produced by a script in this repository (the file is named).
+- **SOURCED [n]**: taken from reference n in `configs/constants.yaml`.
+- **ASSUMED**: a placeholder with a stated range; conclusions that depend on it are flagged.
