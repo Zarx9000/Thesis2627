@@ -1,0 +1,7 @@
+config,sensors,extrinsic_parameters,overlapping_pairs,firmware_images,node_count
+nuscenes_rig,12,72,27,0,0
+cameras_only_6,6,36,6,0,0
+nodes_12,12,72,24,1,12
+nodes_24,24,144,48,1,24
+nodes_48,48,288,119,2,48
+hybrid,31,186,77,2,30

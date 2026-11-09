@@ -1,0 +1,7 @@
+sensor,target,visible_frac_at_5m,visible_frac_at_10m,visible_frac_at_20m,visible_frac_at_40m
+roof camera at 1.5 m,adult 1.75 m,0.174,0.173,0.172,0.172
+roof camera at 1.5 m,child 1.1 m,0.0,0.0,0.0,0.0
+bumper node at 0.6 m,adult 1.75 m,0.0,0.06,0.116,0.144
+bumper node at 0.6 m,child 1.1 m,0.0,0.0,0.0,0.0
+roof LiDAR at 1.84 m,adult 1.75 m,0.188,0.181,0.177,0.174
+roof LiDAR at 1.84 m,child 1.1 m,0.0,0.0,0.0,0.0

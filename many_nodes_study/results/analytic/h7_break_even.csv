@@ -1,0 +1,7 @@
+case,compared_with,rig_cost_usd,node_cost_usd,N_break_even_cost,rig_power_w,node_power_w,N_break_even_power
+nominal,full rig (6 cam + LiDAR + 5 radar),2120.0,50.0,38.8,114.0,1.2,90.4
+nominal,6 cameras only,920.0,50.0,15.8,69.0,1.2,51.3
+favours nodes,full rig (6 cam + LiDAR + 5 radar),4520.0,25.0,165.6,230.0,0.8,264.7
+favours nodes,6 cameras only,2520.0,25.0,91.5,168.0,0.8,191.8
+favours rig,full rig (6 cam + LiDAR + 5 radar),1260.0,80.0,11.7,68.0,1.5,28.7
+favours rig,6 cameras only,510.0,80.0,2.6,36.0,1.5,7.3

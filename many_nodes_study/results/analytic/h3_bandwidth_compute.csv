@@ -1,0 +1,7 @@
+config,sensors,nodes,mbit_s_to_central,t1s_segments,dnn_gflops_s_on_nodes,dnn_gflops_s_central,mpx_s_into_dnn
+nuscenes_rig,12,0,2576.4,0,0.0,1076.82,103.68
+cameras_only_6,6,0,2488.32,0,0.0,1076.82,103.68
+nodes_12,12,12,5.89,2,374.55,0.0,23.59
+nodes_24,24,24,11.78,3,749.1,0.0,47.19
+nodes_48,48,48,23.57,6,1498.19,0.0,94.37
+hybrid,31,30,14.94,4,936.37,0.0,58.98

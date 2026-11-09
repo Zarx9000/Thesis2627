@@ -1,0 +1,5 @@
+path,processing_ms,sampling_mean_ms,sampling_max_ms,mean_age_ms,worst_age_ms,stages
+"node, best case",33.0,16.7,33.3,49.6,66.3,exposure / 2 0.5; inference on NPU 23.8; pre / post-processing 2.0; bus wait (PLCA) 0.0; transfer 1.6; central fusion 5.0
+"node, nominal (mean bus wait)",46.2,16.7,33.3,62.9,79.5,exposure / 2 5.0; inference on NPU 23.8; pre / post-processing 5.0; bus wait (PLCA) 5.7; transfer 1.6; central fusion 5.0
+"node, worst case (full PLCA cycle, slow stages)",78.6,16.7,33.3,95.3,111.9,exposure / 2 16.5; inference on NPU 29.0; pre / post-processing 15.0; bus wait (PLCA) 11.5; transfer 1.6; central fusion 5.0
+conventional (laptop pipeline),44.8,41.7,83.3,86.4,128.1,exposure / 2 5.0; raw transfer (6 Gbit/s link) 5.8; central DNN incl. middleware (MEASURED) 27.0; 2D -> 3D lifting (MEASURED) 7.0

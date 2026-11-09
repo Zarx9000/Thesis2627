@@ -206,3 +206,24 @@ def fit_logistic(h_px, hit):
     a, b = map(float, r.x)
     inv = lambda p: float(np.exp((math.log(p / (1 - p)) - a) / b)) if b > 0 else float("nan")   # noqa: E731
     return {"a": a, "b": b, "h50": inv(0.5), "h90": inv(0.9), "n": int(len(y))}
+
+
+def optics(cfg):
+    """Camera optics compared in the analytic models: list of dict(key, label, f, hfov, w, h, node)."""
+    out = [dict(key="conv_sensor", label="conventional camera, sensor 1600 px (64.6 deg)", f=focal_px(1600, 64.6),
+                hfov=64.6, w=1600, h=900, node=False),
+           dict(key="conv_det1280", label="conventional camera, detector input 1280 px", f=focal_px(1280, 64.6),
+                hfov=64.6, w=1280, h=720, node=False)]
+    for name, t in cfg["sensor_types"].items():
+        if t.get("node"):
+            w, h = t["res"]
+            out.append(dict(key=name, label=f"node {t['hfov']:g} deg, {w}x{h}", f=focal_px(w, t["hfov"]),
+                            hfov=float(t["hfov"]), w=w, h=h, node=True))
+    return out
+
+
+def stopping_distance(v_ms, latency_s=None, decel=None):
+    """Distance covered from first detection to standstill: v * t_latency + v^2 / (2 a)."""
+    t = C("system_latency_s") if latency_s is None else latency_s
+    a = C("decel_ms2") if decel is None else decel
+    return v_ms * t + v_ms ** 2 / (2 * a)
