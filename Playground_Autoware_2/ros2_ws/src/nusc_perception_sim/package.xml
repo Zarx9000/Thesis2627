@@ -18,6 +18,8 @@
   <exec_depend>autoware_tensorrt_yolox</exec_depend>
   <exec_depend>autoware_multi_object_tracker</exec_depend>
   <exec_depend>autoware_image_transport_decompressor</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>autoware_sample_vehicle_description</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
   <exec_depend>python3-opencv</exec_depend>
   <exec_depend>python3-scipy</exec_depend>

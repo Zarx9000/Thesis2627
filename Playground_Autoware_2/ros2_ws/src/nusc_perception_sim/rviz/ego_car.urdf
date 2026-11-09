@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- Ego car graphic for RViz only (published by robot_state_publisher when rviz:=true).
+     Autoware's sample vehicle mesh (a Lexus RX, ~4.9 m long) scaled 0.88 to the size of the
+     nuScenes car (Renault Zoe, 4.08 m long, 2.59 m wheelbase).
+     base_link is the centre of the rear axle on the ground, in nuScenes and in Autoware, so the
+     mesh is centred half a wheelbase ahead of it; the rotation is the one Autoware uses. -->
+<robot name="nuscenes_ego">
+  <link name="base_link">
+    <visual>
+      <origin xyz="1.29 0 0" rpy="1.5708 0 3.1416"/>
+      <geometry>
+        <mesh filename="package://autoware_sample_vehicle_description/mesh/lexus.dae" scale="0.88 0.88 0.88"/>
+      </geometry>
+    </visual>
+  </link>
+</robot>

@@ -3,6 +3,7 @@
 Input : /perception/object_recognition/detection/rois{i}   (Autoware YOLOX, 2D boxes in pixels)
         /sensing/camera/camera{i}/camera_info               (intrinsics K)
         /tf, /tf_static                                     (where each camera is, where the car is)
+        /ground_truth/objects, /sensing/lidar/top/pointcloud_raw   (only in the oracle modes below)
 Output: /perception/object_recognition/detection/objects    (DetectedObjects in base_link)
 
 THE IDEA (flat-ground assumption)
@@ -36,8 +37,30 @@ MERGING 6 CAMERAS INTO ONE MESSAGE
   the anchor camera (front) arrives we collect the latest result of every camera,
   move them all into base_link at the anchor time (motion compensation) and remove
   duplicates seen by two overlapping cameras.
+
+ORACLE MODES (diagnostics, off by default; see docs/03_error_budget.md)
+  To find out WHERE the 3D error comes from, two parts of the pipeline can be replaced
+  by "perfect" versions built from data a real car would not have:
+    input_mode:=gt_2d_oracle   ignore the YOLOX boxes and use the ground-truth 3D boxes
+                               projected into each image instead (a perfect 2D detector:
+                               GT class, score 1). Still triggered by each rois message,
+                               so the timing is the same as with YOLOX. GT exists only at
+                               2 Hz keyframes; in between, boxes are moved with their GT
+                               velocity (constant-velocity extrapolation).
+    range_source:=lidar_oracle take the distance from the LiDAR instead of the flat-ground
+                               ray cast: the median depth of the LiDAR points (road
+                               removed) that project into the central half of the 2D box
+                               (or the whole box if the centre has too few points).
+                               Needs a bag made with `nuscenes_to_bag --lidar`. If fewer
+                               than lidar_min_points fall in the box, that box falls back
+                               to flat ground (counted in the log).
+  gt_2d_oracle isolates the detector, lidar_oracle isolates the range estimate. Together
+  they leave only what the lifter itself adds (size priors, yaw = ego yaw, merging).
+  That is the ceiling for what a node sending better boxes or a depth map could unlock.
 """
 import math
+import struct
+from collections import deque
 
 import numpy as np
 import rclpy
@@ -47,8 +70,9 @@ from autoware_perception_msgs.msg import (DetectedObject, DetectedObjects,
                                           ObjectClassification, Shape)
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
+from rclpy.serialization import deserialize_message
 from rclpy.time import Time
-from sensor_msgs.msg import CameraInfo
+from sensor_msgs.msg import CameraInfo, PointCloud2
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformException, TransformListener
 from tier4_perception_msgs.msg import DetectedObjectsWithFeature
@@ -70,12 +94,23 @@ class CameraObjectLifter(Node):
         self.declare_parameter('max_camera_age', 0.15)     # [s] camera result older than this is not merged
         self.declare_parameter('pixel_sigma', 3.0)         # [px] assumed box-bottom error, sets covariance
         self.declare_parameter('min_score', 0.35)
+        self.declare_parameter('input_mode', 'yolox')         # 'yolox' | 'gt_2d_oracle'
+        self.declare_parameter('range_source', 'flat_ground')  # 'flat_ground' | 'lidar_oracle'
+        self.declare_parameter('lidar_topic', '/sensing/lidar/top/pointcloud_raw')
+        self.declare_parameter('lidar_min_points', 3)       # fewer points in a box -> flat-ground fallback
         self.cameras = list(self.get_parameter('cameras').value)
         self.max_range = self.get_parameter('max_range').value
         self.merge_distance = self.get_parameter('merge_distance').value
         self.max_age = self.get_parameter('max_camera_age').value
         self.pixel_sigma = self.get_parameter('pixel_sigma').value
         self.min_score = self.get_parameter('min_score').value
+        self.input_mode = self.get_parameter('input_mode').value
+        self.range_source = self.get_parameter('range_source').value
+        self.lidar_min_points = self.get_parameter('lidar_min_points').value
+        if self.input_mode not in ('yolox', 'gt_2d_oracle'):
+            raise ValueError(f'input_mode must be yolox or gt_2d_oracle, not {self.input_mode}')
+        if self.range_source not in ('flat_ground', 'lidar_oracle'):
+            raise ValueError(f'range_source must be flat_ground or lidar_oracle, not {self.range_source}')
         self.priors = {name: v for name, v in cfg['size_priors'].items()}
         self.anchor = self.cameras[0]
 
@@ -97,12 +132,29 @@ class CameraObjectLifter(Node):
         self.disabled = set()
         self.create_subscription(String, '/sim/disabled_cameras', self.on_disabled, 1)
         self.pending = TfRetryQueue(self, self.process_rois)
+
+        # oracle inputs, only subscribed when a mode asks for them
+        self.gt_hist = deque(maxlen=3)      # (stamp_sec, [GT objects in map frame])
+        self.lidar_hist = deque(maxlen=4)   # [stamp_sec, raw CDR bytes or decoded 3xN map points]
+        self.n_lidar_fallback = 0
+        if self.input_mode == 'gt_2d_oracle':
+            self.create_subscription(DetectedObjects, '/ground_truth/objects', self.on_gt, 10)
+            self.pending_gt = TfRetryQueue(self, self.process_gt)
+        if self.range_source == 'lidar_oracle':
+            self.create_subscription(PointCloud2, self.get_parameter('lidar_topic').value,
+                                     self.on_lidar, qos_profile_sensor_data, raw=True)
+            self.create_timer(10.0, lambda: self.n_lidar_fallback and self.get_logger().info(
+                f'lidar_oracle: {self.n_lidar_fallback} boxes had no LiDAR points so far, '
+                'lifted with flat ground instead'))
         on_time_jump_back(self, self.tf_buffer, self.reset)
-        self.get_logger().info(f'lifting 2D boxes from {self.cameras}, anchor={self.anchor}')
+        self.get_logger().info(f'lifting 2D boxes from {self.cameras}, anchor={self.anchor}, '
+                               f'input_mode={self.input_mode}, range_source={self.range_source}')
 
     def reset(self):
         self.latest.clear()
         self.pending.clear()
+        self.gt_hist.clear()
+        self.lidar_hist.clear()
 
     def on_disabled(self, msg):
         self.disabled = {c for c in msg.data.split(',') if c}
@@ -132,37 +184,195 @@ class CameraObjectLifter(Node):
         T_base_cam = geo.transform_msg_to_T(t_bc.transform)
         T_map_base = geo.transform_msg_to_T(t_mb.transform)
 
+        t_cam = stamp.nanoseconds * 1e-9
+        if self.input_mode == 'gt_2d_oracle':
+            boxes = self.gt_boxes(cam, t_cam, T_map_base, T_base_cam)
+        else:
+            boxes = self.yolox_boxes(msg)
+        lidar = None
+        if self.range_source == 'lidar_oracle':
+            lidar = self.lidar_in_camera(cam, t_cam, T_map_base, T_base_cam)
+
         objects = []
-        for fo in msg.feature_objects:
-            obj = self.lift_one(cam, fo, T_base_cam)
+        for box in boxes:
+            obj = self.lift_one(cam, box, T_base_cam, lidar)
             if obj is None:
                 continue
             p_map = T_map_base @ np.array([obj['x'], obj['y'], 0.0, 1.0])
             obj['x_map'], obj['y_map'] = p_map[0], p_map[1]
             obj['yaw_map'] = obj['yaw'] + math.atan2(T_map_base[1, 0], T_map_base[0, 0])
             objects.append(obj)
-        self.latest[cam] = (stamp.nanoseconds * 1e-9, objects)
+        self.latest[cam] = (t_cam, objects)
 
         if cam == self.anchor:
             self.publish_merged(msg.header.stamp, T_map_base)
 
-    def lift_one(self, cam, fo, T_base_cam):
-        cls = fo.object.classification
-        if not cls:
+    # ------------------------------------------------------------------------------
+    # 2D box sources. Both return a list of {label, score, x0, y0, x1, y1} (pixels).
+    @staticmethod
+    def yolox_boxes(msg):
+        boxes = []
+        for fo in msg.feature_objects:
+            cls = fo.object.classification
+            if not cls:
+                continue
+            roi = fo.feature.roi
+            boxes.append({'label': cls[0].label, 'score': cls[0].probability,
+                          'x0': roi.x_offset, 'y0': roi.y_offset,
+                          'x1': roi.x_offset + roi.width, 'y1': roi.y_offset + roi.height})
+        return boxes
+
+    def on_gt(self, msg):
+        try:
+            self.process_gt(msg)
+        except TransformException:
+            self.pending_gt.add(msg)
+
+    def process_gt(self, msg):
+        """Store the GT boxes in the map frame, with a map-frame velocity, for gt_2d_oracle."""
+        t = self.tf_buffer.lookup_transform('map', msg.header.frame_id, Time.from_msg(msg.header.stamp))
+        T_map_base = geo.transform_msg_to_T(t.transform)
+        objs = []
+        for o in msg.objects:
+            T_map_obj = T_map_base @ geo.pose_msg_to_T(o.kinematics.pose_with_covariance.pose)
+            v_map = np.zeros(3)
+            if o.kinematics.has_twist:   # GT twist is in the object's own frame
+                tw = o.kinematics.twist_with_covariance.twist.linear
+                v_map = T_map_obj[:3, :3] @ np.array([tw.x, tw.y, 0.0])
+            d = o.shape.dimensions
+            objs.append({'label': o.classification[0].label if o.classification else lab.UNKNOWN,
+                         'T': T_map_obj, 'v': v_map, 'dims': (d.x, d.y, d.z)})
+        self.gt_hist.append((Time.from_msg(msg.header.stamp).nanoseconds * 1e-9, objs))
+
+    def gt_boxes(self, cam, t_cam, T_map_base, T_base_cam):
+        """Perfect 2D detector: GT 3D boxes, moved to time t_cam, projected into this camera."""
+        if not self.gt_hist:
+            return []
+        t_gt, objs = min(self.gt_hist, key=lambda g: abs(g[0] - t_cam))
+        dt = t_cam - t_gt
+        if abs(dt) > 0.6:
+            return []
+        T_cam_map = geo.invert_T(T_base_cam) @ geo.invert_T(T_map_base)
+        boxes = []
+        for o in objs:
+            T = o['T'].copy()
+            T[:3, 3] += o['v'] * dt
+            b = geo.project_box_2d(self.K[cam], T_cam_map, T, o['dims'], self.img_size[cam])
+            if b is not None:
+                boxes.append({'label': o['label'], 'score': 1.0,
+                              'x0': b[0], 'y0': b[1], 'x1': b[2], 'y1': b[3]})
+        return boxes
+
+    # ------------------------------------------------------------------------------
+    # LiDAR range oracle
+    def on_lidar(self, raw):
+        """Keep the raw CDR bytes; only read the stamp (bytes 4..12, after the CDR header).
+
+        A sweep is decoded lazily, once, when a camera image needs it, so sweeps that no
+        image uses cost nothing (same idea as the dashboard, README lesson 4).
+        """
+        sec, nsec = struct.unpack_from('<iI', raw, 4)
+        self.lidar_hist.append([sec + nsec * 1e-9, raw])  # raw is replaced by map-frame points
+
+    def lidar_points_map(self, entry):
+        """Decode a stored sweep into 3xN map-frame points (cached in the entry)."""
+        if isinstance(entry[1], bytes):
+            msg = deserialize_message(entry[1], PointCloud2)
+            t_bl = self.tf_buffer.lookup_transform('base_link', msg.header.frame_id, Time())
+            t_mb = self.tf_buffer.lookup_transform('map', 'base_link', Time.from_msg(msg.header.stamp))
+            T_map_lidar = geo.transform_msg_to_T(t_mb.transform) @ geo.transform_msg_to_T(t_bl.transform)
+            pts = np.frombuffer(bytes(msg.data), dtype=np.float32).reshape(-1, msg.point_step // 4)[:, :3]
+            pts = pts.T.astype(float)        # x, y, z (drop intensity)
+            entry[1] = T_map_lidar[:3, :3] @ pts + T_map_lidar[:3, 3:4]
+        return entry[1]
+
+    def lidar_in_camera(self, cam, t_cam, T_map_base, T_base_cam):
+        """The LiDAR sweep closest in time, road removed, projected into this camera.
+
+        Returns (uv 2xN, depth N) or None. Ego motion between sweep and image is
+        compensated (the points live in map); motion of other objects in those few
+        tens of milliseconds is not.
+        """
+        if not self.lidar_hist:
+            self.get_logger().warn('lidar_oracle: no point cloud yet (bag made with --lidar?)',
+                                   throttle_duration_sec=5.0)
             return None
-        label, score = cls[0].label, cls[0].probability
+        entry = min(self.lidar_hist, key=lambda e: abs(e[0] - t_cam))
+        if abs(entry[0] - t_cam) > 0.1:
+            return None
+        try:
+            pts_map = self.lidar_points_map(entry)
+        except TransformException:
+            return None
+        T_base_map = geo.invert_T(T_map_base)
+        pts = T_base_map[:3, :3] @ pts_map + T_base_map[:3, 3:4]
+        pts = pts[:, pts[2] > 0.3]                 # drop the road (z = 0 in base_link is the ground)
+        uv, depth = geo.project_points(self.K[cam], geo.invert_T(T_base_cam), pts)
+        w, h = self.img_size[cam]
+        ok = (depth > 1.0) & (uv[0] >= 0) & (uv[0] < w) & (uv[1] >= 0) & (uv[1] < h)
+        return uv[:, ok], depth[ok]
+
+    def lidar_depth(self, box, lidar):
+        """Median optical-axis depth of the LiDAR points in the central half of the box.
+
+        Central half (in width and height) because the box edges contain background and
+        road; the median ignores the few points that still hit something else. Far away
+        the 32-beam LiDAR often leaves fewer than lidar_min_points there, so we then try
+        the whole box (less accurate, measured on scene-0061: within 1 m for 45% of
+        20-30 m boxes, against 61% for the central half).
+        """
+        if lidar is None:
+            return None
+        uv, depth = lidar
+        cx, cy = (box['x0'] + box['x1']) / 2.0, (box['y0'] + box['y1']) / 2.0
+        hw, hh = (box['x1'] - box['x0']) / 2.0, (box['y1'] - box['y0']) / 2.0
+        for shrink in (0.5, 1.0):
+            inside = (np.abs(uv[0] - cx) <= hw * shrink) & (np.abs(uv[1] - cy) <= hh * shrink)
+            if inside.sum() >= self.lidar_min_points:
+                return float(np.median(depth[inside]))
+        return None
+
+    # ------------------------------------------------------------------------------
+    def lift_one(self, cam, box, T_base_cam, lidar=None):
+        label, score = box['label'], box['score']
         if score < self.min_score or label not in lab.NAMES:
             return None
-        roi = fo.feature.roi
-        if roi.width == 0 or roi.height == 0:
+        if box['x1'] <= box['x0'] or box['y1'] <= box['y0']:
             return None
-        u = roi.x_offset + roi.width / 2.0
-        v = roi.y_offset + roi.height          # bottom edge = ground contact
+        length, width, height = self.priors[lab.NAMES[label]]
+        half_depth = (length + width) / 4.0
+        f = self.K[cam][1, 1]
+        c = T_base_cam[:3, 3]
+
+        if self.range_source == 'lidar_oracle':
+            z = self.lidar_depth(box, lidar)
+            if z is not None:
+                # ray through the box centre, scaled to optical-axis depth z
+                # (K^-1 [u, v, 1] has z = 1, so multiplying by z puts the point at depth z)
+                u, v = (box['x0'] + box['x1']) / 2.0, (box['y0'] + box['y1']) / 2.0
+                d = T_base_cam[:3, :3] @ (np.linalg.solve(self.K[cam], np.array([u, v, 1.0])) * z)
+                p = c + d
+                rng = math.hypot(p[0], p[1])
+                if rng > self.max_range:
+                    return None
+                # the LiDAR hits the near face too: same push to the centre as below
+                ray_xy = np.array([d[0], d[1]]) / max(1e-6, math.hypot(d[0], d[1]))
+                x, y = p[0] + ray_xy[0] * half_depth, p[1] + ray_xy[1] * half_depth
+                return {'label': label, 'score': score, 'x': x, 'y': y, 'yaw': 0.0,
+                        'size': (length, width, height),
+                        'sigma_r': 0.3 + 0.02 * rng,            # LiDAR range error barely grows
+                        'sigma_t': rng * self.pixel_sigma / f + 0.3,
+                        'bearing': math.atan2(ray_xy[1], ray_xy[0]), 'camera': cam}
+            # Count only. Even a throttled rclpy log call inspects the caller's stack frame
+            # (~1 ms or more); once per box that stalled this node. Reported by a timer.
+            self.n_lidar_fallback += 1
+
+        u = (box['x0'] + box['x1']) / 2.0
+        v = box['y1']                          # bottom edge = ground contact
         truncated = v >= self.img_size[cam][1] - 2  # box runs off the bottom of the image
 
         d_cam = np.linalg.solve(self.K[cam], np.array([u, v, 1.0]))
         d = T_base_cam[:3, :3] @ d_cam
-        c = T_base_cam[:3, 3]
         if d[2] >= -1e-6:
             return None                        # ray points at or above the horizon
         s = -c[2] / d[2]
@@ -171,14 +381,11 @@ class CameraObjectLifter(Node):
         if rng > self.max_range:
             return None
 
-        length, width, height = self.priors[lab.NAMES[label]]
         # push from the visible face to the centre along the horizontal viewing direction
         ray_xy = np.array([d[0], d[1]]) / max(1e-6, math.hypot(d[0], d[1]))
-        half_depth = (length + width) / 4.0
         x, y = p[0] + ray_xy[0] * half_depth, p[1] + ray_xy[1] * half_depth
 
         # range uncertainty from pixel error: sigma_r = r^2 / (f * h) * sigma_px
-        f = self.K[cam][1, 1]
         sigma_r = rng * rng / (f * c[2]) * self.pixel_sigma + 0.3
         sigma_t = rng * self.pixel_sigma / f + 0.3  # lateral: much smaller
         if truncated:

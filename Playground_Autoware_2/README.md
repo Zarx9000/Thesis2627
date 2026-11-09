@@ -76,6 +76,8 @@ ros2 launch nusc_perception_sim full_pipeline.launch.py cameras:=0 rate:=0.5    
 ros2 launch nusc_perception_sim full_pipeline.launch.py gui:=false bag:=/home/aw/data/bags/scene-1077
 ros2 launch nusc_perception_sim full_pipeline.launch.py rviz:=true                # also RViz (WSLg window)
 ros2 run nusc_perception_sim nuscenes_to_bag --scene scene-0103 --lidar          # include LIDAR_TOP point clouds
+# oracle diagnostics (docs/03_error_budget.md): perfect 2D boxes and/or LiDAR range in the lifter
+ros2 launch nusc_perception_sim full_pipeline.launch.py input_mode:=gt_2d_oracle range_source:=lidar_oracle     bag:=/home/aw/data/bags/scene-0103_lidar
 ```
 
 Inspect any stage while it runs:
@@ -103,6 +105,9 @@ The accuracy is low, and that is expected: a flat-ground lift of 2D boxes is the
 possible camera-only 3D method. The dashboard shows *why* (range error grows
 with distance squared; objects on raised sidewalks are lifted metres too far), which is
 the starting point for better methods and for the thesis comparison of node outputs.
+[docs/03_error_budget.md](docs/03_error_budget.md) measures where the error comes from with
+oracle runs: LiDAR range instead of flat ground raises recall from 23% to 43% (scene-0061),
+perfect 2D boxes only to 34%.
 
 ## Lessons from building it (worth knowing before extending it)
 
@@ -127,7 +132,8 @@ the starting point for better methods and for the thesis comparison of node outp
 ```
 run.sh                         start / attach to the container
 docker/                        Dockerfile, compose.yaml, cyclonedds.xml
-docs/                          concepts and interface reference
+docs/                          concepts, interface reference, error budget
+tools/                         oracle runs and their tables (docs/03_error_budget.md)
 ros2_ws/src/nusc_perception_sim/
   nusc_perception_sim/
     nuscenes_to_bag.py         nuScenes scene -> ROS 2 bag (cameras, TF, ground truth, optional LiDAR)

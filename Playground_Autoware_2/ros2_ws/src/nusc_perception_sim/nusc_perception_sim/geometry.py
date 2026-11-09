@@ -114,3 +114,42 @@ def project_points(K, T_cam_frame, pts_frame):
     with np.errstate(divide='ignore', invalid='ignore'):
         uv = (K @ pts)[:2] / depth
     return uv, depth
+
+
+def project_box_2d(K, T_cam_frame, T_frame_obj, dims, img_wh, min_visible=0.4, min_depth=0.5):
+    """2D image box (x0, y0, x1, y1) of a 3D box, as a 2D detector would draw it.
+
+    The 8 corners are projected and their pixel extremes taken (the tightest axis-aligned
+    box around the cuboid's silhouette), then clipped to the image. Returns None when:
+      - a corner is closer than min_depth in front of the camera (the box wraps around
+        the camera; the neighbouring camera sees it properly), or
+      - less than min_visible of the unclipped box area lies inside the image.
+    Occlusion by other objects is NOT modelled: a hidden car still gets a box.
+    """
+    corners = box_corners_3d(T_frame_obj, *dims)
+    uv, depth = project_points(K, T_cam_frame, corners)
+    if np.any(depth < min_depth):
+        return None
+    x0, y0 = uv.min(axis=1)
+    x1, y1 = uv.max(axis=1)
+    full = (x1 - x0) * (y1 - y0)
+    w, h = img_wh
+    cx0, cy0, cx1, cy1 = max(x0, 0.0), max(y0, 0.0), min(x1, w - 1.0), min(y1, h - 1.0)
+    if cx1 <= cx0 or cy1 <= cy0 or full <= 0:
+        return None
+    if (cx1 - cx0) * (cy1 - cy0) < min_visible * full:
+        return None
+    return (cx0, cy0, cx1, cy1)
+
+
+def iou_matrix(a, b):
+    """Pairwise IoU of two lists of (x0, y0, x1, y1) boxes -> len(a) x len(b) array."""
+    a = np.asarray(a, dtype=float).reshape(-1, 4)
+    b = np.asarray(b, dtype=float).reshape(-1, 4)
+    ix = np.clip(np.minimum(a[:, None, 2], b[None, :, 2]) - np.maximum(a[:, None, 0], b[None, :, 0]), 0, None)
+    iy = np.clip(np.minimum(a[:, None, 3], b[None, :, 3]) - np.maximum(a[:, None, 1], b[None, :, 1]), 0, None)
+    inter = ix * iy
+    area_a = (a[:, 2] - a[:, 0]) * (a[:, 3] - a[:, 1])
+    area_b = (b[:, 2] - b[:, 0]) * (b[:, 3] - b[:, 1])
+    union = area_a[:, None] + area_b[None, :] - inter
+    return np.where(union > 0, inter / np.maximum(union, 1e-9), 0.0)

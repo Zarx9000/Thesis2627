@@ -1,6 +1,7 @@
 Panels:
   - Class: rviz_common/Displays
     Name: Displays
+    Help Height: 0
 Visualization Manager:
   Class: ""
   Global Options:
@@ -8,48 +9,118 @@ Visualization Manager:
     Background Color: 20; 24; 30
     Frame Rate: 30
   Displays:
+    # 10 m grid around the car (100 x 100 m).
     - Class: rviz_default_plugins/Grid
       Name: Grid (10 m)
       Enabled: true
       Cell Size: 10
       Plane Cell Count: 10
       Reference Frame: base_link
-    - Class: rviz_default_plugins/TF
-      Name: TF
-      Enabled: true
-      Show Names: true
-      Marker Scale: 2
+      Color: 70; 78; 90
+      Alpha: 0.6
+    # Free / occupied / unknown space from the camera occupancy grid (map frame).
     - Class: rviz_default_plugins/Map
       Name: Occupancy grid
       Enabled: true
       Topic:
         Value: /perception/occupancy_grid_map/map
-      Color Scheme: costmap
-      Alpha: 0.6
+      Color Scheme: map
+      Alpha: 0.35
+      Draw Behind: true
+    # The ego car (rviz/ego_car.urdf, published on /robot_description).
+    - Class: rviz_default_plugins/RobotModel
+      Name: Ego car
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+      Alpha: 1
+    # Its reference frame base_link: red arrow = forward (+x), green = left (+y).
+    - Class: rviz_default_plugins/Axes
+      Name: base_link axes
+      Enabled: false
+      Reference Frame: base_link
+      Length: 2
+      Radius: 0.1
+    # All sensor frames; off by default because the names clutter the view.
+    - Class: rviz_default_plugins/TF
+      Name: TF frames
+      Enabled: false
+      Show Names: false
+      Show Arrows: false
+      Marker Scale: 1
+    # Green, flat footprints: nuScenes annotations.
     - Class: autoware_perception_rviz_plugin/DetectedObjects
-      Name: Ground truth
+      Name: GT (green)
       Enabled: true
       Topic:
         Value: /ground_truth/objects
+      Color: 80; 220; 100
+      Per Class Color: false
+      Alpha: 0.9
+      Line Width: 0.06
+      Shape:
+        Shape Type: Skeleton 2D
+      Text:
+        Label: false
+        UUID: false
+      Covariance:
+        Pose: false
+    # Orange boxes: 2D detections lifted to 3D, with their range-uncertainty ellipses.
     - Class: autoware_perception_rviz_plugin/DetectedObjects
-      Name: Lifted 3D (camera)
+      Name: Lifted (orange)
       Enabled: true
       Topic:
         Value: /perception/object_recognition/detection/objects
+      Color: 255; 150; 40
+      Per Class Color: false
+      Alpha: 0.9
+      Line Width: 0.05
+      Shape:
+        Shape Type: Skeleton 3D
+      Text:
+        Label: false
+        UUID: false
+      Covariance:
+        Pose: true
+    # Cyan: tracked objects with velocity and predicted paths, the output planning gets.
     - Class: autoware_perception_rviz_plugin/PredictedObjects
-      Name: Predicted objects (to planning)
+      Name: Predicted (cyan)
       Enabled: true
       Topic:
         Value: /perception/object_recognition/objects
+      Color: 60; 200; 255
+      Per Class Color: false
+      Alpha: 0.9
+      Line Width: 0.05
+      Shape:
+        Shape Type: Skeleton 3D
+      Text:
+        Label: true
+        UUID: false
+      Covariance:
+        Pose: false
+    # Front camera with the YOLOX boxes drawn in.
     - Class: rviz_default_plugins/Image
-      Name: Front camera
+      Name: Front cam + YOLOX
       Enabled: true
       Topic:
-        Value: /sensing/camera/camera0/image_raw
+        Value: /tensorrt_yolox_0/out/image
         Reliability Policy: Best Effort
   Views:
     Current:
       Class: rviz_default_plugins/TopDownOrtho
-      Name: Top down
-      Scale: 8
+      Name: Top down, forward = up
       Target Frame: base_link
+      Angle: -1.5708
+      Scale: 9
+      X: 8
+      Y: 0
+Window Geometry:
+  Width: 1500
+  Height: 950
+  Displays:
+    collapsed: false
+  Front cam + YOLOX:
+    collapsed: false
