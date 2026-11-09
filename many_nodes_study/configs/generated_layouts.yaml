@@ -1,0 +1,625 @@
+# Written by analytic/r1_requirement_layout.py. Do not edit by hand.
+sensor_types:
+  lens_15:
+    hfov: 15.0
+  lens_20:
+    hfov: 20.0
+  lens_45:
+    hfov: 45.0
+  lens_60:
+    hfov: 60.0
+  lens_90:
+    hfov: 90.0
+  lens_30:
+    hfov: 30.0
+configurations:
+  urban_50_h90_1x:
+    description: 'generated: Urban ODD up to 50 km/h, cameras alone; h90, 1x overlap'
+    central: cpu
+    sensors:
+    - type: lens_15
+      name: lens_15_s0
+      arc:
+        count: 4
+        z: 1.4
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_20
+      name: lens_20_s0
+      arc:
+        count: 4
+        z: 1.4
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_20
+      name: lens_20_s1
+      arc:
+        count: 4
+        z: 1.4
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_20
+      name: lens_20_s2
+      arc:
+        count: 7
+        z: 1.4
+        yaw_from: 100
+        yaw_to: 260
+    - type: lens_45
+      name: lens_45_s0
+      arc:
+        count: 2
+        z: 0.9
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_60
+      name: lens_60_s0
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_60
+      name: lens_60_s1
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_60
+      name: lens_60_s2
+      arc:
+        count: 3
+        z: 0.9
+        yaw_from: 100
+        yaw_to: 260
+    - type: lens_90
+      name: lens_90_s0
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: -30
+        yaw_to: 30
+  urban_50_h90_2x:
+    description: 'generated: Urban ODD up to 50 km/h, cameras alone; h90, 2x overlap'
+    central: cpu
+    sensors:
+    - type: lens_15
+      name: lens_15_s0
+      arc:
+        count: 8
+        z: 1.4
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_20
+      name: lens_20_s0
+      arc:
+        count: 7
+        z: 1.4
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_20
+      name: lens_20_s1
+      arc:
+        count: 7
+        z: 1.4
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_20
+      name: lens_20_s2
+      arc:
+        count: 16
+        z: 1.4
+        yaw_from: 100
+        yaw_to: 260
+    - type: lens_45
+      name: lens_45_s0
+      arc:
+        count: 3
+        z: 0.9
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_60
+      name: lens_60_s0
+      arc:
+        count: 2
+        z: 0.9
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_60
+      name: lens_60_s1
+      arc:
+        count: 2
+        z: 0.9
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_60
+      name: lens_60_s2
+      arc:
+        count: 6
+        z: 0.9
+        yaw_from: 100
+        yaw_to: 260
+    - type: lens_90
+      name: lens_90_s0
+      arc:
+        count: 2
+        z: 0.9
+        yaw_from: -30
+        yaw_to: 30
+  urban_50_h50_1x:
+    description: 'generated: Urban ODD up to 50 km/h, cameras alone; h50, 1x overlap'
+    central: cpu
+    sensors:
+    - type: lens_20
+      name: lens_20_s0
+      arc:
+        count: 3
+        z: 1.4
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_30
+      name: lens_30_s0
+      arc:
+        count: 2
+        z: 1.4
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_30
+      name: lens_30_s1
+      arc:
+        count: 3
+        z: 1.4
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_45
+      name: lens_45_s0
+      arc:
+        count: 4
+        z: 0.9
+        yaw_from: 100
+        yaw_to: 260
+    - type: lens_90
+      name: lens_90_s0
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_90
+      name: lens_90_s1
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_90
+      name: lens_90_s2
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_90
+      name: lens_90_s3
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: 100
+        yaw_to: 260
+  urban_50_h50_2x:
+    description: 'generated: Urban ODD up to 50 km/h, cameras alone; h50, 2x overlap'
+    central: cpu
+    sensors:
+    - type: lens_20
+      name: lens_20_s0
+      arc:
+        count: 6
+        z: 1.4
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_30
+      name: lens_30_s0
+      arc:
+        count: 5
+        z: 1.4
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_30
+      name: lens_30_s1
+      arc:
+        count: 5
+        z: 1.4
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_45
+      name: lens_45_s0
+      arc:
+        count: 8
+        z: 0.9
+        yaw_from: 100
+        yaw_to: 260
+    - type: lens_90
+      name: lens_90_s0
+      arc:
+        count: 2
+        z: 0.9
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_90
+      name: lens_90_s1
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_90
+      name: lens_90_s2
+      arc:
+        count: 2
+        z: 0.9
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_90
+      name: lens_90_s3
+      arc:
+        count: 3
+        z: 0.9
+        yaw_from: 100
+        yaw_to: 260
+  urban_50_radar_h90_1x:
+    description: 'generated: Same, with 4 corner radars and 1 front radar detecting
+      presence; cameras classify from 10 m on sides and rear; h90, 1x overlap'
+    central: cpu
+    sensors:
+    - type: lens_15
+      name: lens_15_s0
+      arc:
+        count: 4
+        z: 1.4
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_30
+      name: lens_30_s0
+      arc:
+        count: 2
+        z: 1.4
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_30
+      name: lens_30_s1
+      arc:
+        count: 2
+        z: 1.4
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_30
+      name: lens_30_s2
+      arc:
+        count: 6
+        z: 1.4
+        yaw_from: 100
+        yaw_to: 260
+    - type: lens_45
+      name: lens_45_s0
+      arc:
+        count: 2
+        z: 0.9
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_90
+      name: lens_90_s0
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_90
+      name: lens_90_s1
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_90
+      name: lens_90_s2
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_90
+      name: lens_90_s3
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: 100
+        yaw_to: 260
+    - type: radar_lr
+      name: RADAR_0
+      pose:
+      - 3.41
+      - 0.0
+      - 0.5
+      - 0
+    - type: radar_lr
+      name: RADAR_1
+      pose:
+      - 3.2
+      - 0.8
+      - 0.6
+      - 60
+    - type: radar_lr
+      name: RADAR_2
+      pose:
+      - 3.2
+      - -0.8
+      - 0.6
+      - -60
+    - type: radar_lr
+      name: RADAR_3
+      pose:
+      - -0.5
+      - 0.8
+      - 0.6
+      - 140
+    - type: radar_lr
+      name: RADAR_4
+      pose:
+      - -0.5
+      - -0.8
+      - 0.6
+      - -140
+  urban_50_radar_h90_2x:
+    description: 'generated: Same, with 4 corner radars and 1 front radar detecting
+      presence; cameras classify from 10 m on sides and rear; h90, 2x overlap'
+    central: cpu
+    sensors:
+    - type: lens_15
+      name: lens_15_s0
+      arc:
+        count: 8
+        z: 1.4
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_30
+      name: lens_30_s0
+      arc:
+        count: 5
+        z: 1.4
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_30
+      name: lens_30_s1
+      arc:
+        count: 5
+        z: 1.4
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_30
+      name: lens_30_s2
+      arc:
+        count: 10
+        z: 1.4
+        yaw_from: 100
+        yaw_to: 260
+    - type: lens_45
+      name: lens_45_s0
+      arc:
+        count: 3
+        z: 0.9
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_90
+      name: lens_90_s0
+      arc:
+        count: 2
+        z: 0.9
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_90
+      name: lens_90_s1
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_90
+      name: lens_90_s2
+      arc:
+        count: 2
+        z: 0.9
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_90
+      name: lens_90_s3
+      arc:
+        count: 3
+        z: 0.9
+        yaw_from: 100
+        yaw_to: 260
+    - type: radar_lr
+      name: RADAR_0
+      pose:
+      - 3.41
+      - 0.0
+      - 0.5
+      - 0
+    - type: radar_lr
+      name: RADAR_1
+      pose:
+      - 3.2
+      - 0.8
+      - 0.6
+      - 60
+    - type: radar_lr
+      name: RADAR_2
+      pose:
+      - 3.2
+      - -0.8
+      - 0.6
+      - -60
+    - type: radar_lr
+      name: RADAR_3
+      pose:
+      - -0.5
+      - 0.8
+      - 0.6
+      - 140
+    - type: radar_lr
+      name: RADAR_4
+      pose:
+      - -0.5
+      - -0.8
+      - 0.6
+      - -140
+  urban_50_radar_h50_1x:
+    description: 'generated: Same, with 4 corner radars and 1 front radar detecting
+      presence; cameras classify from 10 m on sides and rear; h50, 1x overlap'
+    central: cpu
+    sensors:
+    - type: lens_20
+      name: lens_20_s0
+      arc:
+        count: 3
+        z: 1.4
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_60
+      name: lens_60_s0
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_60
+      name: lens_60_s1
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_60
+      name: lens_60_s2
+      arc:
+        count: 3
+        z: 0.9
+        yaw_from: 100
+        yaw_to: 260
+    - type: lens_90
+      name: lens_90_s0
+      arc:
+        count: 1
+        z: 0.9
+        yaw_from: -30
+        yaw_to: 30
+    - type: radar_lr
+      name: RADAR_0
+      pose:
+      - 3.41
+      - 0.0
+      - 0.5
+      - 0
+    - type: radar_lr
+      name: RADAR_1
+      pose:
+      - 3.2
+      - 0.8
+      - 0.6
+      - 60
+    - type: radar_lr
+      name: RADAR_2
+      pose:
+      - 3.2
+      - -0.8
+      - 0.6
+      - -60
+    - type: radar_lr
+      name: RADAR_3
+      pose:
+      - -0.5
+      - 0.8
+      - 0.6
+      - 140
+    - type: radar_lr
+      name: RADAR_4
+      pose:
+      - -0.5
+      - -0.8
+      - 0.6
+      - -140
+  urban_50_radar_h50_2x:
+    description: 'generated: Same, with 4 corner radars and 1 front radar detecting
+      presence; cameras classify from 10 m on sides and rear; h50, 2x overlap'
+    central: cpu
+    sensors:
+    - type: lens_20
+      name: lens_20_s0
+      arc:
+        count: 6
+        z: 1.4
+        yaw_from: -30
+        yaw_to: 30
+    - type: lens_60
+      name: lens_60_s0
+      arc:
+        count: 2
+        z: 0.9
+        yaw_from: -100
+        yaw_to: -30
+    - type: lens_60
+      name: lens_60_s1
+      arc:
+        count: 2
+        z: 0.9
+        yaw_from: 30
+        yaw_to: 100
+    - type: lens_60
+      name: lens_60_s2
+      arc:
+        count: 6
+        z: 0.9
+        yaw_from: 100
+        yaw_to: 260
+    - type: lens_90
+      name: lens_90_s0
+      arc:
+        count: 2
+        z: 0.9
+        yaw_from: -30
+        yaw_to: 30
+    - type: radar_lr
+      name: RADAR_0
+      pose:
+      - 3.41
+      - 0.0
+      - 0.5
+      - 0
+    - type: radar_lr
+      name: RADAR_1
+      pose:
+      - 3.2
+      - 0.8
+      - 0.6
+      - 60
+    - type: radar_lr
+      name: RADAR_2
+      pose:
+      - 3.2
+      - -0.8
+      - 0.6
+      - -60
+    - type: radar_lr
+      name: RADAR_3
+      pose:
+      - -0.5
+      - 0.8
+      - 0.6
+      - 140
+    - type: radar_lr
+      name: RADAR_4
+      pose:
+      - -0.5
+      - -0.8
+      - 0.6
+      - -140

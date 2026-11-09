@@ -1,7 +1,0 @@
-viewpoint,first_seen_y_at_5m,first_seen_y_at_10m,first_seen_y_at_15m,first_seen_y_at_20m,first_seen_y_at_30m,first_seen_y_at_40m
-"roof camera, centre (CAM_FRONT)",-2.45,-2.33,-2.29,-2.27,-2.24,-2.23
-"bumper node, centre",-2.55,-2.36,-2.3,-2.27,-2.25,-2.23
-"bumper node, right corner",-2.41,-2.3,-2.26,-2.24,-2.23,-2.22
-"bumper node, left corner",-2.69,-2.43,-2.35,-2.31,-2.27,-2.25
-"mirror node, right",-2.34,-2.27,-2.25,-2.24,-2.22,-2.22
-"mirror node, left",-2.59,-2.4,-2.34,-2.3,-2.27,-2.25

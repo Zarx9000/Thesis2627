@@ -8,8 +8,11 @@ wide high-resolution camera?
     pixels on target = object size * f / Z,   f = (W / 2) / tan(HFOV / 2)   [pinhole model]
 
 so what matters is f, i.e. pixels per degree, not the pixel count of one sensor. A 256 px node
-with a 10.3 deg lens has the same f as the 1600 px nuScenes camera with its 64.6 deg lens.
-The price: 360 / 10.3 = 35 nodes for one ring, and each node sees only a 10.3 deg tall strip.
+with an 11.6 deg lens has the same f as the 1600 px nuScenes camera with its 64.6 deg lens.
+The price: 360 / 11.6 = 32 nodes for one ring, and each node sees only an 11.6 deg tall strip.
+
+Ranges use two MEASURED recall curves: YOLO11n int8 on 256 px tiles for the nodes and YOLO11n
+float32 at 1280 px for the conventional camera (h50 / h90 = pixels at 50 / 90 % of the plateau).
 
     python many_nodes_study/analytic/h1_pixels_on_target.py
 """
@@ -30,13 +33,16 @@ def main():
     import matplotlib.pyplot as plt
     cfg = cm.load(cm.args_config(__doc__).parse_args().config)
     ped, car = cm.C("ped_height_m"), cm.C("car_height_m")
-    mp, mv = cm.detect_model("person"), cm.detect_model("vehicle")
-    print(f"detection model ({mp['source']}, MEASURED): person h50 {mp['h50']:.1f} px, h90 {mp['h90']:.1f} px; "
-          f"vehicle h50 {mv['h50']:.1f} px, h90 {mv['h90']:.1f} px")
+    M = {(g, n): cm.detect_model(g, node=n) for g in ("person", "vehicle") for n in (True, False)}
+    mp = M[("person", True)]
+    for n, lab in ((True, "nodes, YOLO11n int8 at 256 px"), (False, "conventional, YOLO11n float32 at 1280 px")):
+        print(f"recall curve ({lab}, MEASURED on {mp['source']}): person h50 {M[('person', n)]['h50']:.1f} px, "
+              f"h90 {M[('person', n)]['h90']:.1f} px; vehicle h50 {M[('vehicle', n)]['h50']:.1f} px, h90 {M[('vehicle', n)]['h90']:.1f} px")
 
     rows = []
     for o in cm.optics(cfg):
         vfov = 2 * math.degrees(math.atan(o["h"] / 2 / o["f"]))
+        mp, mv = M[("person", o["node"])], M[("vehicle", o["node"])]
         rows.append(dict(optic=o["label"], f_px=o["f"], px_per_deg=o["w"] / o["hfov"], vfov_deg=vfov,
                          ped_px_at_30m=ped * o["f"] / 30, ped_px_at_100m=ped * o["f"] / 100,
                          ped_range_h50_m=ped * o["f"] / mp["h50"], ped_range_h90_m=ped * o["f"] / mp["h90"],
@@ -63,14 +69,15 @@ def main():
     fig, ax = plt.subplots(figsize=(7.5, 4.6))
     z = np.geomspace(3, 300, 200)
     cols = {"conv_sensor": "k", "conv_det1280": "gray", "node_60": "tab:red", "node_30": "tab:orange",
-            "node_20": "tab:green", "node_10": "tab:blue"}
+            "node_20": "tab:green", "node_tele": "tab:blue"}
     for o in cm.optics(cfg):
         ax.plot(z, cm.px_on_target(ped, z, o["f"]), color=cols.get(o["key"]), ls="-" if o["node"] else "--",
                 label=f"{o['label']}  ({o['w'] / o['hfov']:.1f} px/deg)")
+    mp = M[("person", True)]
     ax.axhline(mp["h50"], color="tab:red", ls=":", lw=1)
     ax.axhline(mp["h90"], color="tab:red", ls=":", lw=1)
-    ax.text(3.2, mp["h50"] * 1.05, f"50 % recall: {mp['h50']:.0f} px (MEASURED, {mp['source']})", fontsize=7, color="tab:red")
-    ax.text(3.2, mp["h90"] * 1.05, f"90 % recall: {mp['h90']:.0f} px", fontsize=7, color="tab:red")
+    ax.text(3.2, mp["h50"] * 1.05, f"50 % of plateau recall: {mp['h50']:.0f} px (MEASURED, YOLO11n int8, {mp['source']})", fontsize=7, color="tab:red")
+    ax.text(3.2, mp["h90"] * 1.05, f"90 % of plateau recall: {mp['h90']:.0f} px", fontsize=7, color="tab:red")
     ax.set(xscale="log", yscale="log", xlabel="distance (m)", ylabel="pedestrian height in detector pixels",
            title="Pixels on a 1.75 m pedestrian vs distance", ylim=(2, 600))
     ax.legend(fontsize=7)

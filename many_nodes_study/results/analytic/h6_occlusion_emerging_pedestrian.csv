@@ -1,0 +1,13 @@
+speed_kmh,viewpoint,first_sight_time_to_impact_s,first_sight_distance_m,gain_vs_roof_m,gain_vs_roof_s,impact_speed_kmh,impact_speed_kmh_fast_system
+30,"roof camera, centre (CAM_FRONT)",1.06,8.83,0.0,0.0,13.2,0.0
+30,"bumper node, centre",1.08,9.0,0.17,0.02,12.18,0.0
+30,"bumper node, right corner",1.03,8.58,-0.25,-0.03,14.6,0.0
+30,"bumper node, left corner",1.13,9.38,0.54,0.06,9.49,0.0
+30,"mirror node, right",1.02,8.46,-0.37,-0.04,15.25,0.0
+30,"mirror node, left",1.11,9.25,0.42,0.05,10.46,0.0
+50,"roof camera, centre (CAM_FRONT)",1.02,14.17,0.0,0.0,37.11,11.76
+50,"bumper node, centre",1.03,14.31,0.14,0.01,36.81,10.47
+50,"bumper node, right corner",1.0,13.89,-0.28,-0.02,37.68,14.0
+50,"bumper node, left corner",1.06,14.65,0.49,0.03,36.07,6.13
+50,"mirror node, right",0.99,13.75,-0.42,-0.03,37.97,14.99
+50,"mirror node, left",1.05,14.58,0.42,0.03,36.22,7.21

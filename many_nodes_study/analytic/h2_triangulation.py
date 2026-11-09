@@ -51,7 +51,7 @@ def main():
     import matplotlib.pyplot as plt
     cm.load(cm.args_config(__doc__).parse_args().config)
     s_m, dth, dt = cm.C("disparity_error_px"), cm.C("extrinsic_error_deg"), cm.C("sync_error_ms") / 1000
-    f30, f10, f_conv = cm.focal_px(256, 30), cm.focal_px(256, 10.3), cm.focal_px(1280, 64.6)
+    f30, f10, f_conv = cm.focal_px(256, 30), cm.focal_px(256, 11.6), cm.focal_px(1280, 64.6)
     width = 2 * cm.C("body_half_width")
     v_lat = 1.4                                               # m/s, walking pedestrian crossing (ASSUMED)
     print(f"matching error {cm.tag('disparity_error_px')}, relative yaw error {cm.tag('extrinsic_error_deg')}, "
@@ -60,7 +60,7 @@ def main():
     cases = [("compact stereo, one housing, B = 0.12 m, node 30 deg", f30, 0.12, 0.0, 0.0),
              ("two nodes across the bumper, B = %.2f m, node 30 deg, ideal calibration" % width, f30, width, 0.0, 0.0),
              ("same, with yaw error and sync error", f30, width, dth, dt),
-             ("two 10.3 deg nodes, B = %.2f m, ideal calibration" % width, f10, width, 0.0, 0.0),
+             ("two 11.6 deg nodes, B = %.2f m, ideal calibration" % width, f10, width, 0.0, 0.0),
              ("same, with yaw error and sync error", f10, width, dth, dt),
              ("conventional stereo pair, 1280 px, B = 0.30 m, one housing", f_conv, 0.30, 0.0, 0.0)]
     rows = []
@@ -88,9 +88,9 @@ def main():
     print(f"\nCheck: closed form at 30 m, B = {width:.2f} m: {sigma_z(30, f30, width, s_m):.2f} m, Monte Carlo: {mc:.2f} m")
     print("Key numbers:")
     print(f"  yaw error that equals the {s_m:g} px matching error: {math.degrees(s_m / f30):.3f} deg (30 deg node), "
-          f"{math.degrees(s_m / f10):.3f} deg (10.3 deg node)")
+          f"{math.degrees(s_m / f10):.3f} deg (11.6 deg node)")
     print(f"  at {dth:g} deg relative yaw error the disparity bias is {f30 * math.radians(dth):.1f} px (30 deg node), "
-          f"{f10 * math.radians(dth):.1f} px (10.3 deg node)")
+          f"{f10 * math.radians(dth):.1f} px (11.6 deg node)")
     gain = width / 0.12
     loss = math.hypot(s_m, f30 * math.radians(dth)) / s_m
     print(f"  baseline gain {gain:.1f}x, loss from {dth:g} deg yaw error {loss:.1f}x: net {gain / loss:.1f}x better than compact stereo")

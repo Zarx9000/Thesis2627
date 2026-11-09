@@ -62,10 +62,13 @@ def main():
     ap.add_argument("--seed", type=int, default=1)
     a = ap.parse_args()
     cfg = cm.load(a.config)
-    models = {"person": cm.detect_model("person", "nuscenes"), "vehicle": cm.detect_model("vehicle", "kitti")}
+    # Recall curves MEASURED on nuScenes labels: nodes = YOLO11n int8 at 256 px, conventional = YOLO11n float32
+    # at 1280 px. (KITTI tracklet labels give a vehicle curve too; it is a cross-check, see the report.)
+    models = {g: {"node": cm.detect_model(g, "nuscenes", node=True), "conv": cm.detect_model(g, "nuscenes", node=False)}
+              for g in ("person", "vehicle")}
     heights = {"person": cm.C("ped_height_m"), "vehicle": cm.C("car_height_m")}
-    print(f"detection models (MEASURED): person from nuScenes labels, h50 {models['person']['h50']:.1f} px; "
-          f"vehicle from KITTI tracklet labels, h50 {models['vehicle']['h50']:.1f} px")
+    print("recall curves (MEASURED, nuScenes labels), h50 in network px: " + ", ".join(
+        f"{g} node {models[g]['node']['h50']:.1f} / conventional {models[g]['conv']['h50']:.1f}" for g in models))
 
     xs, ys, cells = sc.grid()
     dist = np.hypot(cells[:, 0] - 1.38, cells[:, 1])          # from the body centre

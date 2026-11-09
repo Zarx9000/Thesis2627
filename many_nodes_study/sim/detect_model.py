@@ -31,7 +31,12 @@ CONV_DET_WIDTH = 1280                              # detector input width used f
 
 
 def sensor_p(s, targets, target_h, group, boxes, model):
-    """P(detect) of sensor s for every target point (N, 2). Returns (N,) float32."""
+    """P(detect) of sensor s for every target point (N, 2). Returns (N,) float32.
+
+    model = dict(node=..., conv=...): recall curves for node cameras (YOLO11n int8 at 256 px) and for
+    conventional cameras (YOLO11n float32 at 1280 px)."""
+    if "node" in model:
+        model = model["node"] if s.node else model["conv"]
     d = targets - np.array([s.x, s.y])[None, :]
     rng = np.hypot(d[:, 0], d[:, 1])
     az = (np.degrees(np.arctan2(d[:, 1], d[:, 0])) - s.yaw + 180) % 360 - 180

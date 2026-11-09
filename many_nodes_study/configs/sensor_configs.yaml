@@ -6,6 +6,7 @@
 # A sensor is placed either with an explicit `pose: [x, y, z, yaw]` or with a generator:
 #   ring: {count, z, yaw0}        count sensors on the body outline, evenly spread over 360 deg
 #   fan:  {count, z, x, span}     count sensors at the windscreen, yaws spread over `span` deg forward
+#   arc:  {count, z, yaw_from, yaw_to}   count sensors on the body outline, evenly spread over one sector
 # Values of the form "@name" are looked up in constants.yaml (value plus MEASURED/SOURCED/ASSUMED label).
 
 sensor_types:
@@ -65,7 +66,7 @@ sensor_types:
     fit: "@fit_node"
   node_30: {<<: *node, hfov: 30}
   node_20: {<<: *node, hfov: 20}
-  node_10: {<<: *node, hfov: 10.3}   # 10.3 deg x 256 px = the 24.8 px/deg of the nuScenes front camera
+  node_tele: {<<: *node, hfov: 11.6}  # exact match: f = 128 / tan(5.8 deg) = 1260 px, the nuScenes front camera has 1266 px
 
 configurations:
   nuscenes_rig:
@@ -109,19 +110,45 @@ configurations:
       - {type: node_30, name: ring30, ring: {count: 24, z: 0.6, yaw0: 0}}
 
   nodes_48:
-    description: "36 nodes of 20 deg (2x overlap, 12.8 px/deg) plus 12 forward 10.3 deg nodes (24.8 px/deg, 2x over +-31 deg)"
+    description: "36 nodes of 20 deg (2x overlap, 12.8 px/deg) plus 12 forward 11.6 deg nodes (same focal length as the conventional camera, 2.2x over +-31 deg)"
     central: cpu
     sensors:
       - {type: node_20, name: ring20, ring: {count: 36, z: 0.6, yaw0: 0}}
-      - {type: node_10, name: tele,   fan:  {count: 12, z: 1.4, x: 1.7, span: 62}}
+      - {type: node_tele, name: tele,   fan:  {count: 12, z: 1.4, x: 1.7, span: 62}}
 
   hybrid:
-    description: "24 nodes of 30 deg ring, 6 forward 10.3 deg nodes (1x over +-31 deg), 1 front long-range radar"
+    description: "24 nodes of 30 deg ring, 6 forward 11.6 deg nodes (1.1x over +-31 deg), 1 front long-range radar"
     central: cpu
     sensors:
       - {type: node_30, name: ring30, ring: {count: 24, z: 0.6, yaw0: 0}}
-      - {type: node_10, name: tele,   fan:  {count: 6, z: 1.4, x: 1.7, span: 62}}
+      - {type: node_tele, name: tele,   fan:  {count: 6, z: 1.4, x: 1.7, span: 62}}
       - {type: radar_lr, name: RADAR_FRONT, pose: [3.41, 0.0, 0.5, 0]}
 
 # Scenarios used by several scripts
 speeds_kmh: [30, 50, 90, 130]
+
+# Perception requirements per sector (all ASSUMED, to be agreed with the supervisors). Used by
+# analytic/r1_requirement_layout.py to derive the smallest node layout that meets them.
+#   range: metres, or "stopping" = stopping distance at speed_kmh (constants: latency, deceleration)
+#   near_min: a standing pedestrian must be fully in view from this distance outwards
+requirements:
+  urban_50:
+    description: "Urban ODD up to 50 km/h, cameras alone"
+    speed_kmh: 50
+    near_min: 2.0
+    sectors:
+      - {name: forward,    yaw_from: -30,  yaw_to: 30,  range: stopping}
+      - {name: front-left, yaw_from: 30,   yaw_to: 100, range: 20}
+      - {name: front-right, yaw_from: -100, yaw_to: -30, range: 20}
+      - {name: rear,       yaw_from: 100,  yaw_to: 260, range: 15}
+  urban_50_radar:
+    description: "Same, with 4 corner radars and 1 front radar detecting presence; cameras classify from 10 m on sides and rear"
+    speed_kmh: 50
+    near_min: 2.0
+    radars: [[3.41, 0.0, 0.5, 0], [3.2, 0.8, 0.6, 60], [3.2, -0.8, 0.6, -60], [-0.5, 0.8, 0.6, 140], [-0.5, -0.8, 0.6, -140]]
+    sectors:
+      - {name: forward,    yaw_from: -30,  yaw_to: 30,  range: stopping}
+      - {name: front-left, yaw_from: 30,   yaw_to: 100, range: 10}
+      - {name: front-right, yaw_from: -100, yaw_to: -30, range: 10}
+      - {name: rear,       yaw_from: 100,  yaw_to: 260, range: 10}
+lens_catalogue_deg: [90, 60, 45, 30, 20, 15, 11.6, 8]

@@ -52,7 +52,7 @@ def main():
     c = pd.DataFrame({f"{th:g} deg": [z * math.radians(th) for z in zs] for th in ths}, index=[f"{z} m" for z in zs])
     print(c.round(3).to_string())
     print(f"  yaw accuracy needed for a {GATE_M} m gate: " + ", ".join(f"{z} m: {math.degrees(GATE_M / z):.2f} deg" for z in zs))
-    print(f"  one pixel of a 30 deg / 256 px node is {30 / 256:.3f} deg, of a 10.3 deg node {10.3 / 256:.3f} deg, "
+    print(f"  one pixel of a 30 deg / 256 px node is {30 / 256:.3f} deg, of an 11.6 deg node {11.6 / 256:.3f} deg, "
           f"of the 1600 px camera {64.6 / 1600:.3f} deg")
 
     rows = []

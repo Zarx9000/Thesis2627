@@ -111,9 +111,20 @@ def outline_point(yaw_deg):
     return cx + t * dx, t * dy
 
 
+GENERATED = os.path.join(ROOT, "configs", "generated_layouts.yaml")
+
+
 def load(path=None):
+    """sensor_configs.yaml, plus the layouts written by analytic/r1_requirement_layout.py if they exist."""
     with open(path or DEFAULT_CONFIG, encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        cfg = yaml.safe_load(f)
+    if path in (None, DEFAULT_CONFIG) and os.path.exists(GENERATED):
+        with open(GENERATED, encoding="utf-8") as f:
+            gen = yaml.safe_load(f) or {}
+        for name, t in gen.get("sensor_types", {}).items():
+            cfg["sensor_types"][name] = {**cfg["sensor_types"]["node_60"], **t}
+        cfg["configurations"].update(gen.get("configurations", {}))
+    return cfg
 
 
 def expand(cfg, config_name):
@@ -128,6 +139,13 @@ def expand(cfg, config_name):
             r = entry["ring"]
             for i in range(r["count"]):
                 yaw = (r.get("yaw0", 0) + 360.0 * i / r["count"] + 180) % 360 - 180
+                x, y = outline_point(yaw)
+                poses.append((f"{entry['name']}_{i:02d}", x, y, r["z"], yaw))
+        elif "arc" in entry:
+            r = entry["arc"]
+            step = (r["yaw_to"] - r["yaw_from"]) / r["count"]
+            for i in range(r["count"]):
+                yaw = (r["yaw_from"] + step * (i + 0.5) + 180) % 360 - 180
                 x, y = outline_point(yaw)
                 poses.append((f"{entry['name']}_{i:02d}", x, y, r["z"], yaw))
         elif "fan" in entry:
@@ -170,11 +188,13 @@ def args_config(description):
     return p
 
 
-def detect_model(group="person", source=None):
-    """Logistic P(detect | box height in network pixels) fitted in the emulation phase.
+def detect_model(group="person", source=None, node=True):
+    """Recall curve P(detect | box height in network pixels) fitted in the emulation phase.
 
-    Returns dict(a, b, h50, h90, source). P = 1 / (1 + exp(-(a + b * ln h))).
+    Returns dict(a, b, pmax, h50, h90, source). P = pmax / (1 + exp(-(a + b * ln h))).
     source: 'nuscenes' or 'kitti'; None = nuScenes if it exists (real labels, both classes), else KITTI.
+    node=True: YOLO11n int8 on 256 px tiles (node-realistic). node=False: YOLO11n float32 at 1280 px
+    (the conventional reference); falls back to the node curve if the file has no such entry.
     """
     import json
     for src in ([source] if source else ["nuscenes", "kitti"]):
@@ -182,6 +202,8 @@ def detect_model(group="person", source=None):
         if os.path.exists(path):
             with open(path) as f:
                 m = json.load(f)
+            if not node and group in m.get("conv", {}):
+                return {**m["conv"][group], "source": src}
             if group in m:
                 return {**m[group], "source": src}
     sys.exit("No detection model found: run emulation/kitti_recall_vs_pixels.py first.")
@@ -230,6 +252,8 @@ def optics(cfg):
     for name, t in cfg["sensor_types"].items():
         if t.get("node"):
             w, h = t["res"]
+            if name.startswith("lens_"):
+                continue                                      # generated layout lenses are not part of the comparison set
             out.append(dict(key=name, label=f"node {t['hfov']:g} deg, {w}x{h}", f=focal_px(w, t["hfov"]),
                             hfov=float(t["hfov"]), w=w, h=h, node=True))
     return out

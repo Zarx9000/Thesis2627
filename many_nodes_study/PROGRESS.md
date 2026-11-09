@@ -5,6 +5,20 @@
 Phase 2 finished (2026-11-10, night run). **Waiting for review before the Phase 3 write-up,
 `meeting_brief.md` and `report.md`.**
 
+## In progress (2026-11-10, review round 1 additions; session stopped on a usage limit)
+
+Done and committed:
+- Item 5: exact-match 11.6 deg node (`node_tele`) replaces the 10.3 deg node in the config and scripts.
+- Item 4: `analytic/h6_occlusion.py` rewritten for the pedestrian emerging between parked cars, reported as metres of travel and impact speed at 30 and 50 km/h. MEASURED by the script (scene ASSUMED): best viewpoint on the car gains 0.54 m at 30 km/h (impact 13.2 -> 9.5 km/h) and 0.49 m at 50 km/h (37.1 -> 36.1 km/h).
+- Item 2: `analytic/r1_requirement_layout.py` written and run once WITH THE OLD float32 recall curve (h90 = 60.4 px). Provisional: 27 nodes (1x) / 53 nodes (2x overlap) for the urban 50 km/h requirement set, 20 / 39 with radars. Must be rerun after the int8 curve exists.
+- Items 1 and 3: `emulation/nuscenes_detectors.py` (YOLO11x, YOLO11n float32, YOLO11n int8; tilings with 0 / 10 / 20 / 33 / 50 % overlap; 11.6 deg tiles) and `nuscenes_detectors_analyse.py` written and smoke-tested on 3 keyframes.
+
+Not done yet:
+- The full three-detector run was started in the background; check `data/emulation_cache/preds.npy` (should hold about 2,424 images). If missing, rerun `emulation/nuscenes_detectors.py` (about 50 min).
+- Then: `emulation/nuscenes_detectors_analyse.py` (writes the int8 recall curve), rerun all `analytic/*.py` (r1 first), `sim/run_mc.py` for both layouts.
+- `results/calibration/detect_model_nuscenes.json` is still the OLD float32 model until that analysis runs. Numbers below under "Findings so far" are from before these additions.
+- `meeting_brief.md`, `report.md`, the quiz.
+
 ## Done
 
 - 2026-11-09: snapshot commit, environment check, inventory (`INVENTORY.md`), folder structure, `CLAUDE.md` rules.
