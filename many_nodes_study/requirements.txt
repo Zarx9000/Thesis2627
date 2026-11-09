@@ -1,0 +1,12 @@
+# Python 3.12 venv in many_nodes_study/.venv (git-ignored). Versions MEASURED on 2026-11-09.
+# torch + torchvision from the CUDA index:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1
+torchvision
+ultralytics==8.4.208
+numpy
+pandas
+scipy
+matplotlib
+pyyaml
+opencv-python

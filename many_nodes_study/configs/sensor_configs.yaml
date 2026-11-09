@@ -1,0 +1,127 @@
+# Sensor configurations for the many-nodes study. Every script reads this one file.
+#
+# Ego frame as in nuScenes: x forward, y left, z up, origin at the rear axle on the ground.
+# yaw in degrees, 0 = forward, positive = to the left.
+#
+# A sensor is placed either with an explicit `pose: [x, y, z, yaw]` or with a generator:
+#   ring: {count, z, yaw0}        count sensors on the body outline, evenly spread over 360 deg
+#   fan:  {count, z, x, span}     count sensors at the windscreen, yaws spread over `span` deg forward
+# Values of the form "@name" are looked up in constants.yaml (value plus MEASURED/SOURCED/ASSUMED label).
+
+sensor_types:
+  # ----- conventional rig (nuScenes) -----
+  cam_nusc:
+    kind: camera
+    res: [1600, 900]
+    hfov: 64.6            # MEASURED from calibrated_sensor.json (fx = 1266 px)
+    fps: "@nusc_cam_fps"
+    bytes: "@nusc_cam_raw_bytes"
+    cost: "@cam_cost_usd"
+    power: "@cam_power_w"
+    link: highspeed
+    fit: "@fit_camera"
+  cam_nusc_back:
+    kind: camera
+    res: [1600, 900]
+    hfov: 89.3            # MEASURED from calibrated_sensor.json (fx = 809 px)
+    fps: "@nusc_cam_fps"
+    bytes: "@nusc_cam_raw_bytes"
+    cost: "@cam_cost_usd"
+    power: "@cam_power_w"
+    link: highspeed
+    fit: "@fit_camera"
+  lidar_top:
+    kind: lidar
+    hfov: 360
+    range: "@lidar_range_m"
+    fps: "@lidar_fps"
+    bytes: 544000         # 34,000 points [10] x 16 B (ASSUMED)
+    cost: "@lidar_cost_usd"
+    power: "@lidar_power_w"
+    link: highspeed
+    fit: "@fit_lidar"
+  radar_lr:
+    kind: radar
+    hfov: "@radar_hfov_deg"
+    range: "@radar_range_m"
+    fps: "@radar_fps"
+    bytes: "@radar_bytes_per_frame"
+    cost: "@radar_cost_usd"
+    power: "@radar_power_w"
+    link: can
+    fit: "@fit_radar"
+
+  # ----- smart nodes: VGA-class sensor, model input 256 px wide, object list out -----
+  node_60: &node
+    kind: camera
+    node: true
+    res: [256, 256]
+    hfov: 60
+    fps: "@node_fps"
+    bytes: "@node_bytes_budget"
+    cost: "@node_cost_usd"
+    power: 1.15           # node_power_w [4] + node_sensor_power_w (ASSUMED)
+    link: t1s
+    fit: "@fit_node"
+  node_30: {<<: *node, hfov: 30}
+  node_20: {<<: *node, hfov: 20}
+  node_10: {<<: *node, hfov: 10.3}   # 10.3 deg x 256 px = the 24.8 px/deg of the nuScenes front camera
+
+configurations:
+  nuscenes_rig:
+    description: "Baseline: 6 cameras 1600x900, 1 LiDAR, 5 radars (poses MEASURED from calibrated_sensor.json)"
+    central: gpu
+    sensors:
+      - {type: cam_nusc,      name: CAM_FRONT,       pose: [1.70,  0.02, 1.51,    0]}
+      - {type: cam_nusc,      name: CAM_FRONT_LEFT,  pose: [1.52,  0.49, 1.51,   55]}
+      - {type: cam_nusc,      name: CAM_FRONT_RIGHT, pose: [1.55, -0.49, 1.50,  -55]}
+      - {type: cam_nusc,      name: CAM_BACK_LEFT,   pose: [1.04,  0.48, 1.59,  110]}
+      - {type: cam_nusc,      name: CAM_BACK_RIGHT,  pose: [1.01, -0.48, 1.56, -110]}
+      - {type: cam_nusc_back, name: CAM_BACK,        pose: [0.03,  0.00, 1.58,  180]}
+      - {type: lidar_top,     name: LIDAR_TOP,       pose: [0.94,  0.00, 1.84,    0]}
+      - {type: radar_lr,      name: RADAR_FRONT,       pose: [ 3.41,  0.00, 0.50,    0]}
+      - {type: radar_lr,      name: RADAR_FRONT_LEFT,  pose: [ 2.42,  0.80, 0.78,   90]}
+      - {type: radar_lr,      name: RADAR_FRONT_RIGHT, pose: [ 2.42, -0.80, 0.77,  -90]}
+      - {type: radar_lr,      name: RADAR_BACK_LEFT,   pose: [-0.56,  0.63, 0.53,  174]}
+      - {type: radar_lr,      name: RADAR_BACK_RIGHT,  pose: [-0.56, -0.62, 0.53, -176]}
+
+  cameras_only_6:
+    description: "The 6 nuScenes cameras without LiDAR and radar (camera-only conventional reference)"
+    central: gpu
+    sensors:
+      - {type: cam_nusc,      name: CAM_FRONT,       pose: [1.70,  0.02, 1.51,    0]}
+      - {type: cam_nusc,      name: CAM_FRONT_LEFT,  pose: [1.52,  0.49, 1.51,   55]}
+      - {type: cam_nusc,      name: CAM_FRONT_RIGHT, pose: [1.55, -0.49, 1.50,  -55]}
+      - {type: cam_nusc,      name: CAM_BACK_LEFT,   pose: [1.04,  0.48, 1.59,  110]}
+      - {type: cam_nusc,      name: CAM_BACK_RIGHT,  pose: [1.01, -0.48, 1.56, -110]}
+      - {type: cam_nusc_back, name: CAM_BACK,        pose: [0.03,  0.00, 1.58,  180]}
+
+  nodes_12:
+    description: "12 nodes of 60 deg on the body outline at bumper height: 2x overlap, 4.3 px/deg"
+    central: cpu
+    sensors:
+      - {type: node_60, name: ring60, ring: {count: 12, z: 0.6, yaw0: 0}}
+
+  nodes_24:
+    description: "24 nodes of 30 deg on the body outline: 2x overlap, 8.5 px/deg"
+    central: cpu
+    sensors:
+      - {type: node_30, name: ring30, ring: {count: 24, z: 0.6, yaw0: 0}}
+
+  nodes_48:
+    description: "36 nodes of 20 deg (2x overlap, 12.8 px/deg) plus 12 forward 10.3 deg nodes (24.8 px/deg, 2x over +-31 deg)"
+    central: cpu
+    sensors:
+      - {type: node_20, name: ring20, ring: {count: 36, z: 0.6, yaw0: 0}}
+      - {type: node_10, name: tele,   fan:  {count: 12, z: 1.4, x: 1.7, span: 62}}
+
+  hybrid:
+    description: "24 nodes of 30 deg ring, 6 forward 10.3 deg nodes (1x over +-31 deg), 1 front long-range radar"
+    central: cpu
+    sensors:
+      - {type: node_30, name: ring30, ring: {count: 24, z: 0.6, yaw0: 0}}
+      - {type: node_10, name: tele,   fan:  {count: 6, z: 1.4, x: 1.7, span: 62}}
+      - {type: radar_lr, name: RADAR_FRONT, pose: [3.41, 0.0, 0.5, 0]}
+
+# Scenarios used by several scripts
+speeds_kmh: [30, 50, 90, 130]
