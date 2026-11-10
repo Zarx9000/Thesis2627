@@ -184,7 +184,7 @@ footer code{font-family:var(--mono);font-size:12.5px;color:var(--fg)}
   <h1>Can many cheap smart nodes replace a sensor suite?</h1>
   <p class="lead">256x256 camera nodes with an STM32N6-class NPU, compared with the nuScenes rig (6 cameras, 1 LiDAR, 5 radars). Everything below comes from the study files; each number carries its origin.</p>
   <nav class="nav" aria-label="Sections">
-    <a href="#pixels">Pixels</a><a href="#tiling">Tiling</a><a href="#range">Range</a><a href="#fusion">Fusion</a><a href="#failures">Failures</a><a href="#bandwidth">Bandwidth</a><a href="#cost">Cost</a><a href="#more">Other claims</a><a href="#score">Scorecard</a><a href="#config">Configuration</a><a href="#defend">Defend it</a>
+    <a href="#pixels">Pixels</a><a href="#tiling">Tiling</a><a href="#range">Range</a><a href="#fusion">Fusion</a><a href="#failures">Failures</a><a href="#bandwidth">Bandwidth</a><a href="#cost">Cost</a><a href="#odd">ODD</a><a href="#more">Other claims</a><a href="#score">Scorecard</a><a href="#config">Configuration</a><a href="#defend">Defend it</a>
   </nav>
   <div class="legend-row">
     <span><span class="lab m">MEASURED</span> produced by a script in this repo</span>
@@ -346,6 +346,36 @@ footer code{font-family:var(--mono);font-size:12.5px;color:var(--fg)}
   <p class="note"><span class="lab a">ASSUMED</span> prices: node 50, camera 60, radar 100, LiDAR 700, GPU central 500, CPU central 100 USD. Break-even node count: <b>15.8</b> against 6 cameras (2.6 to 91.5 over the price ranges) and <b>38.8</b> against the full rig (11.7 to 165.6). Node price for cost parity with 6 cameras: about 44 USD at 18 nodes and about 22 USD at 34 nodes. Requirement sets are assumed: forward to the 50 km/h stopping distance, front sides 20 m, rear 15 m. 1x means each direction seen once, 2x twice.</p>
 </section>
 
+<section class="block" id="odd">
+  <div class="kicker">ODD and architecture</div>
+  <h2>Low-speed urban is where nodes are worth investigating</h2>
+  <p class="sub">Three architectures differ in what the sensor sends. Higher autonomy is moving toward the first. This study tested the third; the thesis text describes the second.</p>
+  <div class="grid3 mt">
+    <div class="card fact"><h3>A. Satellite sensors</h3><p>Send raw pixels or points. The central unit runs all perception. Six raw cameras cost 294 MB/s <span class="lab m">MEASURED</span>. Allows raw-data fusion and large models.</p></div>
+    <div class="card fact"><h3>B. Smart pre-processing</h3><p>Send depth, segmentation or an occupancy grid: 85 B to 6.4 KB per frame <span class="lab m">MEASURED</span> in the earlier sweep. The central unit keeps the final decision. Not yet compared in this study.</p></div>
+    <div class="card fact"><h3>C. Smart object-level</h3><p>Send an object list: 28 to 108 B per frame <span class="lab m">MEASURED</span>. The central unit only associates and tracks. The architecture tested here: lowest bandwidth, least information.</p></div>
+  </div>
+  <div class="card mt">
+    <div class="chart-head"><span class="t">Camera nodes needed vs the maximum speed of the ODD</span><span><span class="lab m">MEASURED</span> curve <span class="lab a">ASSUMED</span> requirements</span></div>
+    <div id="chart-odd" class="chart"></div>
+    <p class="note">Forward: pedestrian detected at the stopping distance. Sides: up to 20 m, rear: up to 15 m, both capped by the stopping distance. 50 % and 90 % are the per-frame recall criteria, 1x and 2x the number of times each direction is seen. The 90 % lines stop at 70 km/h and the 50 % lines at 100 km/h, because no lens in the catalogue reaches further. <b>The jump between 30 and 40 km/h comes from the assumed side range:</b> 10.8 m is reachable with 60&deg; lenses, 17 m is not.</p>
+  </div>
+  <div class="tablewrap mt"><table>
+    <thead><tr><th>ODD</th><th>Speed</th><th>Nodes, 50 % criterion, 1x / 2x</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Parking and low-speed manoeuvres</td><td class="num">10 to 20 km/h</td><td class="num">5 / 10</td><td><span class="pill good">Strong case</span></td></tr>
+      <tr><td>Low-speed urban: shuttle, delivery, campus</td><td class="num">30 km/h</td><td class="num">8 / 14, about 830 USD at 2x vs 949 USD</td><td><span class="pill good">Strongest case</span> <span class="lab a">ASSUMED</span> prices</td></tr>
+      <tr><td>Urban</td><td class="num">40 to 50 km/h</td><td class="num">17 to 18 / 32 to 34</td><td><span class="pill warn">Crossover zone</span></td></tr>
+      <tr><td>Faster roads</td><td class="num">70 to 100 km/h</td><td class="num">19 to 25 / 36 to 46</td><td><span class="pill warn">Marginal</span> the 6-camera rig itself fails the 50 % criterion above 60 km/h</td></tr>
+      <tr><td>Highway</td><td class="num">130 km/h</td><td class="num">no lens reaches 130 m</td><td><span class="pill bad">Needs radar, LiDAR or long-focal cameras</span></td></tr>
+    </tbody></table></div>
+  <div class="callouts">
+    <div class="callout"><span class="big good">Near-field skin</span><p>At higher autonomy the forward long range stays central, where raw-data fusion helps. Smart nodes can still cover blind spots and low-speed manoeuvres. This is a hypothesis, not checked against commercial systems.</p></div>
+    <div class="callout"><span class="big warn">294 MB/s</span><p>Raw ingest of 6 cameras <span class="lab m">MEASURED</span> is small against the memory bandwidth of a central board (hundreds of GB/s for an AGX Orin, not verified here). The case rests on removing the central DNN, not the link. Measure the Orin's memory use per camera.</p></div>
+    <div class="callout"><span class="big warn">0.32 m</span><p>Extra travel at 50 km/h from the 23 ms older information of the conventional pipeline (86 vs 63 ms). Detection range, not latency, sets the safe speed. The interesting number is the crossover speed.</p></div>
+  </div>
+</section>
+
 <section class="block" id="more">
   <div class="kicker">Other claims</div>
   <h2>Six smaller findings</h2>
@@ -449,6 +479,7 @@ function lineChart(host,c){
   c.xticks.forEach(function(t){svgEl('line',{x1:X(t),x2:X(t),y1:m.t,y2:m.t+ih,style:'stroke:var(--line);stroke-width:1;opacity:.5'},svg);svgText(svg,X(t),m.t+ih+16,t,{anchor:'middle'});});
   svgText(svg,m.l+iw/2,H-6,c.xlabel,{anchor:'middle'});
   var yl=svgText(svg,12,m.t+ih/2,c.ylabel,{anchor:'middle'});yl.setAttribute('transform','rotate(-90 12 '+(m.t+ih/2)+')');
+  (c.vlines||[]).forEach(function(v){svgEl('line',{x1:X(v.x),x2:X(v.x),y1:m.t,y2:m.t+ih,style:'stroke:var(--c-ref);stroke-width:1.5;stroke-dasharray:3 4'},svg);svgText(svg,X(v.x)-4,m.t+12+(v.dy||0),v.label,{anchor:'end',fill:'var(--c-ref)'});});
   (c.hlines||[]).forEach(function(h){svgEl('line',{x1:m.l,x2:m.l+iw,y1:Y(h.y),y2:Y(h.y),style:'stroke:var(--fg);stroke-width:1.5;stroke-dasharray:5 4;opacity:.7'},svg);svgText(svg,m.l+iw-4,Y(h.y)-5,h.label,{anchor:'end',fill:'var(--fg)'});});
   c.series.forEach(function(s){
     var d=s.pts.map(function(p,i){return (i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);}).join(' ');
@@ -559,6 +590,17 @@ reg(function(){var k=[0,1,2,3,4,5,6];function P(a){return a.map(function(v,i){re
             {name:'18-node layout, 1x',color:'--c-fp',dots:true,pts:P([0,0,.087,.238,.427,.625,.778])},
             {name:'24-node ring, 30° lenses',color:'--c-up',dots:true,dash:'6 4',pts:P([0,0,.081,.240,.452,.645,.815])},
             {name:'34-node layout, 2x',color:'--c-node',dots:true,w:3.5,pts:P([0,0,0,0,.001,.005,.012])}]});});
+
+/* ---------- ODD sweep ---------- */
+reg(function(){var sp=[10,20,30,40,50,60,70,80,90,100,130];
+  function P(a){var o=[];a.forEach(function(v,i){if(v!=null)o.push([sp[i],v]);});return o;}
+  lineChart($('#chart-odd'),{height:320,xmin:0,xmax:140,ymin:0,ymax:70,xticks:[0,30,50,70,90,110,130],yticks:[0,20,40,60],xlabel:'maximum speed of the ODD (km/h)',ylabel:'camera nodes',
+    aria:'Camera nodes needed versus ODD speed',
+    vlines:[{x:40,label:'6-camera rig limit, 90 %',dy:0},{x:60,label:'6-camera rig limit, 50 %',dy:15},{x:130,label:'130 km/h: not reachable',dy:30}],
+    series:[{name:'50 % criterion, 1x',color:'--c-node',dots:true,w:3,pts:P([5,5,8,17,18,18,19,21,25,25,null])},
+            {name:'50 % criterion, 2x',color:'--c-green',dots:true,w:3,pts:P([10,10,14,32,34,34,36,39,46,46,null])},
+            {name:'90 % criterion, 1x',color:'--c-fp',dots:true,dash:'6 4',pts:P([8,8,19,27,30,32,34,null,null,null,null])},
+            {name:'90 % criterion, 2x',color:'--c-ref',dots:true,dash:'6 4',pts:P([14,14,35,50,55,58,63,null,null,null,null])}]});});
 
 /* ---------- 6. bandwidth ---------- */
 reg(function(){bars($('#bars-bw'),{min:1,max:5000,log:true,ticks:[1,10,100,1000],unit:'Mbit/s',

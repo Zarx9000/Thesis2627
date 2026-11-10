@@ -4,7 +4,21 @@ Michiel de Jong, 11 Nov 2026. Labels: **M** = MEASURED (script in this repo), **
 
 ## Verdict: under which requirements and configuration do many nodes pay off?
 
-Many nodes pay off when three conditions hold together. (1) The requirement is an **urban ODD up to about 50 km/h**, where pedestrians must be seen at 15 to 25 m: 18 nodes (bare coverage) or 34 nodes (every direction seen twice) meet it, with lenses mixed per sector. (2) The goal is **low central load and fault tolerance**, not lowest part cost: the nodes send 9 to 17 Mbit/s instead of 2,488 Mbit/s, need no central GPU for detection, and lose no direction after one node failure. (3) Each node is **narrow enough**: detection follows pixels on target, so a 256 px node needs a 20 deg lens for 20 m and an 11.6 deg lens to equal the conventional camera. They do not pay off for highway speeds with cameras alone (no option reaches 130 m; radar is needed), when cost is the only criterion at 50 USD per node (break-even is 16 nodes against 6 cameras, with all prices assumed), or when nodes must sit low in the body shell where dirt hits them all at once.
+Many nodes pay off when three conditions hold together. (1) The requirement is an **urban ODD up to about 50 km/h**, where pedestrians must be seen at 15 to 25 m: 18 nodes (bare coverage) or 34 nodes (every direction seen twice) meet it, with lenses mixed per sector; the case is strongest at 30 km/h or below (8 to 14 nodes). (2) The goal is **low central load and fault tolerance**, not lowest part cost: the nodes send 9 to 17 Mbit/s instead of 2,488 Mbit/s, need no central GPU for detection, and lose no direction after one node failure. (3) Each node is **narrow enough**: detection follows pixels on target, so a 256 px node needs a 20 deg lens for 20 m and an 11.6 deg lens to equal the conventional camera. They do not pay off for highway speeds with cameras alone (no option reaches 130 m; radar is needed), when cost is the only criterion at 50 USD per node (break-even is 16 nodes against 6 cameras, with all prices assumed), or when nodes must sit low in the body shell where dirt hits them all at once.
+
+## ODD and architecture: where to investigate
+
+Three architectures differ in what the sensor sends: **A** satellite (raw data to a central unit, the trend for higher autonomy), **B** smart pre-processing (depth, segmentation, grid: 85 B to 6.4 KB per frame, M), **C** smart object-level (28 to 108 B, M; the architecture tested here). Camera nodes needed per ODD speed (50 % per-frame criterion, 1x / 2x coverage; requirements A, `r2_odd_sweep.py`):
+
+| ODD | Nodes | Verdict |
+|---|---|---|
+| 10 to 20 km/h (parking, manoeuvres) | 5 / 10 | Strong case |
+| 30 km/h (shuttle, delivery, campus) | 8 / 14, about 830 USD vs 949 USD (A) | Strongest case |
+| 40 to 50 km/h (urban) | 17 to 18 / 32 to 34 | Crossover zone |
+| 70 to 100 km/h | 19 to 25 / 36 to 46 | Marginal: the 6-camera rig itself fails above 60 km/h |
+| 130 km/h | no lens reaches 130 m | Radar, LiDAR or long-focal cameras needed |
+
+The jump between 30 and 40 km/h comes from the assumed side range. Hypothesis (not checked against commercial systems): forward long range stays central at higher autonomy, and nodes serve as the near-field surround. **Premise to test:** raw ingest of 6 cameras is 294 MB/s (M), small against the memory bandwidth of a central board, so the case for nodes rests on removing the central DNN, not on the link; measure the Orin's memory use per camera. Information age gains only 23 ms (0.32 m at 50 km/h): detection range, not latency, sets the safe speed. Figure: `figures/r2_odd_sweep.png`.
 
 ## Claims
 
@@ -27,7 +41,7 @@ Many nodes pay off when three conditions hold together. (1) The requirement is a
 
 ## Key figures (in `figures/`)
 
-`nuscenes_relative_recall.png` (recall vs distance per lens), `d1_range_vs_speed.png` (stopping distance vs range), `h4_degradation.png` and `sim_failures_urban.png` (coverage after failures), `h3_bandwidth.png` (bandwidth vs N), `h7_cost_power.png` (cost and power vs N).
+`nuscenes_relative_recall.png` (recall vs distance per lens), `d1_range_vs_speed.png` (stopping distance vs range), `h4_degradation.png` and `sim_failures_urban.png` (coverage after failures), `h3_bandwidth.png` (bandwidth vs N), `h7_cost_power.png` (cost and power vs N), `r2_odd_sweep.png` (nodes vs ODD speed).
 
 ## Recommended hybrid configuration (urban, extendable)
 
@@ -48,7 +62,7 @@ Many nodes pay off when three conditions hold together. (1) The requirement is a
 
 ## Questions for the supervisors
 
-1. Which ODD and speed should the thesis design for: urban 50 km/h, or highway too?
+1. Which ODD and speed should the thesis design for: low-speed urban (30 km/h) or up to 50 km/h, with highway as an explicit limit? Is architecture B (pre-processing) or C (object lists) the target?
 2. Per-frame recall or track-level detection as the requirement (18-34 vs 30-55 nodes)?
 3. Where may nodes be mounted: windscreen and roof line, or only the body shell?
 4. Is 30 Hz a requirement? Is 10BASE-T1S (8 nodes per segment) the intended bus?
