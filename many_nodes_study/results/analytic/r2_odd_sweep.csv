@@ -1,0 +1,12 @@
+speed_kmh,stop_m,conv_front_range_h50_m,conv_front_range_h90_m,conv_meets_h50,conv_meets_h90,nodes_h50_1x,mix_h50_1x,cost_h50_1x,nodes_h50_2x,mix_h50_2x,cost_h50_2x,nodes_h90_1x,mix_h90_1x,cost_h90_1x,nodes_h90_2x,mix_h90_2x,cost_h90_2x
+10,2.3,37.3,19.9,True,True,5.0,5x90,360.0,10.0,10x90,620.0,8.0,"7x60, 1x90",516.0,14.0,"12x60, 2x90",828.0
+20,5.9,37.3,19.9,True,True,5.0,5x90,360.0,10.0,10x90,620.0,8.0,8x60,516.0,14.0,14x60,828.0
+30,10.8,37.3,19.9,True,True,8.0,8x60,516.0,14.0,14x60,828.0,19.0,"14x30, 5x90",1088.0,35.0,"25x30, 10x90",1920.0
+40,17.0,37.3,19.9,True,True,17.0,"8x30, 4x45, 5x90",984.0,32.0,"14x30, 8x45, 10x90",1764.0,27.0,"19x20, 8x60",1504.0,50.0,"36x20, 14x60",2700.0
+50,24.4,37.3,19.9,True,False,18.0,"3x20, 6x30, 4x45, 5x90",1036.0,34.0,"6x20, 10x30, 8x45, 10x90",1868.0,30.0,"4x15, 16x20, 2x45, 7x60, 1x90",1660.0,55.0,"8x15, 30x20, 3x45, 12x60, 2x90",2960.0
+60,33.1,37.3,19.9,True,False,18.0,"3x20, 6x30, 4x45, 5x90",1036.0,34.0,"6x20, 10x30, 8x45, 10x90",1868.0,32.0,"6x11.6, 16x20, 2x45, 7x60, 1x90",1764.0,58.0,"11x11.6, 30x20, 3x45, 12x60, 2x90",3116.0
+70,43.2,37.3,19.9,False,False,19.0,"4x15, 6x30, 4x45, 1x60, 4x90",1088.0,36.0,"8x15, 10x30, 8x45, 2x60, 8x90",1972.0,34.0,"8x8, 16x20, 2x30, 7x60, 1x90",1868.0,63.0,"15x8, 30x20, 4x30, 12x60, 2x90",3376.0
+80,54.5,37.3,19.9,False,False,21.0,"6x11.6, 6x30, 4x45, 1x60, 4x90",1192.0,39.0,"11x11.6, 10x30, 8x45, 2x60, 8x90",2128.0,,no lens reaches the range,,,no lens reaches the range,
+90,67.1,37.3,19.9,False,False,25.0,"8x8, 6x30, 6x45, 5x90",1400.0,46.0,"15x8, 10x30, 11x45, 10x90",2492.0,,no lens reaches the range,,,no lens reaches the range,
+100,81.0,37.3,19.9,False,False,25.0,"8x8, 6x30, 6x45, 5x90",1400.0,46.0,"15x8, 10x30, 11x45, 10x90",2492.0,,no lens reaches the range,,,no lens reaches the range,
+130,130.3,37.3,19.9,False,False,,no lens reaches the range,,,no lens reaches the range,,,no lens reaches the range,,,no lens reaches the range,

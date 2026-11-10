@@ -4,6 +4,10 @@
 
 Phases 0 to 3 and the review round 1 additions are finished (2026-11-10). `meeting_brief.md` and `report.md` written; quiz pending.
 
+## ODD speed sweep (2026-11-10)
+
+`analytic/r2_odd_sweep.py` (derived from the MEASURED int8 recall curve; requirements ASSUMED: forward = stopping distance, sides min(stop, 20 m), rear min(stop, 15 m)). Camera nodes needed at the 50 % per-frame criterion, 1x / 2x coverage: 10 to 20 km/h 5 / 10; 30 km/h 8 / 14; 40 km/h 17 / 32; 50 km/h 18 / 34; 70 km/h 19 / 36; 90 km/h 25 / 46; 130 km/h no lens in the catalogue reaches the range. At the 90 % criterion: 30 km/h 19 / 35, 50 km/h 30 / 55, 80 km/h and above infeasible. The 6-camera rig (YOLO11n, 1280 px) meets the 50 % criterion up to 60 km/h and the 90 % one up to 40 km/h. The jump between 30 and 40 km/h is driven by the assumed side range (10.8 m is reachable with 60 deg lenses, 17 m is not). Figure `figures/r2_odd_sweep.png`.
+
 ## Review round 1 additions (2026-11-10): done
 
 All numbers MEASURED by the named script unless marked. These supersede the older figures in "Findings so far" where they overlap (recall curves, ranges, tele node, occlusion).

@@ -1,0 +1,637 @@
+<title>Many-Nodes Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: one scrolling story. Each section states its finding as a headline, shows one chart, then the numbers behind it. */
+:root{
+  --bg:#f1f5f9; --surface:#ffffff; --surface2:#e6edf4; --fg:#12202d; --muted:#51647a; --line:#d1dce7;
+  --accent:#0b7a96; --accent-soft:#d5eef5;
+  --c-node:#0b7a96; --c-ref:#d9730d; --c-up:#7a8999; --c-fp:#6a50c8; --c-green:#2b8f55;
+  --good:#1b8a49; --good-bg:#dbf1e4; --warn:#9a6208; --warn-bg:#faecce; --bad:#bd3329; --bad-bg:#fadedb;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1620; --surface:#142130; --surface2:#1b2c3e; --fg:#e5edf5; --muted:#9db0c3; --line:#28394b;
+    --accent:#4cc4de; --accent-soft:#12394a;
+    --c-node:#4cc4de; --c-ref:#f0963b; --c-up:#8fa0b1; --c-fp:#a291f2; --c-green:#58c585;
+    --good:#58c585; --good-bg:#14372a; --warn:#f0b55a; --warn-bg:#3a2d12; --bad:#f0857c; --bad-bg:#40201d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1620; --surface:#142130; --surface2:#1b2c3e; --fg:#e5edf5; --muted:#9db0c3; --line:#28394b;
+  --accent:#4cc4de; --accent-soft:#12394a;
+  --c-node:#4cc4de; --c-ref:#f0963b; --c-up:#8fa0b1; --c-fp:#a291f2; --c-green:#58c585;
+  --good:#58c585; --good-bg:#14372a; --warn:#f0b55a; --warn-bg:#3a2d12; --bad:#f0857c; --bad-bg:#40201d;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+.wrap{max-width:1040px;margin:0 auto;padding-block:36px 80px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.02em;font-weight:700}
+h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.01em;font-weight:700;max-width:30ch}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.kicker{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lead{font-size:18px;color:var(--muted);max-width:62ch;margin-top:14px}
+section.block{margin-top:72px}
+.sub{color:var(--muted);max-width:66ch;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.grid2,.grid4{grid-template-columns:minmax(0,1fr)}}
+.mt{margin-top:24px}
+
+/* labels */
+.lab{font:500 10.5px var(--mono);letter-spacing:.06em;padding:2px 6px;border-radius:4px;white-space:nowrap;display:inline-block;vertical-align:middle}
+.lab.m{background:var(--accent-soft);color:var(--accent)}
+.lab.s{background:var(--surface2);color:var(--c-fp);border:1px solid var(--c-fp)}
+.lab.a{background:transparent;color:var(--warn);border:1px dashed var(--warn)}
+.legend-row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:13px;color:var(--muted);align-items:center}
+
+/* hero */
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.nav a{font:500 12px var(--mono);color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:6px 11px;border-radius:999px}
+.nav a:hover,.nav a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.verdict{margin-top:34px}
+.verdict .col{border-radius:10px;padding:20px;border:1px solid var(--line);background:var(--surface)}
+.verdict h3{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.verdict ol,.verdict ul{margin:0;padding-left:20px;display:grid;gap:9px}
+.verdict li b{font-weight:600}
+.tiles{margin-top:16px}
+.tile{padding:18px}
+.tile .num{font:700 34px var(--display);letter-spacing:-.02em;color:var(--accent);line-height:1}
+.tile .cap{font-size:14px;margin-top:8px;color:var(--fg)}
+.tile .src{margin-top:8px}
+
+/* charts */
+.chart{width:100%;min-width:0}
+.chart svg{display:block;max-width:100%;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font:12px var(--mono);color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:20px;height:0;border-top:3px solid;display:inline-block;border-radius:2px}
+.sw.dash{border-top-style:dashed}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{font:500 13px var(--body);padding:7px 14px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.chart-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-bottom:14px}
+.chart-head .t{font:600 15px var(--display)}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px;max-width:80ch}
+.note b{color:var(--fg);font-weight:600}
+
+/* bars */
+.bars{display:grid;gap:8px}
+.bar-row{display:grid;grid-template-columns:minmax(130px,32%) minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.bar-label{font-size:13.5px;line-height:1.3}
+.bar-label small{display:block;color:var(--muted);font:11.5px var(--mono)}
+.bar-track{position:relative;height:22px;min-width:0}
+.bar-val{font:500 13px var(--mono);min-width:7ch;text-align:right;white-space:nowrap}
+.bar-fill{position:absolute;left:0;top:3px;bottom:3px;border-radius:3px;background:var(--c-node)}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.ref{position:absolute;top:-2px;bottom:-2px;width:0;border-left:2px dashed var(--warn)}
+.whisk{position:absolute;top:5px;bottom:5px;border-left:2px solid var(--fg);border-right:2px solid var(--fg);opacity:.75}
+.whisk::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--fg)}
+.bar-axis .bar-track{height:18px}
+.chart.compact .bar-row{grid-template-columns:minmax(0,1fr) auto}
+.chart.compact .bar-row .bar-label{grid-column:1 / -1}
+.chart.compact .bar-axis{grid-template-columns:minmax(0,1fr) auto}
+.chart.compact .bar-axis .bar-label{display:none}
+.tick{position:absolute;top:0;transform:translateX(-50%);font:11px var(--mono);color:var(--muted)}
+.bar-axis .bar-label,.bar-axis .bar-val{visibility:hidden}
+@media(max-width:560px){
+  .bar-row{grid-template-columns:minmax(0,1fr) auto}
+  .bar-row .bar-label{grid-column:1 / -1}
+  .bar-axis .bar-label{display:none}
+  .bar-axis{grid-template-columns:minmax(0,1fr) auto}
+}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface2)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);white-space:nowrap}
+.cell-bar{display:block;height:5px;border-radius:3px;background:var(--c-node);margin-top:5px;min-width:2px}
+.cell-bar.conv{background:var(--c-ref)}
+tr.conv td:first-child{color:var(--muted)}
+.pill{font:600 12px var(--body);padding:3px 10px;border-radius:999px;white-space:nowrap;display:inline-block}
+.pill.good{background:var(--good-bg);color:var(--good)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.rec{background:var(--accent);color:var(--bg)}
+.conf{font:12px var(--mono);letter-spacing:2px;color:var(--accent);white-space:nowrap}
+.conf i{font-style:normal;color:var(--line)}
+.filters{margin:0 0 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* fact cards */
+.fact{display:flex;flex-direction:column;gap:10px}
+.fact .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fact .big{font:700 28px var(--display);letter-spacing:-.01em;line-height:1.1}
+.fact p{font-size:14.5px;color:var(--muted)}
+.fact .tags{display:flex;gap:6px;flex-wrap:wrap}
+.callouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.callout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.callout .big{font:700 24px var(--display);display:block;margin-bottom:4px}
+.callout .big.bad{color:var(--bad)} .callout .big.good{color:var(--good)} .callout .big.warn{color:var(--warn)}
+.callout p{font-size:13.5px;color:var(--muted)}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{padding:16px}
+.step b{font:600 15px var(--display);display:block;margin-bottom:6px}
+.step p{font-size:13.5px;color:var(--muted)}
+.step .tag{font:500 11px var(--mono);color:var(--accent);margin-bottom:6px;display:block;letter-spacing:.08em}
+
+/* accordion */
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;padding:15px 0;font:600 16px var(--display);list-style:none;display:flex;gap:12px;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 22px var(--mono);color:var(--accent);flex:none}
+details[open] summary::after{content:"\2212"}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+details .ans{padding:0 0 16px;color:var(--muted);font-size:15px;max-width:76ch}
+details .ans b{color:var(--fg);font-weight:600}
+ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.checks li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+ul.checks input{margin-top:5px;accent-color:var(--accent);flex:none}
+.schem{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.schem{grid-template-columns:minmax(0,1fr)}}
+.schem svg{width:100%;height:auto;max-width:380px;margin:0 auto;display:block}
+.key{display:grid;gap:12px;font-size:14.5px}
+.key div{display:flex;gap:12px;align-items:flex-start}
+.key i{width:16px;height:16px;border-radius:4px;flex:none;margin-top:3px;border:2px solid}
+footer{margin-top:80px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:12.5px;color:var(--fg)}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="kicker">Master's thesis, KU Leuven EAVISE &middot; meeting 11 Nov 2026</div>
+  <h1>Can many cheap smart nodes replace a sensor suite?</h1>
+  <p class="lead">256x256 camera nodes with an STM32N6-class NPU, compared with the nuScenes rig (6 cameras, 1 LiDAR, 5 radars). Everything below comes from the study files; each number carries its origin.</p>
+  <nav class="nav" aria-label="Sections">
+    <a href="#pixels">Pixels</a><a href="#tiling">Tiling</a><a href="#range">Range</a><a href="#fusion">Fusion</a><a href="#failures">Failures</a><a href="#bandwidth">Bandwidth</a><a href="#cost">Cost</a><a href="#more">Other claims</a><a href="#score">Scorecard</a><a href="#config">Configuration</a><a href="#defend">Defend it</a>
+  </nav>
+  <div class="legend-row">
+    <span><span class="lab m">MEASURED</span> produced by a script in this repo</span>
+    <span><span class="lab s">SOURCED</span> from a cited reference</span>
+    <span><span class="lab a">ASSUMED</span> placeholder with a stated range</span>
+  </div>
+</header>
+
+<section class="verdict" aria-label="Verdict">
+  <div class="grid2">
+    <div class="col">
+      <h3><span class="dot" style="background:var(--good)"></span>Many nodes pay off when</h3>
+      <ol>
+        <li><b>The ODD is urban, up to about 50 km/h.</b> Pedestrians must be seen at 15 to 25 m. 18 nodes (bare coverage) or 34 nodes (every direction seen twice) meet the assumed requirement, with lenses mixed per sector.</li>
+        <li><b>Central load and fault tolerance matter more than part cost.</b> The system sends 9 to 17 Mbit/s instead of 2,488 Mbit/s, needs no central GPU for detection, and keeps full coverage after a single node failure.</li>
+        <li><b>Each node is narrow enough.</b> Detection follows pixels on target: a 20&deg; lens for 20 m, an 11.6&deg; lens to equal the conventional camera.</li>
+      </ol>
+    </div>
+    <div class="col">
+      <h3><span class="dot" style="background:var(--bad)"></span>They do not pay off when</h3>
+      <ul>
+        <li><b>Highway speed with cameras alone.</b> No camera option reaches the 130 m needed at 130 km/h. A long-range radar does.</li>
+        <li><b>Cost is the only criterion.</b> Break-even is 16 nodes against 6 cameras, and every price is assumed.</li>
+        <li><b>Nodes must sit low in the body shell.</b> Dirt hits them together, and they cannot look over parked cars.</li>
+        <li><b>A large central model is allowed.</b> A strong detector extracts more from the same pixels.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid4 tiles">
+    <div class="card tile"><div class="num">845&times;</div><div class="cap">less data per sensor than a raw camera</div><div class="src"><span class="lab m">MEASURED</span> <span class="lab a">ASSUMED</span></div></div>
+    <div class="card tile"><div class="num">18 / 34</div><div class="cap">nodes for urban 50 km/h, 1x / 2x coverage</div><div class="src"><span class="lab a">ASSUMED</span> requirements</div></div>
+    <div class="card tile"><div class="num">1.07</div><div class="cap">recall of 11.6&deg; nodes relative to the reference, pedestrians at 20 to 30 m</div><div class="src"><span class="lab m">MEASURED</span></div></div>
+    <div class="card tile"><div class="num">52&deg; vs 0&deg;</div><div class="cap">blind sector after one failure: 6 cameras vs the 34-node layout</div><div class="src"><span class="lab m">MEASURED</span></div></div>
+  </div>
+</section>
+
+<section class="block" aria-label="Method">
+  <div class="kicker">How it was built</div>
+  <h2>Four steps, each checked against real labels</h2>
+  <div class="steps">
+    <div class="card step"><span class="tag">STEP 1</span><b>Emulate nodes</b><p>Crop and shrink nuScenes (15,276 labelled objects) and KITTI images to node views of 256x256. Run YOLO11n, float32 and int8.</p></div>
+    <div class="card step"><span class="tag">STEP 2</span><b>Fit recall to pixels</b><p>Recall is a curve of box height in pixels. Fitted on real 3D labels, with a 1280 px full-image run as reference.</p></div>
+    <div class="card step"><span class="tag">STEP 3</span><b>Model the claims</b><p>11 small formula scripts: range, bandwidth, failures, wiring, cost, latency, sync, reliability.</p></div>
+    <div class="card step"><span class="tag">STEP 4</span><b>Simulate the street</b><p>A CPU ray-casting simulator with parked cars and failure injection, using the fitted recall curves.</p></div>
+  </div>
+</section>
+
+<section class="block" id="pixels">
+  <div class="kicker">Pixels</div>
+  <h2>Detection follows pixels on target, not sensor size</h2>
+  <p class="sub">A 1.75 m pedestrian covers <b>size &times; focal length / distance</b> pixels. A narrow lens has a long focal length, so a 256 px node with an 11.6&deg; lens puts as many pixels on a pedestrian as the 1600 px camera does.</p>
+
+  <div class="card mt">
+    <div class="chart-head"><span class="t">Pedestrian height in pixels at 30 m</span><span><span class="lab m">MEASURED</span> optics from nuScenes intrinsics</span></div>
+    <div id="bars-px" class="chart"></div>
+    <p class="note">Dashed lines: the node detector reaches half of its plateau recall at <b>34.8 px</b> and 90 % of it at <b>59.1 px</b>. At 30 m only the 11.6&deg; node and the conventional camera clear the 90 % line.</p>
+  </div>
+
+  <div class="card mt">
+    <div class="chart-head">
+      <span class="t">Recall vs box height in network pixels</span>
+      <div class="seg" role="group" aria-label="Class"><button id="px-person" aria-pressed="true">Pedestrian</button><button id="px-vehicle" aria-pressed="false">Vehicle</button></div>
+    </div>
+    <div id="chart-px" class="chart"></div>
+    <div class="note"><span class="lab m">MEASURED</span> curves reconstructed from the fitted h50, h90 and plateau of each detector (nuScenes, IoU 0.3, fully visible objects). <b>Int8 loses almost nothing</b> against float32. The small model needs about 40 % more pixels than YOLO11x, the resolution upper bound. Recall plateaus below 1 for every detector.</div>
+    <div class="tablewrap mt"><table>
+      <thead><tr><th>Detector on 256 px tiles</th><th>Pedestrian h50 / h90, plateau</th><th>Vehicle h50 / h90, plateau</th></tr></thead>
+      <tbody>
+        <tr><td>YOLO11x float32 (resolution upper bound)</td><td class="num">25.3 / 46.3 px, 0.85</td><td class="num">8.5 / 18.7 px, 0.90</td></tr>
+        <tr><td>YOLO11n float32</td><td class="num">35.5 / 60.9 px, 0.73</td><td class="num">11.4 / 24.6 px, 0.79</td></tr>
+        <tr><td><b>YOLO11n int8 (node-realistic)</b></td><td class="num">34.8 / 59.1 px, 0.72</td><td class="num">10.7 / 21.0 px, 0.76</td></tr>
+        <tr class="conv"><td>Reference: YOLO11n float32, full image at 1280 px</td><td class="num">47.4 / 89.0 px, 0.75</td><td class="num">17.2 / 30.0 px, 0.77</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section class="block" id="tiling">
+  <div class="kicker">Tiling</div>
+  <h2>At equal pixel density, nodes match the reference, at a node count</h2>
+  <p class="sub">Each nuScenes camera image was split into node views of 256x256. Recall is shown relative to YOLO11n on the full image at 1280 px: 1.00 means equal to the conventional camera.</p>
+
+  <div class="card mt">
+    <div class="chart-head">
+      <span class="t">Relative recall vs distance (YOLO11n int8 nodes)</span>
+      <div class="seg" role="group" aria-label="Class"><button id="rel-person" aria-pressed="true">Pedestrian</button><button id="rel-vehicle" aria-pressed="false">Vehicle</button></div>
+    </div>
+    <div id="chart-rel" class="chart"></div>
+    <div id="rel-note" class="note"></div>
+  </div>
+
+  <div class="callouts">
+    <div class="callout"><span class="big warn">32 nodes</span><p>per 360&deg; ring to match the conventional pixel density; 63 with 2x overlap. The array holds 2.1 Mpx against 8.6 Mpx, because it only sees a thin horizontal strip.</p></div>
+    <div class="callout"><span class="big bad">0.22</span><p>vehicle recall under 10 m for 11.6&deg; nodes alone: the car is larger than the view. Adding a wide node restores it to 1.03.</p></div>
+    <div class="callout"><span class="big warn">1.07 &rarr; 0.99</span><p>pedestrian relative recall at 10 to 40 m when the match threshold rises from IoU 0.3 to 0.5. Vehicles go from 0.93 to 0.77.</p></div>
+  </div>
+</section>
+
+<section class="block" id="range">
+  <div class="kicker">Range</div>
+  <h2>Range at speed is the main loss</h2>
+  <p class="sub">A pedestrian must be detected before the stopping distance: <b>10.8 m</b> at 30 km/h, <b>24.4 m</b> at 50, <b>67 m</b> at 90, <b>130 m</b> at 130 km/h. These use an assumed 0.5 s latency, 6 m/s&sup2; braking and 3 confirmation frames. Whiskers show the assumed ranges of latency (0.2 to 1.0 s) and braking (4 to 8 m/s&sup2;).</p>
+  <div class="card mt">
+    <div class="chart-head"><span class="t">Highest speed at which the sensor still sees a pedestrian in time</span><span><span class="lab m">MEASURED</span> <span class="lab a">ASSUMED</span> <span class="lab s">SOURCED [1]</span></span></div>
+    <div id="bars-speed" class="chart"></div>
+    <p class="note">Camera bars use the 90 % of plateau recall range per frame: 6.6 m (60&deg;), 14.1 m (30&deg;), 21.5 m (20&deg;), 37.3 m (11.6&deg;) and 19.9 m for the conventional camera at 1280 px. Radar range is 250 m and LiDAR 70 m, both for the nuScenes sensors. <b>The conventional camera itself only supports 42 km/h on this criterion.</b></p>
+  </div>
+</section>
+
+<section class="block" id="fusion">
+  <div class="kicker">Fusion</div>
+  <h2>Late fusion has a measurable seam cost, and overlap fixes most of it</h2>
+  <p class="sub">When one camera view is cut into three node views, <b>22.1 %</b> of objects are cut by a seam. Without overlap they are found far less often. Overlap recovers them, but every extra node adds objects reported twice.</p>
+  <div class="grid3 mt">
+    <div class="card"><div class="chart-head"><span class="t">Recall of seam-cut objects</span></div><div id="bars-f1" class="chart compact"></div><p class="note">Relative to the reference. Narrow objects: 0.65 without overlap.</p></div>
+    <div class="card"><div class="chart-head"><span class="t">Seen by two or more nodes</span></div><div id="bars-f2" class="chart compact"></div><p class="note">Share of detected objects.</p></div>
+    <div class="card"><div class="chart-head"><span class="t">Duplicates left after NMS</span></div><div id="bars-f3" class="chart compact"></div><p class="note">Per detected object, still to associate.</p></div>
+  </div>
+  <p class="note"><span class="lab m">MEASURED</span> on nuScenes mini with YOLO11n int8. <b>10 % overlap is enough to recover the cut objects.</b> Overlap bought with a wider lens costs resolution elsewhere (interior recall 0.86, 0.85, 0.83). Overlap bought with nodes raises overall relative recall from 0.85 to 0.98 and multiplies the association work. Only the 2D part of the cost is measured here.</p>
+</section>
+
+<section class="block" id="failures">
+  <div class="kicker">Failures</div>
+  <h2>Random failures: nodes win. Common causes: they can lose.</h2>
+  <p class="sub">The six cameras of the nuScenes rig leave a blind sector as soon as one fails. A node ring with 2x overlap does not.</p>
+  <div class="card mt">
+    <div class="chart-head"><span class="t">Probability that some direction has no working camera</span><span><span class="lab m">MEASURED</span> geometry</span></div>
+    <div id="chart-fail" class="chart"></div>
+    <p class="note">k random camera failures, 4,000 trials each. Far-field model: a camera covers the directions inside its field of view.</p>
+  </div>
+  <div class="callouts">
+    <div class="callout"><span class="big bad">52&deg;</span><p>mean blind sector after losing one of six nuScenes cameras. In the rig, the LiDAR still covers 360&deg;.</p></div>
+    <div class="callout"><span class="big bad">104&deg; vs 0&deg;</span><p>blind sector when one bus segment of 8 nodes fails: contiguous wiring vs interleaved wiring around the car (24-node ring).</p></div>
+    <div class="callout"><span class="big bad">0.24 &rarr; 0.00</span><p>near-field coverage of the 24-node ring when low nodes get dirty (<span class="lab a">ASSUMED</span> 70 % loss below 1 m). The roof rig barely changes: 0.79 to 0.78.</p></div>
+    <div class="callout"><span class="big warn">0.78 &rarr; 0.34</span><p>near-field coverage of the full rig after its worst single failure in the simulator. The (assumed) LiDAR carries most of it.</p></div>
+  </div>
+  <p class="note"><b>Design rules:</b> interleave bus segments around the car, mount nodes high enough to avoid spray, and keep 2x overlap if tolerance is part of the value.</p>
+</section>
+
+<section class="block" id="bandwidth">
+  <div class="kicker">Bandwidth and compute</div>
+  <h2>Bandwidth drops about 150 times. Compute only moves.</h2>
+  <p class="sub">A raw 1600x900 camera at 12 Hz needs 415 Mbit/s. A node sends an object list: 52 bytes measured, a budget of 2,000 bytes assumed, at 30 Hz. That is 491 kbit/s per node with Ethernet overhead.</p>
+  <div class="grid2 mt">
+    <div class="card"><div class="chart-head"><span class="t">Bit rate into the central unit</span><span><span class="lab m">MEASURED</span> <span class="lab a">ASSUMED</span></span></div><div id="bars-bw" class="chart"></div><p class="note">Log scale. 6 cameras: 294 MB/s raw and 10.4 MB/s JPEG, measured in the Autoware pipeline. Eight nodes use 39 % of one 10BASE-T1S segment; the payload limit is 5,162 B per frame.</p></div>
+    <div class="card"><div class="chart-head"><span class="t">Network operations per second</span><span><span class="lab m">MEASURED</span> scaled</span></div><div id="bars-gf" class="chart"></div><p class="note">Scaled from measured GFLOPs per input pixel. The 34-node layout runs 1,061 GFLOPs/s across the car, nearly what 6 cameras need centrally. The saving is that the central unit needs no GPU for detection.</p></div>
+  </div>
+</section>
+
+<section class="block" id="cost">
+  <div class="kicker">Cost, power, bandwidth</div>
+  <h2>Cost depends on the requirement you set</h2>
+  <p class="sub">Compared like for like: the 6-camera rig with YOLO11n at 1280 px meets the 50 % per-frame criterion in every sector (37.3 m forward) but not the 90 % one (19.9 m against 24.4 m). The fair comparison is therefore <b>18 nodes against 6 cameras</b>.</p>
+  <div class="tablewrap mt">
+    <table>
+      <thead><tr><th>Layout</th><th>Sensors</th><th>Cost (USD)</th><th>Power (W)</th><th>To central (Mbit/s)</th></tr></thead>
+      <tbody id="cost-body"></tbody>
+    </table>
+  </div>
+  <p class="note"><span class="lab a">ASSUMED</span> prices: node 50, camera 60, radar 100, LiDAR 700, GPU central 500, CPU central 100 USD. Break-even node count: <b>15.8</b> against 6 cameras (2.6 to 91.5 over the price ranges) and <b>38.8</b> against the full rig (11.7 to 165.6). Node price for cost parity with 6 cameras: about 44 USD at 18 nodes and about 22 USD at 34 nodes. Requirement sets are assumed: forward to the 50 km/h stopping distance, front sides 20 m, rear 15 m. 1x means each direction seen once, 2x twice.</p>
+</section>
+
+<section class="block" id="more">
+  <div class="kicker">Other claims</div>
+  <h2>Six smaller findings</h2>
+  <div class="grid3 mt">
+    <div class="card fact"><div class="top"><div class="big">4.2&times;</div><span class="pill warn">Partial</span></div><h3>Wide-baseline depth</h3><p>1.74 m baseline gives 14.5&times; better depth than a 0.12 m stereo pair, but a 0.2&deg; yaw error leaves 4.2&times;. Full gain needs 0.06&deg; relative calibration.</p><div class="tags"><span class="lab m">derived</span><span class="lab a">ASSUMED</span></div></div>
+    <div class="card fact"><div class="top"><div class="big">5 vs 6</div><span class="pill warn">Partial</span></div><h3>Wiring</h3><p>The 34-node layout needs 5 central ports and 38 m of single pair. 6 cameras need 6 ports and 14 m of high-speed cable.</p><div class="tags"><span class="lab m">derived</span><span class="lab a">ASSUMED</span></div></div>
+    <div class="card fact"><div class="top"><div class="big">+0.5 m</div><span class="pill bad">Fails</span></div><h3>Occlusion</h3><p>Pedestrian emerging between parked cars: the best viewpoint on the car sees it only 0.54 m earlier at 30 km/h and 0.49 m at 50 km/h. A car is too narrow for viewpoint diversity.</p><div class="tags"><span class="lab m">derived</span><span class="lab a">scene ASSUMED</span></div></div>
+    <div class="card fact"><div class="top"><div class="big">63 vs 86 ms</div><span class="pill good">Holds</span></div><h3>Latency</h3><p>Mean information age at 30 Hz beats the 12 Hz pipeline. But 30 Hz is marginal: 23.84 ms inference leaves 4.5 ms of margin, 29 ms leaves none.</p><div class="tags"><span class="lab s">SOURCED [2], [3]</span><span class="lab a">ASSUMED</span></div></div>
+    <div class="card fact"><div class="top"><div class="big">0.46 m</div><span class="pill bad">Real cost</span></div><h3>Sync and calibration</h3><p>Free-running 30 Hz nodes are up to 33 ms apart: 0.46 m at 50 km/h. A 0.5 m gate needs under 36 ms. 34 nodes mean 204 extrinsic parameters to maintain.</p><div class="tags"><span class="lab m">derived</span></div></div>
+    <div class="card fact"><div class="top"><div class="big">5.7&times;</div><span class="pill bad">Real cost</span></div><h3>Repair rate</h3><p>34 nodes fail 5.7 times as often as 6 cameras, but under independence a camera blind sector becomes far less likely.</p><div class="tags"><span class="lab a">FIT ASSUMED</span></div></div>
+  </div>
+</section>
+
+<section class="block" id="score">
+  <div class="kicker">Scorecard</div>
+  <h2>All claims on one page</h2>
+  <div class="filters" role="group" aria-label="Filter claims">
+    <div class="seg" id="score-filter"><button data-f="all" aria-pressed="true">All</button><button data-f="good" aria-pressed="false">Holds</button><button data-f="warn" aria-pressed="false">Partial</button><button data-f="bad" aria-pressed="false">Fails or costs</button></div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Claim</th><th>Key number</th><th>Origin</th><th>Confidence</th><th>Verdict</th></tr></thead>
+    <tbody id="score-body"></tbody>
+  </table></div>
+</section>
+
+<section class="block" id="config">
+  <div class="kicker">Configuration</div>
+  <h2>Recommended: 20 camera nodes and 5 radars</h2>
+  <p class="sub">All nodes are 256x256 and send object lists. Three interleaved 10BASE-T1S segments, hardware-timestamped sync and a CPU-class central unit. Nominal <b>1,664 USD, 66 W, 10.9 Mbit/s</b> <span class="lab a">ASSUMED</span> prices. With the stricter 90 % per-frame criterion the same idea needs 42 nodes.</p>
+  <div class="card mt schem">
+    <svg id="schem" viewBox="0 0 360 380" role="img" aria-label="Top view of the car with node fields of view"></svg>
+    <div class="key">
+      <div><i style="border-color:var(--c-node);background:color-mix(in srgb,var(--c-node) 25%,transparent)"></i><span><b>6 nodes of 20&deg;</b> forward at windscreen height. Pedestrian reach 36 m at the 50 % criterion.</span></div>
+      <div><i style="border-color:var(--c-fp);background:color-mix(in srgb,var(--c-fp) 25%,transparent)"></i><span><b>12 nodes of 60&deg;</b> around sides and rear, each direction seen twice. Reach 11 m.</span></div>
+      <div><i style="border-color:var(--c-green);background:color-mix(in srgb,var(--c-green) 25%,transparent)"></i><span><b>2 nodes of 90&deg;</b> forward for the near field. Reach 6 m.</span></div>
+      <div><i style="border-color:var(--c-ref);background:var(--c-ref)"></i><span><b>5 radars:</b> one long-range at the front (250 m <span class="lab s">SOURCED [1]</span>), four at the corners for presence beyond camera range.</span></div>
+      <div style="color:var(--muted);font-size:13px">Schematic, not to scale: ranges are drawn at 4 px per metre, the radar beam is cut off.</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="defend">
+  <div class="kicker">Defend it</div>
+  <h2>The five hardest questions</h2>
+  <div class="mt">
+    <details><summary>"A 256 px image cannot see far. Why would this work?"</summary><div class="ans">Range depends on <b>pixels per degree</b>, not pixels per sensor. An 11.6&deg; node has the focal length of the 1600 px camera and measured 1.07 relative recall for pedestrians at 20 to 30 m. The price is node count and a thin vertical strip, so wide nodes are still needed nearby: vehicle recall under 10 m is 0.22 without them.</div></details>
+    <details><summary>"Your baseline is weak. A central GPU can run a bigger model."</summary><div class="ans">Correct. YOLO11x on the same tiles reaches the plateau with 25 px instead of 35 px. The reference is the <b>same small network</b> on the full image, so the comparison isolates resolution, not model size. A large central model would beat both.</div></details>
+    <details><summary>"What is lost with object-level fusion?"</summary><div class="ans"><b>Measured:</b> objects cut by a view boundary (22 %) lose recall unless views overlap by 10 to 20 %; then 9 to 18 % of objects arrive twice and must be associated. <b>Not measured:</b> features that only raw-data fusion can use, and 3D accuracy.</div></details>
+    <details><summary>"Is it cheaper?"</summary><div class="ans">Not shown. At 50 USD per node, 18 nodes cost about the same as 6 cameras with a GPU-class computer, and 34 nodes about twice. Parity at 34 nodes needs about 22 USD per node. <b>Every price is assumed.</b> Power and central bandwidth are clearly lower.</div></details>
+    <details><summary>"Does a real STM32N6 reach these numbers?"</summary><div class="ans"><b>Unknown.</b> Latency is a vendor figure (23.84 ms), the int8 model is an ONNX Runtime emulation, and the images are downsampled nuScenes frames, not a VGA sensor.</div></details>
+  </div>
+  <div class="grid2 mt">
+    <div class="card"><h3>Questions to ask the supervisors</h3>
+      <ul class="checks mt" style="margin-top:14px">
+        <li><input type="checkbox" id="q1"><label for="q1">Which ODD and speed to design for: urban 50 km/h, or highway too?</label></li>
+        <li><input type="checkbox" id="q2"><label for="q2">Per-frame recall or track-level detection as the requirement? (18 to 34 vs 30 to 55 nodes)</label></li>
+        <li><input type="checkbox" id="q3"><label for="q3">Where may nodes be mounted: windscreen and roof line, or only the body shell?</label></li>
+        <li><input type="checkbox" id="q4"><label for="q4">Is 30 Hz a requirement, and is 10BASE-T1S (8 nodes per segment) the intended bus?</label></li>
+        <li><input type="checkbox" id="q5"><label for="q5">Is redundancy (2x overlap) part of the value, or is cost parity at 1x the target?</label></li>
+      </ul></div>
+    <div class="card"><h3>Next measurements on the STM32N6 board</h3>
+      <ul class="checks" style="margin-top:14px">
+        <li><input type="checkbox" id="m1"><label for="m1">End-to-end latency at 256x256 and 192x192: capture, ISP, inference, NMS, transmit (33.3 ms budget).</label></li>
+        <li><input type="checkbox" id="m2"><label for="m2">Accuracy of the ST-quantised model on the same nuScenes tiles, compared with the 34.8 px curve.</label></li>
+        <li><input type="checkbox" id="m3"><label for="m3">Power per frame at 10, 20 and 30 Hz, active and idle.</label></li>
+        <li><input type="checkbox" id="m4"><label for="m4">Real bytes per frame for object lists, and bus load with 8 nodes on one segment.</label></li>
+        <li><input type="checkbox" id="m5"><label for="m5">Timestamp accuracy between two boards (target under 1 ms).</label></li>
+      </ul></div>
+  </div>
+</section>
+
+<footer>
+  <p><b>Limits to keep in mind.</b> The requirements are assumed (the UN R152, R158 and R159 figures were not retrieved). The reference is a small COCO-trained detector. Nodes are emulated from downsampled images, not from real optics or an STM32N6. nuScenes mini has 10 scenes. Detection is 2D only. Prices, failure rates, dirt and LiDAR or radar detection probabilities are placeholders.</p>
+  <p style="margin-top:10px">Source files in <code>many_nodes_study/</code>: <code>meeting_brief.md</code>, <code>report.md</code>, <code>PROGRESS.md</code>, plots in <code>figures/</code>, numbers in <code>results/</code>. References [1] nuScenes (Caesar et al., CVPR 2020), [2] ST model zoo YOLOv8n card, [3] Ultralytics and ST, 2025; the full list is in <code>report.md</code>.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function $(s){return document.querySelector(s);}
+function div(cls,txt){var d=document.createElement('div');if(cls)d.className=cls;if(txt!=null)d.textContent=txt;return d;}
+function svgEl(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs){e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
+function svgText(parent,x,y,str,o){o=o||{};var t=svgEl('text',{x:x,y:y,'text-anchor':o.anchor||'start','dominant-baseline':o.base||'auto',style:'fill:'+(o.fill||'var(--muted)')+';font-size:'+(o.size||11)+'px;font-family:var(--mono)'},parent);t.textContent=str;return t;}
+function fmt(v){return Math.abs(v)>=1000?v.toLocaleString('en-US',{maximumFractionDigits:0}):String(+v.toFixed(2));}
+
+var draws=[];
+function reg(fn){draws.push(fn);fn();}
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){draws.forEach(function(f){f();});},120);});
+
+/* ---------- line chart ---------- */
+function lineChart(host,c){
+  var W=Math.max(host.clientWidth||320,260),H=c.height||300;
+  host.innerHTML='';
+  var svg=svgEl('svg',{width:W,height:H,viewBox:'0 0 '+W+' '+H,role:'img','aria-label':c.aria||''},host);
+  var m={l:46,r:14,t:12,b:44},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  function X(v){var f=c.log?(Math.log(v)-Math.log(c.xmin))/(Math.log(c.xmax)-Math.log(c.xmin)):(v-c.xmin)/(c.xmax-c.xmin);return m.l+f*iw;}
+  function Y(v){return m.t+ih-(v-c.ymin)/(c.ymax-c.ymin)*ih;}
+  c.yticks.forEach(function(t){svgEl('line',{x1:m.l,x2:m.l+iw,y1:Y(t),y2:Y(t),style:'stroke:var(--line);stroke-width:1'},svg);svgText(svg,m.l-8,Y(t),c.yfmt?c.yfmt(t):t,{anchor:'end',base:'middle'});});
+  c.xticks.forEach(function(t){svgEl('line',{x1:X(t),x2:X(t),y1:m.t,y2:m.t+ih,style:'stroke:var(--line);stroke-width:1;opacity:.5'},svg);svgText(svg,X(t),m.t+ih+16,t,{anchor:'middle'});});
+  svgText(svg,m.l+iw/2,H-6,c.xlabel,{anchor:'middle'});
+  var yl=svgText(svg,12,m.t+ih/2,c.ylabel,{anchor:'middle'});yl.setAttribute('transform','rotate(-90 12 '+(m.t+ih/2)+')');
+  (c.hlines||[]).forEach(function(h){svgEl('line',{x1:m.l,x2:m.l+iw,y1:Y(h.y),y2:Y(h.y),style:'stroke:var(--fg);stroke-width:1.5;stroke-dasharray:5 4;opacity:.7'},svg);svgText(svg,m.l+iw-4,Y(h.y)-5,h.label,{anchor:'end',fill:'var(--fg)'});});
+  c.series.forEach(function(s){
+    var d=s.pts.map(function(p,i){return (i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);}).join(' ');
+    svgEl('path',{d:d,style:'fill:none;stroke:var('+s.color+');stroke-width:'+(s.w||2.5)+';stroke-linejoin:round;stroke-linecap:round;'+(s.dash?'stroke-dasharray:'+s.dash+';':'')},svg);
+    if(s.dots){s.pts.forEach(function(p){var ci=svgEl('circle',{cx:X(p[0]),cy:Y(p[1]),r:3.6,style:'fill:var('+s.color+');stroke:var(--surface);stroke-width:1.5'},svg);var t=svgEl('title',{},ci);t.textContent=s.name+' at '+p[0]+': '+p[1];});}
+    (s.marks||[]).forEach(function(k){svgEl('circle',{cx:X(k[0]),cy:Y(k[1]),r:5,style:'fill:var(--surface);stroke:var('+s.color+');stroke-width:2.5'},svg);svgText(svg,X(k[0])+8,Y(k[1])+(k[3]||14),k[2],{fill:'var(--fg)'});});
+  });
+  var lg=div('legend');
+  c.series.forEach(function(s){var sp=document.createElement('span');var sw=document.createElement('i');sw.className='sw'+(s.dash?' dash':'');sw.style.borderTopColor='var('+s.color+')';sp.appendChild(sw);sp.appendChild(document.createTextNode(s.name));lg.appendChild(sp);});
+  host.appendChild(lg);
+}
+
+/* ---------- html bars ---------- */
+function bars(host,c){
+  host.innerHTML='';
+  function f(v){var g=c.log?(Math.log(v)-Math.log(c.min))/(Math.log(c.max)-Math.log(c.min)):(v-c.min)/(c.max-c.min);return Math.max(0,Math.min(1,g))*100;}
+  var root=div('bars');
+  var ax=div('bar-row bar-axis');ax.appendChild(div('bar-label'));
+  var at=div('bar-track');c.ticks.forEach(function(v){var s=div('tick',fmt(v));s.style.left=f(v)+'%';at.appendChild(s);});
+  ax.appendChild(at);ax.appendChild(div('bar-val','x'));root.appendChild(ax);
+  c.rows.forEach(function(r){
+    var row=div('bar-row'),lab=div('bar-label',r.label);
+    if(r.sub){var sm=document.createElement('small');sm.textContent=r.sub;lab.appendChild(sm);}
+    var tr=div('bar-track');
+    c.ticks.forEach(function(v){var g=div('gl');g.style.left=f(v)+'%';tr.appendChild(g);});
+    (c.refs||[]).forEach(function(rf){var e=div('ref');e.style.left=f(rf.v)+'%';tr.appendChild(e);});
+    var fill=div('bar-fill');fill.style.width=f(r.value)+'%';fill.style.background='var('+(r.color||'--c-node')+')';
+    var tt=document.createElement('span');tt.className='sr';fill.title=r.label+': '+(r.text||fmt(r.value));tr.appendChild(fill);
+    if(r.lo!=null){var w=div('whisk');w.style.left=f(r.lo)+'%';w.style.width=(f(r.hi)-f(r.lo))+'%';w.title='range '+r.lo+' to '+r.hi;tr.appendChild(w);}
+    var val=div('bar-val',r.text||fmt(r.value)+(c.unit?' '+c.unit:''));
+    row.appendChild(lab);row.appendChild(tr);row.appendChild(val);root.appendChild(row);
+  });
+  host.appendChild(root);
+  if(c.refs&&c.refs.length){var lg=div('legend');c.refs.forEach(function(rf){var sp=document.createElement('span');var sw=document.createElement('i');sw.className='sw dash';sw.style.borderTopColor='var(--warn)';sp.appendChild(sw);sp.appendChild(document.createTextNode(rf.label));lg.appendChild(sp);});host.appendChild(lg);}
+}
+
+/* ---------- 1. pixels ---------- */
+reg(function(){bars($('#bars-px'),{min:0,max:80,ticks:[0,20,40,60,80],unit:'px',
+  refs:[{v:34.8,label:'50 % of plateau recall: 34.8 px'},{v:59.1,label:'90 % of plateau recall: 59.1 px'}],
+  rows:[{label:'Node, 11.6° lens',sub:'256 px sensor',value:73.5},
+        {label:'Node, 20°',value:42.3},{label:'Node, 30°',value:27.9},{label:'Node, 60°',value:12.9},
+        {label:'Conventional camera',sub:'1600 px sensor, 64.6°',value:73.8,color:'--c-ref'},
+        {label:'Conventional camera',sub:'1280 px detector input',value:59.1,color:'--c-ref'}]});});
+
+var FIT={person:{x11x:[25.3,46.3,.85],fp32:[35.5,60.9,.73],int8:[34.8,59.1,.72],ref:[47.4,89.0,.75]},
+         vehicle:{x11x:[8.5,18.7,.90],fp32:[11.4,24.6,.79],int8:[10.7,21.0,.76],ref:[17.2,30.0,.77]}};
+function curve(p){var b=Math.log(9)/(Math.log(p[1])-Math.log(p[0])),a=-b*Math.log(p[0]);return function(h){return p[2]/(1+Math.exp(-(a+b*Math.log(h))));};}
+var pxCls='person';
+function drawPx(){
+  var F=FIT[pxCls],xmax=pxCls==='person'?200:100,pts=function(p){var f=curve(p),o=[],n=70;for(var i=0;i<=n;i++){var h=3*Math.pow(xmax/3,i/n);o.push([h,f(h)]);}return o;};
+  lineChart($('#chart-px'),{height:300,log:true,xmin:3,xmax:xmax,ymin:0,ymax:1,xticks:pxCls==='person'?[5,10,20,50,100,200]:[5,10,20,50,100],yticks:[0,.25,.5,.75,1],
+    xlabel:'box height in network pixels (log scale)',ylabel:'recall',aria:'Recall versus box height for four detectors',
+    series:[{name:'YOLO11x float32 (resolution upper bound)',color:'--c-up',dash:'6 4',w:2,pts:pts(F.x11x)},
+            {name:'YOLO11n float32',color:'--c-fp',w:2,pts:pts(F.fp32)},
+            {name:'Reference: YOLO11n at 1280 px, full image',color:'--c-ref',w:2.5,pts:pts(F.ref)},
+            {name:'YOLO11n int8 (node-realistic)',color:'--c-node',w:3.5,pts:pts(F.int8),marks:[[F.int8[0],F.int8[2]/2,'50 % of plateau: '+F.int8[0]+' px',-10],[F.int8[1],.9*F.int8[2],'90 %: '+F.int8[1]+' px',22]]}]});
+}
+reg(drawPx);
+function seg(ids,cb){ids.forEach(function(id){$('#'+id).addEventListener('click',function(){ids.forEach(function(j){$('#'+j).setAttribute('aria-pressed',j===id?'true':'false');});cb(id);});});}
+seg(['px-person','px-vehicle'],function(id){pxCls=id.split('-')[1];drawPx();});
+
+/* ---------- 2. tiling ---------- */
+var REL={person:{x:[5,15,25,35],xmax:40,xt:[0,10,20,30,40],
+    n1:[.72,.31,.02,0],n3:[1.06,1.01,.82,.57],t116:[.86,1.03,1.07,1.29],both:[1.02,1.06,1.07,1.29],
+    note:'Beyond 40 m the reference finds under 15 % of pedestrians, so ratios are not reliable and are not shown. <b>One node per camera loses pedestrians beyond 20 m</b> (0.02 at 20 to 30 m). Three views per camera reach 0.82 at 20 to 30 m. 11.6° nodes reach 1.07 and 1.29 at 30 to 40 m.'},
+  vehicle:{x:[5,15,25,35,45,60,85],xmax:90,xt:[0,20,40,60,80],
+    n1:[1.03,.94,.67,.37,.26,.18,.14],n3:[1.01,1.09,1.04,1.00,.92,.93,.72],t116:[.22,.90,.93,.98,.98,1.09,.88],both:[1.03,1.13,1.07,1.03,1.03,1.15,.99],
+    note:'Vehicles are easier: three views per camera stay at or near 1.00 up to 45 m. <b>11.6° nodes alone fail under 10 m (0.22)</b> because a car fills more than their view; a wide node fixes it (1.03).'}};
+var relCls='person';
+function drawRel(){
+  var R=REL[relCls];function P(a){return R.x.map(function(x,i){return [x,a[i]];});}
+  lineChart($('#chart-rel'),{height:310,xmin:0,xmax:R.xmax,ymin:0,ymax:1.5,xticks:R.xt,yticks:[0,.5,1,1.5],xlabel:'distance (m)',ylabel:'recall relative to reference',
+    aria:'Relative recall versus distance for four node layouts',
+    hlines:[{y:1,label:'conventional camera = 1.00'}],
+    series:[{name:'1 view per camera (65°)',color:'--c-ref',dots:true,pts:P(R.n1)},
+            {name:'3 views per camera, 50 % overlap',color:'--c-fp',dots:true,pts:P(R.n3)},
+            {name:'11.6° nodes only',color:'--c-node',dots:true,w:3,pts:P(R.t116)},
+            {name:'wide view + 11.6° nodes',color:'--c-green',dots:true,dash:'6 4',pts:P(R.both)}]});
+  $('#rel-note').innerHTML='<span class="lab m">MEASURED</span> nuScenes mini, IoU 0.3, visibility at least 40 %. '+R.note;
+}
+reg(drawRel);
+seg(['rel-person','rel-vehicle'],function(id){relCls=id.split('-')[1];drawRel();});
+
+/* ---------- 3. range ---------- */
+reg(function(){bars($('#bars-speed'),{min:0,max:230,ticks:[0,50,100,150,200],unit:'km/h',
+  refs:[{v:50,label:'urban, 50 km/h'},{v:130,label:'highway, 130 km/h'}],
+  rows:[{label:'Node, 60°',sub:'pedestrian reach 6.6 m',value:22,lo:15,hi:29},
+        {label:'Node, 30°',sub:'14.1 m',value:36,lo:26,hi:46},
+        {label:'Conventional camera, 1280 px',sub:'19.9 m',value:42,lo:31,hi:53,color:'--c-ref'},
+        {label:'Node, 20°',sub:'21.5 m',value:46,lo:34,hi:59},
+        {label:'Node, 11.6°',sub:'37.3 m',value:64,lo:48,hi:80},
+        {label:'LiDAR, 70 m',value:91,lo:70,hi:111,color:'--c-up'},
+        {label:'Long-range radar, 250 m',value:182,lo:144,hi:216,color:'--c-green'}]});});
+
+/* ---------- 4. fusion ---------- */
+var FL=['0 %, 3 nodes','10 %, 3 nodes (wider lens)','20 %, 3 nodes (wider lens)','33 %, 4 nodes','50 %, 5 nodes'];
+function fbars(id,vals,max,ticks,fmtv,ref){
+  reg(function(){bars($(id),{min:0,max:max,ticks:ticks,refs:ref?[{v:1,label:'= reference'}]:null,rows:FL.map(function(l,i){return {label:l,value:vals[i],text:fmtv(vals[i]),color:i===0?'--c-ref':'--c-node'};})});});
+}
+fbars('#bars-f1',[.84,.99,1.02,1.02,1.05],1.2,[0,.5,1],function(v){return v.toFixed(2);},true);
+fbars('#bars-f2',[2,9,18,36,66],80,[0,20,40,60],function(v){return v+' %';},false);
+fbars('#bars-f3',[.13,.17,.18,.21,.23],.3,[0,.1,.2,.3],function(v){return v.toFixed(2);},false);
+
+/* ---------- 5. failures ---------- */
+reg(function(){var k=[0,1,2,3,4,5,6];function P(a){return a.map(function(v,i){return [i,v];});}
+  lineChart($('#chart-fail'),{height:300,xmin:0,xmax:6,ymin:0,ymax:1,xticks:k,yticks:[0,.25,.5,.75,1],xlabel:'failed cameras k',ylabel:'P(blind direction)',aria:'Probability of a blind direction after k failures',
+    series:[{name:'6 cameras (nuScenes rig)',color:'--c-ref',dots:true,w:3,pts:P([0,1,1,1,1,1,1])},
+            {name:'18-node layout, 1x',color:'--c-fp',dots:true,pts:P([0,0,.087,.238,.427,.625,.778])},
+            {name:'24-node ring, 30° lenses',color:'--c-up',dots:true,dash:'6 4',pts:P([0,0,.081,.240,.452,.645,.815])},
+            {name:'34-node layout, 2x',color:'--c-node',dots:true,w:3.5,pts:P([0,0,0,0,.001,.005,.012])}]});});
+
+/* ---------- 6. bandwidth ---------- */
+reg(function(){bars($('#bars-bw'),{min:1,max:5000,log:true,ticks:[1,10,100,1000],unit:'Mbit/s',
+  rows:[{label:'6 cameras, raw',value:2488,color:'--c-ref',text:'2,488'},{label:'6 cameras, JPEG',value:83,color:'--c-ref',text:'83'},
+        {label:'34 nodes',value:16.7,text:'16.7'},{label:'20 nodes + 5 radars',value:10.9,text:'10.9'},{label:'18 nodes',value:8.8,text:'8.8'}]});});
+reg(function(){bars($('#bars-gf'),{min:0,max:1200,ticks:[0,400,800,1200],unit:'GFLOPs/s',
+  rows:[{label:'6 cameras, in the central GPU',value:1077,color:'--c-ref',text:'1,077'},
+        {label:'18 nodes, spread over the car',value:562,text:'562'},{label:'34 nodes, spread over the car',value:1061,text:'1,061'}]});});
+
+/* ---------- 7. cost table ---------- */
+var COST=[['6 cameras + GPU central','6',949,69,2488,true],['Full rig + GPU central','12',2177,114,2576,true],
+  ['18 nodes, 1x (50 % criterion)','18',1045,31,8.8],['34 nodes, 2x (50 % criterion)','34',1877,49,16.7],
+  ['20 nodes + 5 radars, 2x','25',1664,66,10.9,false,true],['30 nodes, 1x (90 % criterion)','30',1670,45,14.7],['55 nodes, 2x (90 % criterion)','55',2971,73,27.0]];
+(function(){var tb=$('#cost-body');
+  function lg(v){return Math.max(2,(Math.log(v)-Math.log(1))/(Math.log(5000)-Math.log(1))*100);}
+  COST.forEach(function(r){var tr=document.createElement('tr');if(r[5])tr.className='conv';
+    var cls='cell-bar'+(r[5]?' conv':'');
+    tr.innerHTML='<td>'+r[0]+(r[6]?' <span class="pill rec">recommended</span>':'')+'</td><td class="num">'+r[1]+'</td>'+
+      '<td class="num">'+fmt(r[2])+'<span class="'+cls+'" style="width:'+(r[2]/2971*100)+'%"></span></td>'+
+      '<td class="num">'+r[3]+'<span class="'+cls+'" style="width:'+(r[3]/114*100)+'%"></span></td>'+
+      '<td class="num">'+fmt(r[4])+'<span class="'+cls+'" style="width:'+lg(r[4])+'%"></span></td>';
+    tb.appendChild(tr);});})();
+
+/* ---------- scorecard ---------- */
+var SC=[
+['Tiling restores angular resolution','11.6° nodes: 1.07 relative recall at 20 to 30 m (pedestrian); 32 nodes per ring','m',3,'good','Holds, costs nodes'],
+['Node-realistic detector','Pedestrian h50: int8 34.8 px, float32 35.5, YOLO11x 25.3','m',2,'good','Holds in emulation'],
+['Long range at speed','90 % range 37 m (11.6° node); 130 km/h needs 130 m','ma',2,'bad','Fails on highway'],
+['Wide-baseline triangulation','14.5× better depth; 4.2× with 0.2° yaw error','a',2,'warn','Partial'],
+['Central bandwidth','845× per sensor, about 150× for the system','ma',3,'good','Holds'],
+['Central compute','1,061 vs 1,077 GFLOPs/s, only moved','m',2,'warn','Partial'],
+['Random failures','0° blind after 3 failures (34 nodes) vs 52° after 1 (6 cameras)','m',3,'good','Holds'],
+['Common-cause failures','104° blind (contiguous bus) vs 0° (interleaved); dirt on low nodes','ma',2,'bad','Fails unless designed'],
+['Wiring','5 ports and 38 m vs 6 ports and 14 m','a',2,'warn','Partial'],
+['Occlusion','+0.54 m of sight at 30 km/h from the best viewpoint','a',2,'bad','Fails'],
+['Cost','18 nodes 1,045 USD vs 949 USD for 6 cameras','a',1,'warn','Partial'],
+['Power','31 W (18 nodes) vs 69 W','a',1,'good','Holds'],
+['Latency','Information age 63 vs 86 ms; 4.5 ms margin at 30 Hz','sa',2,'good','Holds, marginal'],
+['Fusion penalty','22 % of objects cut by a seam; 0.84 recall, 0.99 with 10 % overlap','m',3,'warn','Partial'],
+['Calibration and sync','0.46 m error at 50 km/h free-running; 204 extrinsics','m',3,'bad','Real cost'],
+['Failure rate','5.7× the repairs of 6 cameras','a',1,'bad','Real cost']];
+var LABS={m:'<span class="lab m">MEASURED</span>',s:'<span class="lab s">SOURCED</span>',a:'<span class="lab a">ASSUMED</span>'};
+function drawScore(f){var tb=$('#score-body');tb.innerHTML='';
+  SC.forEach(function(r){var k=r[4];if(f!=='all'&&k!==f)return;
+    var conf='<span class="conf">'+'●'.repeat(r[3])+'<i>'+'●'.repeat(3-r[3])+'</i></span> '+['','Low','Medium','High'][r[3]];
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2].split('').map(function(c){return LABS[c];}).join(' ')+'</td><td>'+conf+'</td><td><span class="pill '+k+'">'+r[5]+'</span></td>';
+    tb.appendChild(tr);});}
+drawScore('all');
+var sf=document.querySelectorAll('#score-filter button');
+sf.forEach(function(b){b.addEventListener('click',function(){sf.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});drawScore(b.getAttribute('data-f'));});});
+
+/* ---------- configuration schematic ---------- */
+(function(){var svg=$('#schem'),cx=180,cy=255,hw=14,hl=30;
+  function origin(yaw){var dx=-Math.sin(yaw*Math.PI/180),dy=-Math.cos(yaw*Math.PI/180);var t=Math.min(Math.abs(dx)>1e-6?hw/Math.abs(dx):1e9,Math.abs(dy)>1e-6?hl/Math.abs(dy):1e9);return [cx+t*dx,cy+t*dy];}
+  function wedge(yaw,fov,r,col){var o=origin(yaw),a0=yaw-fov/2,a1=yaw+fov/2;function pt(a){return [o[0]-r*Math.sin(a*Math.PI/180),o[1]-r*Math.cos(a*Math.PI/180)];}
+    var p0=pt(a0),p1=pt(a1);
+    svgEl('path',{d:'M'+o[0].toFixed(1)+' '+o[1].toFixed(1)+' L'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+r+' '+r+' 0 0 0 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' Z',
+      style:'fill:var('+col+');fill-opacity:.16;stroke:var('+col+');stroke-width:1;stroke-opacity:.7'},svg);}
+  function arc(from,to,n,fov,r,col){var st=(to-from)/n;for(var i=0;i<n;i++)wedge(from+st*(i+.5),fov,r,col);}
+  var mid=[];
+  arc(-100,-30,3,60,45,'--c-fp');arc(30,100,3,60,45,'--c-fp');arc(100,260,6,60,45,'--c-fp');
+  arc(-30,30,2,90,25,'--c-green');
+  var yaws=[-25,-15,-5,5,15,25];yaws.forEach(function(y){wedge(y,20,146,'--c-node');});
+  svgEl('rect',{x:cx-hw,y:cy-hl,width:2*hw,height:2*hl,rx:7,style:'fill:var(--surface2);stroke:var(--fg);stroke-width:1.5'},svg);
+  svgEl('line',{x1:cx,y1:cy-hl-2,x2:cx,y2:24,style:'stroke:var(--c-ref);stroke-width:3;stroke-linecap:round'},svg);
+  svgText(svg,cx+8,22,'radar to 250 m',{fill:'var(--c-ref)',size:11});
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){svgEl('rect',{x:cx+s[0]*hw-4,y:cy+s[1]*(hl-4)-4,width:8,height:8,style:'fill:var(--c-ref)'},svg);});
+  svgText(svg,cx,cy+3,'car',{anchor:'middle',base:'middle',size:11});
+  svgText(svg,cx,370,'forward is up',{anchor:'middle',size:11});
+})();
+
+/* ---------- initial redraw once fonts are ready ---------- */
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){draws.forEach(function(f){f();});});}
+})();
+</script>
