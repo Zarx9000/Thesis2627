@@ -1,0 +1,26 @@
+               config  sensors  nodes  mbit_s_to_central  t1s_segments  dnn_gflops_s_on_nodes  dnn_gflops_s_central  mpx_s_into_dnn
+         nuscenes_rig       12      0            2576.40             0                   0.00               1076.82          103.68
+       cameras_only_6        6      0            2488.32             0                   0.00               1076.82          103.68
+             nodes_12       12     12               5.89             2                 374.55                  0.00           23.59
+             nodes_24       24     24              11.78             3                 749.10                  0.00           47.19
+             nodes_48       48     48              23.57             6                1498.19                  0.00           94.37
+               hybrid       31     30              14.94             4                 936.37                  0.00           58.98
+      urban_50_h90_1x       30     30              14.73             4                 936.37                  0.00           58.98
+      urban_50_h90_2x       55     55              27.01             7                1716.68                  0.00          108.13
+      urban_50_h50_1x       18     18               8.84             3                 561.82                  0.00           35.39
+      urban_50_h50_2x       34     34              16.70             5                1061.22                  0.00           66.85
+urban_50_radar_h90_1x       28     23              12.33             3                 717.88                  0.00           45.22
+urban_50_radar_h90_2x       47     42              21.66             6                1310.92                  0.00           82.58
+urban_50_radar_h50_1x       16     11               6.44             2                 343.34                  0.00           21.63
+urban_50_radar_h50_2x       25     20              10.86             3                 624.25                  0.00           39.32
+
+Key numbers:
+  one node: (2000 B + 46 B overhead) x 8 x 30 Hz = 491 kbit/s [payload ASSUMED]; object list only (52 B MEASURED): 23.5 kbit/s
+  one raw 1600x900 RGB camera at 12 Hz: 415 Mbit/s; ratio camera / node = 845x
+  10BASE-T1S segment with 8 nodes: load 39 % of 10 Mbit/s; largest payload that still fits 8 nodes at 30 Hz: 5162 B per frame
+  UART at 115 kbaud (10 bits per byte): at most 384 B per frame at 30 Hz
+  UART at 1000 kbaud (10 bits per byte): at most 3333 B per frame at 30 Hz
+  UART at 4000 kbaud (10 bits per byte): at most 13333 B per frame at 30 Hz
+  DNN work is moved, not removed: one node at 256x256 = 1.04 GFLOPs per frame (scaled from MEASURED), x 30 Hz = 31 GFLOPs/s per node
+  conventional central load MEASURED earlier: 55 % of an RTX 3060 for 6 INT8 YOLOX engines; node-side: 23.84 ms (SOURCED [2]) per frame gives at most 42 inferences/s before pre/post-processing
+Saved D:\Uni\Thesis\many_nodes_study\figures\h3_bandwidth.png

@@ -1,0 +1,38 @@
+Position error from a time offset between two nodes (m):
+          0.01 ms   1 ms   5 ms  16.7 ms  33.3 ms
+5 km/h      0.000  0.001  0.007    0.023    0.046
+30 km/h     0.000  0.008  0.042    0.139    0.278
+50 km/h     0.000  0.014  0.069    0.232    0.462
+100 km/h    0.000  0.028  0.139    0.464    0.925
+130 km/h    0.000  0.036  0.181    0.603    1.202
+260 km/h    0.001  0.072  0.361    1.206    2.405
+  largest offset that keeps the error under the 0.5 m gate (ASSUMED): 30 km/h: 60 ms, 50 km/h: 36 ms, 130 km/h: 14 ms, 260 km/h: 7 ms
+  free-running 30 Hz nodes are up to 33.3 ms apart; hardware-timestamped sync (IEEE 1588 class) is far below 1 ms
+
+Lateral error from an extrinsic yaw error (m):
+       0.05 deg  0.1 deg  0.2 deg  0.5 deg  1 deg
+10 m      0.009    0.017    0.035    0.087  0.175
+20 m      0.017    0.035    0.070    0.175  0.349
+30 m      0.026    0.052    0.105    0.262  0.524
+50 m      0.044    0.087    0.175    0.436  0.873
+100 m     0.087    0.175    0.349    0.873  1.745
+  yaw accuracy needed for a 0.5 m gate: 10 m: 2.86 deg, 20 m: 1.43 deg, 30 m: 0.95 deg, 50 m: 0.57 deg, 100 m: 0.29 deg
+  one pixel of a 30 deg / 256 px node is 0.117 deg, of an 11.6 deg node 0.045 deg, of the 1600 px camera 0.040 deg
+
+Calibration and fleet burden per configuration:
+               config  sensors  extrinsic_parameters  overlapping_pairs  firmware_images  node_count
+         nuscenes_rig       12                    72                 27                0           0
+       cameras_only_6        6                    36                  6                0           0
+             nodes_12       12                    72                 24                1          12
+             nodes_24       24                   144                 48                1          24
+             nodes_48       48                   288                129                2          48
+               hybrid       31                   186                 84                2          30
+      urban_50_h90_1x       30                   180                 75                5          30
+      urban_50_h90_2x       55                   330                257                5          55
+      urban_50_h50_1x       18                   108                 41                4          18
+      urban_50_h50_2x       34                   204                148                4          34
+urban_50_radar_h90_1x       28                   168                 97                4          23
+urban_50_radar_h90_2x       47                   282                270                4          42
+urban_50_radar_h50_1x       16                    96                 37                3          11
+urban_50_radar_h50_2x       25                   150                 95                3          20
+Saved D:\Uni\Thesis\many_nodes_study\figures\d3_sync_calibration.png

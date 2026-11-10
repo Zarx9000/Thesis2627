@@ -1,15 +1,15 @@
 sensor,criterion,range_m,vmax_kmh,vmax_kmh_pessimistic,vmax_kmh_optimistic
-"conventional camera, sensor 1600 px (64.6 deg)","pedestrian, 50 % recall per frame",62.4,83.6,64.4,101.5
-"conventional camera, sensor 1600 px (64.6 deg)","pedestrian, 90 % recall per frame",36.7,61.0,46.2,75.2
-"conventional camera, detector input 1280 px","pedestrian, 50 % recall per frame",49.9,73.4,56.1,89.6
-"conventional camera, detector input 1280 px","pedestrian, 90 % recall per frame",29.3,53.3,40.0,66.1
-"node 60 deg, 256x256","pedestrian, 50 % recall per frame",10.9,30.3,21.4,39.7
-"node 60 deg, 256x256","pedestrian, 90 % recall per frame",6.4,21.2,14.4,28.9
-"node 30 deg, 256x256","pedestrian, 50 % recall per frame",23.5,48.9,36.0,61.8
-"node 30 deg, 256x256","pedestrian, 90 % recall per frame",13.8,35.2,25.2,45.6
-"node 20 deg, 256x256","pedestrian, 50 % recall per frame",35.8,62.8,47.1,77.9
-"node 20 deg, 256x256","pedestrian, 90 % recall per frame",21.0,45.7,33.5,58.0
-"node 10.3 deg, 256x256","pedestrian, 50 % recall per frame",70.0,92.2,70.8,112.2
-"node 10.3 deg, 256x256","pedestrian, 90 % recall per frame",41.1,68.1,51.4,84.1
+"conventional camera, sensor 1600 px (64.6 deg)","pedestrian, 50 % of plateau recall per frame",46.7,70.5,53.9,86.3
+"conventional camera, sensor 1600 px (64.6 deg)","pedestrian, 90 % of plateau recall per frame",24.9,48.1,35.9,60.0
+"conventional camera, detector input 1280 px","pedestrian, 50 % of plateau recall per frame",37.3,61.7,46.8,76.0
+"conventional camera, detector input 1280 px","pedestrian, 90 % of plateau recall per frame",19.9,41.8,30.9,52.6
+"node 60 deg, 256x256","pedestrian, 50 % of plateau recall per frame",11.2,30.7,21.7,40.2
+"node 60 deg, 256x256","pedestrian, 90 % of plateau recall per frame",6.6,21.5,14.7,29.2
+"node 30 deg, 256x256","pedestrian, 50 % of plateau recall per frame",24.0,49.5,36.5,62.5
+"node 30 deg, 256x256","pedestrian, 90 % of plateau recall per frame",14.1,35.7,25.6,46.2
+"node 20 deg, 256x256","pedestrian, 50 % of plateau recall per frame",36.5,63.5,47.7,78.8
+"node 20 deg, 256x256","pedestrian, 90 % of plateau recall per frame",21.5,46.3,33.9,58.7
+"node 11.6 deg, 256x256","pedestrian, 50 % of plateau recall per frame",63.4,87.2,66.8,106.3
+"node 11.6 deg, 256x256","pedestrian, 90 % of plateau recall per frame",37.3,64.3,48.3,79.7
 long-range radar,range limit (SOURCED [1]),250.0,182.0,144.2,215.6
 LiDAR (HDL-32E class),range limit (SOURCED [1]),70.0,91.2,70.2,110.8

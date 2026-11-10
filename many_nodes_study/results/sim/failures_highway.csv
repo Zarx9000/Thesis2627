@@ -1,51 +1,78 @@
 config,case,near_frac_p90
-nuscenes_rig,k=0,0.9556
-nuscenes_rig,k=1,0.9462
-nuscenes_rig,k=2,0.9213
-nuscenes_rig,k=3,0.8915
-nuscenes_rig,k=4,0.8529
-nuscenes_rig,dirt on low sensors,0.9468
-nuscenes_rig,worst single failure,0.8719
-cameras_only_6,k=0,0.8015
-cameras_only_6,k=1,0.6812
-cameras_only_6,k=2,0.5563
-cameras_only_6,k=3,0.4275
-cameras_only_6,k=4,0.2901
-cameras_only_6,dirt on low sensors,0.8015
-cameras_only_6,worst single failure,0.6521
-nodes_12,k=0,0.0989
-nodes_12,k=1,0.0899
-nodes_12,k=2,0.0813
-nodes_12,k=3,0.0728
-nodes_12,k=4,0.0638
-nodes_12,dirt on low sensors,0.0
-nodes_12,worst single failure,0.0878
-nodes_12,"segment lost, contiguous wiring",0.0315
-nodes_12,"segment lost, interleaved wiring",0.0446
-nodes_24,k=0,0.4008
-nodes_24,k=1,0.3828
-nodes_24,k=2,0.3656
-nodes_24,k=3,0.3481
-nodes_24,k=4,0.3296
+nuscenes_rig,k=0,0.9551
+nuscenes_rig,k=1,0.9108
+nuscenes_rig,k=2,0.8729
+nuscenes_rig,k=3,0.8324
+nuscenes_rig,k=4,0.7785
+nuscenes_rig,dirt on low sensors,0.9463
+nuscenes_rig,worst single failure,0.5928
+cameras_only_6,k=0,0.4476
+cameras_only_6,k=1,0.3733
+cameras_only_6,k=2,0.3001
+cameras_only_6,k=3,0.2267
+cameras_only_6,k=4,0.151
+cameras_only_6,dirt on low sensors,0.4476
+cameras_only_6,worst single failure,0.3581
+nodes_24,k=0,0.4211
+nodes_24,k=1,0.4024
+nodes_24,k=2,0.3843
+nodes_24,k=3,0.3663
+nodes_24,k=4,0.3482
 nodes_24,dirt on low sensors,0.0
-nodes_24,worst single failure,0.3779
-nodes_24,"segment lost, contiguous wiring",0.2511
-nodes_24,"segment lost, interleaved wiring",0.2524
-nodes_48,k=0,0.848
-nodes_48,k=1,0.8344
-nodes_48,k=2,0.8193
-nodes_48,k=3,0.8067
-nodes_48,k=4,0.7925
-nodes_48,dirt on low sensors,0.1656
-nodes_48,worst single failure,0.819
-nodes_48,"segment lost, contiguous wiring",0.6406
-nodes_48,"segment lost, interleaved wiring",0.7071
-hybrid,k=0,0.4815
-hybrid,k=1,0.468
-hybrid,k=2,0.4539
-hybrid,k=3,0.4417
-hybrid,k=4,0.4266
-hybrid,dirt on low sensors,0.1453
-hybrid,worst single failure,0.4597
-hybrid,"segment lost, contiguous wiring",0.3365
-hybrid,"segment lost, interleaved wiring",0.3533
+nodes_24,worst single failure,0.3977
+nodes_24,"segment lost, contiguous wiring",0.2639
+nodes_24,"segment lost, interleaved wiring",0.2659
+nodes_48,k=0,0.8501
+nodes_48,k=1,0.8373
+nodes_48,k=2,0.823
+nodes_48,k=3,0.8102
+nodes_48,k=4,0.8003
+nodes_48,dirt on low sensors,0.1682
+nodes_48,worst single failure,0.8218
+nodes_48,"segment lost, contiguous wiring",0.6425
+nodes_48,"segment lost, interleaved wiring",0.7147
+hybrid,k=0,0.5017
+hybrid,k=1,0.4882
+hybrid,k=2,0.4735
+hybrid,k=3,0.4606
+hybrid,k=4,0.4466
+hybrid,dirt on low sensors,0.1563
+hybrid,worst single failure,0.4785
+hybrid,"segment lost, contiguous wiring",0.3495
+hybrid,"segment lost, interleaved wiring",0.371
+urban_50_h50_1x,k=0,0.2433
+urban_50_h50_1x,k=1,0.2297
+urban_50_h50_1x,k=2,0.2165
+urban_50_h50_1x,k=3,0.204
+urban_50_h50_1x,k=4,0.1892
+urban_50_h50_1x,dirt on low sensors,0.1843
+urban_50_h50_1x,worst single failure,0.2147
+urban_50_h50_1x,"segment lost, contiguous wiring",0.1158
+urban_50_h50_1x,"segment lost, interleaved wiring",0.1556
+urban_50_h50_2x,k=0,0.4147
+urban_50_h50_2x,k=1,0.4038
+urban_50_h50_2x,k=2,0.3932
+urban_50_h50_2x,k=3,0.3826
+urban_50_h50_2x,k=4,0.372
+urban_50_h50_2x,dirt on low sensors,0.308
+urban_50_h50_2x,worst single failure,0.3919
+urban_50_h50_2x,"segment lost, contiguous wiring",0.2841
+urban_50_h50_2x,"segment lost, interleaved wiring",0.3158
+urban_50_h90_2x,k=0,0.8675
+urban_50_h90_2x,k=1,0.8571
+urban_50_h90_2x,k=2,0.8449
+urban_50_h90_2x,k=3,0.835
+urban_50_h90_2x,k=4,0.8227
+urban_50_h90_2x,dirt on low sensors,0.8547
+urban_50_h90_2x,worst single failure,0.8446
+urban_50_h90_2x,"segment lost, contiguous wiring",0.7116
+urban_50_h90_2x,"segment lost, interleaved wiring",0.7636
+urban_50_radar_h50_2x,k=0,0.2728
+urban_50_radar_h50_2x,k=1,0.2642
+urban_50_radar_h50_2x,k=2,0.2548
+urban_50_radar_h50_2x,k=3,0.2461
+urban_50_radar_h50_2x,k=4,0.2349
+urban_50_radar_h50_2x,dirt on low sensors,0.1407
+urban_50_radar_h50_2x,worst single failure,0.2503
+urban_50_radar_h50_2x,"segment lost, contiguous wiring",0.1529
+urban_50_radar_h50_2x,"segment lost, interleaved wiring",0.196

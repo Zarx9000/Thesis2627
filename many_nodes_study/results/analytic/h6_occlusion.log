@@ -1,0 +1,26 @@
+Scene (ASSUMED): parked row 2.2 m right of the ego centre line, gap 1.4 m, pedestrian 1.4 m/s on a collision course; latency 0.5 s (ASSUMED), braking 6 m/s^2 (ASSUMED)
+  30 km/h: stopping distance 10.0 m; first sight at 8.8 m (roof camera), at best 9.4 m (any viewpoint on the car)
+  50 km/h: stopping distance 23.0 m; first sight at 14.2 m (roof camera), at best 14.7 m (any viewpoint on the car)
+ speed_kmh                       viewpoint  first_sight_time_to_impact_s  first_sight_distance_m  gain_vs_roof_m  gain_vs_roof_s  impact_speed_kmh  impact_speed_kmh_fast_system
+        30 roof camera, centre (CAM_FRONT)                          1.06                    8.83            0.00            0.00             13.20                          0.00
+        30             bumper node, centre                          1.08                    9.00            0.17            0.02             12.18                          0.00
+        30       bumper node, right corner                          1.03                    8.58           -0.25           -0.03             14.60                          0.00
+        30        bumper node, left corner                          1.13                    9.38            0.54            0.06              9.49                          0.00
+        30              mirror node, right                          1.02                    8.46           -0.37           -0.04             15.25                          0.00
+        30               mirror node, left                          1.11                    9.25            0.42            0.05             10.46                          0.00
+        50 roof camera, centre (CAM_FRONT)                          1.02                   14.17            0.00            0.00             37.11                         11.76
+        50             bumper node, centre                          1.03                   14.31            0.14            0.01             36.81                         10.47
+        50       bumper node, right corner                          1.00                   13.89           -0.28           -0.02             37.68                         14.00
+        50        bumper node, left corner                          1.06                   14.65            0.49            0.03             36.07                          6.13
+        50              mirror node, right                          0.99                   13.75           -0.42           -0.03             37.97                         14.99
+        50               mirror node, left                          1.05                   14.58            0.42            0.03             36.22                          7.21
+
+Side view (ASSUMED): target 0.5 m behind a parked car, height 1.45 m, depth 1.8 m
+              sensor       target  visible_frac_at_5m  visible_frac_at_10m  visible_frac_at_20m  visible_frac_at_40m
+roof camera at 1.5 m adult 1.75 m                0.17                 0.17                 0.17                 0.17
+roof camera at 1.5 m  child 1.1 m                0.00                 0.00                 0.00                 0.00
+bumper node at 0.6 m adult 1.75 m                0.00                 0.06                 0.12                 0.14
+bumper node at 0.6 m  child 1.1 m                0.00                 0.00                 0.00                 0.00
+roof LiDAR at 1.84 m adult 1.75 m                0.19                 0.18                 0.18                 0.17
+roof LiDAR at 1.84 m  child 1.1 m                0.00                 0.00                 0.00                 0.00
+Saved D:\Uni\Thesis\many_nodes_study\figures\h6_occlusion.png

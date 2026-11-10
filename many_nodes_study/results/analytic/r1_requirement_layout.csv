@@ -1,9 +1,9 @@
 requirement,criterion,overlap,nodes,radars,mix,config,total_cost_usd,total_power_w,mbit_s,t1s_segments
-urban_50,h90,1,27,0,"4 x 15 deg, 15 x 20 deg, 2 x 45 deg, 5 x 60 deg, 1 x 90 deg",urban_50_h90_1x,1513.4,41.0,13.3,4
-urban_50,h90,2,53,0,"8 x 15 deg, 30 x 20 deg, 3 x 45 deg, 10 x 60 deg, 2 x 90 deg",urban_50_h90_2x,2867.9,70.9,26.0,7
-urban_50,h50,1,16,0,"3 x 20 deg, 5 x 30 deg, 4 x 45 deg, 4 x 90 deg",urban_50_h50_1x,939.5,28.4,7.9,2
-urban_50,h50,2,32,0,"6 x 20 deg, 10 x 30 deg, 8 x 45 deg, 8 x 90 deg",urban_50_h50_2x,1770.5,46.8,15.7,4
-urban_50_radar,h90,1,20,5,"4 x 15 deg, 10 x 30 deg, 2 x 45 deg, 4 x 90 deg",urban_50_radar_h90_1x,1665.5,66.0,10.9,3
-urban_50_radar,h90,2,39,5,"8 x 15 deg, 20 x 30 deg, 3 x 45 deg, 8 x 90 deg",urban_50_radar_h90_2x,2653.0,87.8,20.2,5
-urban_50_radar,h50,1,9,5,"3 x 20 deg, 5 x 60 deg, 1 x 90 deg",urban_50_radar_h50_1x,1091.8,53.4,5.5,2
-urban_50_radar,h50,2,18,5,"6 x 20 deg, 10 x 60 deg, 2 x 90 deg",urban_50_radar_h50_2x,1560.8,63.7,9.9,3
+urban_50,h90,1,30,0,"4 x 15 deg, 16 x 20 deg, 2 x 45 deg, 7 x 60 deg, 1 x 90 deg",urban_50_h90_1x,1669.8,44.5,14.7,4
+urban_50,h90,2,55,0,"8 x 15 deg, 30 x 20 deg, 3 x 45 deg, 12 x 60 deg, 2 x 90 deg",urban_50_h90_2x,2971.3,73.2,27.0,7
+urban_50,h50,1,18,0,"3 x 20 deg, 6 x 30 deg, 4 x 45 deg, 5 x 90 deg",urban_50_h50_1x,1045.1,30.7,8.8,3
+urban_50,h50,2,34,0,"6 x 20 deg, 10 x 30 deg, 8 x 45 deg, 10 x 90 deg",urban_50_h50_2x,1877.4,49.1,16.7,5
+urban_50_radar,h90,1,23,5,"4 x 15 deg, 12 x 30 deg, 2 x 45 deg, 5 x 90 deg",urban_50_radar_h90_1x,1822.0,69.4,12.3,3
+urban_50_radar,h90,2,42,5,"8 x 15 deg, 21 x 30 deg, 3 x 45 deg, 10 x 90 deg",urban_50_radar_h90_2x,2812.7,91.3,21.7,6
+urban_50_radar,h50,1,11,5,"3 x 20 deg, 7 x 60 deg, 1 x 90 deg",urban_50_radar_h50_1x,1194.8,55.6,6.4,2
+urban_50_radar,h50,2,20,5,"6 x 20 deg, 12 x 60 deg, 2 x 90 deg",urban_50_radar_h50_2x,1664.0,66.0,10.9,3

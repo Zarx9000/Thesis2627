@@ -2,8 +2,8 @@ case,f_px,B_m,sigma_Z_at_10m,sigma_Z_at_20m,sigma_Z_at_30m,sigma_Z_at_50m,sigma_
 "compact stereo, one housing, B = 0.12 m, node 30 deg",477.7,0.12,0.87,3.49,7.85,21.81,87.22,0.03
 "two nodes across the bumper, B = 1.74 m, node 30 deg, ideal calibration",477.7,1.74,0.06,0.24,0.54,1.5,6.02,0.47
 "same, with yaw error and sync error",477.7,1.74,0.21,0.84,1.89,5.24,20.94,0.47
-"two 10.3 deg nodes, B = 1.74 m, ideal calibration",1420.21,1.74,0.02,0.08,0.18,0.51,2.02,0.16
-"same, with yaw error and sync error",1420.21,1.74,0.2,0.81,1.81,5.04,20.16,0.16
+"two 11.6 deg nodes, B = 1.74 m, ideal calibration",1260.14,1.74,0.02,0.09,0.21,0.57,2.28,0.18
+"same, with yaw error and sync error",1260.14,1.74,0.2,0.81,1.82,5.05,20.19,0.18
 "conventional stereo pair, 1280 px, B = 0.30 m, one housing",1012.38,0.3,0.16,0.66,1.48,4.12,16.46,0.19
 "monocular flat ground, node 30 deg at bumper height 0.6 m",477.7,0.6,0.17,0.7,1.57,4.36,17.44,
 "monocular flat ground, node 30 deg at roof height 1.5 m",477.7,1.5,0.07,0.28,0.63,1.74,6.98,

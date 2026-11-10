@@ -75,9 +75,9 @@ def solve(req, h_req, overlap, lenses):
             per_lens.setdefault(lens, []).append((s["yaw_from"], s["yaw_to"]))
         detail.append(dict(sector=s["name"], width_deg=width, range_m=R, lenses=" + ".join(f"{l:g}" for l, _, _ in chain)))
     counts = {}
-    for lens, arcs in per_lens.items():
-        total = sum(b - a for a, b in arcs)
-        counts[lens] = (math.ceil(overlap * total / lens - 1e-9), arcs)
+    for lens, arcs in per_lens.items():                       # rounded up per sector, so no sector is left with a gap
+        per_arc = [(a, b, math.ceil(overlap * (b - a) / lens - 1e-9)) for a, b in arcs]
+        counts[lens] = (sum(k for _, _, k in per_arc), per_arc)
     return counts, detail
 
 
@@ -87,14 +87,9 @@ def to_config(name, desc, counts, radars):
     for lens, (n, arcs) in sorted(counts.items()):
         t = f"lens_{str(lens).replace('.', '_')}"
         types[t] = {"hfov": float(lens)}
-        total = sum(b - a for a, b in arcs)
-        left = n
-        for i, (a, b) in enumerate(sorted(arcs)):
-            k = left if i == len(arcs) - 1 else round(n * (b - a) / total)
-            left -= k
-            if k > 0:
-                sensors.append({"type": t, "name": f"{t}_s{i}", "arc": {"count": int(k), "z": 0.9 if lens >= 45 else 1.4,
-                                                                         "yaw_from": a, "yaw_to": b}})
+        for i, (a, b, k) in enumerate(sorted(arcs)):
+            sensors.append({"type": t, "name": f"{t}_s{i}", "arc": {"count": int(k), "z": 0.9 if lens >= 45 else 1.4,
+                                                                     "yaw_from": a, "yaw_to": b}})
     for i, pose in enumerate(radars or []):
         sensors.append({"type": "radar_lr", "name": f"RADAR_{i}", "pose": list(pose)})
     return types, {name: {"description": desc, "central": "cpu", "sensors": sensors}}
@@ -110,6 +105,21 @@ def main():
                              range_h50_m=lens_range(l, m["h50"], H), full_body_from_m=lens_rmin(l, H)) for l in lenses])
     print("Lens catalogue for a 256x256 node (pedestrian 1.75 m):")
     print(cat.round(1).to_string(index=False))
+
+    # Does the conventional 6-camera rig meet the same requirements, judged by the same rule with its own curve?
+    mc = cm.detect_model("person", node=False)
+    v50 = 50 / 3.6
+    stop = cm.stopping_distance(v50) + v50 * cm.C("confirm_frames") / cm.C("node_fps")
+    chk = []
+    for sector, need, cam, hf in (("forward", stop, "CAM_FRONT, 64.6 deg", 64.6), ("front-left / right", 20.0, "side cameras, 64.6 deg", 64.6),
+                                  ("rear", 15.0, "CAM_BACK, 89.3 deg", 89.3)):
+        f = cm.focal_px(1280, hf)
+        chk.append(dict(sector=sector, required_m=need, camera=cam, range_h90_m=H * f / mc["h90"], range_h50_m=H * f / mc["h50"],
+                        meets_h90=H * f / mc["h90"] >= need, meets_h50=H * f / mc["h50"] >= need))
+    chk = pd.DataFrame(chk)
+    chk.round(1).to_csv(os.path.join(cm.out_dir("analytic"), "r1_conventional_rig_check.csv"), index=False)
+    print(f"Conventional 6-camera rig against urban_50 (YOLO11n float32 at 1280 px: h50 = {mc['h50']:.1f} px, h90 = {mc['h90']:.1f} px):")
+    print(chk.round(1).to_string(index=False))
 
     gen_types, gen_cfgs, rows = {}, {}, []
     for rname, req in cfg["requirements"].items():

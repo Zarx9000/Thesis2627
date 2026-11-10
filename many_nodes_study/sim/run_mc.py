@@ -60,6 +60,8 @@ def main():
     ap.add_argument("--scenes", type=int, default=40)
     ap.add_argument("--layout", default="urban", choices=["urban", "highway"])
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--configs", default="nuscenes_rig,cameras_only_6,nodes_24,nodes_48,hybrid,urban_50_h50_1x,urban_50_h50_2x,"
+                                         "urban_50_h90_2x,urban_50_radar_h50_2x", help="comma-separated configuration names")
     a = ap.parse_args()
     cfg = cm.load(a.config)
     # Recall curves MEASURED on nuScenes labels: nodes = YOLO11n int8 at 256 px, conventional = YOLO11n float32
@@ -80,7 +82,8 @@ def main():
 
     out = cm.out_dir("sim")
     summary, failures, maps, lane_rows = [], [], {}, []
-    for name in cm.config_names(cfg):
+    names = [c for c in a.configs.split(",") if c in cfg["configurations"]]
+    for name in names:
         S = cm.expand(cfg, name)
         n = len(S)
         for group in ("person", "vehicle"):
@@ -164,8 +167,7 @@ def main():
         print(f"  {r.config:15s} {r.forward_range_p90_m:6.0f} m -> {v:4.0f} km/h   (P >= 0.5 out to {r.forward_range_p50_m:.0f} m)")
 
     # figures: maps
-    names = cm.config_names(cfg)
-    fig, axes = plt.subplots(2, len(names), figsize=(3.3 * len(names), 5.2), sharex=True, sharey=True)
+    fig, axes = plt.subplots(2, len(names), figsize=(2.6 * len(names), 4.6), sharex=True, sharey=True)
     ext = [xs[0], xs[-1], ys[0], ys[-1]]
     for j, name in enumerate(names):
         for i, (k, title) in enumerate(((0, "free field"), (1, f"{a.layout} occluders, mean"))):
@@ -181,7 +183,8 @@ def main():
 
     fig, ax = plt.subplots(figsize=(7, 4.2))
     cols = {"nuscenes_rig": "k", "cameras_only_6": "gray", "nodes_12": "tab:red", "nodes_24": "tab:orange",
-            "nodes_48": "tab:blue", "hybrid": "tab:green"}
+            "nodes_48": "tab:blue", "hybrid": "tab:green", "urban_50_h50_1x": "tab:pink", "urban_50_h50_2x": "tab:purple",
+            "urban_50_h90_2x": "tab:brown", "urban_50_radar_h50_2x": "tab:olive"}
     for name in names:
         d = fl[(fl.config == name) & fl.case.str.startswith("k=")]
         ax.plot([int(c[2:]) for c in d.case], d.near_frac_p90, "o-", color=cols.get(name), label=name)

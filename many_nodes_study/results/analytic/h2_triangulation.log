@@ -1,0 +1,18 @@
+matching error 0.5 px (ASSUMED), relative yaw error 0.2 deg (ASSUMED), sync error 1 ms (ASSUMED), lateral target speed 1.4 m/s (ASSUMED)
+                                                                   case    f_px  B_m  sigma_Z_at_10m  sigma_Z_at_20m  sigma_Z_at_30m  sigma_Z_at_50m  sigma_Z_at_100m  common_fov_from_m
+                   compact stereo, one housing, B = 0.12 m, node 30 deg  477.70 0.12            0.87            3.49            7.85           21.81            87.22               0.03
+two nodes across the bumper, B = 1.74 m, node 30 deg, ideal calibration  477.70 1.74            0.06            0.24            0.54            1.50             6.02               0.47
+                                    same, with yaw error and sync error  477.70 1.74            0.21            0.84            1.89            5.24            20.94               0.47
+                      two 11.6 deg nodes, B = 1.74 m, ideal calibration 1260.14 1.74            0.02            0.09            0.21            0.57             2.28               0.18
+                                    same, with yaw error and sync error 1260.14 1.74            0.20            0.81            1.82            5.05            20.19               0.18
+             conventional stereo pair, 1280 px, B = 0.30 m, one housing 1012.38 0.30            0.16            0.66            1.48            4.12            16.46               0.19
+              monocular flat ground, node 30 deg at bumper height 0.6 m  477.70 0.60            0.17            0.70            1.57            4.36            17.44                NaN
+                monocular flat ground, node 30 deg at roof height 1.5 m  477.70 1.50            0.07            0.28            0.63            1.74             6.98                NaN
+                   monocular flat ground, conventional 1280 px at 1.5 m 1012.38 1.50            0.03            0.13            0.30            0.82             3.29                NaN
+
+Check: closed form at 30 m, B = 1.74 m: 0.54 m, Monte Carlo: 0.54 m
+Key numbers:
+  yaw error that equals the 0.5 px matching error: 0.060 deg (30 deg node), 0.023 deg (11.6 deg node)
+  at 0.2 deg relative yaw error the disparity bias is 1.7 px (30 deg node), 4.4 px (11.6 deg node)
+  baseline gain 14.5x, loss from 0.2 deg yaw error 3.5x: net 4.2x better than compact stereo
+Saved D:\Uni\Thesis\many_nodes_study\figures\h2_triangulation.png

@@ -1,0 +1,57 @@
+recall curves (MEASURED, nuScenes labels), h50 in network px: person node 34.8 / conventional 47.4, vehicle node 10.7 / conventional 17.2
+nuscenes_rig: done (12 sensors)
+cameras_only_6: done (6 sensors)
+nodes_24: done (24 sensors)
+nodes_48: done (48 sensors)
+hybrid: done (31 sensors)
+urban_50_h50_1x: done (18 sensors)
+urban_50_h50_2x: done (34 sensors)
+urban_50_h90_2x: done (55 sensors)
+urban_50_radar_h50_2x: done (25 sensors)
+
+Layout highway, 40 random scenes, near field = within 30 m of the car:
+               config  target  sensors  near_free_frac_p90  near_free_frac_blind  near_occl_mean_p  near_occl_frac_p90  near_occl_mean_p_two  lane_occl_mean_p_0_60m  forward_range_p90_m  forward_range_p50_m
+         nuscenes_rig  person       12                1.00                  0.00              0.94                0.87                  0.77                    0.87                67.08               116.08
+         nuscenes_rig vehicle       12                1.00                  0.00              0.96                0.93                  0.88                    0.89               116.08               116.08
+       cameras_only_6  person        6                0.50                  0.01              0.77                0.21                  0.07                    0.56                18.08                35.08
+       cameras_only_6 vehicle        6                0.99                  0.01              0.92                0.72                  0.09                    0.82                57.08               100.08
+             nodes_24  person       24                0.47                  0.01              0.74                0.18                  0.35                    0.45                14.08                23.08
+             nodes_24 vehicle       24                0.99                  0.01              0.89                0.41                  0.68                    0.82                39.08                78.08
+             nodes_48  person       48                0.95                  0.01              0.87                0.33                  0.65                    0.81                54.08                79.08
+             nodes_48 vehicle       48                0.99                  0.01              0.89                0.44                  0.76                    0.85               116.08               116.08
+               hybrid  person       31                0.56                  0.01              0.77                0.22                  0.44                    0.80                58.08               116.08
+               hybrid vehicle       31                0.99                  0.01              0.90                0.46                  0.74                    0.87               116.08               116.08
+      urban_50_h50_1x  person       18                0.27                  0.05              0.54                0.11                  0.11                    0.54                21.08                36.08
+      urban_50_h50_1x vehicle       18                0.98                  0.01              0.88                0.43                  0.59                    0.81                61.08               116.08
+      urban_50_h50_2x  person       34                0.47                  0.00              0.67                0.19                  0.40                    0.67                30.08                45.08
+      urban_50_h50_2x vehicle       34                1.00                  0.00              0.91                0.56                  0.87                    0.85                94.08               116.08
+      urban_50_h90_2x  person       55                0.97                  0.00              0.88                0.38                  0.72                    0.77                41.08                60.08
+      urban_50_h90_2x vehicle       55                1.00                  0.00              0.91                0.57                  0.89                    0.87               116.08               116.08
+urban_50_radar_h50_2x  person       25                0.30                  0.06              0.59                0.15                  0.28                    0.75                34.08               116.08
+urban_50_radar_h50_2x vehicle       25                1.00                  0.00              0.90                0.50                  0.83                    0.85               116.08               116.08
+
+Failure injection, pedestrians: fraction of the near field with P_any >= 0.9 (with occluders)
+config                            cameras_only_6  hybrid  nodes_24  nodes_48  nuscenes_rig  urban_50_h50_1x  urban_50_h50_2x  urban_50_h90_2x  urban_50_radar_h50_2x
+case                                                                                                                                                                
+dirt on low sensors                        0.448   0.156     0.000     0.168         0.946            0.184            0.308            0.855                  0.141
+k=0                                        0.448   0.502     0.421     0.850         0.955            0.243            0.415            0.868                  0.273
+k=1                                        0.373   0.488     0.402     0.837         0.911            0.230            0.404            0.857                  0.264
+k=2                                        0.300   0.473     0.384     0.823         0.873            0.217            0.393            0.845                  0.255
+k=3                                        0.227   0.461     0.366     0.810         0.832            0.204            0.383            0.835                  0.246
+k=4                                        0.151   0.447     0.348     0.800         0.779            0.189            0.372            0.823                  0.235
+segment lost, contiguous wiring              NaN   0.350     0.264     0.642           NaN            0.116            0.284            0.712                  0.153
+segment lost, interleaved wiring             NaN   0.371     0.266     0.715           NaN            0.156            0.316            0.764                  0.196
+worst single failure                       0.358   0.479     0.398     0.822         0.593            0.215            0.392            0.845                  0.250
+
+Forward range in the ego lane (free field, pedestrian, P_any >= 0.9 in one frame) and supported speed:
+  nuscenes_rig        67 m ->   90 km/h   (P >= 0.5 out to 116 m)
+  cameras_only_6      18 m ->   42 km/h   (P >= 0.5 out to 35 m)
+  nodes_24            14 m ->   36 km/h   (P >= 0.5 out to 23 m)
+  nodes_48            54 m ->   80 km/h   (P >= 0.5 out to 79 m)
+  hybrid              58 m ->   83 km/h   (P >= 0.5 out to 116 m)
+  urban_50_h50_1x     21 m ->   46 km/h   (P >= 0.5 out to 36 m)
+  urban_50_h50_2x     30 m ->   57 km/h   (P >= 0.5 out to 45 m)
+  urban_50_h90_2x     41 m ->   68 km/h   (P >= 0.5 out to 60 m)
+  urban_50_radar_h50_2x     34 m ->   61 km/h   (P >= 0.5 out to 116 m)
+Saved D:\Uni\Thesis\many_nodes_study\figures\sim_pdetect_maps_highway.png
+Saved D:\Uni\Thesis\many_nodes_study\figures\sim_failures_highway.png

@@ -41,7 +41,7 @@ configurations:
     - type: lens_20
       name: lens_20_s2
       arc:
-        count: 7
+        count: 8
         z: 1.4
         yaw_from: 100
         yaw_to: 260
@@ -55,14 +55,14 @@ configurations:
     - type: lens_60
       name: lens_60_s0
       arc:
-        count: 1
+        count: 2
         z: 0.9
         yaw_from: -100
         yaw_to: -30
     - type: lens_60
       name: lens_60_s1
       arc:
-        count: 1
+        count: 2
         z: 0.9
         yaw_from: 30
         yaw_to: 100
@@ -122,14 +122,14 @@ configurations:
     - type: lens_60
       name: lens_60_s0
       arc:
-        count: 2
+        count: 3
         z: 0.9
         yaw_from: -100
         yaw_to: -30
     - type: lens_60
       name: lens_60_s1
       arc:
-        count: 2
+        count: 3
         z: 0.9
         yaw_from: 30
         yaw_to: 100
@@ -161,7 +161,7 @@ configurations:
     - type: lens_30
       name: lens_30_s0
       arc:
-        count: 2
+        count: 3
         z: 1.4
         yaw_from: -100
         yaw_to: -30
@@ -203,7 +203,7 @@ configurations:
     - type: lens_90
       name: lens_90_s3
       arc:
-        count: 1
+        count: 2
         z: 0.9
         yaw_from: 100
         yaw_to: 260
@@ -249,7 +249,7 @@ configurations:
     - type: lens_90
       name: lens_90_s1
       arc:
-        count: 1
+        count: 2
         z: 0.9
         yaw_from: -30
         yaw_to: 30
@@ -263,7 +263,7 @@ configurations:
     - type: lens_90
       name: lens_90_s3
       arc:
-        count: 3
+        count: 4
         z: 0.9
         yaw_from: 100
         yaw_to: 260
@@ -282,14 +282,14 @@ configurations:
     - type: lens_30
       name: lens_30_s0
       arc:
-        count: 2
+        count: 3
         z: 1.4
         yaw_from: -100
         yaw_to: -30
     - type: lens_30
       name: lens_30_s1
       arc:
-        count: 2
+        count: 3
         z: 1.4
         yaw_from: 30
         yaw_to: 100
@@ -331,7 +331,7 @@ configurations:
     - type: lens_90
       name: lens_90_s3
       arc:
-        count: 1
+        count: 2
         z: 0.9
         yaw_from: 100
         yaw_to: 260
@@ -399,7 +399,7 @@ configurations:
     - type: lens_30
       name: lens_30_s2
       arc:
-        count: 10
+        count: 11
         z: 1.4
         yaw_from: 100
         yaw_to: 260
@@ -420,7 +420,7 @@ configurations:
     - type: lens_90
       name: lens_90_s1
       arc:
-        count: 1
+        count: 2
         z: 0.9
         yaw_from: -30
         yaw_to: 30
@@ -434,7 +434,7 @@ configurations:
     - type: lens_90
       name: lens_90_s3
       arc:
-        count: 3
+        count: 4
         z: 0.9
         yaw_from: 100
         yaw_to: 260
@@ -488,14 +488,14 @@ configurations:
     - type: lens_60
       name: lens_60_s0
       arc:
-        count: 1
+        count: 2
         z: 0.9
         yaw_from: -100
         yaw_to: -30
     - type: lens_60
       name: lens_60_s1
       arc:
-        count: 1
+        count: 2
         z: 0.9
         yaw_from: 30
         yaw_to: 100
@@ -563,14 +563,14 @@ configurations:
     - type: lens_60
       name: lens_60_s0
       arc:
-        count: 2
+        count: 3
         z: 0.9
         yaw_from: -100
         yaw_to: -30
     - type: lens_60
       name: lens_60_s1
       arc:
-        count: 2
+        count: 3
         z: 0.9
         yaw_from: 30
         yaw_to: 100

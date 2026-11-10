@@ -1,0 +1,4 @@
+sector,required_m,camera,range_h90_m,range_h50_m,meets_h90,meets_h50
+forward,24.4,"CAM_FRONT, 64.6 deg",19.9,37.3,False,True
+front-left / right,20.0,"side cameras, 64.6 deg",19.9,37.3,False,True
+rear,15.0,"CAM_BACK, 89.3 deg",12.7,23.9,False,True

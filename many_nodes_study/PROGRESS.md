@@ -2,22 +2,24 @@
 
 ## Current phase
 
-Phase 2 finished (2026-11-10, night run). **Waiting for review before the Phase 3 write-up,
-`meeting_brief.md` and `report.md`.**
+Phases 0 to 3 and the review round 1 additions are finished (2026-11-10). `meeting_brief.md` and `report.md` written; quiz pending.
 
-## In progress (2026-11-10, review round 1 additions; session stopped on a usage limit)
+## Review round 1 additions (2026-11-10): done
 
-Done and committed:
-- Item 5: exact-match 11.6 deg node (`node_tele`) replaces the 10.3 deg node in the config and scripts.
-- Item 4: `analytic/h6_occlusion.py` rewritten for the pedestrian emerging between parked cars, reported as metres of travel and impact speed at 30 and 50 km/h. MEASURED by the script (scene ASSUMED): best viewpoint on the car gains 0.54 m at 30 km/h (impact 13.2 -> 9.5 km/h) and 0.49 m at 50 km/h (37.1 -> 36.1 km/h).
-- Item 2: `analytic/r1_requirement_layout.py` written and run once WITH THE OLD float32 recall curve (h90 = 60.4 px). Provisional: 27 nodes (1x) / 53 nodes (2x overlap) for the urban 50 km/h requirement set, 20 / 39 with radars. Must be rerun after the int8 curve exists.
-- Items 1 and 3: `emulation/nuscenes_detectors.py` (YOLO11x, YOLO11n float32, YOLO11n int8; tilings with 0 / 10 / 20 / 33 / 50 % overlap; 11.6 deg tiles) and `nuscenes_detectors_analyse.py` written and smoke-tested on 3 keyframes.
+All numbers MEASURED by the named script unless marked. These supersede the older figures in "Findings so far" where they overlap (recall curves, ranges, tele node, occlusion).
 
-Not done yet:
-- The full three-detector run was started in the background; check `data/emulation_cache/preds.npy` (should hold about 2,424 images). If missing, rerun `emulation/nuscenes_detectors.py` (about 50 min).
-- Then: `emulation/nuscenes_detectors_analyse.py` (writes the int8 recall curve), rerun all `analytic/*.py` (r1 first), `sim/run_mc.py` for both layouts.
-- `results/calibration/detect_model_nuscenes.json` is still the OLD float32 model until that analysis runs. Numbers below under "Findings so far" are from before these additions.
-- `meeting_brief.md`, `report.md`, the quiz.
+1. **Node-realistic detector** (`emulation/nuscenes_detectors.py`, `nuscenes_detectors_analyse.py`; 364,085 cached detections, peak GPU 526 MiB).
+   Pedestrian box height at 50 % / 90 % of the plateau, and plateau: YOLO11x (resolution upper bound) 25.3 / 46.3 px, 0.85; YOLO11n float32 35.5 / 60.9 px, 0.73; YOLO11n int8 34.8 / 59.1 px, 0.72. Vehicles: 8.5 / 18.7, 0.90; 11.4 / 24.6, 0.79; 10.7 / 21.0, 0.76. Int8 costs almost nothing here; the small model costs about 40 % more pixels than YOLO11x. Correction of the premise: the earlier nuScenes curves were already YOLO11n float32, not YOLO11x.
+   The 1280 px reference (YOLO11n on the full image) needs MORE network pixels: 47.4 / 89.0 px (person), 17.2 / 30.0 px (vehicle).
+2. **Relative recall** (1.00 = the 1280 px reference, IoU 0.3, int8): 11.6 deg nodes 1.03 / 1.07 / 1.29 for pedestrians at 10-20 / 20-30 / 30-40 m and 0.90 / 0.93 / 0.98 for vehicles; but 0.22 for vehicles under 10 m (objects larger than the view), 1.03 when a wide node is added. One 256 px node per camera: 0.31 and 0.02 for pedestrians at 10-20 and 20-30 m. IoU 0.5 sensitivity (10-40 m, 11.6 deg nodes): pedestrians 0.99 instead of 1.07, vehicles 0.77 instead of 0.93.
+3. **Fusion penalty** (3 node FOVs per camera, int8): 22.1 % of objects are cut by a seam without overlap. Relative recall of cut objects 0.84 (0.65 for narrow ones) at 0 % overlap, 0.99 at 10 %, 1.02 at 20 %. Overlap by widening the FOV costs interior recall (0.86 -> 0.85 -> 0.83); overlap by adding nodes raises overall relative recall 0.85 -> 0.94 (4 nodes) -> 0.98 (5 nodes). Share of detected objects reported by two or more nodes: 2 %, 9 %, 18 %, 36 %, 66 %. Duplicates left after cross-node NMS: 0.13 to 0.23 per detected object.
+4. **Requirement-driven layout** (`analytic/r1_requirement_layout.py`, requirements ASSUMED: forward +-30 deg to the 50 km/h stopping distance 24.4 m, front sides 20 m, rear 15 m, full body in view from 2 m). Nodes needed: 30 (1x) / 55 (2x) at the 90 % single-frame criterion, 18 / 34 at the 50 % criterion; with 5 radars and 10 m camera range on sides and rear: 23 / 42 and 11 / 20. Judged by the same rule, the 6-camera rig with YOLO11n at 1280 px meets the 50 % criterion but not the 90 % one (19.9 m forward).
+   Nominal totals (prices ASSUMED): 18 nodes 1,045 USD, 31 W, 8.8 Mbit/s; 34 nodes 1,877 USD, 49 W, 16.7 Mbit/s; 20 nodes + 5 radars 1,664 USD, 66 W; 6 cameras 949 USD, 69 W, 2,488 Mbit/s; full rig 2,177 USD, 114 W. Break-even node count 15.8 vs 6 cameras (2.6 to 91.5 over the price ranges), 38.8 vs the full rig (11.7 to 165.6).
+5. **Occlusion reframed** (`analytic/h6_occlusion.py`, scene ASSUMED): pedestrian emerging between parked cars on a collision course. Best viewpoint on the car vs the roof camera: +0.54 m of travel at 30 km/h (impact 13.2 -> 9.5 km/h), +0.49 m at 50 km/h (37.1 -> 36.1 km/h). System latency matters far more.
+6. **11.6 deg node** is now the tele node everywhere (pedestrian range 37.3 m at 90 %, 63.4 m at 50 %).
+7. Simulator rerun with separate curves for nodes and conventional cameras, including the generated layouts (`results/sim/run_*.log`).
+
+Note: the three-detector run took 653 min wall time because the laptop slept from 22:53 to 09:18; CPU time was under 1 h.
 
 ## Done
 

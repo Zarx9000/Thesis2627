@@ -1,0 +1,23 @@
+Stopping distance, latency 0.5 s (ASSUMED), deceleration 6 m/s^2 (ASSUMED), 3 frames (ASSUMED) at 30 Hz:
+    30 km/h:   10.8 m   (7 to 18 m over the ASSUMED ranges)
+    50 km/h:   24.4 m   (16 to 39 m over the ASSUMED ranges)
+    90 km/h:   67.1 m   (47 to 106 m over the ASSUMED ranges)
+   130 km/h:  130.3 m   (92 to 203 m over the ASSUMED ranges)
+
+Detection range for a 1.75 m pedestrian (model: nuscenes) and the speed it supports:
+                                        sensor                                    criterion  range_m  vmax_kmh  vmax_kmh_pessimistic  vmax_kmh_optimistic
+conventional camera, sensor 1600 px (64.6 deg) pedestrian, 50 % of plateau recall per frame     47.0      71.0                  54.0                 86.0
+conventional camera, sensor 1600 px (64.6 deg) pedestrian, 90 % of plateau recall per frame     25.0      48.0                  36.0                 60.0
+   conventional camera, detector input 1280 px pedestrian, 50 % of plateau recall per frame     37.0      62.0                  47.0                 76.0
+   conventional camera, detector input 1280 px pedestrian, 90 % of plateau recall per frame     20.0      42.0                  31.0                 53.0
+                          node 60 deg, 256x256 pedestrian, 50 % of plateau recall per frame     11.0      31.0                  22.0                 40.0
+                          node 60 deg, 256x256 pedestrian, 90 % of plateau recall per frame      7.0      22.0                  15.0                 29.0
+                          node 30 deg, 256x256 pedestrian, 50 % of plateau recall per frame     24.0      50.0                  37.0                 62.0
+                          node 30 deg, 256x256 pedestrian, 90 % of plateau recall per frame     14.0      36.0                  26.0                 46.0
+                          node 20 deg, 256x256 pedestrian, 50 % of plateau recall per frame     37.0      64.0                  48.0                 79.0
+                          node 20 deg, 256x256 pedestrian, 90 % of plateau recall per frame     21.0      46.0                  34.0                 59.0
+                        node 11.6 deg, 256x256 pedestrian, 50 % of plateau recall per frame     63.0      87.0                  67.0                106.0
+                        node 11.6 deg, 256x256 pedestrian, 90 % of plateau recall per frame     37.0      64.0                  48.0                 80.0
+                              long-range radar                    range limit (SOURCED [1])    250.0     182.0                 144.0                216.0
+                         LiDAR (HDL-32E class)                    range limit (SOURCED [1])     70.0      91.0                  70.0                111.0
+Saved D:\Uni\Thesis\many_nodes_study\figures\d1_range_vs_speed.png

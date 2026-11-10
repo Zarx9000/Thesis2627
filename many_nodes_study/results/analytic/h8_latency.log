@@ -1,0 +1,18 @@
+                                           path  processing_ms  sampling_mean_ms  sampling_max_ms  mean_age_ms  worst_age_ms
+                                node, best case           33.0              16.7             33.3         49.6          66.3
+                  node, nominal (mean bus wait)           46.2              16.7             33.3         62.9          79.5
+node, worst case (full PLCA cycle, slow stages)           78.6              16.7             33.3         95.3         111.9
+                 conventional (laptop pipeline)           44.8              41.7             83.3         86.4         128.1
+  node, best case: exposure / 2 0.5; inference on NPU 23.8; pre / post-processing 2.0; bus wait (PLCA) 0.0; transfer 1.6; central fusion 5.0
+  node, nominal (mean bus wait): exposure / 2 5.0; inference on NPU 23.8; pre / post-processing 5.0; bus wait (PLCA) 5.7; transfer 1.6; central fusion 5.0
+  node, worst case (full PLCA cycle, slow stages): exposure / 2 16.5; inference on NPU 29.0; pre / post-processing 15.0; bus wait (PLCA) 11.5; transfer 1.6; central fusion 5.0
+  conventional (laptop pipeline): exposure / 2 5.0; raw transfer (6 Gbit/s link) 5.8; central DNN incl. middleware (MEASURED) 27.0; 2D -> 3D lifting (MEASURED) 7.0
+
+30 Hz feasibility on the node (frame period 33.3 ms):
+  ST model zoo figure: inference 23.8 ms + pre/post 5 ms (ASSUMED) = 28.8 ms -> fits, max 34.7 Hz, NPU duty 72 %
+  Ultralytics figure: inference 29.0 ms + pre/post 5 ms (ASSUMED) = 34.0 ms -> does NOT fit, max 29.4 Hz, NPU duty 87 %
+  ST figure, slow pre/post: inference 23.8 ms + pre/post 15 ms (ASSUMED) = 38.8 ms -> does NOT fit, max 25.7 Hz, NPU duty 72 %
+  192x192 input: 16.25 ms (SOURCED [2]); 320x320: 32.26 ms (SOURCED [2])
+
+Distance travelled during the mean information age at 50 km/h: node 0.87 m, conventional 1.20 m
+Caveat: the conventional 27 ms was measured on an RTX 3060 laptop with ROS 2 transport, the node figures are vendor benchmarks. Free-running nodes add up to one frame period of mutual offset unless they are triggered.

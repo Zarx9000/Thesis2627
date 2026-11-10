@@ -1,0 +1,20 @@
+FIT per unit: node 500 FIT (ASSUMED), camera 500 FIT (ASSUMED), LiDAR 2000 FIT (ASSUMED), radar 300 FIT (ASSUMED); 400 h/year and 8000 h life (ASSUMED)
+               config  n  system_fit  mtbf_hours  failures_per_1000_cars_per_year  expected_failures_per_life  p_camera_blind_sector_per_year
+         nuscenes_rig 12     6.5e+03    1.54e+05                              2.6                       0.052                          0.0012
+       cameras_only_6  6       3e+03    3.33e+05                              1.2                       0.024                          0.0012
+             nodes_12 12       6e+03    1.67e+05                              2.4                       0.048                        5.22e-07
+             nodes_24 24     1.2e+04    8.33e+04                              4.8                       0.096                        1.07e-06
+             nodes_48 48     2.4e+04    4.17e+04                              9.6                       0.192                        1.44e-06
+               hybrid 31    1.53e+04    6.54e+04                             6.12                       0.122                        6.73e-07
+      urban_50_h90_1x 30     1.5e+04    6.67e+04                                6                        0.12                        7.44e-07
+      urban_50_h90_2x 55    2.75e+04    3.64e+04                               11                        0.22                               0
+      urban_50_h50_1x 18       9e+03    1.11e+05                              3.6                       0.072                        5.57e-07
+      urban_50_h50_2x 34     1.7e+04    5.88e+04                              6.8                       0.136                        3.48e-11
+urban_50_radar_h90_1x 28     1.3e+04    7.69e+04                              5.2                       0.104                        4.31e-07
+urban_50_radar_h90_2x 47    2.25e+04    4.44e+04                                9                        0.18                               0
+urban_50_radar_h50_1x 16       7e+03    1.43e+05                              2.8                       0.056                         0.00141
+urban_50_radar_h50_2x 25    1.15e+04     8.7e+04                              4.6                       0.092                        3.47e-07
+
+For scale: PMHF targets 100 FIT (SOURCED [11]) (ASIL B) and 10 FIT (SOURCED [11]) (ASIL D).
+Key numbers (ASSUMED FIT): nodes_24 has 4.0x the repair rate of 6 cameras, but 1124x lower probability of a camera blind sector per year (1.07e-06 vs 1.20e-03).
+The ratio does not depend much on the FIT value itself, because both scale with it; it depends on the independence assumption. Common causes (shared bus, shared supply, dirt, firmware bug) are not in this number.

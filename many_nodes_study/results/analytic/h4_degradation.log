@@ -1,0 +1,75 @@
+Cameras only: P(some azimuth unseen) after k random failures
+k                        0      1      2      3      4      5      6
+config                                                              
+cameras_only_6         0.0  1.000  1.000  1.000  1.000  1.000  1.000
+hybrid                 0.0  0.000  0.042  0.137  0.259  0.400  0.549
+nodes_12               0.0  0.000  0.170  0.482  0.792  0.955  0.997
+nodes_24               0.0  0.000  0.081  0.240  0.452  0.645  0.815
+nodes_48               0.0  0.000  0.028  0.080  0.144  0.240  0.343
+nuscenes_rig           0.0  1.000  1.000  1.000  1.000  1.000  1.000
+urban_50_h50_1x        0.0  0.000  0.087  0.238  0.427  0.625  0.778
+urban_50_h50_2x        0.0  0.000  0.000  0.000  0.001  0.005  0.012
+urban_50_h90_1x        0.0  0.000  0.042  0.115  0.223  0.365  0.492
+urban_50_h90_2x        0.0  0.000  0.000  0.000  0.000  0.000  0.001
+urban_50_radar_h50_1x  0.0  0.632  0.947  0.993  1.000  1.000  1.000
+urban_50_radar_h50_2x  0.0  0.000  0.042  0.135  0.258  0.423  0.562
+urban_50_radar_h90_1x  0.0  0.000  0.049  0.147  0.257  0.403  0.545
+urban_50_radar_h90_2x  0.0  0.000  0.000  0.000  0.000  0.000  0.002
+
+Cameras only: mean largest blind sector (deg) after k random failures
+k                        0     1     2      3      4      5      6
+config                                                            
+cameras_only_6         0.0  51.6  78.4  124.5  184.8  291.3  360.0
+hybrid                 0.0   0.0   0.6    2.0    4.0    6.4    9.1
+nodes_12               0.0   0.0   5.0   15.7   29.9   44.7   61.5
+nodes_24               0.0   0.0   1.2    3.7    7.3   11.0   15.4
+nodes_48               0.0   0.0   0.3    0.8    1.4    2.4    3.5
+nuscenes_rig           0.0  51.6  78.4  124.5  184.8  291.3  360.0
+urban_50_h50_1x        0.0   0.0   1.6    4.6    8.6   14.7   21.2
+urban_50_h50_2x        0.0   0.0   0.0    0.0    0.0    0.0    0.1
+urban_50_h90_1x        0.0   0.0   0.4    1.1    2.1    3.7    5.6
+urban_50_h90_2x        0.0   0.0   0.0    0.0    0.0    0.0    0.0
+urban_50_radar_h50_1x  0.0  15.6  30.8   45.2   61.4   79.3  101.0
+urban_50_radar_h50_2x  0.0   0.0   0.7    2.4    5.1    9.1   13.4
+urban_50_radar_h90_1x  0.0   0.0   0.7    2.4    4.3    7.4   11.1
+urban_50_radar_h90_2x  0.0   0.0   0.0    0.0    0.0    0.0    0.0
+
+All sensors (LiDAR and radar included): P(some azimuth unseen by every sensor)
+k                        0      1      2      3      4      5      6
+config                                                              
+cameras_only_6         0.0  1.000  1.000  1.000  1.000  1.000  1.000
+hybrid                 0.0  0.000  0.041  0.124  0.235  0.370  0.506
+nodes_12               0.0  0.000  0.170  0.482  0.792  0.955  0.997
+nodes_24               0.0  0.000  0.081  0.240  0.452  0.645  0.815
+nodes_48               0.0  0.000  0.028  0.080  0.144  0.240  0.343
+nuscenes_rig           0.0  0.000  0.080  0.183  0.301  0.410  0.496
+urban_50_h50_1x        0.0  0.000  0.087  0.238  0.427  0.625  0.778
+urban_50_h50_2x        0.0  0.000  0.000  0.000  0.001  0.005  0.012
+urban_50_h90_1x        0.0  0.000  0.042  0.115  0.223  0.365  0.492
+urban_50_h90_2x        0.0  0.000  0.000  0.000  0.000  0.000  0.001
+urban_50_radar_h50_1x  0.0  0.183  0.390  0.573  0.739  0.870  0.946
+urban_50_radar_h50_2x  0.0  0.000  0.008  0.036  0.063  0.114  0.188
+urban_50_radar_h90_1x  0.0  0.000  0.012  0.034  0.076  0.146  0.198
+urban_50_radar_h90_2x  0.0  0.000  0.000  0.000  0.000  0.000  0.000
+
+Coverage multiplicity (cameras only):
+               config  n  min_multiplicity  mean_multiplicity
+         nuscenes_rig  6                 1               1.14
+       cameras_only_6  6                 1               1.14
+             nodes_12 12                 2               2.02
+             nodes_24 24                 2               2.03
+             nodes_48 48                 2               2.44
+               hybrid 30                 2               2.22
+      urban_50_h90_1x 30                 2               2.75
+      urban_50_h90_2x 55                 4               4.93
+      urban_50_h50_1x 18                 2               2.44
+      urban_50_h50_2x 34                 3               4.71
+urban_50_radar_h90_1x 23                 2               2.69
+urban_50_radar_h90_2x 42                 4               4.99
+urban_50_radar_h50_1x 11                 1               1.60
+urban_50_radar_h50_2x 20                 2               2.85
+
+Common cause, nodes_24: one 10BASE-T1S segment (8 of 24 nodes) fails
+  contiguous sectors (nodes 0-7, 8-15, 16-23): largest blind sector 104 deg
+  interleaved (every third node on the same segment): largest blind sector 0 deg
+Saved D:\Uni\Thesis\many_nodes_study\figures\h4_degradation.png
