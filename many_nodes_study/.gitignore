@@ -1,2 +1,3 @@
+.pip_cache/
 data/
 results/fusion/gt_records*.csv.gz
