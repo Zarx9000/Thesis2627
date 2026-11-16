@@ -119,7 +119,7 @@ def classify(l, w, h):
     return "unknown"
 
 
-def _extend(cx, cy, l, w, yaw):
+def extend_to_prior(cx, cy, l, w, yaw):
     """Grow a vehicle box to at least the car prior, away from the sensor (the visible faces stay put)."""
     ax = np.array([math.cos(yaw), math.sin(yaw)])
     ay = np.array([-ax[1], ax[0]])
@@ -140,7 +140,7 @@ def objects(obst, clusters):
         h = float(p[:, 5].max())
         group = classify(l, w, h)
         if group == "vehicle":
-            cx, cy, l, w = _extend(cx, cy, l, w, yaw)
+            cx, cy, l, w = extend_to_prior(cx, cy, l, w, yaw)
         out.append(dict(x=cx, y=cy, z=h / 2, l=l, w=w, h=h, yaw=yaw, group=group,
                         score=min(1.0, len(idx) / 50.0), vx=np.nan, vy=np.nan, n_points=len(idx),
                         sigma_r=0.3, sigma_t=0.3, src="lidar"))

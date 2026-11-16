@@ -28,6 +28,7 @@ resolution and rates), the model gives:
                                                   figures/fusion_scaling.png
 """
 
+import functools
 import json
 import os
 import sys
@@ -46,13 +47,19 @@ JPEG_B_PER_PX = 178e3 / (1600 * 900)                                       # MEA
 TILE_PX = 256 * 256
 
 
+@functools.lru_cache(maxsize=None)
+def rois_per_camera():
+    """Mean ROIs per camera image of the 12-node tiling before cross-node NMS (MEASURED, interfaces.roi_counts)."""
+    import interfaces
+    return interfaces.roi_counts()["t116"]
+
+
 def load_measured():
     out = cm.out_dir("fusion")
     counts = pd.read_csv(os.path.join(out, "counts.csv")).mean(numeric_only=True)
     timing = pd.read_csv(os.path.join(out, "timing.csv")).set_index("stage").ms_mean
     seg = json.load(open(os.path.join(out, "seg_gflops.json")))
-    rois = 7.9                                                              # t116 ROIs per camera image before NMS (interfaces.py)
-    return counts, timing, seg, rois
+    return counts, timing, seg
 
 
 def rig(name, cams, mpx, cam_fps, lidars, lidar_pts, lidar_fps, radars):
@@ -93,7 +100,8 @@ def evaluate(r, level, counts, timing, seg):
             edge += nodes * seg_per_tile * cam_rate                          # SegFormer on every node for masks / columns
         out["edge_dnn_gflops_s"] = edge
         per_node = H + (64 if level in ("L2m", "L3c") else 0)                # free-space columns where needed
-        per_cam_items = {"L2": 7.9 * roi_b, "L3": 7.9 * obj_b, "L2m": 0.0, "L3c": 7.9 * obj_b}[level]
+        n_roi = rois_per_camera()
+        per_cam_items = {"L2": n_roi * roi_b, "L3": n_roi * obj_b, "L2m": 0.0, "L3c": n_roi * obj_b}[level]
         mask_b = 65.0 if level == "L2m" else 0.0                             # MEASURED mean t116 mask message
         out["camera_link_mbit_s"] = (nodes * (per_node + mask_b) + r["cams"] * per_cam_items) * 8 * cam_rate / 1e6
         out["camera_link_jpeg_mbit_s"] = np.nan
@@ -116,7 +124,7 @@ def evaluate(r, level, counts, timing, seg):
 
 
 def main():
-    counts, timing, seg, _ = load_measured()
+    counts, timing, seg = load_measured()
     rows = [evaluate(r, lv, counts, timing, seg) for r in RIGS for lv in ("L0", "L2", "L2m", "L3", "L3c")]
     df = pd.DataFrame(rows)
     out = cm.out_dir("fusion")
@@ -129,7 +137,7 @@ def main():
              "orin_effective_gops": cm.C("orin_int8_tops") * cm.C("dnn_utilisation") * 1e3,
              "orin_mem_bw_gb_s": cm.C("orin_mem_bw_gb_s"), "node_power_w": cm.C("node_power_w"),
              "lidar_obstacle_fraction": float(counts.lidar_L1_points / counts.lidar_L0_points),
-             "lidar_objects_per_sweep": float(counts.lidar_L3_objects), "rois_per_camera": 7.9,
+             "lidar_objects_per_sweep": float(counts.lidar_L3_objects), "rois_per_camera": rois_per_camera(),
              "bytes": {"header": cm.C("msg_header_bytes"), "roi": cm.C("roi_bytes"), "obj": cm.C("obj3d_bytes"),
                        "lidar_point": cm.C("lidar_bytes_per_point"), "columns": 64, "mask": 65, "polar": 720}}
     with open(os.path.join(out, "scaling_model.json"), "w") as f:
@@ -143,7 +151,7 @@ def figure(df):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    counts, timing, seg, _ = load_measured()
+    counts, timing, seg = load_measured()
     fig, axes = plt.subplots(1, 3, figsize=(13, 4.2))
     cams = np.arange(1, 21)
     colors = {"L0": "#2a78d6", "L2": "#eb6834", "L3": "#1baf7a"}

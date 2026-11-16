@@ -14,7 +14,7 @@ Per track a constant-velocity Kalman filter in the GLOBAL frame, state (x, y, vx
               latest named detection
 Output: confirmed tracks, with velocity, as object dicts (same keys as the detectors).
 
-Scored at the keyframe steps with evaluate.py (mAP, ATE, AVE), plus ID switches per GT instance.
+Scored at the keyframe steps with evaluate.py (mAP, ATE, AVE). ID switches are not counted.
 
     python many_nodes_study/fusion/tracker.py --selftest     GT interpolated to 12 Hz as detections
 """
@@ -168,8 +168,8 @@ def to_global(objs, T_global_ref):
 
 
 def run(steps, keyframes, dets_per_step):
-    """Track over all steps of all scenes; return tracked objects per keyframe (list aligned with keyframes)
-    and ID-switch counts. dets_per_step: list of object lists in each step's reference frame."""
+    """Track over all steps of all scenes (a new tracker per scene); return the tracked objects at every keyframe
+    (list aligned with keyframes). dets_per_step: list of object lists in each step's reference frame."""
     kf_index = {f.sample: k for k, f in enumerate(keyframes)}
     out = [[] for _ in keyframes]
     tracker, scene = None, None

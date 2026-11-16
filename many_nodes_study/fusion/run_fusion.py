@@ -4,7 +4,7 @@ run_fusion.py -- Runs every fusion architecture over the nuScenes mini keyframes
 
 Per keyframe the edge outputs are computed once (camera ROIs and lifted objects for three camera
 sources, LiDAR L1/L2/L3, radar L1/L3); every architecture is then a function of those edge outputs
-(see PIPELINES and central.py). Stage times are MEASURED on the laptop CPU (single thread, Python):
+(see pipelines() below and central.py). Stage times are MEASURED on the laptop CPU (single thread, Python):
 they show relative cost between stages, not what an embedded or production implementation would take.
 
 Outputs (results/fusion/):
@@ -14,6 +14,9 @@ Outputs (results/fusion/):
     counts.csv            points / clusters / objects per keyframe at each LiDAR and radar level (MEASURED)
 
     python many_nodes_study/fusion/run_fusion.py [--max-samples N] [--only REGEX] [--selftest]
+    perturbations (used by sensitivity.py): --cam-yaw-err DEG, --ring-step N, --fail {lidar,radar,cameras},
+    --radar-sweeps N, always with --tag NAME so the baseline files are not overwritten.
+    --only without --tag prints results but writes nothing.
 """
 
 import argparse
@@ -223,8 +226,8 @@ def main():
         counts.append(e["counts"])
         for n in names:
             dets[n].append(timer(f"central: {n}", P[n][1], e))
-        print(f"frame {i + 1}/{len(frames)}  {time.perf_counter() - t0:6.1f} s", end="\r")
-    print()
+        if (i + 1) % 100 == 0 or i + 1 == len(frames):
+            print(f"frame {i + 1}/{len(frames)}  {time.perf_counter() - t0:6.1f} s", flush=True)
 
     out = cm.out_dir("fusion")
     rows, recs = [], []
@@ -236,7 +239,9 @@ def main():
               f"prec {s['precision']:.3f}  recall_cls {s['recall_cls']:.3f}  mAP {s['mAP']:.3f}  "
               f"err {s.get('err_mean', np.nan):.2f} m  AVE_veh {s['AVE_vehicle']:.2f}")
     tag = f"_{a.tag}" if a.tag else ""
-    if not a.max_samples:
+    if a.only and not a.tag:
+        print("--only without --tag: results printed, not written (summary.csv must keep every architecture)")
+    elif not a.max_samples:
         pd.DataFrame(rows).to_csv(os.path.join(out, f"summary{tag}.csv"), index=False, float_format="%.4f")
         pd.DataFrame(counts).to_csv(os.path.join(out, f"counts{tag}.csv"), index=False)
         pd.concat(recs).to_csv(os.path.join(out, f"gt_records{tag}.csv.gz"), index=False, float_format="%.3f")

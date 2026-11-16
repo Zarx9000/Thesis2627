@@ -60,19 +60,9 @@ def main():
     rows = []
     for i, fr in enumerate(frames):
         e = RF.edge_outputs(fr, tables, RF.Timer(), index=i)
-        obs = [g for g in fr.gt if g["group"] == "ignore" and math.hypot(g["x"], g["y"]) <= D.MAX_RANGE]
-        if not obs:
-            continue
-        gx = np.array([[g["x"], g["y"]] for g in obs])
-        gate = EV.gate_default(np.hypot(gx[:, 0], gx[:, 1]))
         for a in ARCHS:
-            dets = P[a][1](e)
-            hit = np.zeros(len(obs), bool)
-            if dets:
-                dx = np.array([[d["x"], d["y"]] for d in dets])
-                for gi, _ in EV.match_within(np.linalg.norm(gx[:, None] - dx[None], axis=2), gate):
-                    hit[gi] = True
-            rows += [dict(arch=a, kind=kind(g["category"]), hit=h) for g, h in zip(obs, hit)]
+            kinds, hit = obstacle_hits(fr, P[a][1](e))
+            rows += [dict(arch=a, kind=k, hit=h) for k, h in zip(kinds, hit)]
         if (i + 1) % 100 == 0:
             print(f"frame {i + 1}/{len(frames)}")
     df = pd.DataFrame(rows)

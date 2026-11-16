@@ -2,49 +2,47 @@
 
 ## Current phase
 
-Fusion-level testbench (`fusion/`, plan approved 2026-11-16): phases F1 to F4 done (data, single modality, fusion operators, interface costs, node masks + paint, sensitivity, model export, figures, `report.md` Section 9, brief section). Next: discuss with the supervisors whether nodes may send ROIs or masks; optional fidelity upgrades (real Autoware nodes, learned LiDAR detector, modern dataset).
+Fusion studies done (2026-11-16): the fusion-level testbench (`report.md` Section 9) and the Autoware-complete interface bundles with the computational scaling model (Section 11, web report). Code documented in `fusion/README.md`. Next: discuss with the supervisors (1) whether nodes may send ROIs or masks instead of only objects, (2) whether the node interface must support full Autoware planning. Optional fidelity upgrades: real Autoware perception nodes on the existing bags, a learned LiDAR detector, a modern-sensor dataset, CARLA closed loop (other study).
 Earlier: phases 0 to 3 and review round 1 finished (2026-11-10); `meeting_brief.md` and `report.md` written; quiz pending.
 
-## Autoware-complete bundles and computational scaling (2026-11-16, done)
+## Fusion-level testbench (2026-11-16, `report.md` Section 9)
 
-Plan approved 2026-11-16: score edge preprocessing options that still feed every Autoware planning input (objects with velocity, obstacles, free space, traffic lights), model central compute scaling, and publish a visual report.
-User-approved exception to the 256 px input rule: YOLO11n at 1280 px on the GPU for the central reference on all 12 Hz camera images (CLAUDE.md not edited).
+Question from the promotors: how does perception change between "nodes send object lists, centre fuses them" and the conventional Autoware approach (camera ROIs fused with LiDAR data), for camera, LiDAR and radar. Offline Python on nuScenes mini (404 keyframes, 10 scenes, 9,940 target boxes within 50 m); Autoware fusion nodes reimplemented in simplified form (Autoware itself is not run). Results are RELATIVE comparisons: 32-beam LiDAR, ARS408 radar, classical LiDAR clustering instead of CenterPoint, roof-mounted cameras.
 
-Done so far (MEASURED unless marked):
-- `sweep_detections.py`: 14,008 camera images (all sweeps), n1 + t116 int8 on CPU, 1280 px on GPU; 39.3 min, peak 96 MiB; 231,937 detections. Bit-identical to the keyframe cache on the 90 keyframe images checked.
-- `data.steps()`: 2,342 tracker steps at CAM_FRONT times (404 keyframes), nearest reading of every sensor, motion compensated.
-- `tracker.py`: CV Kalman tracker (simplified multi_object_tracker). Self-test on interpolated GT: recall 0.973, vehicle AVE 0.122 m/s, pedestrian 0.088 m/s. Bug found on the way: `frames()` is sorted by token, not time.
-- `freespace.py`: node free-space columns (19-class SegFormer masks, rerun 9 min GPU, 60 MiB), LiDAR polar free space, LiDAR polar ray-cast reference. Plain 2D ray cast rejected (57 % false-free on GT footprints: rays over car roofs). Polar reference false-free 7.4 %: 0.4 % for objects with >= 100 LiDAR points, 11 to 12 % below 20 points (LiDAR sparsity).
-- `traffic_lights.py` (analytic, ASSUMED head size and height): n1 2.4 px on a signal head at 25 m (unusable); t116 sees lights only beyond 69 m (strip ends 2.6 deg above the horizon); central crop usable 10 to 37 m; a dedicated 12 deg TL node usable 17 to 36 m but only 2.4 m lateral half-width at the 23 m stopping distance.
-- `bundles.py` (MEASURED): tracked mAP B0 0.212, B1[t116] 0.152, B2[t116] 0.061, B3[t116] 0.062; false-free 0.057 / 0.161 / 0.149 / 0.226; links 123.7 / 21.7 / 1.57 / 1.25 Mbit/s. Node unknown-obstacle blobs raise obstacle coverage but at 293 reports per frame, precision 0.07 (flagged in the report).
-- Report: `report.md` Section 11, `meeting_brief.md` block, web page https://claude.ai/artifact/UUfXW5i9FJfQyq4bH1fs93 (private; built by `build_report.py`; script parse-checked with esprima, not viewed in a browser because the Chrome extension was not connected).
-- `scaling.py`: central DNN load for 14 x 8 Mpx at 30 Hz (Hyperion 9 counts SOURCED [19], resolution ASSUMED) = 66 % of one Jetson AGX Orin at 30 % utilisation (SOURCED [18], utilisation ASSUMED); raw camera link 40 Gbit/s vs 7 Mbit/s for node ROIs; equal-pixel coverage needs 1,709 nodes of 256x256; the DNN work moves to the nodes, it does not disappear.
-
-
-
-Question from the promotors: how does perception change between "nodes send object lists, centre fuses them" and the conventional Autoware approach (camera ROIs fused with LiDAR data), for camera, LiDAR and radar. Offline Python on nuScenes mini (404 keyframes, 10 scenes, 9,940 target boxes within 50 m); Autoware fusion nodes reimplemented in simplified form (Autoware itself is not run). Results are RELATIVE comparisons: 32-beam LiDAR, ARS408 radar, classical LiDAR clustering instead of CenterPoint, roof-mounted cameras (see the representativeness box in the plan and the report section to come).
-
-Scripts: `data.py` (loader, motion compensation, own LiDAR/radar readers), `edge_camera.py` (cached ROIs `full1280` / `n1` / `t116`, flat-ground lift), `edge_lidar.py` (ground removal, Euclidean clusters, L-shape boxes), `edge_radar.py`, `central.py` (late_merge, roi_cluster, roi_object, roi_depth, radar_attach, radar_roi; 35 architectures), `evaluate.py`, `run_fusion.py` (3.5 min CPU), `interfaces.py` (bandwidth and compute per architecture). Self-test passes: GT-as-detection gives recall/precision/mAP 1.000; re-projected GT vs cached 2D GT median IoU 1.000; LiDAR points in GT boxes / annotated count 1.00; radar radial velocity error 0.29 m/s median.
+Scripts (all in `fusion/`, see its README): loader, camera / LiDAR / radar / mask edge levels, central operators (late_merge, roi_cluster, roi_object, roi_depth, paint, radar_attach, radar_roi; 38 architectures), evaluator, costs, sensitivity, model export, figures. Self-tests pass: GT-as-detection gives recall, precision and mAP 1.000; re-projected GT vs cached 2D GT median IoU 1.000; LiDAR points in GT boxes / annotated count 1.00; radar radial velocity error 0.29 m/s median.
 
 Tuning done on evaluation frames (mildly optimistic, documented in the code): LiDAR ground neighbourhood 3x3 / margin 0.3 m (5x5 / 0.2 m merged raised sidewalks; near recall 0.40 -> 0.60); ROI association by horizontal IoU >= 0.5 (full 2D IoU: only 31 % of ROIs reach 0.3 because projected clusters lose their bottom).
 
-First results (MEASURED, all 404 keyframes; recall class-agnostic at 2 m + 5 % of range, 95 % scene-bootstrap interval; mAP nuScenes-style over vehicle and pedestrian):
+Results (MEASURED, 404 keyframes; recall class-agnostic at 2 m + 5 % of range with 95 % scene-bootstrap interval; mAP nuScenes-style over vehicle and pedestrian):
 - Single sensor: camera 1280 px recall 0.31 [0.23, 0.38], mAP 0.057; 1 node/cam 0.19, 0.030; 12 nodes/cam 0.28, 0.033; LiDAR clusters 0.58 [0.56, 0.61], mAP 0.032 (class heuristic weak, class-aware recall 0.22); radar 0.52, no class.
-- Late fusion (everything L3, 0.2 to 0.5 Mbit/s with node cameras): highest class-agnostic recall (CL 0.68, CLR 0.71) but class-aware precision only 0.29 to 0.36 and mAP 0.06 to 0.08.
-- ROI depth (camera ROIs + LiDAR obstacle points, 20.7 Mbit/s LiDAR link): best mAP, 0.189 with the central camera, 0.148 with 12 nodes/cam, 0.076 with 1 node/cam; class-aware recall 0.44 and precision 0.59 to 0.84. Range from LiDAR is what late fusion cannot recover well (same finding as the error budget).
-- roi_cluster / roi_object (Autoware-like): class-aware precision highest (0.73 to 0.84) but class-aware recall only 0.17 to 0.26 and pedestrian AP near 0: crowds merge into one cluster that no single ROI matches. Bound by classical clustering; a learned LiDAR detector would change this row most.
-- Camera + radar: frustum association (CR_roi) raises mAP 0.057 -> 0.069 and gives velocity to 62 % of matched objects; radar range helps far less than LiDAR depth (ARS408 sparsity).
-- Bandwidth: camera JPEG 103 Mbit/s for 6 cameras vs 0.02 (n1) to 0.18 (t116) Mbit/s for node object lists; LiDAR 20.7 Mbit/s for obstacle points, 20.2 for clusters as point sets (almost the same: nearly every obstacle point is in a cluster), 0.2 for boxes; radar 0.34 (points) or 0.14 (objects).
-- Edge DNN load: 75 GFLOPs/s (1 node/cam) or 899 GFLOPs/s (12 nodes/cam) vs 1,077 GFLOPs/s centrally for 1280 px.
+- Late fusion (object lists, 0.2 to 0.5 Mbit/s with node cameras): highest class-agnostic recall (CL 0.68, CLR 0.71) but class-aware precision 0.29 to 0.36 and mAP 0.06 to 0.08.
+- ROI depth (camera ROIs + LiDAR obstacle points, 20.7 Mbit/s LiDAR link): mAP 0.189 with the central camera, 0.148 with 12 nodes/cam, 0.076 with 1 node/cam. Node ROIs vs central detector: class-aware recall equal (-0.002 [-0.031, +0.025]).
+- Paint (node masks on LiDAR points): best row, mAP 0.201, class-aware recall 0.50 (+0.055 over central ROI depth [0.003, 0.101]), recall 0-10 m 0.98 (LiDAR alone 0.59). Masks cost 53 B (n1) / 65 B (t116 tile) per message but 3,049 GFLOPs/s on the 72 nodes. With 1 node/cam: mAP 0.055.
+- Late vs mid: class-aware recall difference not significant (ROI depth - late +0.03 [-0.05, +0.08]); recall within 1 m significantly higher for ROI depth (+0.057 [0.042, 0.069]) and paint (+0.10 [0.06, 0.15]).
+- roi_cluster / roi_object (Autoware-like): class-aware precision highest (0.73 to 0.84) but class-aware recall 0.17 to 0.26 and pedestrian AP near 0 (crowds merge into one cluster). Bound by classical clustering.
+- Camera + radar: frustum association raises mAP 0.057 -> 0.069 and gives velocity to 62 % of matched objects.
+- Bandwidth: camera JPEG 103 Mbit/s for 6 cameras vs 0.02 (n1) to 0.18 (t116) Mbit/s for node object lists; LiDAR 20.7 Mbit/s for obstacle points, 20.2 for clusters as point sets, 0.2 for boxes; radar 0.34 (points) or 0.14 (objects).
+- Sensitivity (change in mAP): camera yaw 1 deg: late -0.001, ROI depth -0.036, paint -0.042. 8 LiDAR beams: late -0.023, paint -0.143. LiDAR failure: late and ROI depth fall back to camera-only, paint and roi_cluster keep nothing. Radar sweeps or failure: at most 0.002.
+- Obstacles outside the trained classes (3,139 barriers, cones, bicycles, motorcycles, debris within 50 m): camera object lists see 7 to 8 %, LiDAR alone 49 %, radar 39 %, LiDAR-based fusion 49 to 56 %.
+- Bug found and fixed: camera failure first left the node masks in place (paint kept its full mAP); masks are now zeroed too and that condition was rerun.
 
-F3 + F4 (2026-11-16, MEASURED; these supersede the F1/F2 notes above where they overlap):
-- Node masks (`edge_seg.py`, SegFormer-B0 at 256 px, 31,512 inferences, 9.2 min GPU, peak 60 MiB): 3-class mask 53 B (n1) / 65 B (t116 tile) per node message; 1.73 / 3.53 GFLOPs per inference.
-- Paint with 12-node masks: best row, mAP 0.201, class-aware recall 0.50 (+0.055 over central ROI depth, scene-bootstrap [0.003, 0.101]), recall 0-10 m 0.98 (LiDAR alone 0.59). Edge load 3,049 GFLOPs/s. With 1 node/cam: mAP 0.055.
-- Late vs mid: class-aware recall difference not significant (ROI depth - late +0.03 [-0.05, +0.08]); recall within 1 m significantly higher for ROI depth (+0.057 [0.042, 0.069]) and paint (+0.10 [0.06, 0.15]). Node ROIs vs central detector for ROI depth: class-aware recall equal (-0.002 [-0.031, +0.025]), mAP 0.148 vs 0.189.
-- Sensitivity (`sensitivity.py`, change in mAP): camera yaw 1 deg: late -0.001, ROI depth -0.036, paint -0.042. 8 LiDAR beams: late -0.023, paint -0.143. LiDAR failure: late and ROI depth fall back to camera-only, paint and roi_cluster to nothing. Radar sweeps / failure: at most 0.002.
-- Bug found and fixed during the sweep: camera failure first left the node masks in place (paint kept its full mAP); masks are now zeroed too and that condition was rerun.
-- Obstacles outside the trained classes (`other_obstacles.py`, 3,139 barriers, cones, bicycles, motorcycles, debris within 50 m; any output object within the gate counts): camera-only node or central object lists see 7 to 8 %, LiDAR alone 49 %, radar 39 %, LiDAR-based fusion 49 to 56 %. Object lists from camera nodes trained on person/vehicle leave Autoware's obstacle stop without input for these.
-- `export_model.py` writes per-architecture detection and error tables (5 m bins) to `results/fusion/fusion_model.json` for `sim/` (not yet used there).
+## Autoware-complete bundles and computational scaling (2026-11-16, `report.md` Section 11)
+
+Score edge preprocessing options that still feed every Autoware planning input (objects with velocity, obstacles, free space, traffic lights), model central compute scaling, publish a visual report. User-approved exception to the 256 px input rule: YOLO11n at 1280 px on the GPU for the central reference on all 12 Hz camera images (CLAUDE.md not edited).
+
+Results (MEASURED unless marked):
+- Sweep detections: 14,008 camera images, n1 + t116 int8 on CPU, 1280 px on GPU; 39.3 min, peak 96 MiB; 231,937 detections. Bit-identical to the keyframe cache on the 90 keyframe images checked.
+- Tracker steps: 2,342 at CAM_FRONT times (404 keyframes). Tracker self-test on interpolated GT: recall 0.973, vehicle AVE 0.122 m/s, pedestrian 0.088 m/s.
+- Free space: node free-space columns from 19-class SegFormer masks (rerun 9 min GPU, 60 MiB), LiDAR polar free space, LiDAR polar ray-cast reference. A plain 2D ray cast was rejected (57 % false-free: rays over car roofs). Polar reference false-free 7.4 %: 0.4 % for objects with >= 100 LiDAR points, 11 to 12 % below 20 points.
+- Bundles: tracked mAP B0 0.212, B1[t116] 0.152, B2[t116] 0.061, B3[t116] 0.062; footprints wrongly free 0.057 / 0.161 / 0.149 / 0.226; links 123.7 / 21.7 / 1.57 / 1.25 Mbit/s. Node unknown-obstacle blobs raise obstacle coverage but at 293 reports per frame with precision 0.07.
+- Traffic lights (analytic, head size and height ASSUMED): n1 puts 2.4 px on a signal head at 25 m; t116 sees lights only beyond 69 m; the central crop is usable 10 to 37 m; a dedicated 12 deg node 17 to 36 m with only 2.4 m lateral half-width at the 23 m stopping distance.
+- Scaling: for 14 x 8 Mpx cameras at 30 Hz (Hyperion 9 counts SOURCED [19], resolution ASSUMED) raw images need 66 % of one Jetson AGX Orin for detection at 30 % utilisation (SOURCED [18], utilisation ASSUMED); the raw camera link is 40 Gbit/s vs 7 Mbit/s for node ROIs; the same pixels on target need 1,709 nodes of 256x256. The DNN work moves to the nodes, it does not disappear.
+- Bugs found on the way: `frames()` is sorted by token, not time (tracker self-test input); the keyframe heading of this log was overwritten during an edit (restored in the cleanup).
+- Report: `report.md` Section 11, `meeting_brief.md` block, web page https://claude.ai/artifact/UUfXW5i9FJfQyq4bH1fs93 (private; built by `build_report.py`; script parse-checked with esprima).
+
+## Cleanup (2026-11-16)
+
+pyflakes clean on `fusion/`; private helpers used across modules renamed (`extend_to_prior`, `as_unknown`); hard-coded ROI count in `scaling.py` replaced by the MEASURED value (7.89, outputs changed in the 4th decimal); `run_fusion.py --only` no longer overwrites `summary.csv`. Regression check: a full rerun reproduces all 38 rows of `summary.csv` exactly (max difference 0.0); all three self-tests pass; costs, obstacle, traffic-light and model-export outputs unchanged.
 
 ## ODD speed sweep (2026-11-10)
 
@@ -134,8 +132,9 @@ All numbers MEASURED by the named script unless marked.
 
 ## Next steps
 
-- After review: Phase 3 write-up, `meeting_brief.md`, `report.md`, then the 5-question quiz.
+- The 5-question quiz on the 10 Nov report is still pending.
 - Open choice for the reviewer: keep IoU 0.3 as the primary nuScenes matching criterion (IoU 0.5 is reported next to it).
+- After the supervisor meeting: if ROIs or masks are allowed, size the node message and the per-node compute (YOLO + SegFormer) against the STM32N6 budget; feed `results/fusion/fusion_model.json` into `sim/`; hand the bundle definitions to the CARLA study.
 
 ## Open questions for supervisors
 
@@ -143,3 +142,6 @@ All numbers MEASURED by the named script unless marked.
 - Is highway driving in scope? If yes, a long-range radar (or tele nodes) is unavoidable.
 - May nodes sit behind the windscreen or on the roof, or only in the body shell? Low mounting is exposed to dirt.
 - Which bus: 10BASE-T1S (8 nodes per segment) or UART/SPI point to point?
+- May the nodes send ROIs or coarse masks (a few hundred bytes) instead of only objects? In the fusion testbench this changes mAP by a factor of 2 to 3.
+- Must the node interface support full Autoware planning (free space, unknown obstacles, traffic lights), or only object-level tasks?
+- Is a LiDAR (or another range sensor) in the target sensor set? Without it, node free space wrongly clears 23 % of object footprints.

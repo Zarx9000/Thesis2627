@@ -10,7 +10,7 @@
  "node_power_w": 1.0,
  "lidar_obstacle_fraction": 0.3140440554936452,
  "lidar_objects_per_sweep": 78.96782178217822,
- "rois_per_camera": 7.9,
+ "rois_per_camera": 7.891089108910891,
  "bytes": {
   "header": 16.0,
   "roi": 12.0,

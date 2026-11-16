@@ -5,7 +5,13 @@ model input 256x256 or smaller, a few KB per frame) replace a conventional SDV s
 (nuScenes rig: 6 cameras 1600x900, 1 LiDAR, 5 radars) without losing perception or end-to-end
 driving performance?
 
-Start with `meeting_brief.md` (2 pages), then `report.md` (methods, all numbers, references).
+**Follow-up (fusion studies):** what should the nodes send (raw data, ROIs, masks or object lists),
+how does that change perception when fused with LiDAR and radar the way Autoware does, which designs
+still feed Autoware planning, and what happens to central compute? See `fusion/README.md`.
+
+Start with `meeting_brief.md`, then `report.md` (methods, all numbers, references; Sections 9 and 11
+cover the fusion studies). The fusion results also exist as an interactive web report (link in
+`fusion/README.md`).
 `PROGRESS.md` is the running log, `INVENTORY.md` lists the earlier work this study builds on.
 
 ## Layout
@@ -18,9 +24,10 @@ Start with `meeting_brief.md` (2 pages), then `report.md` (methods, all numbers,
 | `analytic/` | Phase 1: one closed-form model per hypothesis (`h1` to `h8`) and disadvantage (`d1` to `d3`). |
 | `sim/` | Phase 2: CPU-only geometric Monte Carlo simulator (ray casting, coverage, failure injection). |
 | `emulation/` | Phase 3 and calibration: small YOLO11n runs at node resolution on KITTI and nuScenes mini, scored against real labels. |
+| `fusion/` | Fusion studies: edge interface levels for camera, LiDAR and radar, Autoware-style fusion operators, Autoware-complete designs, tracking, free space, computational scaling and the web report. Own README. |
 | `results/` | CSV and JSON outputs, one folder per phase. |
 | `figures/` | Generated plots. |
-| `data/` | Downloaded label files (git-ignored). |
+| `data/` | Downloaded label files and detection / mask caches (git-ignored). |
 
 Existing files outside this folder are read-only. Scripts import earlier code by path
 (`common.SST`, `common.NUSC_SIM`), they never copy it.
@@ -28,13 +35,15 @@ Existing files outside this folder are read-only. Scripts import earlier code by
 ## Environment
 
 Python 3.12 venv in `many_nodes_study/.venv` with CUDA PyTorch (see `requirements.txt`).
-Only the two `emulation/*_emulation.py` / `kitti_recall_vs_pixels.py` scripts use the GPU
-(YOLO11n, well under 1 GB VRAM). Everything else is CPU only.
+GPU users (all well under 1 GB VRAM, MEASURED): the `emulation/` detector scripts, and in
+`fusion/` the scripts `edge_seg.py` (SegFormer-B0 at 256 px) and `sweep_detections.py`. The latter
+includes YOLO11n at 1280 px for the central reference, a user-approved exception to the 256 px input
+rule. Everything else is CPU only.
 
 ```
 python -m venv many_nodes_study/.venv
 many_nodes_study/.venv/Scripts/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
-many_nodes_study/.venv/Scripts/python -m pip install ultralytics numpy pandas scipy matplotlib pyyaml opencv-python
+many_nodes_study/.venv/Scripts/python -m pip install ultralytics numpy pandas scipy matplotlib pyyaml opencv-python onnxruntime transformers
 ```
 
 Data needed (not in git):
@@ -63,7 +72,9 @@ $PY many_nodes_study/sim/run_mc.py --layout urban
 $PY many_nodes_study/sim/run_mc.py --layout highway
 ```
 
-Every script accepts `--config <yaml>` to use another sensor configuration file. To test a
+The fusion studies have their own run order and runtimes in `fusion/README.md`.
+
+Every analytic and simulator script accepts `--config <yaml>` to use another sensor configuration file. To test a
 new idea, add a configuration to `configs/sensor_configs.yaml` and rerun; to test another
 assumption, change the value in `configs/constants.yaml`.
 

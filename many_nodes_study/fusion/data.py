@@ -215,7 +215,7 @@ def radar_points(fr, sweeps=1, filtered=True):
     """Radar points in the reference frame: N x 7 (x, y, z, vx, vy, rcs, sensor index).
 
     vx, vy: ego-motion compensated (ground-relative) radial velocity components, rotated into the reference
-    frame. Older sweeps are moved by their own velocity to t_ref (as the nuScenes devkit does not; noted).
+    frame. Older sweeps are moved to t_ref with their own velocity (the nuScenes devkit does not do this).
     """
     out, per = [], {}
     for ch, fn, T, dt in fr.radar:

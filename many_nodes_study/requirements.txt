@@ -10,3 +10,6 @@ scipy
 matplotlib
 pyyaml
 opencv-python
+onnxruntime
+transformers   # SegFormer-B0 node masks (fusion/edge_seg.py)
+# development checks only: pyflakes, esprima

@@ -29,7 +29,6 @@ for the free-space columns), central DNN GFLOPs/s, central CPU ms per step (MEAS
 """
 
 import argparse
-import math
 import os
 import sys
 import time
@@ -59,10 +58,10 @@ POLAR_BYTES = 720                    # 360 x uint16 nearest-obstacle range, ASSU
 
 def objects_fn(b, s):
     if b == "B0":
-        return lambda e: CE.radar_attach(CE.late_merge(CE.roi_depth(e, "full1280"), CE._unknown(e["lidar_objects"])),
+        return lambda e: CE.radar_attach(CE.late_merge(CE.roi_depth(e, "full1280"), CE.as_unknown(e["lidar_objects"])),
                                          e["radar_pts"])
     if b == "B1":
-        return lambda e: CE.radar_attach(CE.late_merge(CE.roi_depth(e, s), CE._unknown(e["lidar_objects"])), e["radar_pts"])
+        return lambda e: CE.radar_attach(CE.late_merge(CE.roi_depth(e, s), CE.as_unknown(e["lidar_objects"])), e["radar_pts"])
     if b == "B2":
         return lambda e: CE.late_merge(CE.late_merge(e[f"cam_{s}"], e["lidar_objects"]), e["radar_objects"], "all", "moving")
     return lambda e: CE.late_merge(e[f"cam_{s}"], e["radar_objects"], "all", "moving")
@@ -132,7 +131,7 @@ def tracking_part(steps, keyframes, max_n=None):
     return tracked, {k: float(np.mean(v)) for k, v in ms.items()}, track_ms
 
 
-def costs(name, b, s, unk_per_frame):
+def costs(b, s, unk_per_frame):
     out = IF.cm.out_dir("fusion")
     base = BASE_ARCH[b].format(s=s)
     c = IF.costs(pd.DataFrame({"arch": [base]}), pd.read_csv(os.path.join(out, "counts.csv")),
@@ -174,7 +173,7 @@ def main():
                          trk_AVE_vehicle=s2["AVE_vehicle"], trk_AVE_pedestrian=s2["AVE_pedestrian"], trk_vel_err=s2["vel_err"],
                          other_obstacles=o.hit.mean(), false_free=(f.false_free * f.fp_cells).sum() / f.fp_cells.sum(),
                          free_cov=f.free_cov.mean(), free_m2=f.free_m2.mean(),
-                         central_objects_ms=obj_ms[name], central_tracker_ms=trk_ms[name], **costs(name, b, s, unk[name] or [0])))
+                         central_objects_ms=obj_ms[name], central_tracker_ms=trk_ms[name], **costs(b, s, unk[name] or [0])))
     df = pd.DataFrame(rows)
     out = cm.out_dir("fusion")
     if not (a.max_steps or a.max_keyframes):

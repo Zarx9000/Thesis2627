@@ -69,7 +69,7 @@ def score_frame(fi, scene, tgt, ign, dets):
                     n_radar=g["n_radar"]) for i, g in enumerate(tgt)]
     det_hit_any = np.zeros(len(dets), bool)
 
-    def run(tag, gate_vec, gi_mask=None, di_mask=None):
+    def run(gate_vec, gi_mask=None, di_mask=None):
         gi_idx = np.flatnonzero(gi_mask) if gi_mask is not None else np.arange(len(tgt))
         di_idx = np.flatnonzero(di_mask) if di_mask is not None else np.arange(len(dets))
         pairs = match_within(cost[np.ix_(gi_idx, di_idx)], gate_vec[gi_idx]) if len(gi_idx) and len(di_idx) else []
@@ -79,7 +79,7 @@ def score_frame(fi, scene, tgt, ign, dets):
     dgrp = np.array([d["group"] for d in dets])
     gates = {"default": gate_default(grng), **{f"{t:g}m": np.full(len(tgt), t) for t in FIXED_GATES}}
     for name, gv in gates.items():
-        for gi, di in run(name, gv):
+        for gi, di in run(gv):
             gt_rows[gi][f"hit_{name}"] = True
             if name == "default":
                 det_hit_any[di] = True
@@ -94,7 +94,7 @@ def score_frame(fi, scene, tgt, ign, dets):
     # class-aware, default gate
     det_hit_cls = np.zeros(len(dets), bool)
     for c in CLASSES:
-        for gi, di in run("cls", gates["default"], ggrp == c, dgrp == c):
+        for gi, di in run(gates["default"], ggrp == c, dgrp == c):
             gt_rows[gi]["hit_cls"] = True
             det_hit_cls[di] = True
     det_rows = []

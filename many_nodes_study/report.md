@@ -448,6 +448,8 @@ modern-sensor dataset with 4D radar, CARLA with sensors at real node positions.
 
 ### 9.6 Reproduction
 
+Full run order, runtimes, file roles and conventions: `fusion/README.md`. In short:
+
 `python fusion/data.py` (index), `fusion/edge_seg.py` (node masks; GPU, 9.2 min, peak 60 MiB
 MEASURED), `fusion/run_fusion.py` (38 architectures, about 4 min CPU), `fusion/interfaces.py` (costs),
 `fusion/sensitivity.py` (9 conditions, about 40 min CPU), `fusion/export_model.py` (per-architecture
@@ -493,6 +495,8 @@ Computational scaling (`fusion/scaling.py`; detector and segmenter cost per pixe
 | modern rig (14 x 8 Mpx, 3 LiDARs) | L3c | 0.0 % | 0.00 | 33.2 | 0.0 | 234256 | 1709 |
 
 The central DNN load and the camera ingest scale with pixels only when raw data goes central. With node preprocessing they fall to zero and the central load follows objects and LiDAR points. The DNN work is moved, not removed: the same pixels on target need 1709 nodes of 256 x 256 px for the modern rig.
+
+Reproduction: steps 7 to 12 of the run order in `fusion/README.md`.
 
 Trade-offs: links and central compute go down; node count, node power and coupling to node firmware go up. Mid-level fusion needs camera-to-LiDAR calibration within about 0.5 deg, and painting has no fallback when the LiDAR fails (Section 9.3). Raw data is no longer available centrally for new methods. Localization was not tested (ground-truth pose) and closed-loop driving is left to the CARLA study. Representativeness as in Section 9.5.
 

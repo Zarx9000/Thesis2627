@@ -13,9 +13,8 @@ derived later (freespace.py). What the node sends for paint: that map reduced to
 (0 background, 1 vehicle = car / truck / bus / train, 2 pedestrian = person / rider), packed at 2 bits
 per cell and zlib-compressed. Bytes per node message are MEASURED and written to mask_bytes.csv.
 
-GPU: about 31,500 inferences of a 3.7 M-parameter network at <= 256x256, one image at a time.
-Estimate before running: < 0.5 GB VRAM, about 5 to 10 min (JPEG decoding included). Peak VRAM is
-measured and printed.
+GPU: 31,512 inferences of a 3.7 M-parameter network at <= 256x256, one image at a time:
+9.2 min, peak 60 MiB of torch memory (MEASURED, edge_seg.log).
 
     python many_nodes_study/fusion/edge_seg.py [--max-samples N]
     -> data/fusion_cache/seg/<frame index>.npz, results/fusion/mask_bytes.csv, results/fusion/seg_gflops.json

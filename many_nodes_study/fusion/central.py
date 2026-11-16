@@ -164,7 +164,7 @@ def _labelled(objs, labels):
             o["score"] = float(roi[4])
             o["src"] = "lidar+camera_roi"
             if o["group"] == "vehicle":
-                o["x"], o["y"], o["l"], o["w"] = EL._extend(o["x"], o["y"], o["l"], o["w"], o["yaw"])
+                o["x"], o["y"], o["l"], o["w"] = EL.extend_to_prior(o["x"], o["y"], o["l"], o["w"], o["yaw"])
         elif o["group"] != "unknown" and o["src"] == "lidar":
             o["group"] = "unknown"             # LiDAR-only class heuristics are not trusted once a camera exists
         out.append(o)
@@ -322,7 +322,7 @@ def paint(e, src):
             h = float(p[:, 5].max())
             if group == "vehicle":
                 cx, cy, l, w, yaw = EL.lshape(p[:, :2])
-                cx, cy, l, w = EL._extend(cx, cy, l, w, yaw)
+                cx, cy, l, w = EL.extend_to_prior(cx, cy, l, w, yaw)
             else:
                 cx, cy = p[:, 0].mean(), p[:, 1].mean()
                 l = w = 0.7
@@ -352,7 +352,7 @@ def pipelines(cam_sources, cam_label):
         P[f"CL_roicluster[{s}]"] = (f"camera ROIs ({lab}) + LiDAR clusters, roi_cluster_fusion",
                                     lambda e, s=s: roi_cluster(e, s))
         P[f"CL_roidepth[{s}]"] = (f"camera ROIs ({lab}) + LiDAR obstacle points: ROI depth, then unknown LiDAR objects merged",
-                                  lambda e, s=s: late_merge(roi_depth(e, s), _unknown(e["lidar_objects"])))
+                                  lambda e, s=s: late_merge(roi_depth(e, s), as_unknown(e["lidar_objects"])))
         P[f"CR_late[{s}]"] = (f"camera 3D objects ({lab}) + radar objects, late merge (moving radar kept)",
                               lambda e, s=s: late_merge(e[f"cam_{s}"], e["radar_objects"], "all", "moving"))
         P[f"CR_roi[{s}]"] = (f"camera ROIs ({lab}) + radar points, frustum association",
@@ -363,7 +363,7 @@ def pipelines(cam_sources, cam_label):
         P[f"CLR_autoware[{s}]"] = (f"roi_cluster_fusion ({lab}) + radar velocity attached (Autoware-like)",
                                    lambda e, s=s: radar_attach(roi_cluster(e, s), e["radar_pts"]))
         P[f"CLR_mid[{s}]"] = (f"ROI depth + unknown LiDAR objects ({lab}) + radar velocity attached",
-                              lambda e, s=s: radar_attach(late_merge(roi_depth(e, s), _unknown(e["lidar_objects"])),
+                              lambda e, s=s: radar_attach(late_merge(roi_depth(e, s), as_unknown(e["lidar_objects"])),
                                                           e["radar_pts"]))
     for s in [s for s in cam_sources if s != "full1280"]:      # masks exist for node inputs only
         lab = cam_label[s]
@@ -374,5 +374,6 @@ def pipelines(cam_sources, cam_label):
     return P
 
 
-def _unknown(objs):
+def as_unknown(objs):
+    """Copies of the objects with their class set to UNKNOWN (LiDAR heuristics not trusted next to a camera)."""
     return [dict(o, group="unknown") for o in objs]

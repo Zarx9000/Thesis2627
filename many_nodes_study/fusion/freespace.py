@@ -226,7 +226,7 @@ def main():
     a = p.parse_args()
     frames = D.frames()
     if a.selftest:
-        ff, n = [], 0
+        ff = []
         for fr in frames[::10]:
             raw = D.lidar_points(fr)
             ref, _ = lidar_raycast(fr, raw)
