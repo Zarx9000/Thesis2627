@@ -28,6 +28,7 @@ F3 + F4 (2026-11-16, MEASURED; these supersede the F1/F2 notes above where they 
 - Late vs mid: class-aware recall difference not significant (ROI depth - late +0.03 [-0.05, +0.08]); recall within 1 m significantly higher for ROI depth (+0.057 [0.042, 0.069]) and paint (+0.10 [0.06, 0.15]). Node ROIs vs central detector for ROI depth: class-aware recall equal (-0.002 [-0.031, +0.025]), mAP 0.148 vs 0.189.
 - Sensitivity (`sensitivity.py`, change in mAP): camera yaw 1 deg: late -0.001, ROI depth -0.036, paint -0.042. 8 LiDAR beams: late -0.023, paint -0.143. LiDAR failure: late and ROI depth fall back to camera-only, paint and roi_cluster to nothing. Radar sweeps / failure: at most 0.002.
 - Bug found and fixed during the sweep: camera failure first left the node masks in place (paint kept its full mAP); masks are now zeroed too and that condition was rerun.
+- Obstacles outside the trained classes (`other_obstacles.py`, 3,139 barriers, cones, bicycles, motorcycles, debris within 50 m; any output object within the gate counts): camera-only node or central object lists see 7 to 8 %, LiDAR alone 49 %, radar 39 %, LiDAR-based fusion 49 to 56 %. Object lists from camera nodes trained on person/vehicle leave Autoware's obstacle stop without input for these.
 - `export_model.py` writes per-architecture detection and error tables (5 m bins) to `results/fusion/fusion_model.json` for `sim/` (not yet used there).
 
 ## ODD speed sweep (2026-11-10)
