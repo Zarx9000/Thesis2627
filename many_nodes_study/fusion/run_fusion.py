@@ -53,19 +53,53 @@ class Timer:
         return out
 
 
-def edge_outputs(fr, tables, timer, lidar_sweeps=1, radar_sweeps=1):
-    """Everything the sensors could send for one keyframe."""
-    e = {"frame": fr}
+PERTURB = {"ring_step": 1, "fail": None}
+
+
+def perturb_extrinsics(frames, yaw_deg, seed=0):
+    """Camera mounting yaw error: every camera rotated about the vertical axis through its own centre by
+    +-yaw_deg (sign drawn once per camera, fixed seed). The central unit keeps using the nominal calibration,
+    so ROI projections and lifted bearings are off by that angle. Returns perturbed copies."""
+    import copy
+    rng = np.random.default_rng(seed)
+    sign = {ch: rng.choice([-1.0, 1.0]) for ch in D.CAMS}
+    out = []
+    for fr in frames:
+        f2 = copy.copy(fr)
+        f2.cams = {}
+        for ch, cam in fr.cams.items():
+            a = math.radians(sign[ch] * yaw_deg)
+            Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
+            T = cam.T_ref_cam.copy()
+            T[:3, :3] = Rz @ T[:3, :3]
+            f2.cams[ch] = copy.copy(cam)
+            f2.cams[ch].T_ref_cam = T
+        out.append(f2)
+    return out
+
+
+def edge_outputs(fr, tables, timer, lidar_sweeps=1, radar_sweeps=1, index=None):
+    """Everything the sensors could send for one keyframe (PERTURB: beam decimation, sensor failure)."""
+    import edge_seg
+    e = {"frame": fr, "seg": edge_seg.load(index) if index is not None else None}
+    if PERTURB["fail"] == "cameras" and e["seg"] is not None:
+        e["seg"] = {k: np.zeros_like(v) for k, v in e["seg"].items()}     # failed nodes send no masks either
     for src in CAM_SOURCES:
         r = EC.frame_rois(fr, tables[src])
+        if PERTURB["fail"] == "cameras":
+            r = {ch: b[:0] for ch, b in r.items()}
         e[f"rois_{src}"] = {ch: b[b[:, 4] >= MIN_SCORE] for ch, b in r.items()}
         e[f"cam_{src}"] = timer(f"camera lift ({src})", EC.objects, fr, {fr.cams[ch].img_idx: b for ch, b in e[f"rois_{src}"].items()})
-    raw = timer("lidar read", D.lidar_points, fr, sweeps=lidar_sweeps)
+    raw = timer("lidar read", D.lidar_points, fr, sweeps=lidar_sweeps, ring_step=PERTURB["ring_step"])
+    if PERTURB["fail"] == "lidar":
+        raw = raw[:0]
     e["lidar_raw"] = raw
     e["lidar_obst"] = timer("lidar L1 ground removal", EL.preprocess, raw)
     e["lidar_clusters"] = timer("lidar L2 clustering", EL.cluster, e["lidar_obst"])
     e["lidar_objects"] = timer("lidar L3 box fit + class", EL.objects, e["lidar_obst"], e["lidar_clusters"])
     e["radar_pts"] = timer("radar read", D.radar_points, fr, sweeps=radar_sweeps)
+    if PERTURB["fail"] == "radar":
+        e["radar_pts"] = e["radar_pts"][:0]
     e["radar_objects"] = timer("radar L3 clustering", ER.objects, e["radar_pts"])
     e["counts"] = dict(sample=fr.sample, lidar_L0_points=len(raw), lidar_L1_points=len(e["lidar_obst"]),
                        lidar_L2_clusters=len(e["lidar_clusters"]),
@@ -161,21 +195,31 @@ def main():
     p.add_argument("--lidar-sweeps", type=int, default=1)
     p.add_argument("--radar-sweeps", type=int, default=1)
     p.add_argument("--tag", default="", help="suffix for the output files (sensitivity runs)")
+    p.add_argument("--cam-yaw-err", type=float, default=0.0, help="camera extrinsic yaw error [deg]")
+    p.add_argument("--ring-step", type=int, default=1, help="keep every n-th LiDAR beam")
+    p.add_argument("--fail", choices=["lidar", "radar", "cameras"], help="sensor that delivers nothing")
     a = p.parse_args()
 
     frames = D.frames(max_samples=a.max_samples)
+    PERTURB.update(ring_step=a.ring_step, fail=a.fail)
+    if a.cam_yaw_err:
+        frames = perturb_extrinsics(frames, a.cam_yaw_err)
     tables = {s: EC.rois(s) for s in CAM_SOURCES}
     if a.selftest:
         sys.exit(0 if selftest(frames, tables) else 1)
 
     P = pipelines()
     names = [n for n in P if not a.only or re.search(a.only, n)]
+    import edge_seg
+    if edge_seg.load(len(frames) - 1) is None:
+        names = [n for n in names if "paint" not in n]
+        print("node masks not computed yet (fusion/edge_seg.py): paint architectures skipped")
     timer = Timer()
     dets = {n: [] for n in names}
     counts = []
     t0 = time.perf_counter()
     for i, fr in enumerate(frames):
-        e = edge_outputs(fr, tables, timer, a.lidar_sweeps, a.radar_sweeps)
+        e = edge_outputs(fr, tables, timer, a.lidar_sweeps, a.radar_sweeps, index=i)
         counts.append(e["counts"])
         for n in names:
             dets[n].append(timer(f"central: {n}", P[n][1], e))

@@ -180,7 +180,7 @@ def summarize(gdf, ddf):
     gdf = gdf.copy()
     for c in [c for c in gdf.columns if c.startswith("hit")]:
         gdf[c] = gdf[c].fillna(False).astype(bool)
-    d = ddf[~ddf.ignored]
+    d = ddf.loc[~ddf.ignored.astype(bool).to_numpy()]
     s = {"recall": gdf.hit_default.mean(), "precision": d.tp.mean() if len(d) else np.nan,
          "recall_cls": gdf.hit_cls.mean() if "hit_cls" in gdf else np.nan}
     named = d[d.group.isin(CLASSES)]

@@ -81,14 +81,21 @@ def roi_counts():
 
 
 def mask_bytes():
+    """Mean compressed mask bytes per node message, per source (MEASURED by edge_seg.py)."""
     path = os.path.join(cm.ROOT, "results", "fusion", "mask_bytes.csv")
-    return float(pd.read_csv(path).bytes.mean()) if os.path.exists(path) else np.nan
+    return pd.read_csv(path).groupby("source").bytes.mean().to_dict() if os.path.exists(path) else {}
+
+
+def seg_gflops():
+    import json
+    path = os.path.join(cm.ROOT, "results", "fusion", "seg_gflops.json")
+    return json.load(open(path)) if os.path.exists(path) else {}
 
 
 def costs(summary, counts, timing):
     H, roi, obj = cm.C("msg_header_bytes"), cm.C("roi_bytes"), cm.C("obj3d_bytes")
     lp, rp, ch = cm.C("lidar_bytes_per_point"), cm.C("radar_point_bytes"), cm.C("cluster_header_bytes")
-    jpg, rois, mb = jpeg_bytes(), roi_counts(), mask_bytes()
+    jpg, rois, mb, sg = jpeg_bytes(), roi_counts(), mask_bytes(), seg_gflops()
     ms = timing.set_index("stage").ms_mean
     n = counts.mean(numeric_only=True)
     ncam = len(D.CAMS)
@@ -103,13 +110,14 @@ def costs(summary, counts, timing):
             if c == "L0":
                 cam_b = ncam * (jpg + H)
                 central_gf = ncam * cm.C("yolo11n_gflops_1280") * RATE["camera"]
+            elif c == "L2mask":                               # masks only, SegFormer-B0 instead of YOLO on the node
+                cam_b = ncam * nodes * (H + mb.get(src, np.nan))
+                edge_gf = ncam * nodes * sg.get(src, np.nan) * RATE["camera"]
             else:
                 item = obj if c == "L3" else roi
                 cam_b = ncam * (nodes * H + per_cam * item)
-                if c == "L2mask":
-                    cam_b += ncam * nodes * mb
                 edge_gf = ncam * nodes * cm.C("yolo11n_gflops_256") * RATE["camera"]
-            lift = ms.get(f"camera lift ({src})", 0.0)
+            lift = ms.get(f"camera lift ({src})", 0.0) if c != "L2mask" else 0.0
             if c == "L3":
                 edge_ms += lift
             else:

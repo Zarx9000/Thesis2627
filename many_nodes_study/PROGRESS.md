@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Fusion-level testbench (`fusion/`, plan approved 2026-11-16): phases F1 (data + single modality) and F2 (central fusion operators + interface costs) done; F3 (semantic masks + paint) and F4 (sensitivity, model export, figures, write-up) next.
+Fusion-level testbench (`fusion/`, plan approved 2026-11-16): phases F1 to F4 done (data, single modality, fusion operators, interface costs, node masks + paint, sensitivity, model export, figures, `report.md` Section 9, brief section). Next: discuss with the supervisors whether nodes may send ROIs or masks; optional fidelity upgrades (real Autoware nodes, learned LiDAR detector, modern dataset).
 Earlier: phases 0 to 3 and review round 1 finished (2026-11-10); `meeting_brief.md` and `report.md` written; quiz pending.
 
 ## Fusion-level testbench (2026-11-16)
@@ -21,6 +21,14 @@ First results (MEASURED, all 404 keyframes; recall class-agnostic at 2 m + 5 % o
 - Camera + radar: frustum association (CR_roi) raises mAP 0.057 -> 0.069 and gives velocity to 62 % of matched objects; radar range helps far less than LiDAR depth (ARS408 sparsity).
 - Bandwidth: camera JPEG 103 Mbit/s for 6 cameras vs 0.02 (n1) to 0.18 (t116) Mbit/s for node object lists; LiDAR 20.7 Mbit/s for obstacle points, 20.2 for clusters as point sets (almost the same: nearly every obstacle point is in a cluster), 0.2 for boxes; radar 0.34 (points) or 0.14 (objects).
 - Edge DNN load: 75 GFLOPs/s (1 node/cam) or 899 GFLOPs/s (12 nodes/cam) vs 1,077 GFLOPs/s centrally for 1280 px.
+
+F3 + F4 (2026-11-16, MEASURED; these supersede the F1/F2 notes above where they overlap):
+- Node masks (`edge_seg.py`, SegFormer-B0 at 256 px, 31,512 inferences, 9.2 min GPU, peak 60 MiB): 3-class mask 53 B (n1) / 65 B (t116 tile) per node message; 1.73 / 3.53 GFLOPs per inference.
+- Paint with 12-node masks: best row, mAP 0.201, class-aware recall 0.50 (+0.055 over central ROI depth, scene-bootstrap [0.003, 0.101]), recall 0-10 m 0.98 (LiDAR alone 0.59). Edge load 3,049 GFLOPs/s. With 1 node/cam: mAP 0.055.
+- Late vs mid: class-aware recall difference not significant (ROI depth - late +0.03 [-0.05, +0.08]); recall within 1 m significantly higher for ROI depth (+0.057 [0.042, 0.069]) and paint (+0.10 [0.06, 0.15]). Node ROIs vs central detector for ROI depth: class-aware recall equal (-0.002 [-0.031, +0.025]), mAP 0.148 vs 0.189.
+- Sensitivity (`sensitivity.py`, change in mAP): camera yaw 1 deg: late -0.001, ROI depth -0.036, paint -0.042. 8 LiDAR beams: late -0.023, paint -0.143. LiDAR failure: late and ROI depth fall back to camera-only, paint and roi_cluster to nothing. Radar sweeps / failure: at most 0.002.
+- Bug found and fixed during the sweep: camera failure first left the node masks in place (paint kept its full mAP); masks are now zeroed too and that condition was rerun.
+- `export_model.py` writes per-architecture detection and error tables (5 m bins) to `results/fusion/fusion_model.json` for `sim/` (not yet used there).
 
 ## ODD speed sweep (2026-11-10)
 

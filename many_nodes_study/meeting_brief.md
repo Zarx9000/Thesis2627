@@ -39,6 +39,22 @@ The jump between 30 and 40 km/h comes from the assumed side range. Hypothesis (n
 | Calibration and sync | Free-running 30 Hz: 0.46 m error at 50 km/h. 34 nodes: 204 extrinsic parameters | derived | high | Real cost |
 | Failure rate | 34 nodes: 5.7x the repairs of 6 cameras (FIT A) | A | low | Real cost |
 
+## Fusion levels: what should the nodes send? (new, 16 Nov)
+
+Testbench on nuScenes mini (404 keyframes, camera + LiDAR + radar, Autoware fusion nodes reimplemented, classical LiDAR detection; RELATIVE results only, see `report.md` 9.5). M = `fusion/run_fusion.py`.
+
+| Route | What crosses the links | Link | mAP (M) | Weak point |
+|---|---|---|---|---|
+| Late: object lists | camera objects + LiDAR boxes | 0.4 Mbit/s | 0.067 | localisation: camera range uncorrected |
+| ROI depth | node ROIs + LiDAR obstacle points | 21 Mbit/s | 0.148 | needs calibration < 0.5 deg |
+| Paint | 3-class node masks (53 to 65 B) + LiDAR points | 21 Mbit/s | 0.201 | 72 SegFormer nodes: 3,049 GFLOPs/s |
+| Autoware-like ROI-to-cluster | central 1280 px detector + LiDAR clusters | 123 Mbit/s | 0.081 | cluster merging (classical LiDAR) |
+| Central reference ROI depth | JPEG + LiDAR obstacle points | 123 Mbit/s | 0.189 | camera link 103 Mbit/s |
+
+Message: **object lists see as much (recall 0.68 vs 0.70, not significant) but place it worse** (recall within 1 m 0.06 to 0.10 lower, significant over scenes). The best split keeps the camera on the nodes and sends LiDAR depth centrally: ROI depth with node ROIs reaches 78 % of the central mAP, node masks 106 %. Mid-level fusion is brittle: 1 deg camera yaw error costs 0.04 mAP, LiDAR failure leaves paint with nothing, while late fusion degrades to the surviving sensor. Figures: `figures/fusion_pareto.png`, `fusion_sensitivity.png`.
+
+Question for the supervisors: **may the nodes send ROIs or masks (a few hundred bytes) instead of only objects?** That one interface decision moves mAP by a factor of 2 to 3 in this setting.
+
 ## Key figures (in `figures/`)
 
 `nuscenes_relative_recall.png` (recall vs distance per lens), `d1_range_vs_speed.png` (stopping distance vs range), `h4_degradation.png` and `sim_failures_urban.png` (coverage after failures), `h3_bandwidth.png` (bandwidth vs N), `h7_cost_power.png` (cost and power vs N), `r2_odd_sweep.png` (nodes vs ODD speed).

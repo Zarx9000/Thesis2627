@@ -1,0 +1,59 @@
+--- yaw0.2: --cam-yaw-err 0.2
+written to D:\Uni\Thesis\many_nodes_study\results\fusion (all numbers MEASURED on nuScenes mini, 404 keyframes)
+--- yaw0.5: --cam-yaw-err 0.5
+written to D:\Uni\Thesis\many_nodes_study\results\fusion (all numbers MEASURED on nuScenes mini, 404 keyframes)
+--- yaw1.0: --cam-yaw-err 1.0
+written to D:\Uni\Thesis\many_nodes_study\results\fusion (all numbers MEASURED on nuScenes mini, 404 keyframes)
+--- beams16: --ring-step 2
+written to D:\Uni\Thesis\many_nodes_study\results\fusion (all numbers MEASURED on nuScenes mini, 404 keyframes)
+--- beams8: --ring-step 4
+written to D:\Uni\Thesis\many_nodes_study\results\fusion (all numbers MEASURED on nuScenes mini, 404 keyframes)
+--- radar3: --radar-sweeps 3
+written to D:\Uni\Thesis\many_nodes_study\results\fusion (all numbers MEASURED on nuScenes mini, 404 keyframes)
+--- fail_lidar: --fail lidar
+written to D:\Uni\Thesis\many_nodes_study\results\fusion (all numbers MEASURED on nuScenes mini, 404 keyframes)
+--- fail_radar: --fail radar
+written to D:\Uni\Thesis\many_nodes_study\results\fusion (all numbers MEASURED on nuScenes mini, 404 keyframes)
+--- fail_cameras: --fail cameras
+written to D:\Uni\Thesis\many_nodes_study\results\fusion (all numbers MEASURED on nuScenes mini, 404 keyframes)
+change in mAP against the baseline (MEASURED):
+condition                beams16  beams8  fail_cameras  fail_lidar  fail_radar  radar3  yaw0.2  yaw0.5  yaw1.0
+arch                                                                                                          
+CLR_autoware[full1280]    -0.043  -0.069        -0.081      -0.081       0.000   0.000  -0.005  -0.010  -0.015
+CLR_autoware[n1]          -0.019  -0.038        -0.045      -0.045       0.000   0.000  -0.000  -0.002  -0.006
+CLR_autoware[t116]        -0.030  -0.045        -0.049      -0.049       0.000   0.000  -0.006  -0.008  -0.012
+CLR_late[full1280]        -0.017  -0.021        -0.054      -0.019      -0.000  -0.004   0.000  -0.001  -0.001
+CLR_late[n1]              -0.021  -0.026        -0.025      -0.024       0.004  -0.001   0.000   0.000  -0.000
+CLR_late[t116]            -0.016  -0.022        -0.037      -0.030      -0.000  -0.002  -0.000  -0.001  -0.001
+CLR_mid[full1280]         -0.058  -0.104        -0.189      -0.132       0.000   0.000  -0.002  -0.016  -0.042
+CLR_mid[n1]               -0.018  -0.037        -0.076      -0.046       0.000   0.000  -0.000   0.001  -0.003
+CLR_mid[t116]             -0.046  -0.079        -0.148      -0.115       0.000   0.000  -0.002  -0.013  -0.036
+CLR_paint[n1]             -0.017  -0.041         0.000      -0.055       0.000   0.000   0.000  -0.002  -0.005
+CLR_paint[t116]           -0.069  -0.143         0.000      -0.201       0.000   0.000   0.001  -0.014  -0.042
+CL_late[full1280]         -0.018  -0.023        -0.051      -0.026       0.000   0.000   0.000  -0.001  -0.002
+CL_late[n1]               -0.025  -0.031        -0.027      -0.030       0.000   0.000   0.000   0.000  -0.001
+CL_late[t116]             -0.017  -0.023        -0.034      -0.034       0.000   0.000  -0.000  -0.000  -0.001
+CL_paint[n1]              -0.017  -0.041         0.000      -0.055       0.000   0.000   0.000  -0.002  -0.005
+CL_paint[t116]            -0.069  -0.143         0.000      -0.201       0.000   0.000   0.001  -0.014  -0.042
+CL_roicluster[full1280]   -0.043  -0.069        -0.081      -0.081       0.000   0.000  -0.005  -0.010  -0.015
+CL_roicluster[n1]         -0.019  -0.038        -0.045      -0.045       0.000   0.000  -0.000  -0.002  -0.006
+CL_roicluster[t116]       -0.030  -0.045        -0.049      -0.049       0.000   0.000  -0.006  -0.008  -0.012
+CL_roidepth[full1280]     -0.058  -0.104        -0.189      -0.132       0.000   0.000  -0.002  -0.016  -0.042
+CL_roidepth[n1]           -0.018  -0.037        -0.076      -0.046       0.000   0.000  -0.000   0.001  -0.003
+CL_roidepth[t116]         -0.046  -0.079        -0.148      -0.115       0.000   0.000  -0.002  -0.013  -0.036
+CL_roiobj[full1280]       -0.042  -0.064        -0.074      -0.074       0.000   0.000  -0.005  -0.010  -0.014
+CL_roiobj[n1]             -0.017  -0.032        -0.038      -0.038       0.000   0.000  -0.000  -0.003  -0.003
+CL_roiobj[t116]           -0.023  -0.033        -0.036      -0.036       0.000   0.000  -0.004  -0.006  -0.009
+CR_late[full1280]          0.000   0.000        -0.064       0.000      -0.007  -0.000   0.000  -0.000  -0.002
+CR_late[n1]                0.000   0.000        -0.031       0.000      -0.002   0.000   0.000  -0.000  -0.001
+CR_late[t116]              0.000   0.000        -0.038       0.000      -0.005   0.003  -0.000  -0.001  -0.001
+CR_roi[full1280]           0.000   0.000        -0.069       0.000      -0.012   0.000   0.000   0.000   0.001
+CR_roi[n1]                 0.000   0.000        -0.032       0.000      -0.002  -0.002   0.000   0.000  -0.000
+CR_roi[t116]               0.000   0.000        -0.043       0.000      -0.010   0.003  -0.000  -0.000  -0.001
+C[full1280]                0.000   0.000        -0.057       0.000       0.000   0.000   0.000  -0.001  -0.002
+C[n1]                      0.000   0.000        -0.030       0.000       0.000   0.000   0.000  -0.000  -0.000
+C[t116]                    0.000   0.000        -0.033       0.000       0.000   0.000  -0.000  -0.000  -0.001
+L                         -0.026  -0.032         0.000      -0.032       0.000   0.000   0.000   0.000   0.000
+LR_attach                 -0.026  -0.032         0.000      -0.032       0.000   0.000   0.000   0.000   0.000
+LR_late                   -0.023  -0.029         0.000      -0.030       0.003  -0.001   0.000   0.000   0.000
+R                          0.000   0.000         0.000       0.000       0.000   0.000   0.000   0.000   0.000

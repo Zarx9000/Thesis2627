@@ -24,6 +24,12 @@ roi_depth     roi_pointcloud_fusion / the error-budget 'lidar_oracle': median de
               flat-ground range. ROIs without LiDAR points fall back to flat ground.
 radar_attach  radar_fusion_to_detected_object: radar points within the object footprint plus 1 m give the
               object a velocity (mean compensated radial velocity); position unchanged.
+paint         pointpainting_fusion [15], with clustering instead of a learned detector: LiDAR obstacle points
+              (L1) take the class of the node mask (L2mask) they project onto; vehicle-painted and
+              pedestrian-painted points are clustered separately (vehicle 0.7 m, pedestrian 0.4 m tolerance
+              with 0.2 m voxels and 3 points minimum, ASSUMED), so a crowd can split into persons and a
+              pedestrian next to a car no longer merges with it; unpainted points are clustered as usual and
+              stay UNKNOWN. Pedestrian objects: centroid of the points, prior size.
 radar_roi     camera-radar frustum association (in the spirit of CenterFusion [16]): radar points whose
               azimuth lies inside the ROI's horizontal extent (+-1 deg) are candidates; the one closest to
               the flat-ground range wins if it lies within max(3 sigma_r, 30 %) of it. It gives range and
@@ -275,6 +281,61 @@ def radar_roi(e, src, margin_deg=1.0):
     return EC.merge_duplicates(out)
 
 
+# ------------------------------------------------------------------------------------------------ painting
+PAINT_TOL = {"vehicle": (0.7, 0.3, 5), "pedestrian": (0.4, 0.2, 3)}     # tolerance, voxel, min points
+
+
+def paint_labels(e, src):
+    """Class id per obstacle point (0 none, 1 vehicle, 2 pedestrian) from the node masks."""
+    from nuscenes_detectors import tile_rects
+    fr, obst, seg = e["frame"], e["lidar_obst"], e["seg"]
+    lab = np.zeros(len(obst), np.uint8)
+    for ch, cam in fr.cams.items():
+        uv, depth = _project(cam, obst)
+        u, v = uv
+        ok = (depth > 0.5) & (u >= 0) & (u < cam.W) & (v >= 0) & (v < cam.H) & (lab == 0)
+        idx = np.flatnonzero(ok)
+        if src == "n1":
+            m = seg[f"{ch}|n1"]
+            mi = np.clip((v[idx] / cam.H * m.shape[0]).astype(int), 0, m.shape[0] - 1)
+            mj = np.clip((u[idx] / cam.W * m.shape[1]).astype(int), 0, m.shape[1] - 1)
+            lab[idx] = m[mi, mj]
+        else:
+            for k, (x0, y0, w) in enumerate(tile_rects("t116", cam.W, cam.H, cam.K[1, 2])):
+                m = seg[f"{ch}|t116|{k}"]
+                j = idx[(u[idx] >= x0) & (u[idx] < x0 + w) & (v[idx] >= y0) & (v[idx] < y0 + w) & (lab[idx] == 0)]
+                mi = np.clip(((v[j] - y0) / w * m.shape[0]).astype(int), 0, m.shape[0] - 1)
+                mj = np.clip(((u[j] - x0) / w * m.shape[1]).astype(int), 0, m.shape[1] - 1)
+                lab[j] = m[mi, mj]
+    return lab
+
+
+def paint(e, src):
+    obst = e["lidar_obst"]
+    lab = paint_labels(e, src)
+    out = []
+    for cid, group in ((1, "vehicle"), (2, "pedestrian")):
+        sel = np.flatnonzero(lab == cid)
+        tol, vox, mn = PAINT_TOL[group]
+        for c in EL.cluster(obst[sel], tol, vox, mn):
+            p = obst[sel[c]]
+            h = float(p[:, 5].max())
+            if group == "vehicle":
+                cx, cy, l, w, yaw = EL.lshape(p[:, :2])
+                cx, cy, l, w = EL._extend(cx, cy, l, w, yaw)
+            else:
+                cx, cy = p[:, 0].mean(), p[:, 1].mean()
+                l = w = 0.7
+                yaw = 0.0
+            out.append(dict(x=cx, y=cy, z=h / 2, l=l, w=w, h=h, yaw=yaw, group=group, score=min(1.0, len(c) / 10.0),
+                            vx=np.nan, vy=np.nan, n_points=len(c), sigma_r=0.3, sigma_t=0.3, src="lidar_painted"))
+    rest = np.flatnonzero(lab == 0)
+    for o in EL.objects(obst[rest], EL.cluster(obst[rest])):
+        o["group"] = "unknown"
+        out.append(o)
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ registry
 def pipelines(cam_sources, cam_label):
     P = {}
@@ -304,6 +365,12 @@ def pipelines(cam_sources, cam_label):
         P[f"CLR_mid[{s}]"] = (f"ROI depth + unknown LiDAR objects ({lab}) + radar velocity attached",
                               lambda e, s=s: radar_attach(late_merge(roi_depth(e, s), _unknown(e["lidar_objects"])),
                                                           e["radar_pts"]))
+    for s in [s for s in cam_sources if s != "full1280"]:      # masks exist for node inputs only
+        lab = cam_label[s]
+        P[f"CL_paint[{s}]"] = (f"node masks ({lab}) painted onto LiDAR obstacle points, class-wise clustering",
+                               lambda e, s=s: paint(e, s))
+        P[f"CLR_paint[{s}]"] = (f"CL_paint ({lab}) + radar velocity attached",
+                                lambda e, s=s: radar_attach(paint(e, s), e["radar_pts"]))
     return P
 
 

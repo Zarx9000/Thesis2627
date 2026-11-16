@@ -3,7 +3,7 @@
 Michiel de Jong, KU Leuven EAVISE, 10 Nov 2026. Companion to `meeting_brief.md`.
 
 Every number carries a label: **MEASURED** (produced by a script in this repository, named in
-the text), **SOURCED [n]** (reference n in Section 9) or **ASSUMED** (placeholder with a range
+the text), **SOURCED [n]** (reference n in Section 10) or **ASSUMED** (placeholder with a range
 in `configs/constants.yaml`). "Derived" means computed from labelled inputs by the named script.
 
 ## 1. Question and scope
@@ -289,7 +289,171 @@ See `README.md`. GPU use MEASURED: YOLO11n runs peak at 97 MiB of torch memory, 
 three-detector run at 526 MiB. Results in `results/`, logs of the analytic scripts in
 `results/analytic/*.log`, simulator logs in `results/sim/run_*.log`.
 
-## 9. References
+## 9. Fusion levels: what to process on the node and what centrally (added 16 Nov 2026)
+
+### 9.1 Question and set-up
+
+The promotors asked how perception changes between two ends: nodes that send only object lists, which
+the central unit merges (late fusion), and the conventional Autoware approach, where the central unit
+fuses camera ROIs with LiDAR data. Everything in between counts too, for camera, LiDAR and radar and
+their combinations. The testbench in `fusion/` describes every architecture as **what each sensor
+sends over its link** plus **which fusion operator runs centrally**, and scores it on real nuScenes
+mini data [1]: 404 keyframes, 10 scenes, 9,940 vehicles and pedestrians within 50 m (MEASURED,
+`fusion/data.py`). Autoware itself is not run; its fusion nodes are reimplemented in simplified
+Python after their documentation [13].
+
+Two things are kept apart because together they set the result. **Where processing runs** limits the
+model: the node runs YOLO11n int8 at 256 px (`n1`: one node per camera, `t116`: twelve 11.6 deg
+nodes per camera), the central unit runs YOLO11n at 1280 px on the JPEG. **What crosses the link**
+decides which fusion operator is possible:
+
+| Level | Camera | LiDAR | Radar |
+|---|---|---|---|
+| L0 raw | JPEG to the central detector | full sweep | (raw ADC data not in nuScenes) |
+| L1 preprocessed | | obstacle points (ground removed) | radar point cloud |
+| L2 features | 2D ROIs from the nodes, or a 3-class node mask (`L2mask`) | clusters as point sets | |
+| L3 objects | 3D objects lifted on the node | fitted boxes | clustered objects |
+
+Central operators (Autoware name in brackets [13]): `late` merges object lists by covariance-weighted
+association (object_association_merger); `roicluster` / `roiobj` label LiDAR clusters or boxes with the
+camera ROI they overlap (roi_cluster_fusion / roi_detected_object_fusion); `roidepth` takes the range
+of a camera ROI from the LiDAR points inside it (roi_pointcloud_fusion); `paint` paints LiDAR points
+with the node mask class and clusters each class separately (pointpainting_fusion [15], with clustering
+instead of a learned detector); `radar_attach` gives objects a radar velocity
+(radar_fusion_to_detected_object); `radar_roi` gives a camera ROI the range and velocity of a radar
+point in its frustum (after CenterFusion [16]). LiDAR detection is classical: ground removal,
+Euclidean clusters, L-shape boxes [14], size-based class. Metrics: class-agnostic recall within
+2 m + 5 % of range (the gate of the earlier evaluator), class-aware recall and precision, recall within
+1 m (localisation), nuScenes-style mAP over vehicle and pedestrian [1], and 95 % intervals from a
+bootstrap over the 10 scenes. Bandwidth uses ASSUMED byte layouts and MEASURED counts at the nuScenes
+rates (camera 12 Hz, LiDAR 20 Hz, radar 13 Hz [1]).
+
+Self-tests (MEASURED, `run_fusion.py --selftest`): ground truth fed as detections scores recall,
+precision and mAP 1.000; re-projected ground truth matches the cached 2D boxes at median IoU 1.000;
+LiDAR points inside ground-truth boxes equal the annotated count (median ratio 1.00); radar radial
+velocity on moving objects is within 0.29 m/s (median) of the ground truth.
+
+### 9.2 Results (MEASURED, `fusion/run_fusion.py`, `fusion/interfaces.py`)
+
+| Architecture | Camera / LiDAR / radar level | Link Mbit/s | Node DNN GFLOPs/s | Recall [95 % CI] | Class-aware recall / precision | Recall within 1 m | mAP |
+|---|---|---|---|---|---|---|---|
+| `C[full1280]` | L0 / - / - | 102.68 | 0 | 0.31 [0.23, 0.38] | 0.31 / 0.55 | 0.13 | 0.057 |
+| `C[n1]` | L3 / - / - | 0.02 | 75 | 0.19 [0.13, 0.24] | 0.19 / 0.66 | 0.10 | 0.030 |
+| `C[t116]` | L3 / - / - | 0.18 | 899 | 0.28 [0.18, 0.36] | 0.27 / 0.37 | 0.07 | 0.033 |
+| `L` | - / L3 / - | 0.20 | 0 | 0.58 [0.56, 0.61] | 0.22 / 0.29 | 0.30 | 0.032 |
+| `R` | - / - / L3 | 0.14 | 0 | 0.52 [0.46, 0.59] | 0.00 / - | 0.11 | 0.000 |
+| `CL_late[full1280]` | L0 / L3 / - | 102.88 | 0 | 0.68 [0.65, 0.71] | 0.42 / 0.35 | 0.35 | 0.083 |
+| `CL_late[t116]` | L3 / L3 / - | 0.39 | 899 | 0.68 [0.65, 0.71] | 0.41 / 0.29 | 0.33 | 0.067 |
+| `CL_roicluster[full1280]` | L0 / L2 / - | 122.84 | 0 | 0.58 [0.56, 0.61] | 0.26 / 0.83 | 0.32 | 0.081 |
+| `CL_roiobj[t116]` | L2 / L3 / - | 0.37 | 899 | 0.58 [0.56, 0.61] | 0.22 / 0.62 | 0.32 | 0.035 |
+| `CL_roidepth[full1280]` | L0 / L1 / - | 123.37 | 0 | 0.69 [0.66, 0.73] | 0.44 / 0.74 | 0.40 | 0.189 |
+| `CL_roidepth[t116]` | L2 / L1 / - | 20.86 | 899 | 0.70 [0.66, 0.74] | 0.44 / 0.59 | 0.39 | 0.148 |
+| `CL_roidepth[n1]` | L2 / L1 / - | 20.71 | 75 | 0.63 [0.60, 0.65] | 0.24 / 0.84 | 0.35 | 0.076 |
+| `CL_paint[t116]` | L2mask / L1 / - | 21.25 | 3049 | 0.69 [0.64, 0.73] | 0.50 / 0.55 | 0.43 | 0.201 |
+| `CL_paint[n1]` | L2mask / L1 / - | 20.73 | 125 | 0.65 [0.62, 0.68] | 0.31 / 0.39 | 0.36 | 0.055 |
+| `CR_roi[full1280]` | L0 / - / L1 | 103.01 | 0 | 0.33 [0.24, 0.41] | 0.32 / 0.58 | 0.17 | 0.069 |
+| `CLR_late[t116]` | L3 / L3 / L3 | 0.52 | 899 | 0.71 [0.67, 0.75] | 0.42 / 0.30 | 0.33 | 0.067 |
+| `CLR_autoware[full1280]` | L0 / L2 / L1 | 123.17 | 0 | 0.58 [0.56, 0.61] | 0.26 / 0.83 | 0.32 | 0.081 |
+| `CLR_mid[t116]` | L2 / L1 / L1 | 21.19 | 899 | 0.70 [0.66, 0.74] | 0.44 / 0.59 | 0.39 | 0.148 |
+
+All 38 rows are in `results/fusion/summary.csv` and `costs.csv`; figures `figures/fusion_pareto.png`,
+`fusion_range_heatmap.png` and `fusion_sensitivity.png`. The camera link at L0 is JPEG (178 kB per
+image, MEASURED); raw RGB would be 2,488 Mbit/s (Section 5.6).
+
+What the numbers say (all MEASURED):
+
+1. **Object lists are enough to see things, not to place them.** Late fusion of node object lists
+   (`CL_late[t116]`, 0.39 Mbit/s) finds as many objects as the best mid-level routes (class-agnostic
+   recall 0.68 vs 0.69 to 0.70; class-aware recall of ROI depth minus late +0.03, interval
+   [-0.05, +0.08], not significant). It loses on localisation and precision: recall within 1 m is
+   0.057 lower than ROI depth ([0.042, 0.069]) and 0.10 lower than paint ([0.06, 0.15]), class-aware
+   precision is 0.29 against 0.55 to 0.84, and mAP is 0.067 against 0.148 to 0.201. A camera object
+   carries a flat-ground range with metres of error (`Playground_Autoware_2/docs/03_error_budget.md`);
+   once only the object is sent, the LiDAR can no longer correct that range per ROI.
+2. **The cheapest mid level that recovers it is "camera ROIs from the nodes + LiDAR obstacle points".**
+   ROI depth with node ROIs (`CL_roidepth[t116]`) reaches mAP 0.148 against 0.189 with the central
+   detector, at 21 instead of 123 Mbit/s, with equal class-aware recall (difference -0.002,
+   [-0.031, +0.025]). The camera side stays fully on the nodes; the LiDAR has to send its obstacle
+   points (20.7 Mbit/s). Sending LiDAR clusters as point sets saves almost nothing (20.2 Mbit/s):
+   nearly every obstacle point lies in a cluster.
+3. **Masks from the nodes are the best single route, but cost node compute.** Painting the LiDAR
+   points with 12-node masks (`CL_paint[t116]`) gives the highest mAP (0.201), class-aware recall
+   (0.50; +0.055 over central ROI depth, [0.003, 0.101]) and recall at 0 to 10 m (0.98 vs 0.59 for
+   LiDAR alone: class-wise clustering splits crowds that Euclidean clustering merges). A 3-class mask
+   costs only 53 to 65 B per node message, but 72 SegFormer-B0 nodes need 3,049 GFLOPs/s, about three
+   times the central 1280 px detector (1,077 GFLOPs/s). With one node per camera the masks are too
+   coarse (mAP 0.055).
+4. **The Autoware-style ROI-to-cluster route is the weakest combination here.** `roicluster` has the
+   best class-aware precision (0.83) but class-aware recall 0.26, 0.17 below late fusion
+   ([0.13, 0.20]), and pedestrian AP near zero. A camera ROI only labels a cluster that matches it,
+   and classical clustering merges people and parked cars. This row depends most on the LiDAR
+   detector; a learned detector (CenterPoint, Autoware's default) would change the ranking here most.
+5. **Node resolution matters as much as the fusion level.** With one 256 px node per camera, ROI depth
+   drops to class-aware recall 0.24 (0.20 below twelve nodes, [0.12, 0.26]). Fusion cannot add
+   objects that the camera never detected.
+6. **Radar adds velocity, little else.** Radar velocity reaches 41 to 62 % of the matched objects
+   (mean velocity error 0.8 to 1.2 m/s for vehicles, radial component only). `radar_roi` raises
+   camera mAP from 0.057 to 0.069; the ARS408 points are too sparse to replace LiDAR depth.
+
+### 9.3 Robustness (MEASURED, `fusion/sensitivity.py`, change in mAP)
+
+| Condition | Late (`CL_late[t116]`) | ROI depth (`CL_roidepth[t116]`) | Paint (`CL_paint[t116]`) | ROI cluster (`CL_roicluster[full1280]`) |
+|---|---|---|---|---|
+| camera yaw error 0.2 / 0.5 / 1.0 deg | -0.000 / -0.000 / -0.001 | -0.002 / -0.013 / -0.036 | +0.001 / -0.014 / -0.042 | -0.005 / -0.010 / -0.015 |
+| 16 / 8 LiDAR beams | -0.017 / -0.023 | -0.046 / -0.079 | -0.069 / -0.143 | -0.043 / -0.069 |
+| LiDAR fails | -0.034 (falls back to the cameras) | -0.115 (falls back to the cameras) | -0.201 (nothing left) | -0.081 (nothing left) |
+| cameras fail | -0.034 (falls back to the LiDAR) | -0.148 | -0.201 | -0.081 |
+
+Mid-level fusion gains the most and loses the most. It needs a camera-to-LiDAR calibration better than
+about 0.5 deg (ASSUMED error range; the nominal 0.2 deg costs almost nothing), and it degrades faster
+with a cheaper LiDAR. Late fusion barely notices calibration error and degrades to the surviving
+sensor. When the LiDAR is gone, ROI depth falls back to camera-only objects, while paint and
+ROI-cluster fusion keep nothing. When the cameras are gone, every mid-level route loses its classified
+objects and keeps only unknown LiDAR objects; late fusion keeps the LiDAR size-based classes. Three
+radar sweeps or a radar failure change mAP by at most 0.002.
+
+### 9.4 What this means for the smart sensor node
+
+- If nodes may only send objects (about 50 B per frame), the system finds about as many objects but
+  localises them worse: here between a third and a half of the mAP of the best mid levels, because the
+  LiDAR can no longer fix the camera range.
+- The promising split is **camera ROIs (or a coarse mask) from the nodes, depth from a LiDAR (or
+  another range sensor), fused centrally**: 0.2 to 0.6 Mbit/s for the camera side instead of
+  103 Mbit/s of JPEG, at 78 % of the central-detector mAP with ROIs and 106 % with 12-node masks. The
+  LiDAR link (21 Mbit/s) then dominates the bandwidth.
+- Mid-level fusion moves the safety argument to calibration and to the LiDAR: it needs a fallback path
+  (ROI depth falls back to flat-ground camera objects) and an online extrinsic check.
+
+### 9.5 Representativeness (read before quoting any number)
+
+Results are **relative** comparisons, not the performance of a modern SDV:
+- **Dated sensors**: one 32-beam LiDAR (modern cars use 64 to 128 beams or several units), so the LiDAR
+  rows are underestimated; the ARS408 radar is sparse and pre-clustered, so the radar rows are
+  underestimated and raw radar cannot be tested.
+- **Not real Autoware**: simplified reimplementations, and classical LiDAR clustering instead of
+  CenterPoint. Absolute scores are far below published nuScenes results for learned detectors
+  (CenterPoint, LiDAR only: test mAP 0.580 [17]; CenterFusion, camera + radar: 0.326 [16]; both over
+  10 classes with class-specific ranges, so not directly comparable). This favours camera-heavy
+  routes and penalises `roicluster` most.
+- **Node positions**: the emulated nodes sit at the roof camera positions, not in the body or bumpers.
+- **Small, urban sample**: 10 scenes (Boston, Singapore). Two parameters were chosen on a quarter of the
+  evaluation frames (LiDAR ground margin, ROI association threshold; documented in the code), which
+  is mildly optimistic for the LiDAR-based rows.
+- **Single frame**: no tracking; velocity comes only from radar.
+- Within each comparison the same edge detectors are used on both sides, so differences isolate the
+  fusion level.
+
+Future work to raise fidelity (not done): real Autoware perception nodes on the existing bags, a
+modern-sensor dataset with 4D radar, CARLA with sensors at real node positions.
+
+### 9.6 Reproduction
+
+`python fusion/data.py` (index), `fusion/edge_seg.py` (node masks; GPU, 9.2 min, peak 60 MiB
+MEASURED), `fusion/run_fusion.py` (38 architectures, about 4 min CPU), `fusion/interfaces.py` (costs),
+`fusion/sensitivity.py` (9 conditions, about 40 min CPU), `fusion/export_model.py` (per-architecture
+detection and error tables for `sim/`: `results/fusion/fusion_model.json`) and `fusion/figures.py`.
+
+## 10. References
 
 [1] H. Caesar et al., "nuScenes: A multimodal dataset for autonomous driving," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2020. arXiv:1903.11027.
 
@@ -314,3 +478,13 @@ three-detector run at 526 MiB. Results in `results/`, logs of the analytic scrip
 [11] Road vehicles: Functional safety, Part 5: Product development at the hardware level, ISO 26262-5:2018, 2018.
 
 [12] A. Geiger, P. Lenz, C. Stiller, and R. Urtasun, "Vision meets robotics: The KITTI dataset," Int. J. Robot. Res., vol. 32, no. 11, pp. 1231-1237, 2013.
+
+[13] Autoware Foundation, "Autoware Universe documentation: perception packages (image_projection_based_fusion, euclidean_cluster, shape_estimation, object_merger, radar_fusion_to_detected_object)." [Online]. Available: https://autowarefoundation.github.io/autoware_universe/main/ (accessed Nov. 16, 2026).
+
+[14] X. Zhang, W. Xu, C. Dong, and J. M. Dolan, "Efficient L-shape fitting for vehicle detection using laser scanners," in Proc. IEEE Intell. Veh. Symp. (IV), 2017, pp. 54-59.
+
+[15] S. Vora, A. H. Lang, B. Helou, and O. Beijbom, "PointPainting: Sequential fusion for 3D object detection," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2020, pp. 4604-4612.
+
+[16] R. Nabati and H. Qi, "CenterFusion: Center-based radar and camera fusion for 3D object detection," in Proc. IEEE/CVF Winter Conf. Appl. Comput. Vis. (WACV), 2021, pp. 1527-1536.
+
+[17] T. Yin, X. Zhou, and P. Krähenbühl, "Center-based 3D object detection and tracking," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2021, pp. 11784-11793.

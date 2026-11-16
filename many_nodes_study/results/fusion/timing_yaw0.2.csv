@@ -1,0 +1,48 @@
+stage,ms_mean,ms_p95,n
+camera lift (full1280),0.627,1.333,404
+camera lift (n1),0.246,0.572,404
+camera lift (t116),0.904,2.352,404
+lidar read,1.455,2.224,404
+lidar L1 ground removal,2.786,3.271,404
+lidar L2 clustering,5.722,8.231,404
+lidar L3 box fit + class,9.767,13.863,404
+radar read,1.154,1.328,404
+radar L3 clustering,1.888,2.510,404
+central: C[full1280],0.002,0.003,404
+central: C[n1],0.001,0.001,404
+central: C[t116],0.001,0.001,404
+central: L,0.001,0.001,404
+central: R,0.001,0.001,404
+central: LR_late,21.441,36.580,404
+central: LR_attach,1.521,2.273,404
+central: CL_late[full1280],3.921,9.749,404
+central: CL_roiobj[full1280],23.568,36.537,404
+central: CL_roicluster[full1280],20.456,29.629,404
+central: CL_roidepth[full1280],7.904,17.665,404
+central: CR_late[full1280],4.215,10.846,404
+central: CR_roi[full1280],1.861,4.277,404
+central: CLR_late[full1280],27.955,46.090,404
+central: CLR_autoware[full1280],21.908,32.002,404
+central: CLR_mid[full1280],9.396,19.533,404
+central: CL_late[n1],2.161,5.452,404
+central: CL_roiobj[n1],23.307,36.082,404
+central: CL_roicluster[n1],20.192,29.476,404
+central: CL_roidepth[n1],4.112,9.545,404
+central: CR_late[n1],2.102,5.563,404
+central: CR_roi[n1],0.934,2.223,404
+central: CLR_late[n1],24.514,39.682,404
+central: CLR_autoware[n1],21.828,31.608,404
+central: CLR_mid[n1],5.550,10.914,404
+central: CL_late[t116],4.879,13.027,404
+central: CL_roiobj[t116],23.603,35.963,404
+central: CL_roicluster[t116],20.297,29.466,404
+central: CL_roidepth[t116],10.026,24.466,404
+central: CR_late[t116],5.425,14.226,404
+central: CR_roi[t116],2.960,7.481,404
+central: CLR_late[t116],30.103,50.511,404
+central: CLR_autoware[t116],21.876,31.598,404
+central: CLR_mid[t116],11.649,26.180,404
+central: CL_paint[n1],18.633,24.779,404
+central: CLR_paint[n1],20.016,26.280,404
+central: CL_paint[t116],21.247,28.413,404
+central: CLR_paint[t116],22.847,29.095,404

@@ -186,11 +186,14 @@ def frames(rebuild=False, max_samples=None):
 
 
 # ---------------------------------------------------------------------------------------------------
-def lidar_points(fr, sweeps=1, ego_box=(-1.5, 4.5, -1.3, 1.3)):
-    """LiDAR points (N x 5: x, y, z, intensity, dt) in the reference frame; points on the ego car removed."""
+def lidar_points(fr, sweeps=1, ego_box=(-1.5, 4.5, -1.3, 1.3), ring_step=1):
+    """LiDAR points (N x 5: x, y, z, intensity, dt) in the reference frame; points on the ego car removed.
+    ring_step > 1 keeps every n-th of the 32 beams (emulates a cheaper LiDAR with fewer beams)."""
     out = []
     for fn, T, dt in fr.lidar[:sweeps]:
         p = np.fromfile(os.path.join(cm.NUSC_ROOT, fn), dtype=np.float32).reshape(-1, 5)
+        if ring_step > 1:
+            p = p[p[:, 4].astype(int) % ring_step == 0]
         xyz = (T[:3, :3] @ p[:, :3].T + T[:3, 3:4]).T
         out.append(np.column_stack([xyz, p[:, 3], np.full(len(p), dt)]))
     pts = np.vstack(out)

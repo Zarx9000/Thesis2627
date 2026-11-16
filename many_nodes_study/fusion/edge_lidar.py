@@ -67,27 +67,29 @@ def preprocess(raw):
     """L1: obstacle points (N x 5) with a column 'height above ground' appended -> N x 6."""
     r = np.hypot(raw[:, 0], raw[:, 1])
     p = raw[r <= MAX_RANGE]
+    if len(p) == 0:
+        return np.zeros((0, raw.shape[1] + 1))
     hag = p[:, 2] - ground_height(p)
     keep = (hag > GROUND_MARGIN) & (hag < TOP)
     return np.column_stack([p[keep], hag[keep]])
 
 
-def cluster(obst):
+def cluster(obst, tolerance=TOLERANCE, voxel=VOXEL, min_points=MIN_POINTS):
     """L2: list of index arrays into obst, Euclidean clustering in the ground plane on 0.3 m voxels."""
     if len(obst) == 0:
         return []
-    vox = np.floor(obst[:, :2] / VOXEL).astype(np.int64)
+    vox = np.floor(obst[:, :2] / voxel).astype(np.int64)
     uniq, inv = np.unique(vox, axis=0, return_inverse=True)
     inv = inv.ravel()
-    centres = (uniq + 0.5) * VOXEL
-    pairs = cKDTree(centres).query_pairs(TOLERANCE, output_type="ndarray")
+    centres = (uniq + 0.5) * voxel
+    pairs = cKDTree(centres).query_pairs(tolerance, output_type="ndarray")
     n = len(uniq)
     adj = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(n, n)) if len(pairs) else coo_matrix((n, n))
     _, lab = connected_components(adj, directed=False)
     plab = lab[inv]
     order = np.argsort(plab, kind="stable")
     cuts = np.flatnonzero(np.diff(plab[order])) + 1
-    return [c for c in np.split(order, cuts) if MIN_POINTS <= len(c) <= MAX_POINTS]
+    return [c for c in np.split(order, cuts) if min_points <= len(c) <= MAX_POINTS]
 
 
 def lshape(xy, step_deg=2.0):
