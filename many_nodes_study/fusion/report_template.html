@@ -1,0 +1,520 @@
+<title>Edge Preprocessing for Autoware</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: one reading column (about 72ch) with full-width figure bands; data in a mono utility face. */
+:root {
+  --bg: #f6f7f8; --surface: #ffffff; --ink: #14181d; --ink-2: #4b535c; --ink-3: #7a828b; --rule: #dde1e5;
+  --accent: #b5521b;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #c98500; --s5: #8a8984;
+  --good: #1f8a4c; --warn: #b7791f; --bad: #c0392b; --good-bg: #e6f4ec; --warn-bg: #fbf1df; --bad-bg: #f9e5e3;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121519; --surface: #1a1e23; --ink: #e8eaed; --ink-2: #b4bac1; --ink-3: #8a929b; --rule: #2c3238;
+  --accent: #e08a4f; --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #8a8984;
+  --good: #4cc27f; --warn: #e0a84a; --bad: #ef6b5e; --good-bg: #173326; --warn-bg: #3a2d14; --bad-bg: #3d1d1a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121519; --surface: #1a1e23; --ink: #e8eaed; --ink-2: #b4bac1; --ink-3: #8a929b; --rule: #2c3238;
+  --accent: #e08a4f; --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #8a8984;
+  --good: #4cc27f; --warn: #e0a84a; --bad: #ef6b5e; --good-bg: #173326; --warn-bg: #3a2d14; --bad-bg: #3d1d1a; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px }
+main { max-width: 1060px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px }
+.col { max-width: 72ch }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15 }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 700; letter-spacing: -0.01em }
+h2 { font-size: clamp(1.45rem, 3vw, 1.9rem); font-weight: 600 }
+h3 { font-size: 1.1rem; font-weight: 600 }
+p { margin: 0 }
+section { display: flex; flex-direction: column; gap: 18px }
+.eyebrow { font-family: var(--f-data); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent) }
+.lede { font-size: 1.15rem; color: var(--ink-2) }
+.muted { color: var(--ink-3); font-size: 0.875rem }
+header.top { padding-top: 48px; display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid var(--rule); padding-bottom: 28px }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--f-data); font-size: 0.8rem; color: var(--ink-3) }
+.lbl { font-family: var(--f-data); font-size: 0.68rem; letter-spacing: 0.04em; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); white-space: nowrap; vertical-align: 1px }
+.v { font-family: var(--f-data); font-weight: 500; font-size: 0.95em; white-space: nowrap }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px }
+.finding { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+.finding .num { font-family: var(--f-data); font-size: 1.6rem; font-weight: 500; color: var(--ink) }
+.finding p { color: var(--ink-2); font-size: 0.93rem }
+.band { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top }
+th { font-family: var(--f-display); font-weight: 600; font-size: 0.85rem; color: var(--ink-2) }
+td.n, th.n { text-align: right; font-family: var(--f-data); font-variant-numeric: tabular-nums }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap }
+.chip.good { background: var(--good-bg); color: var(--good) } .chip.warn { background: var(--warn-bg); color: var(--warn) }
+.chip.bad { background: var(--bad-bg); color: var(--bad) } .chip.na { background: transparent; border: 1px dashed var(--rule); color: var(--ink-3) }
+.cellv { display: block; font-family: var(--f-data); font-size: 0.78rem; color: var(--ink-3); margin-top: 3px }
+.bundles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px }
+.bundle { border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.bundle h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px }
+.bundle .tag { font-family: var(--f-data); font-size: 0.75rem; color: var(--ink-3) }
+.flow { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem }
+.flow .row { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: start }
+.flow .src { font-family: var(--f-data); font-size: 0.72rem; color: var(--ink-3); padding-top: 2px; text-transform: uppercase; letter-spacing: 0.05em }
+.flow .arrow { color: var(--ink-3); font-family: var(--f-data); font-size: 0.75rem; padding-left: 72px }
+.central { border-top: 1px dashed var(--rule); padding-top: 8px; font-size: 0.85rem; color: var(--ink-2) }
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+figcaption { font-size: 0.85rem; color: var(--ink-3) }
+svg text { font-family: var(--f-data); fill: var(--ink-2); font-size: 11px }
+svg .axis line, svg .axis path { stroke: var(--rule) }
+svg .grid line { stroke: var(--rule); stroke-dasharray: 2 3 }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--ink-2) }
+.legend span { display: inline-flex; align-items: center; gap: 6px }
+.sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 22px; align-items: end }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--ink-2) }
+.controls output { font-family: var(--f-data); color: var(--ink) }
+input[type=range] { width: 100%; accent-color: var(--accent) }
+.presets { display: flex; flex-wrap: wrap; gap: 8px }
+button { font: inherit; font-size: 0.85rem; padding: 6px 12px; border-radius: 5px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer }
+button:hover { border-color: var(--accent) } button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.small-mult { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px }
+.note { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; color: var(--ink-2); font-size: 0.93rem }
+.caveats { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 20px }
+.caveats ul, .col ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px }
+.refs { font-size: 0.82rem; color: var(--ink-2); display: flex; flex-direction: column; gap: 6px }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--ink); color: var(--bg); font-family: var(--f-data); font-size: 0.75rem; padding: 6px 8px; border-radius: 4px; max-width: 280px; line-height: 1.4 }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+
+<div id="tip" hidden></div>
+<main>
+<header class="top">
+  <div class="eyebrow">KU Leuven EAVISE · smart sensor nodes · fusion study</div>
+  <h1>How much preprocessing can move to the sensor nodes before Autoware stops working?</h1>
+  <p class="lede col">Camera, LiDAR and radar data were processed at different levels on the edge, from raw pixels to finished object lists, and fused centrally the way Autoware does. Every option was scored on real nuScenes data for what Autoware planning needs, and costed for links and compute.</p>
+  <div class="meta"><span>nuScenes v1.0-mini · 10 scenes · 404 labelled keyframes · 2,342 tracker steps at 12 Hz</span><span>16 Nov 2026</span><span>labels: <span class="lbl">M</span> measured · <span class="lbl">S [n]</span> sourced · <span class="lbl">A</span> assumed</span></div>
+</header>
+
+<section id="answer">
+  <div class="eyebrow">Short answer</div>
+  <h2>Moving work to the nodes cuts links and the central DNN load. What it costs depends on what the nodes send.</h2>
+  <div class="findings" id="findings"></div>
+</section>
+
+<section id="levels">
+  <div class="eyebrow">What was compared</div>
+  <h2>Four ways to split the work, each complete enough to feed Autoware planning</h2>
+  <p class="col">A design is described by what each sensor sends over its link and which fusion step runs centrally. The central steps are simplified Python versions of Autoware's own fusion nodes (Autoware itself was not run). Each design must deliver all of planning's perception inputs: objects with velocity, obstacle information for emergency stops, free space for occlusion handling, and traffic-light state <span class="lbl">S [13]</span>. Camera nodes come in two sizes: one 256 px node per camera (<b>n1</b>) or twelve narrow 11.6° nodes per camera (<b>t116</b>).</p>
+  <div class="bundles" id="bundleCards"></div>
+</section>
+
+<section id="autoware">
+  <div class="eyebrow">Does it still feed Autoware?</div>
+  <h2>Planning inputs per design</h2>
+  <p class="col">Colours mark the value relative to the conventional design B0; the thresholds are for reading only <span class="lbl">A</span>. Localization was not tested (ground-truth pose used) and needs its own study.</p>
+  <div class="band scroll"><table id="matrix"></table></div>
+  <p class="muted" id="matrixNote"></p>
+</section>
+
+<section id="perception">
+  <div class="eyebrow">Impact on perception</div>
+  <h2>What crosses the link decides how well objects are placed</h2>
+  <p class="col" id="perceptionText"></p>
+  <figure class="band">
+    <h3>Detection quality against link bandwidth, all 38 single-frame designs</h3>
+    <div id="pareto"></div>
+    <div class="legend" id="paretoLegend"></div>
+    <figcaption>mAP is nuScenes-style over vehicles and pedestrians <span class="lbl">M</span>. Bandwidth at nuScenes sensor rates; byte layouts <span class="lbl">A</span>, item counts <span class="lbl">M</span>. Hover a point for details.</figcaption>
+  </figure>
+  <div class="two">
+    <figure class="band"><h3>Tracked at 12 Hz: object quality and velocity</h3><div id="trackChart"></div>
+      <figcaption>Each design's objects run through the same constant-velocity tracker; scored at the keyframes <span class="lbl">M</span>. Lower velocity error is better.</figcaption></figure>
+    <figure class="band"><h3>Free space: safe versus useful</h3><div id="freeChart"></div>
+      <figcaption>False-free = share of object footprints wrongly declared free (dangerous). Coverage = share of LiDAR-visible free space that is declared free <span class="lbl">M</span>. The LiDAR reference favours B0 on coverage.</figcaption></figure>
+  </div>
+  <figure class="band">
+    <h3>Recall by distance for the main routes</h3><div id="rangeChart"></div><div class="legend" id="rangeLegend"></div>
+    <figcaption>Class-agnostic recall within 2 m + 5 % of range, single frame <span class="lbl">M</span>.</figcaption>
+  </figure>
+</section>
+
+<section id="robust">
+  <div class="eyebrow">Trade-off 1: robustness</div>
+  <h2>The routes that gain most from fusion are also the most fragile</h2>
+  <p class="col" id="robustText"></p>
+  <div class="band scroll"><table id="sensTable"></table></div>
+</section>
+
+<section id="scaling">
+  <div class="eyebrow">Computational scaling</div>
+  <h2>What happens to the central computer as the sensor set grows</h2>
+  <p class="col">Set a sensor configuration. The model uses the detector and segmenter cost per pixel <span class="lbl">M</span>, the Jetson AGX Orin 64GB as reference central computer <span class="lbl">S [18]</span> at an assumed 30 % DNN utilisation <span class="lbl">A</span>, and node messages with measured item counts. The preset "modern rig" uses the sensor counts of NVIDIA DRIVE Hyperion 9 <span class="lbl">S [19]</span> with an assumed 8 Mpx per camera <span class="lbl">A</span>.</p>
+  <div class="band">
+    <div class="presets"><button type="button" id="pNus">nuScenes rig</button><button type="button" id="pMod">modern rig (Hyperion 9 counts)</button></div>
+    <div class="controls">
+      <label for="sCams">cameras <output id="oCams"></output><input type="range" id="sCams" min="1" max="20" step="1"></label>
+      <label for="sMpx">megapixels per camera <output id="oMpx"></output><input type="range" id="sMpx" min="0.5" max="12" step="0.5"></label>
+      <label for="sFps">camera rate [Hz] <output id="oFps"></output><input type="range" id="sFps" min="10" max="30" step="1"></label>
+      <label for="sLid">LiDARs <output id="oLid"></output><input type="range" id="sLid" min="0" max="4" step="1"></label>
+      <label for="sPts">points per LiDAR sweep <output id="oPts"></output><input type="range" id="sPts" min="20000" max="500000" step="10000"></label>
+    </div>
+    <div class="small-mult" id="scaleCharts"></div>
+    <p class="muted">Levels: <b>raw</b> = pixels and points to the centre; <b>ROIs</b> = node boxes + LiDAR obstacle points (B1); <b>masks</b> = node segmentation masks + LiDAR obstacle points; <b>objects</b> = node and LiDAR object lists (B2); <b>camera only</b> = node objects + free space, no LiDAR (B3). Node count = camera pixels / (256 × 256), the count that keeps the same pixels on target.</p>
+  </div>
+  <p class="note col" id="scaleText"></p>
+</section>
+
+<section id="tradeoffs">
+  <div class="eyebrow">Trade-offs for an SDV</div>
+  <h2>What moving preprocessing to the edge buys, and what it costs</h2>
+  <div class="band scroll"><table id="tradeTable"></table></div>
+</section>
+
+<section id="tl">
+  <div class="eyebrow">Traffic lights (geometry only)</div>
+  <h2>Small nodes cannot read traffic lights; a dedicated node or the central camera can</h2>
+  <p class="col">nuScenes mini has no traffic-light labels, so this part is geometry: pixels on a signal head <span class="lbl">A</span> and whether it is in view, against the stopping distance at 50 km/h (latency and deceleration <span class="lbl">A</span>).</p>
+  <div class="band scroll"><table id="tlTable"></table></div>
+</section>
+
+<section id="next">
+  <div class="eyebrow">Recommendation and next steps</div>
+  <h2>What to propose, and what CARLA should test</h2>
+  <div class="col" id="recText"></div>
+</section>
+
+<section id="caveats">
+  <div class="eyebrow">Read before quoting a number</div>
+  <h2>Representativeness</h2>
+  <div class="caveats col"><ul>
+    <li><b>Relative, not absolute.</b> Results compare designs on the same data and detectors. They are not the performance of a production SDV.</li>
+    <li><b>Dated sensors.</b> One 32-beam LiDAR and an ARS408 radar (2018). Modern 64 to 128-beam LiDARs and 4D imaging radars would raise the LiDAR and radar rows.</li>
+    <li><b>Not real Autoware.</b> Fusion nodes are simplified reimplementations; LiDAR detection is classical clustering, not CenterPoint. Learned LiDAR detectors reach much higher absolute scores on nuScenes (CenterPoint test mAP 0.580 <span class="lbl">S [17]</span>).</li>
+    <li><b>Small, urban sample.</b> 10 scenes in Boston and Singapore; 95 % intervals come from a bootstrap over scenes. Two parameters were chosen on a quarter of the evaluation frames.</li>
+    <li><b>Nodes at roof positions.</b> Emulated nodes are crops of the nuScenes roof cameras, not separate sensors in the body.</li>
+    <li><b>Not measured here:</b> localization (ground-truth pose), traffic-light recognition (geometry only), closed-loop driving (planned in CARLA).</li>
+  </ul></div>
+</section>
+
+<section id="refs">
+  <div class="eyebrow">References</div>
+  <div class="refs" id="refList"></div>
+  <p class="muted">Code and data: <code>many_nodes_study/fusion/</code> (results in <code>results/fusion/</code>). Every number on this page is read from those files.</p>
+</section>
+</main>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (s) => document.querySelector(s);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt = (x, d = 2) => (x === null || x === undefined || Number.isNaN(x)) ? "n/a" : Number(x).toFixed(d);
+const pct = (x, d = 0) => (x === null || x === undefined) ? "n/a" : (100 * x).toFixed(d) + " %";
+const big = (x) => x >= 1e4 ? Math.round(x).toLocaleString("en-US") : x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2);
+const A = Object.fromEntries(DATA.archs.map((r) => [r.arch, r]));
+const B = Object.fromEntries(DATA.bundles.map((r) => [r.bundle, r]));
+const BN = ["B0[full1280]", "B1[t116]", "B1[n1]", "B2[t116]", "B2[n1]", "B3[t116]", "B3[n1]"];
+const NAME = { "B0": "Conventional", "B1": "Node ROIs + LiDAR points", "B2": "Object lists everywhere", "B3": "Camera nodes, no LiDAR" };
+const SRC = { "full1280": "central camera", "t116": "12 nodes/camera", "n1": "1 node/camera" };
+const nameOf = (b) => `${b.slice(0, 2)} ${NAME[b.slice(0, 2)]}` + (b.includes("[") ? ` (${SRC[b.split("[")[1].replace("]", "")]})` : "");
+const tip = $("#tip");
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; const x = Math.min(e.clientX + 14, innerWidth - 300); tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px" }
+function hideTip() { tip.hidden = true }
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n }
+
+/* ---------- findings (numbers from the data) ---------- */
+function findings() {
+  const b0 = B["B0[full1280]"], b1 = B["B1[t116]"], b2 = B["B2[t116]"], b3 = B["B3[t116]"];
+  const mod = DATA.scaling.filter((r) => r.rig.startsWith("modern"));
+  const m0 = mod.find((r) => r.level === "L0"), m2 = mod.find((r) => r.level === "L2");
+  const items = [
+    [`${fmt(b0.total_mbit_s, 0)} → ${fmt(b1.total_mbit_s, 0)} Mbit/s`, `Sending node ROIs instead of camera images keeps ${pct(b1.trk_mAP / b0.trk_mAP)} of the conventional tracked mAP (B1 vs B0, 12 nodes per camera) <span class="lbl">M</span>. The LiDAR points still dominate the link.`],
+    [`${pct(b2.false_free)} vs ${pct(b0.false_free)}`, `Object-list designs know where objects are, but their free space is worse: they wrongly clear more of the object footprints than the LiDAR ray-cast of B0 <span class="lbl">M</span>.`],
+    [`${pct(m0.central_dnn_share_of_orin)} of one Orin`, `A modern rig sending raw images needs this central DNN capacity for detection alone <span class="lbl">S/A</span>. With node preprocessing the central DNN load drops to zero, but ${big(m2.nodes_equal_px)} nodes of 256 × 256 px would be needed for the same pixels on target.`],
+    [`${pct(b3.trk_mAP / b0.trk_mAP)} without LiDAR`, `Camera nodes plus radar alone keep this share of the conventional tracked mAP and wrongly clear ${pct(b3.false_free)} of object footprints <span class="lbl">M</span>.`],
+  ];
+  $("#findings").innerHTML = items.map(([n, t]) => `<div class="finding"><div class="num">${n}</div><p>${t}</p></div>`).join("");
+}
+
+/* ---------- bundle cards ---------- */
+function cards() {
+  const spec = {
+    "B0": { cam: "JPEG image to the central detector", lid: "raw sweep", rad: "point cloud", tl: "central crop of the image", c: "ROI depth, LiDAR clusters, radar velocity, LiDAR free space, tracking" },
+    "B1": { cam: "2D ROIs + free-space columns (64 B)", lid: "obstacle points", rad: "point cloud", tl: "dedicated traffic-light node", c: "ROI depth from LiDAR points, radar velocity, free space from LiDAR and node columns, tracking" },
+    "B2": { cam: "3D objects + unknown obstacles + free-space columns", lid: "boxes + 720 B polar free space", rad: "objects", tl: "dedicated traffic-light node", c: "object-list merge, free-space union, tracking" },
+    "B3": { cam: "3D objects + unknown obstacles + free-space columns", lid: "none", rad: "objects", tl: "dedicated traffic-light node", c: "object-list merge, camera free space, tracking" },
+  };
+  const order = ["B0[full1280]", "B1[t116]", "B2[t116]", "B3[t116]"];
+  $("#bundleCards").innerHTML = order.map((b) => {
+    const k = b.slice(0, 2), s = spec[k], r = B[b];
+    return `<div class="bundle"><h3><span>${k} ${NAME[k]}</span><span class="tag">${fmt(r.total_mbit_s, 1)} Mbit/s</span></h3>
+      <div class="flow">
+        <div class="row"><span class="src">camera</span><span>${s.cam} <span class="muted">(${fmt(r.camera_mbit_s, 2)} Mbit/s)</span></span></div>
+        <div class="row"><span class="src">lidar</span><span>${s.lid} <span class="muted">(${fmt(r.lidar_mbit_s, 2)} Mbit/s)</span></span></div>
+        <div class="row"><span class="src">radar</span><span>${s.rad} <span class="muted">(${fmt(r.radar_mbit_s, 2)} Mbit/s)</span></span></div>
+        <div class="row"><span class="src">lights</span><span>${s.tl}</span></div>
+      </div>
+      <div class="central"><b>Central:</b> ${s.c}</div>
+      <div class="muted">node DNN ${big(r.edge_dnn_gflops_s)} GFLOPs/s · central DNN ${big(r.central_dnn_gflops_s)} GFLOPs/s</div></div>`;
+  }).join("") + `<p class="muted" style="grid-column:1/-1">Shown with 12 nodes per camera; the 1-node variants are in the tables below. Byte layouts <span class="lbl">A</span>, counts and GFLOPs <span class="lbl">M</span>, rates at nuScenes sensor rates.</p>`;
+}
+
+/* ---------- Autoware matrix ---------- */
+function chip(cls, text) { const icon = { good: "●", warn: "▲", bad: "✕", na: "○" }[cls]; return `<span class="chip ${cls}"><span aria-hidden="true">${icon}</span>${text}</span>` }
+function matrix() {
+  const b0 = B["B0[full1280]"];
+  const rel = (v, ref, hiGood = true) => { const q = hiGood ? v / ref : ref / v; return q >= 0.75 ? "good" : q >= 0.4 ? "warn" : "bad" };
+  const cols = [
+    ["Objects (tracked mAP)", (r) => [rel(r.trk_mAP, b0.trk_mAP), fmt(r.trk_mAP, 3)]],
+    ["Velocity error", (r) => [rel(r.trk_vel_err, b0.trk_vel_err, false), fmt(r.trk_vel_err, 2) + " m/s"]],
+    ["Obstacles outside the trained classes", (r) => {
+      let c = rel(r.other_obstacles, b0.other_obstacles);
+      if (r.precision < 0.5 * b0.precision && c === "good") c = "warn";          // coverage bought with false alarms
+      return [c, pct(r.other_obstacles) + " seen · precision " + fmt(r.precision)];
+    }],
+    ["Free space (false-free)", (r) => [rel(r.false_free, b0.false_free, false), pct(r.false_free, 1) + " wrongly free"]],
+    ["Traffic lights", (r) => r.bundle.startsWith("B0") ? ["good", "central crop, 10 to 37 m"] : ["warn", "needs a dedicated node"]],
+    ["Localization", () => ["na", "not tested"]],
+  ];
+  const label = { good: "OK", warn: "weaker", bad: "much weaker", na: "open" };
+  let h = `<thead><tr><th>Design</th>${cols.map((c) => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>`;
+  for (const b of BN) {
+    const r = B[b];
+    h += `<tr><td><b>${nameOf(b)}</b><span class="cellv">${fmt(r.total_mbit_s, 1)} Mbit/s</span></td>` +
+      cols.map(([, f]) => { const [c, v] = f(r); return `<td>${chip(c, label[c])}<span class="cellv">${v}</span></td>` }).join("") + "</tr>";
+  }
+  $("#matrix").innerHTML = h + "</tbody>";
+  $("#matrixNote").innerHTML = `OK = at least 75 % of B0, weaker = 40 to 75 %, much weaker = below 40 % (inverse for errors) <span class="lbl">A</span>. Tracked mAP and velocity <span class="lbl">M</span> over 2,342 steps; obstacles and free space <span class="lbl">M</span> at the 404 keyframes.`;
+}
+
+/* ---------- generic SVG charts ---------- */
+function frame(host, w, h, m) {
+  host.innerHTML = "";
+  const svg = el("svg", { viewBox: `0 0 ${w} ${h}`, width: "100%", role: "img" }, host);
+  svg.style.maxWidth = w + "px";
+  return { svg, x0: m.l, x1: w - m.r, y0: h - m.b, y1: m.t };
+}
+function axisY(f, ticks, sy, label, pctFmt) {
+  const g = el("g", { class: "grid" }, f.svg);
+  for (const t of ticks) {
+    el("line", { x1: f.x0, x2: f.x1, y1: sy(t), y2: sy(t) }, g);
+    const tx = el("text", { x: f.x0 - 6, y: sy(t) + 4, "text-anchor": "end" }, f.svg); tx.textContent = pctFmt ? (t * 100).toFixed(0) + "%" : t;
+  }
+  const l = el("text", { x: f.x0, y: f.y1 - 8 }, f.svg); l.textContent = label;
+}
+function pareto() {
+  const host = $("#pareto");
+  const f = frame(host, 1000, 420, { l: 56, r: 20, t: 26, b: 44 });
+  const pts = DATA.archs.filter((r) => r.mAP !== null);
+  const lx = (v) => Math.log10(Math.max(v, 0.01));
+  const sx = (v) => f.x0 + (lx(v) + 2) / (Math.log10(300) + 2) * (f.x1 - f.x0);
+  const ymax = Math.max(...pts.map((p) => p.mAP)) * 1.12;
+  const sy = (v) => f.y0 - v / ymax * (f.y0 - f.y1);
+  axisY(f, [0, 0.05, 0.1, 0.15, 0.2].filter((t) => t <= ymax), sy, "mAP");
+  for (const t of [0.01, 0.1, 1, 10, 100]) {
+    el("line", { x1: sx(t), x2: sx(t), y1: f.y0, y2: f.y0 + 4, stroke: css("--rule") }, f.svg);
+    const tx = el("text", { x: sx(t), y: f.y0 + 18, "text-anchor": "middle" }, f.svg); tx.textContent = t >= 1 ? t : t.toString();
+  }
+  const xl = el("text", { x: (f.x0 + f.x1) / 2, y: f.y0 + 38, "text-anchor": "middle" }, f.svg); xl.textContent = "total link bandwidth to the central unit [Mbit/s, log scale]";
+  const colorOf = (a) => a.includes("full1280") ? "--s1" : a.includes("[n1]") ? "--s2" : a.includes("t116") ? "--s3" : "--s5";
+  const shapeOf = (a) => { const b = a.split("[")[0]; if (["C", "L", "R"].includes(b)) return "diamond"; if (b.includes("late")) return "circle"; if (b.includes("paint")) return "tri-down"; if (["CL_roicluster", "CL_roiobj", "CLR_autoware"].includes(b)) return "square"; return "tri" };
+  for (const p of pts) {
+    const x = sx(p.total_mbit_s), y = sy(p.mAP), c = css(colorOf(p.arch)), s = shapeOf(p.arch);
+    let n;
+    if (s === "circle") n = el("circle", { cx: x, cy: y, r: 6 }, f.svg);
+    else if (s === "square") n = el("rect", { x: x - 5.5, y: y - 5.5, width: 11, height: 11 }, f.svg);
+    else if (s === "diamond") n = el("path", { d: `M${x},${y - 7}L${x + 7},${y}L${x},${y + 7}L${x - 7},${y}Z` }, f.svg);
+    else if (s === "tri") n = el("path", { d: `M${x},${y - 7}L${x + 7},${y + 5}L${x - 7},${y + 5}Z` }, f.svg);
+    else n = el("path", { d: `M${x},${y + 7}L${x + 7},${y - 5}L${x - 7},${y - 5}Z` }, f.svg);
+    n.setAttribute("fill", c); n.setAttribute("stroke", css("--surface")); n.setAttribute("stroke-width", "2");
+    const hit = el("circle", { cx: x, cy: y, r: 12, fill: "transparent" }, f.svg);
+    hit.addEventListener("mousemove", (e) => showTip(e, `<b>${p.arch}</b><br>${p.description}<br>mAP ${fmt(p.mAP, 3)} · recall ${fmt(p.recall)}<br>${fmt(p.total_mbit_s, 2)} Mbit/s · node DNN ${big(p.edge_dnn_gflops_s)} GFLOPs/s`));
+    hit.addEventListener("mouseleave", hideTip);
+  }
+  for (const a of ["CL_paint[t116]", "CL_roidepth[full1280]", "CL_roidepth[t116]", "CL_late[t116]", "C[full1280]", "L"]) {
+    const p = A[a]; if (!p) continue;
+    const t = el("text", { x: sx(p.total_mbit_s) + 10, y: sy(p.mAP) - 8 }, f.svg); t.textContent = a; t.setAttribute("style", `fill:${css("--ink")}`);
+  }
+  const leg = [["--s1", "central camera detector (raw images)"], ["--s2", "1 node per camera"], ["--s3", "12 nodes per camera"], ["--s5", "no camera"]];
+  $("#paretoLegend").innerHTML = leg.map(([c, t]) => `<span><i class="sw" style="background:var(${c})"></i>${t}</span>`).join("") +
+    `<span>◆ single sensor</span><span>● object lists (late)</span><span>■ ROI to cluster (Autoware style)</span><span>▲ ROI depth / radar frustum</span><span>▼ node masks painted on LiDAR</span>`;
+}
+function hbars(host, rows, { max, unit, fmtv, w = 480, colors, log = false, title }) {
+  const rh = 30, f = frame(host, w, rows.length * rh + 34, { l: 172, r: 70, t: 22, b: 10 });
+  if (title) { const t = el("text", { x: 0, y: 14 }, f.svg); t.textContent = title; t.setAttribute("style", `fill:${css("--ink")};font-weight:500`) }
+  const m = (max !== undefined && max !== null) ? max : Math.max(...rows.map((r) => r.v), 1e-9);
+  const sx = (v) => log ? (Math.log10(Math.max(v, 0.01)) + 2) / (Math.log10(m) + 2) * (f.x1 - f.x0) : v / m * (f.x1 - f.x0);
+  rows.forEach((r, i) => {
+    const y = f.y1 + i * rh + 6;
+    const lab = el("text", { x: f.x0 - 8, y: y + 13, "text-anchor": "end" }, f.svg); lab.textContent = r.label;
+    const bw = Math.max(r.v > 0 ? 2 : 0, sx(r.v));
+    el("rect", { x: f.x0, y, width: bw, height: 18, rx: 3, fill: css(colors ? colors[i] : "--s1") }, f.svg);
+    const t = el("text", { x: f.x0 + bw + 6, y: y + 13 }, f.svg); t.textContent = fmtv(r.v) + (unit || "");
+    const hit = el("rect", { x: 0, y: y - 4, width: f.x1 + 70, height: 26, fill: "transparent" }, f.svg);
+    hit.addEventListener("mousemove", (e) => showTip(e, `<b>${r.label}</b><br>${r.tip || fmtv(r.v) + (unit || "")}`)); hit.addEventListener("mouseleave", hideTip);
+  });
+}
+function trackChart() {
+  const host = $("#trackChart"); host.innerHTML = "";
+  const a = document.createElement("div"), b = document.createElement("div"); host.append(a, b);
+  const col = (n) => n.includes("full1280") ? "--s1" : n.includes("[n1]") ? "--s2" : "--s3";
+  hbars(a, BN.map((n) => ({ label: nameOf(n).split(" (")[0].slice(0, 26) + (n.includes("n1") ? " ·n1" : n.includes("t116") ? " ·t116" : ""), v: B[n].trk_mAP, tip: `${nameOf(n)}<br>tracked mAP ${fmt(B[n].trk_mAP, 3)}, tracked recall ${fmt(B[n].trk_recall)}` })),
+    { fmtv: (v) => fmt(v, 3), colors: BN.map(col), title: "tracked mAP (higher is better)" });
+  hbars(b, BN.map((n) => ({ label: nameOf(n).split(" (")[0].slice(0, 26) + (n.includes("n1") ? " ·n1" : n.includes("t116") ? " ·t116" : ""), v: B[n].trk_vel_err, tip: `${nameOf(n)}<br>mean velocity error of matched tracks ${fmt(B[n].trk_vel_err)} m/s` })),
+    { fmtv: (v) => fmt(v, 2), unit: " m/s", colors: BN.map(col), title: "velocity error (lower is better)" });
+}
+function freeChart() {
+  const host = $("#freeChart");
+  const f = frame(host, 480, 330, { l: 52, r: 20, t: 26, b: 44 });
+  const sx = (v) => f.x0 + v / 0.4 * (f.x1 - f.x0), sy = (v) => f.y0 - v * (f.y0 - f.y1);
+  axisY(f, [0, 0.25, 0.5, 0.75, 1], sy, "coverage of free space", true);
+  for (const t of [0, 0.1, 0.2, 0.3, 0.4]) { const tx = el("text", { x: sx(t), y: f.y0 + 18, "text-anchor": "middle" }, f.svg); tx.textContent = (t * 100) + "%" }
+  const xl = el("text", { x: (f.x0 + f.x1) / 2, y: f.y0 + 38, "text-anchor": "middle" }, f.svg); xl.textContent = "object footprints wrongly free (lower is safer)";
+  for (const n of BN) {
+    const r = B[n], x = sx(r.false_free), y = sy(r.free_cov);
+    const c = css(n.includes("full1280") ? "--s1" : n.includes("[n1]") ? "--s2" : "--s3");
+    el("circle", { cx: x, cy: y, r: 7, fill: c, stroke: css("--surface"), "stroke-width": 2 }, f.svg);
+    const t = el("text", { x: x + 10, y: y + 4 }, f.svg); t.textContent = n.split("[")[0] + (n.includes("n1") ? " n1" : n.includes("t116") ? " t116" : "");
+    const hit = el("circle", { cx: x, cy: y, r: 13, fill: "transparent" }, f.svg);
+    hit.addEventListener("mousemove", (e) => showTip(e, `<b>${nameOf(n)}</b><br>false-free ${pct(r.false_free, 1)}<br>coverage ${pct(r.free_cov)}<br>declared free ${big(r.free_m2)} m² per frame`)); hit.addEventListener("mouseleave", hideTip);
+  }
+}
+function rangeChart() {
+  const host = $("#rangeChart");
+  const sel = [["C[full1280]", "--s1", "camera only (central)"], ["L", "--s5", "LiDAR only"], ["CL_late[t116]", "--s4", "object lists (12 nodes)"], ["CL_roidepth[t116]", "--s2", "ROI depth (12 nodes)"], ["CL_paint[t116]", "--s3", "masks painted (12 nodes)"]];
+  const bins = [["recall_0_10", "0-10 m"], ["recall_10_20", "10-20 m"], ["recall_20_30", "20-30 m"], ["recall_30_50", "30-50 m"]];
+  const f = frame(host, 1000, 300, { l: 52, r: 20, t: 26, b: 34 });
+  const sy = (v) => f.y0 - v * (f.y0 - f.y1);
+  axisY(f, [0, 0.25, 0.5, 0.75, 1], sy, "recall", true);
+  const gw = (f.x1 - f.x0) / bins.length, bw = Math.min(30, (gw - 30) / sel.length);
+  bins.forEach(([k, lab], i) => {
+    const gx = f.x0 + i * gw + (gw - bw * sel.length - 4 * (sel.length - 1)) / 2;
+    sel.forEach(([a, c, nm], j) => {
+      const v = A[a][k], x = gx + j * (bw + 4);
+      el("rect", { x, y: sy(v), width: bw, height: f.y0 - sy(v), rx: 3, fill: css(c) }, f.svg);
+      const hit = el("rect", { x: x - 2, y: f.y1, width: bw + 4, height: f.y0 - f.y1, fill: "transparent" }, f.svg);
+      hit.addEventListener("mousemove", (e) => showTip(e, `<b>${nm}</b><br>${lab}: recall ${fmt(v)}`)); hit.addEventListener("mouseleave", hideTip);
+    });
+    const t = el("text", { x: f.x0 + i * gw + gw / 2, y: f.y0 + 20, "text-anchor": "middle" }, f.svg); t.textContent = lab;
+  });
+  $("#rangeLegend").innerHTML = sel.map(([, c, n]) => `<span><i class="sw" style="background:var(${c})"></i>${n}</span>`).join("");
+}
+
+/* ---------- robustness ---------- */
+function sensTable() {
+  const archs = [["CL_late[t116]", "object lists"], ["CL_roidepth[t116]", "ROI depth"], ["CL_paint[t116]", "masks painted"], ["CL_roicluster[full1280]", "ROI to cluster (Autoware style)"]];
+  const conds = [["yaw0.5", "camera yaw error 0.5°"], ["yaw1.0", "camera yaw error 1°"], ["beams16", "16-beam LiDAR"], ["beams8", "8-beam LiDAR"], ["fail_lidar", "LiDAR fails"], ["fail_cameras", "cameras fail"]];
+  const S = {}; for (const r of DATA.sensitivity) { S[r.arch] = S[r.arch] || {}; S[r.arch][r.condition] = r }
+  let h = `<thead><tr><th>Change in mAP</th>${archs.map(([, n]) => `<th class="n">${n}</th>`).join("")}</tr></thead><tbody>`;
+  h += `<tr><td class="muted">baseline mAP</td>${archs.map(([a]) => `<td class="n">${fmt(A[a].mAP, 3)}</td>`).join("")}</tr>`;
+  for (const [c, n] of conds) {
+    h += `<tr><td>${n}</td>` + archs.map(([a]) => {
+      const d = (S[a] && S[a][c] && S[a][c].d_mAP !== undefined) ? S[a][c].d_mAP : null, base = A[a].mAP, q = d === null ? 0 : -d / base;
+      const cls = q > 0.5 ? "bad" : q > 0.15 ? "warn" : "good";
+      return `<td class="n">${chip(cls, (d >= 0 ? "+" : "") + fmt(d, 3))}</td>`;
+    }).join("") + "</tr>";
+  }
+  $("#sensTable").innerHTML = h + "</tbody>";
+  const r = (a, c) => S[a][c].d_mAP;
+  $("#robustText").innerHTML = `With a 1° camera yaw error, ROI depth loses <span class="v">${fmt(-r("CL_roidepth[t116]", "yaw1.0"), 3)}</span> mAP and painted masks <span class="v">${fmt(-r("CL_paint[t116]", "yaw1.0"), 3)}</span>, while object-list fusion loses <span class="v">${fmt(-r("CL_late[t116]", "yaw1.0"), 3)}</span> <span class="lbl">M</span>. When the LiDAR fails, object-list fusion and ROI depth fall back to the cameras; painting and ROI-to-cluster fusion have nothing left. Mid-level fusion therefore needs online calibration monitoring and a fallback path. Colours: OK = loses under 15 % of its mAP, weaker = 15 to 50 %, much weaker = over 50 % <span class="lbl">A</span>.`;
+}
+
+/* ---------- scaling (interactive, model from scaling_model.json) ---------- */
+const M = DATA.model;
+const LEVELS = [["L0", "raw", "--s1"], ["L2", "ROIs", "--s2"], ["L2m", "masks", "--s4"], ["L3", "objects", "--s3"], ["L3c", "camera only", "--s5"]];
+function scaleModel(p) {
+  const px = p.mpx * 1e6, nodes = p.cams * px / M.tile_px, b = M.bytes;
+  const out = {};
+  for (const [lv] of LEVELS) {
+    const o = { nodes: lv === "L0" ? 0 : nodes };
+    if (lv === "L0") {
+      o.central = p.cams * p.mpx * p.fps * M.gflop_per_mpx_central; o.edge = 0;
+      o.ingest = p.cams * px * 1.5 * p.fps * 2 / 1e9;
+      o.cam = p.cams * px * 1.5 * p.fps * 8 / 1e6;
+      o.lid = p.lid * p.pts * b.lidar_point * p.lfps * 8 / 1e6;
+    } else {
+      o.central = 0; o.ingest = 0;
+      const det = ["L2", "L3", "L3c"].includes(lv) ? p.cams * p.mpx * p.fps * M.gflop_per_mpx_node : 0;
+      const seg = ["L2m", "L3c"].includes(lv) ? nodes * M.seg_gflop_per_tile * p.fps : 0;
+      o.edge = det + seg;
+      const perNode = b.header + (["L2m", "L3c"].includes(lv) ? b.columns : 0) + (lv === "L2m" ? b.mask : 0);
+      const perCam = { L2: M.rois_per_camera * b.roi, L3: M.rois_per_camera * b.obj, L2m: 0, L3c: M.rois_per_camera * b.obj }[lv];
+      o.cam = (nodes * perNode + p.cams * perCam) * 8 * p.fps / 1e6;
+      o.lid = lv === "L3c" ? 0 : lv === "L3" ? p.lid * (M.lidar_objects_per_sweep * b.obj + b.polar + b.header) * p.lfps * 8 / 1e6
+        : p.lid * p.pts * M.lidar_obstacle_fraction * b.lidar_point * p.lfps * 8 / 1e6;
+    }
+    o.link = o.cam + o.lid; o.orin = o.central / M.orin_effective_gops; o.bw = o.ingest / M.orin_mem_bw_gb_s; o.power = o.nodes * M.node_power_w;
+    out[lv] = o;
+  }
+  return out;
+}
+const PRESETS = { nus: { cams: 6, mpx: 1.5, fps: 12, lid: 1, pts: 30000, lfps: 20 }, mod: { cams: 14, mpx: 8, fps: 30, lid: 3, pts: 240000, lfps: 10 } };
+let P = { ...PRESETS.mod };
+function setControls() { for (const [k, id] of [["cams", "Cams"], ["mpx", "Mpx"], ["fps", "Fps"], ["lid", "Lid"], ["pts", "Pts"]]) { $("#s" + id).value = P[k]; $("#o" + id).textContent = k === "pts" ? P[k].toLocaleString("en-US") : P[k] } }
+function drawScaling() {
+  const r = scaleModel(P), host = $("#scaleCharts"); host.innerHTML = "";
+  const panels = [
+    ["central DNN load (share of one Jetson AGX Orin at 30 % utilisation)", (o) => o.orin, (v) => (100 * v).toFixed(1), " %", false],
+    ["central memory traffic for camera ingest", (o) => o.ingest, (v) => v.toFixed(2), " GB/s", false],
+    ["total link bandwidth (log scale)", (o) => o.link, (v) => big(v), " Mbit/s", true],
+    ["DNN work on the nodes", (o) => o.edge / 1e3, (v) => v.toFixed(1), " TFLOPs/s", false],
+    ["nodes at equal pixels on target (and their power)", (o) => o.nodes, (v) => big(v), "", false],
+  ];
+  for (const [t, f, fv, unit, log] of panels) {
+    const d = document.createElement("div"); host.appendChild(d);
+    const rows = LEVELS.map(([lv, n]) => ({ label: n, v: f(r[lv]), tip: `${n}: ${fv(f(r[lv]))}${unit}` + (t.startsWith("nodes") ? `<br>node power ${big(r[lv].power)} W (1 W per node, S [4])` : "") }));
+    const mx = Math.max(...rows.map((x) => x.v), log ? 10 : 1e-9) * (log ? 3 : 1.05);
+    hbars(d, rows, { title: t, fmtv: fv, unit, colors: LEVELS.map((l) => l[2]), log, max: mx, w: 460 });
+  }
+  const L0 = r.L0, L2 = r.L2;
+  $("#scaleText").innerHTML = `For this configuration, raw images need <span class="v">${(100 * L0.orin).toFixed(0)} %</span> of one Orin for detection and <span class="v">${L0.ingest.toFixed(1)} GB/s</span> of memory traffic (${(100 * L0.bw).toFixed(1)} % of its ${M.orin_mem_bw_gb_s} GB/s). Node ROIs bring the central DNN load to zero and the camera links from <span class="v">${big(L0.cam)}</span> to <span class="v">${big(L2.cam)}</span> Mbit/s, but the same detection work (<span class="v">${(L2.edge / 1e3).toFixed(1)}</span> TFLOPs/s) now runs on <span class="v">${big(L2.nodes)}</span> nodes drawing about <span class="v">${big(L2.power)}</span> W. The central unit no longer scales with camera resolution; it scales with the number of objects and LiDAR points.`;
+}
+function scaling() {
+  setControls(); drawScaling();
+  for (const [k, id] of [["cams", "Cams"], ["mpx", "Mpx"], ["fps", "Fps"], ["lid", "Lid"], ["pts", "Pts"]])
+    $("#s" + id).addEventListener("input", (e) => { P[k] = Number(e.target.value); setControls(); drawScaling() });
+  $("#pNus").addEventListener("click", () => { P = { ...PRESETS.nus }; setControls(); drawScaling() });
+  $("#pMod").addEventListener("click", () => { P = { ...PRESETS.mod }; setControls(); drawScaling() });
+}
+
+/* ---------- trade-offs, traffic lights, recommendation, references ---------- */
+function tradeTable() {
+  const rows = [
+    ["Central compute", "Central DNN load falls to zero for camera detection; central cost follows objects and points, not pixels.", "The same DNN work runs on many small nodes (moved, not removed); node count and power grow with the pixels to cover."],
+    ["Links and wiring", "Camera links drop from hundreds of Mbit/s (JPEG) or Gbit/s (raw) to well under 1 Mbit/s; cheap buses suffice.", "LiDAR obstacle points (about 20 Mbit/s here) still need a fast link for mid-level fusion."],
+    ["Perception quality", "Mid-level routes (node ROIs or masks + LiDAR points) stay close to the conventional design.", "Pure object lists lose localisation and free-space quality; one wide node per camera loses most far objects."],
+    ["Autoware completeness", "Objects, velocity (via tracking and radar) and obstacles can all be delivered.", "Free space from nodes is less safe than LiDAR ray-casting; traffic lights need dedicated nodes; localization untested."],
+    ["Robustness", "Object-list fusion degrades gracefully when one modality fails; node failures are local.", "Mid-level fusion needs camera-to-LiDAR calibration within about 0.5° and has no fallback when the LiDAR fails (painting)."],
+    ["Flexibility", "Nodes can be added per blind spot without touching the central computer.", "The interface is frozen in the node firmware: retraining or new classes means updating every node; raw data is lost for later reprocessing or new fusion methods."],
+  ];
+  $("#tradeTable").innerHTML = `<thead><tr><th>Aspect</th><th>Advantage of edge preprocessing</th><th>Trade-off</th></tr></thead><tbody>` +
+    rows.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("") + "</tbody>";
+}
+function tlTable() {
+  $("#tlTable").innerHTML = `<thead><tr><th>Camera option</th><th class="n">px on head at 25 m</th><th class="n">nearest in view [m]</th><th class="n">usable [m]</th><th class="n">lateral reach at stop [m]</th><th>Covers the 50 km/h stopping distance?</th></tr></thead><tbody>` +
+    DATA.tl.map((r) => `<tr><td>${r.option}</td><td class="n">${fmt(r.px_at_25m, 1)}</td><td class="n">${fmt(r.nearest_visible_m, 0)}</td><td class="n">${r.usable_from_m === null ? "none" : fmt(r.usable_from_m, 0) + " to " + fmt(r.usable_to_m, 0)}</td><td class="n">±${fmt(r.lateral_halfwidth_at_stop_m, 1)}</td><td>${r.covers_stop_50kmh ? chip("good", "yes") : chip("bad", "no")}</td></tr>`).join("") + "</tbody>";
+}
+function refs() {
+  const used = [1, 4, 13, 14, 15, 16, 17, 18, 19];
+  $("#refList").innerHTML = used.map((k) => `<div>[${k}] ${DATA.refs[k]}</div>`).join("");
+}
+
+findings(); cards(); matrix(); pareto(); trackChart(); freeChart(); rangeChart(); sensTable(); scaling(); tradeTable(); tlTable(); refs();
+function texts() {
+  const b0 = B["B0[full1280]"], b1 = B["B1[t116]"], b1n = B["B1[n1]"], b2 = B["B2[t116]"], b3 = B["B3[t116]"];
+  const late = A["CL_late[t116]"], rd = A["CL_roidepth[t116]"], pa = A["CL_paint[t116]"], c0 = A["C[full1280]"];
+  $("#perceptionText").innerHTML = `Object lists find about as many objects as the mid-level routes (single-frame recall ${fmt(late.recall)} for object lists vs ${fmt(rd.recall)} for ROI depth, 12 nodes per camera) but place them worse: recall within 1 m is ${fmt(late.recall_gate_1m)} against ${fmt(rd.recall_gate_1m)} and ${fmt(pa.recall_gate_1m)}, and mAP ${fmt(late.mAP, 3)} against ${fmt(rd.mAP, 3)} and ${fmt(pa.mAP, 3)} <span class="lbl">M</span>. A camera node can only guess range from the ground plane; when it sends only objects, the LiDAR can no longer correct that range per detection. Tracking keeps the ranking: tracked mAP ${fmt(b0.trk_mAP, 3)} (B0), ${fmt(b1.trk_mAP, 3)} (B1), ${fmt(b2.trk_mAP, 3)} (B2), ${fmt(b3.trk_mAP, 3)} (B3). The object-list designs also report many more objects: node unknown-obstacle blobs raise the share of non-trained obstacles seen to ${pct(b2.other_obstacles)} but at ${fmt(b2.dets_per_frame, 0)} reports per frame and precision ${fmt(b2.precision)} (B0: ${fmt(b0.dets_per_frame, 0)} and ${fmt(b0.precision)}).`;
+  $("#recText").innerHTML = `<ul>
+    <li><b>Propose B1 as the baseline node interface:</b> camera nodes send 2D ROIs and free-space columns (about ${fmt(b1.camera_mbit_s, 1)} Mbit/s for all ${6 * 12} nodes), the LiDAR sends obstacle points. It keeps ${pct(b1.trk_mAP / b0.trk_mAP)} of the conventional tracked mAP while removing all camera DNN work and ${fmt(b0.camera_mbit_s, 0)} Mbit/s of image traffic from the central unit <span class="lbl">M</span>.</li>
+    <li><b>Do not limit nodes to object lists</b> when a LiDAR is present: B2 keeps only ${pct(b2.trk_mAP / b0.trk_mAP)} of the tracked mAP. A few hundred bytes more per node (ROIs or a coarse mask) is the cheapest improvement available.</li>
+    <li><b>Keep LiDAR (or another range sensor) for free space and range.</b> Node free space wrongly clears ${pct(b1.false_free)} to ${pct(b3.false_free)} of object footprints against ${pct(b0.false_free)} with LiDAR ray-casting.</li>
+    <li><b>Add dedicated traffic-light nodes</b> (narrow, pitched up, at least two for lateral coverage) or keep one conventional forward camera.</li>
+    <li><b>Node size matters as much as the interface:</b> one 256 px node per camera (n1) reaches tracked mAP ${fmt(b1n.trk_mAP, 3)} in B1 but sees few far pedestrians; the narrow nodes cost ${big(b1.edge_dnn_gflops_s)} GFLOPs/s on the nodes (YOLO and SegFormer), which must fit the STM32N6 budget.</li>
+    <li><b>For CARLA:</b> test B0, B1 and B2 closed loop with the interface definitions in <code>fusion/bundles.py</code> and the detection tables in <code>results/fusion/fusion_model.json</code>; measure collisions, unnecessary braking and stopping at lights, and add calibration error and sensor failures from the robustness table.</li>
+  </ul>`;
+}
+texts();
+let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { pareto(); trackChart(); freeChart(); rangeChart(); drawScaling() }, 150) });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { pareto(); trackChart(); freeChart(); rangeChart(); drawScaling() });
+</script>

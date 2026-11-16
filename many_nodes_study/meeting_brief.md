@@ -55,6 +55,19 @@ Message: **object lists see as much (recall 0.68 vs 0.70, not significant) but p
 
 Question for the supervisors: **may the nodes send ROIs or masks (a few hundred bytes) instead of only objects?** That one interface decision moves mAP by a factor of 2 to 3 in this setting.
 
+## Autoware-complete node interfaces (new, 16 Nov)
+
+Web report: https://claude.ai/artifact/UUfXW5i9FJfQyq4bH1fs93 (share it from the page before the meeting). M = `fusion/bundles.py`.
+
+| Design | Link | Tracked mAP (M) | Footprints wrongly free (M) |
+|---|---|---|---|
+| B0 conventional | 124 Mbit/s | 0.212 | 5.7% |
+| B1 node ROIs + LiDAR points | 22 Mbit/s | 0.152 | 16.1% |
+| B2 object lists everywhere | 1.6 Mbit/s | 0.061 | 14.9% |
+| B3 camera nodes + radar, no LiDAR | 1.2 Mbit/s | 0.062 | 22.6% |
+
+Proposal: B1 as the node interface, LiDAR kept for range and free space, dedicated traffic-light nodes. Central compute no longer scales with camera pixels, but the DNN work moves to the nodes rather than disappearing.
+
 ## Key figures (in `figures/`)
 
 `nuscenes_relative_recall.png` (recall vs distance per lens), `d1_range_vs_speed.png` (stopping distance vs range), `h4_degradation.png` and `sim_failures_urban.png` (coverage after failures), `h3_bandwidth.png` (bandwidth vs N), `h7_cost_power.png` (cost and power vs N), `r2_odd_sweep.png` (nodes vs ODD speed).

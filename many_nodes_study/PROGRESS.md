@@ -5,7 +5,7 @@
 Fusion-level testbench (`fusion/`, plan approved 2026-11-16): phases F1 to F4 done (data, single modality, fusion operators, interface costs, node masks + paint, sensitivity, model export, figures, `report.md` Section 9, brief section). Next: discuss with the supervisors whether nodes may send ROIs or masks; optional fidelity upgrades (real Autoware nodes, learned LiDAR detector, modern dataset).
 Earlier: phases 0 to 3 and review round 1 finished (2026-11-10); `meeting_brief.md` and `report.md` written; quiz pending.
 
-## Autoware-complete bundles and computational scaling (2026-11-16, in progress)
+## Autoware-complete bundles and computational scaling (2026-11-16, done)
 
 Plan approved 2026-11-16: score edge preprocessing options that still feed every Autoware planning input (objects with velocity, obstacles, free space, traffic lights), model central compute scaling, and publish a visual report.
 User-approved exception to the 256 px input rule: YOLO11n at 1280 px on the GPU for the central reference on all 12 Hz camera images (CLAUDE.md not edited).
@@ -16,6 +16,8 @@ Done so far (MEASURED unless marked):
 - `tracker.py`: CV Kalman tracker (simplified multi_object_tracker). Self-test on interpolated GT: recall 0.973, vehicle AVE 0.122 m/s, pedestrian 0.088 m/s. Bug found on the way: `frames()` is sorted by token, not time.
 - `freespace.py`: node free-space columns (19-class SegFormer masks, rerun 9 min GPU, 60 MiB), LiDAR polar free space, LiDAR polar ray-cast reference. Plain 2D ray cast rejected (57 % false-free on GT footprints: rays over car roofs). Polar reference false-free 7.4 %: 0.4 % for objects with >= 100 LiDAR points, 11 to 12 % below 20 points (LiDAR sparsity).
 - `traffic_lights.py` (analytic, ASSUMED head size and height): n1 2.4 px on a signal head at 25 m (unusable); t116 sees lights only beyond 69 m (strip ends 2.6 deg above the horizon); central crop usable 10 to 37 m; a dedicated 12 deg TL node usable 17 to 36 m but only 2.4 m lateral half-width at the 23 m stopping distance.
+- `bundles.py` (MEASURED): tracked mAP B0 0.212, B1[t116] 0.152, B2[t116] 0.061, B3[t116] 0.062; false-free 0.057 / 0.161 / 0.149 / 0.226; links 123.7 / 21.7 / 1.57 / 1.25 Mbit/s. Node unknown-obstacle blobs raise obstacle coverage but at 293 reports per frame, precision 0.07 (flagged in the report).
+- Report: `report.md` Section 11, `meeting_brief.md` block, web page https://claude.ai/artifact/UUfXW5i9FJfQyq4bH1fs93 (private; built by `build_report.py`; script parse-checked with esprima, not viewed in a browser because the Chrome extension was not connected).
 - `scaling.py`: central DNN load for 14 x 8 Mpx at 30 Hz (Hyperion 9 counts SOURCED [19], resolution ASSUMED) = 66 % of one Jetson AGX Orin at 30 % utilisation (SOURCED [18], utilisation ASSUMED); raw camera link 40 Gbit/s vs 7 Mbit/s for node ROIs; equal-pixel coverage needs 1,709 nodes of 256x256; the DNN work moves to the nodes, it does not disappear.
 
 

@@ -453,6 +453,49 @@ MEASURED), `fusion/run_fusion.py` (38 architectures, about 4 min CPU), `fusion/i
 `fusion/sensitivity.py` (9 conditions, about 40 min CPU), `fusion/export_model.py` (per-architecture
 detection and error tables for `sim/`: `results/fusion/fusion_model.json`) and `fusion/figures.py`.
 
+## 11. Autoware-complete edge preprocessing and computational scaling (added 16 Nov 2026)
+
+Web version with interactive scaling: https://claude.ai/artifact/UUfXW5i9FJfQyq4bH1fs93 (private until shared; source `figures/fusion_report.html`, built by `fusion/build_report.py` from the result files).
+
+Each design below delivers every perception input Autoware planning uses [13]: objects with velocity, obstacle information, free space and traffic-light state. B0 conventional (JPEG to a central detector, raw LiDAR, radar points); B1 node ROIs + free-space columns, LiDAR obstacle points, radar points; B2 node objects + unknown obstacles + free-space columns, LiDAR boxes + polar free space, radar objects; B3 camera nodes and radar only. New measurements: detections on all 14,008 camera images (12 Hz), a constant-velocity tracker (`fusion/tracker.py`, self-test: vehicle velocity error 0.12 m/s on interpolated ground truth), node free space from 19-class SegFormer-B0 masks and LiDAR free space (`fusion/freespace.py`), all scored by `fusion/bundles.py` (MEASURED).
+
+| Design | Link Mbit/s | Node DNN GFLOPs/s | Central DNN GFLOPs/s | Tracked mAP | Velocity error m/s | Non-trained obstacles seen / precision | False-free | Free-space coverage |
+|---|---|---|---|---|---|---|---|---|
+| `B0[full1280]` | 123.71 | 0 | 1077 | 0.212 | 1.10 | 0.51 / 0.21 | 0.057 | 0.91 |
+| `B1[t116]` | 21.75 | 3948 | 0 | 0.152 | 1.23 | 0.52 / 0.20 | 0.161 | 0.88 |
+| `B1[n1]` | 21.09 | 200 | 0 | 0.123 | 1.09 | 0.49 / 0.20 | 0.197 | 0.89 |
+| `B2[t116]` | 1.57 | 3948 | 0 | 0.061 | 1.40 | 0.81 / 0.07 | 0.149 | 0.82 |
+| `B2[n1]` | 0.60 | 200 | 0 | 0.042 | 1.25 | 0.67 / 0.16 | 0.201 | 0.87 |
+| `B3[t116]` | 1.25 | 3948 | 0 | 0.062 | 1.80 | 0.65 / 0.07 | 0.226 | 0.58 |
+| `B3[n1]` | 0.28 | 200 | 0 | 0.048 | 1.45 | 0.38 / 0.22 | 0.308 | 0.74 |
+
+Velocity error and tracked mAP over 2,342 steps; obstacles and free space at the 404 keyframes. The node DNN load includes SegFormer-B0 for the free-space columns on every node.
+
+Findings (MEASURED):
+1. B1 keeps 72% of the conventional tracked mAP while the camera links drop from 103 to 0.72 Mbit/s and the central camera DNN disappears. The LiDAR obstacle points (20.7 Mbit/s) then dominate the bandwidth.
+2. Object-list designs keep 29% (B2) and 29% (B3) of the tracked mAP. Their extra obstacle coverage (non-trained obstacles seen 81% in B2) comes from node boundary blobs at 293 reports per frame with precision 0.07 (B0: 81 and 0.21), so it is coverage bought with false alarms.
+3. Node free space is less safe: object footprints wrongly free 16.1% (B1) to 22.6% (B3) against 5.7% for the LiDAR polar ray-cast (B0). The ray-cast reference itself leaks 7.4 % on sparsely hit objects (0.4 % above 100 LiDAR points).
+4. Traffic lights (analytic, `fusion/traffic_lights.py`, sizes ASSUMED): small nodes cannot read them (n1: 2.4 px on a head at 25 m; t116 sees lights only beyond 69 m). The central crop works from 10 to 37 m; a dedicated 12 deg node from 17 to 36 m, with only 2.4 m lateral reach at the 23 m stopping distance.
+
+Computational scaling (`fusion/scaling.py`; detector and segmenter cost per pixel MEASURED, Jetson AGX Orin 64GB [18] at ASSUMED 30 % utilisation, modern rig = Hyperion 9 sensor counts [19] with ASSUMED 8 Mpx and 30 Hz):
+
+| Rig | Level | Central DNN, share of one Orin | Camera ingest GB/s | Camera link Mbit/s | LiDAR link Mbit/s | Node DNN GFLOPs/s | Nodes at equal pixels |
+|---|---|---|---|---|---|---|---|
+| nuScenes rig (6 x 1.44 Mpx, 1 LiDAR) | L0 | 2.0 % | 0.31 | 1244.2 | 65.9 | 0 | 0 |
+| nuScenes rig (6 x 1.44 Mpx, 1 LiDAR) | L2 | 0.0 % | 0.00 | 0.3 | 20.7 | 1645 | 132 |
+| nuScenes rig (6 x 1.44 Mpx, 1 LiDAR) | L2m | 0.0 % | 0.00 | 1.8 | 20.7 | 5583 | 132 |
+| nuScenes rig (6 x 1.44 Mpx, 1 LiDAR) | L3 | 0.0 % | 0.00 | 0.3 | 0.3 | 1645 | 132 |
+| nuScenes rig (6 x 1.44 Mpx, 1 LiDAR) | L3c | 0.0 % | 0.00 | 1.1 | 0.0 | 7228 | 132 |
+| modern rig (14 x 8 Mpx, 3 LiDARs) | L0 | 66.1 % | 10.08 | 40320.0 | 921.6 | 0 | 0 |
+| modern rig (14 x 8 Mpx, 3 LiDARs) | L2 | 0.0 % | 0.00 | 6.9 | 289.4 | 53320 | 1709 |
+| modern rig (14 x 8 Mpx, 3 LiDARs) | L2m | 0.0 % | 0.00 | 59.5 | 289.4 | 180936 | 1709 |
+| modern rig (14 x 8 Mpx, 3 LiDARs) | L3 | 0.0 % | 0.00 | 7.0 | 0.5 | 53320 | 1709 |
+| modern rig (14 x 8 Mpx, 3 LiDARs) | L3c | 0.0 % | 0.00 | 33.2 | 0.0 | 234256 | 1709 |
+
+The central DNN load and the camera ingest scale with pixels only when raw data goes central. With node preprocessing they fall to zero and the central load follows objects and LiDAR points. The DNN work is moved, not removed: the same pixels on target need 1709 nodes of 256 x 256 px for the modern rig.
+
+Trade-offs: links and central compute go down; node count, node power and coupling to node firmware go up. Mid-level fusion needs camera-to-LiDAR calibration within about 0.5 deg, and painting has no fallback when the LiDAR fails (Section 9.3). Raw data is no longer available centrally for new methods. Localization was not tested (ground-truth pose) and closed-loop driving is left to the CARLA study. Representativeness as in Section 9.5.
+
 ## 10. References
 
 [1] H. Caesar et al., "nuScenes: A multimodal dataset for autonomous driving," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2020. arXiv:1903.11027.
