@@ -8,6 +8,7 @@
   --bg: #f4f6f6; --surface: #ffffff; --ink: #142023; --ink-2: #44555a; --ink-3: #738489; --rule: #d7dfe1;
   --accent: #0e7c74; --accent-soft: #dcefec; --node: #2a78d6; --node-soft: #e3eefb; --central: #6b4fc8; --central-soft: #ece8fa;
   --good: #1f8a4c; --good-bg: #e4f3ea; --warn: #a66a00; --warn-bg: #fbf0dc; --bad: #c0392b; --bad-bg: #f8e3e0;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #c98500;
   --f-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --f-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -15,11 +16,11 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0f1517; --surface: #172024; --ink: #e6eeef; --ink-2: #b2c0c3; --ink-3: #85969a; --rule: #2a373b;
   --accent: #3fb8ad; --accent-soft: #163a37; --node: #5598e7; --node-soft: #172b44; --central: #9a85e8; --central-soft: #251f3d;
-  --good: #4cc27f; --good-bg: #163222; --warn: #e0a84a; --warn-bg: #372a12; --bad: #ef6b5e; --bad-bg: #3b1c19; color-scheme: dark } }
+  --good: #4cc27f; --good-bg: #163222; --warn: #e0a84a; --warn-bg: #372a12; --bad: #ef6b5e; --bad-bg: #3b1c19; --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0f1517; --surface: #172024; --ink: #e6eeef; --ink-2: #b2c0c3; --ink-3: #85969a; --rule: #2a373b;
   --accent: #3fb8ad; --accent-soft: #163a37; --node: #5598e7; --node-soft: #172b44; --central: #9a85e8; --central-soft: #251f3d;
-  --good: #4cc27f; --good-bg: #163222; --warn: #e0a84a; --warn-bg: #372a12; --bad: #ef6b5e; --bad-bg: #3b1c19; color-scheme: dark }
+  --good: #4cc27f; --good-bg: #163222; --warn: #e0a84a; --warn-bg: #372a12; --bad: #ef6b5e; --bad-bg: #3b1c19; --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; color-scheme: dark }
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16.5px; line-height: 1.55;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 72px }
@@ -91,6 +92,20 @@ tbody tr:last-child td { border-bottom: 0 }
 ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px }
 .note { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; color: var(--ink-2) }
 a { color: var(--accent) }
+/* figures */
+figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+figcaption { font-size: 0.86rem; color: var(--ink-3) }
+figure h3 { font-size: 1.12rem }
+.figrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px }
+svg text { font-family: var(--f-mono); fill: var(--ink-2); font-size: 11px }
+svg .lbl-strong { fill: var(--ink); font-family: var(--f-body); font-weight: 600; font-size: 12.5px }
+.selector { display: flex; flex-wrap: wrap; gap: 6px }
+.selector button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer }
+.selector button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface) }
+.selector button:hover { border-color: var(--accent) }
+.figsvg { width: 100%; height: auto; display: block }
+.sel-note { font-size: 0.92rem; color: var(--ink-2); min-height: 2.6em }
+
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 </style>
 
@@ -107,6 +122,18 @@ a { color: var(--accent) }
   </div>
   <p class="muted">Labels: <span class="lbl">M</span> measured in our nuScenes testbench · <span class="lbl">vendor</span> published by the chip maker, to verify on our own board · <span class="lbl">D</span> derived by arithmetic · <span class="lbl">A</span> assumed.</p>
 </header>
+
+
+<section id="system">
+  <div class="eyebrow">Figure 1 · the whole system</div>
+  <h2>Which blocks move from the central computer to the node?</h2>
+  <figure>
+    <div class="selector" id="optSel" role="group" aria-label="Choose a setup"></div>
+    <p class="sel-note" id="optNote"></p>
+    <div class="scroll"><svg class="figsvg" id="sysSvg" viewBox="0 0 1000 390" role="img" aria-label="System diagram"></svg></div>
+    <figcaption>Blue blocks run on the camera node, purple blocks on the central computer, grey blocks are not used in this setup. LiDAR and radar always go to the central computer.</figcaption>
+  </figure>
+</section>
 
 <section id="baseline">
   <div class="eyebrow">The reference</div>
@@ -173,7 +200,7 @@ a { color: var(--accent) }
       </div>
       <dl class="facts">
         <dt>Fits 30 fps</dt><dd><span class="chip warn">▲ detector yes, crops to verify</span> Same detector as N2. A 1080p YUV420 frame (3.1 MB) needs the external PSRAM <span class="lbl">D</span>; JPEG speed for crops is not published.</dd>
-        <dt>Saves</dt><dd>Central camera input and compute follow scene content, not cameras × megapixels. Crops cover 5.5 % of the image on average, 18 % at p95 <span class="lbl">M</span>.</dd>
+        <dt>Saves</dt><dd>Central camera input and compute follow scene content, not cameras × megapixels. Crops large enough to keep recall cover 20 % of the image on average and 51 % in the busiest 5 % of frames <span class="lbl">M</span>.</dd>
         <dt>Evidence</dt><dd>Check A: crop recall matches the central detector (pedestrians 0.37 vs 0.35, vehicles 0.58 vs 0.54) with narrow nodes; a single wide 256 px gate fails beyond 15 m <span class="lbl">M</span>.</dd>
         <dt>Autoware</dt><dd>Central TensorRT detector on crop images, publishing <span class="mono">rois{i}</span> in full-image coordinates.</dd>
         <dt>Risk</dt><dd>Missed objects are never seen centrally; worst-case crop load needs a cap; up to one frame extra latency if crops are requested.</dd>
@@ -254,6 +281,15 @@ a { color: var(--accent) }
 <section id="layout">
   <div class="eyebrow">How many nodes per camera view?</div>
   <h2>Node layout matters as much as what the node runs</h2>
+
+  <div class="figrow">
+    <figure><h3>Figure 2 · What each node layout sees in one camera image</h3>
+      <svg class="figsvg" id="viewSvg" viewBox="0 0 640 470" role="img" aria-label="Node layouts on a camera frame"></svg>
+      <figcaption>Drawn to scale on a 1600 × 900 nuScenes camera image. The narrow nodes cover a strip around the horizon, where far objects appear; near objects are large and low in the image.</figcaption></figure>
+    <figure><h3>Figure 3 · Top view: how far each layout finds pedestrians</h3>
+      <svg class="figsvg" id="topSvg" viewBox="0 0 640 470" role="img" aria-label="Top view coverage"></svg>
+      <figcaption>Fan length shows where the gate plus crops still finds pedestrians about as well as the central detector, read from Figure 4 (measured, Check A). Six cameras of 65°; schematic, not to scale in angle.</figcaption></figure>
+  </div>
   <div class="scroll"><table>
     <thead><tr><th>Layout</th><th>What it sees</th><th>Fits 30 fps</th><th>Measured effect</th></tr></thead>
     <tbody>
@@ -281,6 +317,32 @@ a { color: var(--accent) }
       <tr><td><b>N6 objects</b></td><td><span class="chip good">none</span></td><td><span class="chip good">bytes</span></td><td><span class="chip bad">29 % tracked mAP</span></td><td>graceful</td><td>low</td><td>clearly worse</td></tr>
     </tbody>
   </table></div>
+</section>
+
+
+<section id="evidence">
+  <div class="eyebrow">Figures 4 and 5 · measured on nuScenes</div>
+  <h2>What our testbench says about the setups</h2>
+  <figure><h3>Figure 4 · Recall by distance: gate + crops against the central detector</h3>
+    <div class="figrow"><svg class="figsvg" id="recPed" viewBox="0 0 480 300" role="img" aria-label="Pedestrian recall by distance"></svg>
+    <svg class="figsvg" id="recVeh" viewBox="0 0 480 300" role="img" aria-label="Vehicle recall by distance"></svg></div>
+    <div class="legend" id="recLegend"></div>
+    <figcaption>2D recall on 2,424 keyframe images (IoU 0.3) <span class="lbl">M</span>. Crops: twice the object, at least 192 px, through YOLO11n at 256 px. The single wide node is also what a central gate on a 256 px downscaled stream would see.</figcaption></figure>
+  <figure><h3>Figure 5 · Complete setups tracked at 12 Hz</h3>
+    <div class="figrow" id="bundleFigs"></div>
+    <figcaption>Each setup feeds every Autoware planning input; tracked with the same tracker <span class="lbl">M</span>. N5 (mask) is not shown: masks were only computed at the 2 Hz keyframes.</figcaption></figure>
+</section>
+
+<section id="scalingfig">
+  <div class="eyebrow">Figure 6 · computational scaling</div>
+  <h2>When does the central computer run out of camera input?</h2>
+  <p class="col">Cameras of 8.3 MP at 30 fps (249 Mpixel/s each, <span class="lbl">vendor</span> sensor class). The baseline sends every pixel to the central computer. The gate + crop node (N3) sends only crops: on average 20 % of the image, 51 % in the busiest 5 % of frames <span class="lbl">M</span>.</p>
+  <div class="figrow">
+    <figure><h3>Image-processor load</h3><svg class="figsvg" id="ispSvg" viewBox="0 0 480 320" role="img" aria-label="ISP load against cameras"></svg></figure>
+    <figure><h3>Camera input bandwidth (CSI)</h3><svg class="figsvg" id="csiSvg" viewBox="0 0 480 320" role="img" aria-label="CSI bandwidth against cameras"></svg></figure>
+  </div>
+  <div class="legend" id="scaleLegend"></div>
+  <p class="muted">Limits: Jetson AGX Orin image processor 1.85 Gpixel/s and 40 Gbps D-PHY camera input; TI TDA4VM 0.72 Gpixel/s (theoretical) and 20 Gbps <span class="lbl">vendor</span>. Raw 12-bit pixels <span class="lbl">A</span>. Cameras with their own image processor remove the left limit without any AI; the right one stays.</p>
 </section>
 
 <section id="carla">
@@ -358,4 +420,178 @@ for (const [name, ms] of ROWS) {
 }
 html += `<div class="axis"><span></span><div class="ticks">${[0, 10, 20, 30, 40, 50, 60, 70, 80].map((t) => `<span style="left:${t / MAX * 100}%">${t}</span>`).join("")}</div></div>`;
 chart.innerHTML = html;
+
+const FIG = {"crop":{"mean":0.19957901540154016,"p95":0.5110933333333333,"max":0.6233},"gate":{"t116@0.25":{"pedestrian":[["0-10",0.7161,0.6724],["10-20",0.5119,0.5186],["20-30",0.351,0.3524],["30-40",0.1922,0.2264],["40-50",0.0907,0.1682],["50-200",0.0271,0.0877]],"vehicle":[["0-10",0.922,0.789],["10-20",0.656,0.7077],["20-30",0.57,0.6056],["30-40",0.5118,0.5609],["40-50",0.4815,0.5581],["50-200",0.3851,0.4215]]},"n1@0.25":{"pedestrian":[["0-10",0.7161,0.6427],["10-20",0.5119,0.3003],["20-30",0.351,0.0702],["30-40",0.1922,0.0318],["40-50",0.0907,0.0151],["50-200",0.0271,0.0159]],"vehicle":[["0-10",0.922,0.9433],["10-20",0.656,0.6637],["20-30",0.57,0.5032],["30-40",0.5118,0.339],["40-50",0.4815,0.2832],["50-200",0.3851,0.1673]]}},"bundles":{"B0[full1280]":{"trk_mAP":0.2125,"false_free":0.0565,"link":123.7079,"cam_link":102.6783,"other":0.5056,"precision":0.2099},"B1[n1]":{"trk_mAP":0.1229,"false_free":0.1967,"link":21.0948,"cam_link":0.0652,"other":0.4919,"precision":0.1998},"B1[t116]":{"trk_mAP":0.1525,"false_free":0.1609,"link":21.7477,"cam_link":0.7181,"other":0.5212,"precision":0.2026},"B2[n1]":{"trk_mAP":0.0421,"false_free":0.2014,"link":0.6023,"cam_link":0.1446,"other":0.6655,"precision":0.1567},"B2[t116]":{"trk_mAP":0.0607,"false_free":0.1492,"link":1.5717,"cam_link":1.1141,"other":0.8133,"precision":0.0692},"B3[n1]":{"trk_mAP":0.0476,"false_free":0.3076,"link":0.2798,"cam_link":0.1446,"other":0.3781,"precision":0.2164},"B3[t116]":{"trk_mAP":0.062,"false_free":0.2257,"link":1.2493,"cam_link":1.1141,"other":0.654,"precision":0.0655}}};
+const NS = "http://www.w3.org/2000/svg";
+const cssv = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function E(tag, a, p) { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n }
+function T(p, x, y, txt, a = {}) { const t = E("text", { x, y, ...a }, p); t.textContent = txt; return t }
+function tip(n, txt) { const t = E("title", {}, n); t.textContent = txt }
+
+/* Figure 1: system diagram with option selector */
+const NODE_BLOCKS = [["sensor", "Image sensor"], ["isp", "ISP"], ["enc", "H.264 encoder"], ["det", "Detector 256 px"], ["seg", "Segmentation 256 px"], ["lift", "3D lift"], ["buf", "Frame buffer + crops"], ["stx", "Column network"]];
+const CEN_BLOCKS = [["dec", "Decode video"], ["cdet", "Camera detector"], ["roi", "ROI + LiDAR fusion"], ["paint", "Paint LiDAR points"], ["merge", "Object-list merge"], ["grid", "Occupancy grid"], ["track", "Tracking + prediction"], ["plan", "Planning + control"]];
+const OPTS = {
+  "Baseline": { node: ["sensor", "isp"], cen: ["cdet", "roi", "grid", "track", "plan"], link: "full images", note: "Conventional: every camera sends full images; the central computer runs all networks (Autoware default)." },
+  "N1": { node: ["sensor", "isp", "enc"], cen: ["dec", "cdet", "roi", "grid", "track", "plan"], link: "H.264 video", note: "Compression node: only the link shrinks; the central computer decodes and runs the same networks." },
+  "N2": { node: ["sensor", "isp", "det"], cen: ["roi", "grid", "track", "plan"], link: "2D boxes", note: "ROI node: the detector moves to the node; the central computer gives each box its LiDAR range." },
+  "N3": { node: ["sensor", "isp", "det", "buf"], cen: ["cdet", "roi", "grid", "track", "plan"], link: "boxes + crops", note: "Gate + crop node: the node finds where to look; the central detector runs only on full-resolution crops." },
+  "N4": { node: ["sensor", "isp", "seg"], cen: ["grid", "track", "plan"], link: "free-space columns", note: "Free-space node: the node reports the nearest obstacle per image column; merged into the LiDAR occupancy grid." },
+  "N5": { node: ["sensor", "isp", "seg"], cen: ["paint", "grid", "track", "plan"], link: "3-class mask", note: "Mask node: the node segments; the central computer paints LiDAR points with the classes." },
+  "N6": { node: ["sensor", "isp", "det", "lift"], cen: ["merge", "grid", "track", "plan"], link: "3D object list", note: "Object node: the node decides everything about the object; the central computer only merges lists." },
+  "N7": { node: ["sensor", "isp", "stx"], cen: ["grid", "roi", "track", "plan"], link: "stixels", note: "Stixel node: obstacle columns with depth feed the grid and give class-agnostic regions." },
+};
+function drawSystem(key) {
+  const svg = document.getElementById("sysSvg"); svg.innerHTML = "";
+  const o = OPTS[key];
+  const panel = (x, w, title, col, soft) => { E("rect", { x, y: 10, width: w, height: 370, rx: 8, fill: cssv(soft), stroke: cssv(col), "stroke-width": 1.5 }, svg); T(svg, x + 12, 32, title, { class: "lbl-strong", fill: cssv(col) }) };
+  panel(10, 300, "CAMERA NODE (MCU / MPU)", "--node", "--node-soft");
+  panel(560, 430, "CENTRAL COMPUTER", "--central", "--central-soft");
+  const block = (x, y, w, label, on, col) => {
+    const r = E("rect", { x, y, width: w, height: 34, rx: 5, fill: on ? cssv(col) : cssv("--surface"), stroke: on ? cssv(col) : cssv("--rule"), "stroke-dasharray": on ? "0" : "4 3" }, svg);
+    T(svg, x + 10, y + 22, label, { style: `fill:${on ? cssv("--surface") : cssv("--ink-3")};font-family:var(--f-body);font-size:13px;font-weight:${on ? 600 : 400}` });
+    return r;
+  };
+  NODE_BLOCKS.forEach(([id, lab], i) => block(26, 46 + i * 41, 268, lab, o.node.includes(id), "--node"));
+  CEN_BLOCKS.forEach(([id, lab], i) => block(576 + (i % 2) * 206, 46 + Math.floor(i / 2) * 50, 196, lab, o.cen.includes(id), "--central"));
+  // link
+  E("line", { x1: 318, y1: 190, x2: 548, y2: 190, stroke: cssv("--ink-2"), "stroke-width": 3, "marker-end": "url(#arr)" }, svg);
+  const defs = E("defs", {}, svg); const m = E("marker", { id: "arr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" }, defs);
+  E("path", { d: "M0,0L10,5L0,10Z", fill: cssv("--ink-2") }, m);
+  T(svg, 433, 178, o.link, { "text-anchor": "middle", class: "lbl-strong" });
+  T(svg, 433, 212, "link to central", { "text-anchor": "middle" });
+  // lidar / radar
+  E("rect", { x: 576, y: 262, width: 402, height: 34, rx: 5, fill: cssv("--surface"), stroke: cssv("--ink-3") }, svg);
+  T(svg, 586, 284, "LiDAR + radar (always raw / points to the central computer)", { style: `fill:${cssv("--ink-2")};font-family:var(--f-body);font-size:12.5px` });
+  T(svg, 576, 330, "Autoware topics: rois{i} · objects · occupancy grid · trajectory", { style: `fill:${cssv("--ink-3")}` });
+  document.getElementById("optNote").textContent = o.note;
+}
+const sel = document.getElementById("optSel");
+for (const k of Object.keys(OPTS)) {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = k; b.id = "opt-" + k; b.setAttribute("aria-pressed", k === "Baseline" ? "true" : "false");
+  b.addEventListener("click", () => { for (const x of sel.children) x.setAttribute("aria-pressed", "false"); b.setAttribute("aria-pressed", "true"); drawSystem(k) });
+  sel.appendChild(b);
+}
+
+/* Figure 2: node layouts on a camera frame (four small multiples) */
+function drawViews() {
+  const svg = document.getElementById("viewSvg"); svg.innerHTML = "";
+  const W = 1600, H = 900, cy = 450, sc = 0.18, pw = W * sc, ph = H * sc;
+  const panels = [["1 wide node", "wide"], ["1 node, 2 × 2 tiles", "tiles"], ["12 narrow nodes", "strip"], ["wide + horizon nodes", "both"]];
+  panels.forEach(([title, kind], i) => {
+    const ox = 14 + (i % 2) * (pw + 28), oy = 26 + Math.floor(i / 2) * (ph + 58);
+    const g = E("g", { transform: `translate(${ox},${oy})` }, svg);
+    T(g, 0, -8, title, { class: "lbl-strong" });
+    E("rect", { x: 0, y: 0, width: pw, height: ph, fill: cssv("--bg"), stroke: cssv("--ink-3") }, g);
+    E("path", { d: `M${pw * 0.36},${cy * sc} L${pw * 0.64},${cy * sc} L${pw},${ph} L0,${ph} Z`, fill: cssv("--rule") }, g);
+    E("line", { x1: 0, x2: pw, y1: cy * sc, y2: cy * sc, stroke: cssv("--ink-3"), "stroke-dasharray": "3 3" }, g);
+    // a far pedestrian near the horizon and a near car low in the frame
+    E("rect", { x: pw * 0.55, y: cy * sc - 7, width: 3, height: 8, fill: cssv("--bad") }, g);
+    E("rect", { x: pw * 0.12, y: ph * 0.68, width: 70, height: 40, rx: 4, fill: cssv("--ink-2") }, g);
+    const node = cssv("--node");
+    if (kind === "wide" || kind === "both") E("rect", { x: 2, y: 2, width: pw - 4, height: ph - 4, fill: "none", stroke: node, "stroke-width": 3, "stroke-dasharray": kind === "both" ? "6 4" : "0" }, g);
+    if (kind === "tiles") for (let k = 0; k < 4; k++) E("rect", { x: (k % 2) * pw / 2 + 2, y: Math.floor(k / 2) * ph / 2 + 2, width: pw / 2 - 4, height: ph / 2 - 4, fill: "none", stroke: node, "stroke-width": 2 }, g);
+    if (kind === "strip" || kind === "both") for (let k = 0; k < 12; k++) {
+      const x0 = (W - 256) * k / 11, y0 = cy - 64;
+      E("rect", { x: x0 * sc, y: y0 * sc, width: 256 * sc, height: 256 * sc, fill: cssv("--node-soft"), "fill-opacity": 0.5, stroke: node, "stroke-width": 1.2 }, g);
+    }
+    const px = { wide: "4 px/°", tiles: "≈ 6 px/°", strip: "25 px/°", both: "4 and 25 px/°" }[kind];
+    T(g, 0, ph + 16, px + " on target", {});
+  });
+  T(svg, 14, 462, "red: far pedestrian near the horizon · grey: near car low in the image", {});
+}
+
+/* Figure 3: top view with fans */
+function drawTop() {
+  const svg = document.getElementById("topSvg"); svg.innerHTML = "";
+  const cx = 320, cy = 250, m = 4.2;                       // px per metre
+  const fan = (yawDeg, fovDeg, r, col, op) => {
+    const a0 = (yawDeg - fovDeg / 2 - 90) * Math.PI / 180, a1 = (yawDeg + fovDeg / 2 - 90) * Math.PI / 180;
+    const R = r * m;
+    E("path", { d: `M${cx},${cy} L${cx + R * Math.cos(a0)},${cy + R * Math.sin(a0)} A${R},${R} 0 0 1 ${cx + R * Math.cos(a1)},${cy + R * Math.sin(a1)} Z`, fill: cssv(col), "fill-opacity": op, stroke: cssv(col), "stroke-width": 1 }, svg);
+  };
+  const yaws = [0, 55, 110, 180, -110, -55];
+  for (const y of yaws) fan(y, 65, 15, "--node", 0.18);                 // wide node: pedestrians to about 15 m
+  for (const y of yaws) for (let k = 0; k < 6; k++) fan(y - 29 + k * 11.6, 11.6, 45, "--accent", 0.10);  // narrow nodes: as far as central
+  E("rect", { x: cx - 9, y: cy - 20, width: 18, height: 40, rx: 4, fill: cssv("--ink") }, svg);
+  for (const r of [10, 20, 30, 40, 50]) { E("circle", { cx, cy, r: r * m, fill: "none", stroke: cssv("--rule"), "stroke-dasharray": "2 4" }, svg); T(svg, cx + 4, cy - r * m - 3, r + " m", {}) }
+  T(svg, 10, 20, "wide node per camera: pedestrians found to about 15 m", { style: `fill:${cssv("--node")};font-weight:600` });
+  T(svg, 10, 38, "narrow nodes: as far as the central detector (about 45 m shown)", { style: `fill:${cssv("--accent")};font-weight:600` });
+}
+
+/* Figure 4: recall by distance */
+function lineChart(id, rows, title) {
+  const svg = document.getElementById(id); svg.innerHTML = "";
+  const L = 46, R = 470, Tp = 34, B = 260, bins = rows.ref.map((r) => r[0]);
+  const sx = (i) => L + i * (R - L) / (bins.length - 1), sy = (v) => B - v * (B - Tp);
+  T(svg, L, 18, title, { class: "lbl-strong" });
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) { E("line", { x1: L, x2: R, y1: sy(v), y2: sy(v), stroke: cssv("--rule"), "stroke-dasharray": "2 3" }, svg); T(svg, L - 6, sy(v) + 4, (v * 100) + "%", { "text-anchor": "end" }) }
+  bins.forEach((b, i) => T(svg, sx(i), B + 18, b.replace("50-200", "50+") + " m", { "text-anchor": "middle" }));
+  const series = [["ref", "--ink", "central detector, whole image"], ["t116", "--s3", "12 narrow nodes + crops"], ["n1", "--s2", "1 wide node + crops"]];
+  for (const [k, col, name] of series) {
+    const pts = rows[k].map((r, i) => [sx(i), sy(r[1])]);
+    E("polyline", { points: pts.map((p) => p.join(",")).join(" "), fill: "none", stroke: cssv(col), "stroke-width": 2.5 }, svg);
+    pts.forEach((p, i) => { const c = E("circle", { cx: p[0], cy: p[1], r: 5, fill: cssv(col), stroke: cssv("--surface"), "stroke-width": 2 }, svg); tip(c, `${name}, ${bins[i]} m: recall ${(rows[k][i][1] * 100).toFixed(0)} %`) });
+  }
+}
+function drawRecall() {
+  for (const [id, cls, t] of [["recPed", "pedestrian", "Pedestrians"], ["recVeh", "vehicle", "Vehicles"]]) {
+    const t116 = FIG.gate["t116@0.25"][cls], n1 = FIG.gate["n1@0.25"][cls];
+    lineChart(id, { ref: t116.map((r) => [r[0], r[1]]), t116: t116.map((r) => [r[0], r[2]]), n1: n1.map((r) => [r[0], r[2]]) }, t);
+  }
+  document.getElementById("recLegend").innerHTML = [["--ink", "central detector, whole image at 1280 px"], ["--s3", "12 narrow nodes gate, full model on crops"], ["--s2", "1 wide node gate (= 256 px central gate), crops"]]
+    .map(([c, n]) => `<span><i style="background:var(${c})"></i>${n}</span>`).join("");
+}
+
+/* Figure 5: bundles */
+function bars(host, title, rows, fmt, log) {
+  const svg = E("svg", { class: "figsvg", viewBox: "0 0 360 220", role: "img" }); host.appendChild(svg);
+  T(svg, 0, 16, title, { class: "lbl-strong" });
+  const L = 132, R = 300, max = Math.max(...rows.map((r) => r[1]));
+  const sx = (v) => log ? (Math.log10(Math.max(v, 0.1)) + 1) / (Math.log10(max) + 1) * (R - L) : v / max * (R - L);
+  rows.forEach(([name, v, col], i) => {
+    const y = 34 + i * 36;
+    T(svg, L - 8, y + 15, name, { "text-anchor": "end" });
+    const r = E("rect", { x: L, y, width: Math.max(2, sx(v)), height: 22, rx: 3, fill: cssv(col) }, svg); tip(r, `${name}: ${fmt(v)}`);
+    T(svg, L + Math.max(2, sx(v)) + 6, y + 15, fmt(v), {});
+  });
+}
+function drawBundles() {
+  const host = document.getElementById("bundleFigs"); host.innerHTML = "";
+  const B = FIG.bundles;
+  const set = [["Baseline", "B0[full1280]", "--ink-3"], ["N2, 12 nodes", "B1[t116]", "--s3"], ["N2, 1 node", "B1[n1]", "--s2"], ["N6, 12 nodes", "B2[t116]", "--s4"], ["no LiDAR, 12", "B3[t116]", "--bad"]];
+  const d = (f) => set.map(([n, k, c]) => [n, B[k][f], c]);
+  const w1 = document.createElement("div"), w2 = document.createElement("div"), w3 = document.createElement("div"); host.append(w1, w2, w3);
+  bars(w1, "Tracked mAP (higher is better)", d("trk_mAP"), (v) => v.toFixed(3));
+  bars(w2, "Object area wrongly free (lower is safer)", d("false_free"), (v) => (v * 100).toFixed(1) + " %");
+  bars(w3, "Camera link, all cameras (log)", d("cam_link"), (v) => v >= 10 ? v.toFixed(0) + " Mbit/s" : v.toFixed(2) + " Mbit/s", true);
+}
+
+/* Figure 6: scaling with camera count */
+function scaleChart(id, unit, perCam, limits, ymax) {
+  const svg = document.getElementById(id); svg.innerHTML = "";
+  const L = 50, R = 470, Tp = 20, B = 280, N = 20;
+  const sx = (n) => L + (n - 1) / (N - 1) * (R - L), sy = (v) => B - Math.min(v, ymax) / ymax * (B - Tp);
+  for (let k = 0; k <= 4; k++) { const v = ymax * k / 4; E("line", { x1: L, x2: R, y1: sy(v), y2: sy(v), stroke: cssv("--rule"), "stroke-dasharray": "2 3" }, svg); T(svg, L - 6, sy(v) + 4, (v % 1 ? v.toFixed(1) : v), { "text-anchor": "end" }) }
+  for (const n of [1, 5, 10, 15, 20]) T(svg, sx(n), B + 18, n, { "text-anchor": "middle" });
+  T(svg, (L + R) / 2, B + 36, "number of 8.3 MP cameras at 30 fps", { "text-anchor": "middle" });
+  T(svg, L, 12, unit, {});
+  for (const [v, name, col] of limits) { E("line", { x1: L, x2: R, y1: sy(v), y2: sy(v), stroke: cssv(col), "stroke-width": 2, "stroke-dasharray": "7 4" }, svg); T(svg, R - 4, sy(v) - 5, name, { "text-anchor": "end", style: `fill:${cssv(col)}` }) }
+  const series = [[1, "--s1", "baseline: all pixels"], [FIG.crop.p95, "--s2", "N3 crops, busiest 5 %"], [FIG.crop.mean, "--s3", "N3 crops, average"]];
+  for (const [share, col, name] of series) {
+    const pts = []; for (let n = 1; n <= N; n++) pts.push([sx(n), sy(n * perCam * share)]);
+    E("polyline", { points: pts.map((p) => p.join(",")).join(" "), fill: "none", stroke: cssv(col), "stroke-width": 2.5 }, svg);
+    const lim = limits[0][0], cross = lim / (perCam * share);
+    if (cross <= N) { const c = E("circle", { cx: sx(cross), cy: sy(lim), r: 5, fill: cssv(col), stroke: cssv("--surface"), "stroke-width": 2 }, svg); tip(c, `${name} reaches ${limits[0][1]} at ${cross.toFixed(1)} cameras`); T(svg, sx(cross), sy(lim) + 18, cross.toFixed(1), { "text-anchor": "middle", style: `fill:${cssv(col)};font-weight:600` }) }
+  }
+}
+function drawScaling() {
+  scaleChart("ispSvg", "Gpixel/s into the image processor", 0.249, [[1.85, "Jetson AGX Orin ISP 1.85", "--ink"], [0.72, "TI TDA4VM 0.72", "--ink-3"]], 5);
+  scaleChart("csiSvg", "Gbit/s of raw 12-bit camera input", 2.99, [[40, "Jetson AGX Orin CSI 40", "--ink"], [20, "TI TDA4VM CSI 20", "--ink-3"]], 60);
+  document.getElementById("scaleLegend").innerHTML = [["--s1", "baseline: every pixel to the central computer"], ["--s2", "N3: crops in the busiest 5 % of frames (51 %)"], ["--s3", "N3: crops on average (20 %)"]]
+    .map(([c, n]) => `<span><i style="background:var(${c})"></i>${n}</span>`).join("") + "<span>dot: camera count where the line crosses the Orin limit</span>";
+}
+function drawAll() { const k = [...sel.children].find((b) => b.getAttribute("aria-pressed") === "true").textContent; drawSystem(k); drawViews(); drawTop(); drawRecall(); drawBundles(); drawScaling() }
+drawAll();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
 </script>

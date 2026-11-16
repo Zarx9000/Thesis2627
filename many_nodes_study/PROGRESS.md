@@ -12,6 +12,8 @@ Check A (`fusion/gating_check.py`, MEASURED on 2,424 nuScenes keyframe images, 2
 - 1 node/cam gate (n1, = a central gate on a 256 px downscaled stream): fails beyond about 15 m (pedestrians 20-30 m 0.07 vs 0.35, vehicles 40-50 m 0.28 vs 0.48). A cheap gate must keep pixels on target, so the per-pixel work stays (at the edge).
 - Central stage-2 cost at nuScenes resolution: mean 7.4 crops = 0.51x the 1280 px detector, p95 1.74x, max 3.5x (21 % of images empty). Savings appear only when the central model is heavier per object than the gate or the camera resolution is higher (cost per crop is constant, a native-resolution detector grows with Mpx); needs a crop cap and crop merging.
 
+Correction (2026-11-16): crops that keep recall (2x the object, at least 192 px) cover on average 20 % of the image and 51 % at p95 (MEASURED, t116 gate); the earlier 5.5 % / 18 % used tight crops that lose recall. Central input saving for gate + crop is therefore about 5x on average and 2x in busy frames.
+
 Check B (`research_notes/Central SoC input limits/central_soc_limits.md`, datasheets, some items snippet-only): Jetson AGX Orin ISP 1.85 GPix/s, 16 CSI lanes (40 Gbps D-PHY), 204.8 GB/s; TDA4VM ISP 720 MP/s theoretical, 20 Gbps CSI; Jetson Thor: no ISP figure published, up to 32 cameras via virtual channels; DRIVE Orin 16 GMSL. For 8.3 MP cameras at 30 Hz (249 MP/s, about 3 Gbps raw each): Orin ISP saturates at about 7 cameras, its D-PHY CSI at about 13; TDA4VM at about 3 (ISP) and 6 (CSI). Cameras with their own ISP remove the ISP limit without any AI, so the CSI/port limit is the robust one.
 
 ## Literature positioning (2026-11-16)
