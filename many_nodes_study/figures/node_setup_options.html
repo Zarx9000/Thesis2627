@@ -1,0 +1,361 @@
+<title>Smart Node Setup Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column for prose; option cards in a responsive grid; each card is a left-to-right signal path node -> link -> central. */
+:root {
+  --bg: #f4f6f6; --surface: #ffffff; --ink: #142023; --ink-2: #44555a; --ink-3: #738489; --rule: #d7dfe1;
+  --accent: #0e7c74; --accent-soft: #dcefec; --node: #2a78d6; --node-soft: #e3eefb; --central: #6b4fc8; --central-soft: #ece8fa;
+  --good: #1f8a4c; --good-bg: #e4f3ea; --warn: #a66a00; --warn-bg: #fbf0dc; --bad: #c0392b; --bad-bg: #f8e3e0;
+  --f-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1517; --surface: #172024; --ink: #e6eeef; --ink-2: #b2c0c3; --ink-3: #85969a; --rule: #2a373b;
+  --accent: #3fb8ad; --accent-soft: #163a37; --node: #5598e7; --node-soft: #172b44; --central: #9a85e8; --central-soft: #251f3d;
+  --good: #4cc27f; --good-bg: #163222; --warn: #e0a84a; --warn-bg: #372a12; --bad: #ef6b5e; --bad-bg: #3b1c19; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1517; --surface: #172024; --ink: #e6eeef; --ink-2: #b2c0c3; --ink-3: #85969a; --rule: #2a373b;
+  --accent: #3fb8ad; --accent-soft: #163a37; --node: #5598e7; --node-soft: #172b44; --central: #9a85e8; --central-soft: #251f3d;
+  --good: #4cc27f; --good-bg: #163222; --warn: #e0a84a; --warn-bg: #372a12; --bad: #ef6b5e; --bad-bg: #3b1c19; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16.5px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 72px }
+main { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 52px }
+.col { max-width: 70ch }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.12; text-wrap: balance }
+h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 700 }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600 }
+h3 { font-size: 1.25rem; font-weight: 600 }
+p { margin: 0 }
+section { display: flex; flex-direction: column; gap: 16px }
+.eyebrow { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent) }
+.lede { font-size: 1.12rem; color: var(--ink-2) }
+.muted { color: var(--ink-3); font-size: 0.88rem }
+.lbl { font-family: var(--f-mono); font-size: 0.66rem; padding: 0 5px; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink-2); white-space: nowrap; vertical-align: 1px }
+.mono { font-family: var(--f-mono); font-size: 0.9em }
+header.top { padding-top: 44px; padding-bottom: 26px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 14px }
+.constraints { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px }
+.constraint { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+.constraint b { font-family: var(--f-display); font-size: 1.15rem; font-weight: 600 }
+.constraint span { color: var(--ink-2); font-size: 0.92rem }
+/* signal path */
+.path { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch }
+.box { border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; min-width: 0 }
+.box .t { font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase }
+.box.node { background: var(--node-soft); border: 1px solid var(--node) } .box.node .t { color: var(--node) }
+.box.central { background: var(--central-soft); border: 1px solid var(--central) } .box.central .t { color: var(--central) }
+.link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: var(--f-mono); font-size: 0.72rem; color: var(--ink-2); text-align: center; max-width: 120px }
+.link .arrow { font-size: 1.2rem; color: var(--ink-3); line-height: 1 }
+@media (max-width: 560px) { .path { grid-template-columns: 1fr } .link { max-width: none; flex-direction: row; gap: 8px } .link .arrow { transform: rotate(90deg) } }
+.baseline { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 14px }
+.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px }
+.stack div { border: 1px dashed var(--rule); border-radius: 6px; padding: 8px 10px; font-size: 0.88rem; color: var(--ink-2); min-width: 0 }
+.stack b { color: var(--ink); display: block; font-family: var(--f-display); font-size: 1.02rem; font-weight: 600 }
+/* option cards */
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px }
+.opt { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0 }
+.opt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap }
+.opt-head .code { font-family: var(--f-mono); font-size: 0.8rem; color: var(--ink-3) }
+.facts { display: grid; grid-template-columns: 112px 1fr; gap: 6px 12px; font-size: 0.9rem }
+.facts dt { color: var(--ink-3); font-family: var(--f-mono); font-size: 0.72rem; padding-top: 3px; text-transform: uppercase; letter-spacing: 0.05em }
+.facts dd { margin: 0; min-width: 0 }
+.chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 1px 9px; font-size: 0.8rem; font-weight: 600; white-space: nowrap }
+.chip.good { background: var(--good-bg); color: var(--good) } .chip.warn { background: var(--warn-bg); color: var(--warn) } .chip.bad { background: var(--bad-bg); color: var(--bad) }
+.role { font-size: 0.82rem; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent) }
+/* latency chart */
+.chart { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px }
+.bar-row { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; align-items: center; font-size: 0.86rem }
+.bar-row .name { color: var(--ink-2); text-align: right; min-width: 0 }
+.track { position: relative; height: 18px }
+.bar { position: absolute; left: 0; top: 2px; height: 14px; border-radius: 0 3px 3px 0 }
+.bar.fit { background: var(--good) } .bar.tight { background: var(--warn) } .bar.no { background: var(--bad) }
+.bar-val { position: absolute; top: 0; font-family: var(--f-mono); font-size: 0.72rem; color: var(--ink-2); white-space: nowrap }
+.budget { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--ink) }
+.budget.soft { border-left-color: var(--ink-3) }
+.axis { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 12px; font-family: var(--f-mono); font-size: 0.7rem; color: var(--ink-3) }
+.axis .ticks { position: relative; height: 16px }
+.axis .ticks span { position: absolute; transform: translateX(-50%) }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--ink-2) }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px }
+/* table */
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top }
+th { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; color: var(--ink-2); white-space: nowrap }
+tbody tr:last-child td { border-bottom: 0 }
+.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px }
+.plan > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px }
+.note { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; color: var(--ink-2) }
+a { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+</style>
+
+<main>
+<header class="top">
+  <div class="eyebrow">Thesis partner meeting · smart camera nodes in an SDV</div>
+  <h1>What can each camera node run, and what do we compare it against?</h1>
+  <p class="lede col">The setups we can build around smart camera nodes. LiDAR and radar stay central, and every setup is judged end to end against a conventional high-performance central system, driven by Autoware in CARLA.</p>
+  <div class="constraints">
+    <div class="constraint"><b>30 fps per node</b><span>33.3 ms per frame. About 5 ms is kept for capture, resize and post-processing <span class="lbl">A</span>, so the network gets about 28 ms.</span></div>
+    <div class="constraint"><b>Node = MCU or MPU</b><span>STM32N6 class (0.6 TOPS NPU, 4.2 MB SRAM) as the target; MPU class (AM62A, Hailo-8) as the step up <span class="lbl">vendor</span>.</span></div>
+    <div class="constraint"><b>LiDAR + radar stay</b><span>Range and free space come from LiDAR; radar adds velocity. Cameras are the part that moves to the edge.</span></div>
+    <div class="constraint"><b>Judged end to end</b><span>Driving score, collisions, red lights, minimum time to collision and safe speed in CARLA, not perception accuracy alone.</span></div>
+  </div>
+  <p class="muted">Labels: <span class="lbl">M</span> measured in our nuScenes testbench · <span class="lbl">vendor</span> published by the chip maker, to verify on our own board · <span class="lbl">D</span> derived by arithmetic · <span class="lbl">A</span> assumed.</p>
+</header>
+
+<section id="baseline">
+  <div class="eyebrow">The reference</div>
+  <h2>Baseline: conventional central perception</h2>
+  <p class="col">All cameras send full images to one high-performance central computer, which runs every network. This is the design industry ships today (Waymo-style rich sensor suite, NVIDIA DRIVE-class central computer), and it is what every node setup must be compared against in CARLA.</p>
+  <div class="baseline">
+    <div class="path">
+      <div class="box node"><span class="t">at each camera</span><b>Image sensor + ISP + serializer</b><span>No AI. Sends the full image.</span></div>
+      <div class="link"><span class="arrow">→</span><span>raw / compressed video</span><span>Gbit/s per camera</span></div>
+      <div class="box central"><span class="t">central computer</span><b>Camera detector (Autoware TensorRT YOLOX), LiDAR detector (CenterPoint), ROI and radar fusion, tracking, prediction, planning, control</b></div>
+    </div>
+    <div class="stack">
+      <div><b>Autoware topics</b>Images → <span class="mono">rois{i}</span> → <span class="mono">roi_cluster_fusion</span> with LiDAR → <span class="mono">objects</span> → planning</div>
+      <div><b>In our testbench</b>Bundle B0: tracked mAP 0.212, 5.6 % of object area wrongly free, 124 Mbit/s <span class="lbl">M</span></div>
+      <div><b>Central load</b>Grows with cameras × megapixels × fps. An Orin-class image processor saturates at about 7 cameras of 8.3 MP at 30 fps <span class="lbl">D</span></div>
+      <div><b>For the CARLA partner</b>Build this first, with the same LiDAR and radar every node setup will use, so only the camera path changes.</div>
+    </div>
+  </div>
+</section>
+
+<section id="options">
+  <div class="eyebrow">The options</div>
+  <h2>Seven camera-node setups, from nothing smart to everything smart</h2>
+  <p class="col">Each card shows what runs on the node, whether it fits 30 fps on the STM32N6, what crosses the link, and what the central computer still does. "Role" says what the setup is good for in the thesis.</p>
+  <div class="options">
+
+    <article class="opt">
+      <div class="opt-head"><h3>N1 · Compression node</h3><span class="role">reference</span></div>
+      <div class="path">
+        <div class="box node"><span class="t">node</span>ISP + hardware H.264 encoder</div>
+        <div class="link"><span class="arrow">→</span><span>H.264 video</span></div>
+        <div class="box central"><span class="t">central</span>Decode + same networks as baseline</div>
+      </div>
+      <dl class="facts">
+        <dt>Fits 30 fps</dt><dd><span class="chip warn">▲ 720p only</span> STM32N6 encoder: 720p at 30 fps, 1080p at 15 fps <span class="lbl">vendor</span></dd>
+        <dt>Saves</dt><dd>Link bandwidth only. The central DNN load is unchanged.</dd>
+        <dt>Evidence</dt><dd>Links are not the bottleneck: an Orin takes 40 Gbps of camera input <span class="lbl">vendor</span>. Compression also adds artefacts the central detector must tolerate.</dd>
+        <dt>Thesis use</dt><dd>Covers "compression" from the thesis definition; expect no end-to-end gain. A good control experiment.</dd>
+      </dl>
+    </article>
+
+    <article class="opt">
+      <div class="opt-head"><h3>N2 · ROI node</h3><span class="role">main candidate</span></div>
+      <div class="path">
+        <div class="box node"><span class="t">node</span>Detector at 256 px: YOLOX-nano or YOLOv8n int8</div>
+        <div class="link"><span class="arrow">→</span><span>2D boxes + class + score</span><span>≈ 12 B per box</span></div>
+        <div class="box central"><span class="t">central</span>LiDAR range per box (ROI depth) or ROI-to-cluster fusion, radar, tracking</div>
+      </div>
+      <dl class="facts">
+        <dt>Fits 30 fps</dt><dd><span class="chip good">● yes</span> YOLOX-nano 256: 9.4 ms; YOLOv8n 256: 23.8 ms; YOLO26n 256: 21.0 ms <span class="lbl">vendor</span></dd>
+        <dt>Link</dt><dd>0.7 Mbit/s for all cameras instead of 103 Mbit/s of JPEG <span class="lbl">M</span></dd>
+        <dt>Evidence</dt><dd>Bundle B1: 72 % of the baseline tracked mAP, no central camera DNN <span class="lbl">M</span>. With one node per camera only 58 %.</dd>
+        <dt>Autoware</dt><dd>Publish as <span class="mono">rois{i}</span>; the existing ROI fusion nodes consume it unchanged.</dd>
+        <dt>Risk</dt><dd>Far objects need narrow nodes (pixels on target); calibration error above about 0.5° hurts the ROI-LiDAR fusion <span class="lbl">M</span>.</dd>
+      </dl>
+    </article>
+
+    <article class="opt">
+      <div class="opt-head"><h3>N3 · Gate + crop node</h3><span class="role">main candidate</span></div>
+      <div class="path">
+        <div class="box node"><span class="t">node</span>Detector at 256 px + full-resolution frame in PSRAM; cuts crops</div>
+        <div class="link"><span class="arrow">→</span><span>boxes + full-res crops</span><span>only where objects are</span></div>
+        <div class="box central"><span class="t">central</span>Heavy detector on the crops only, then LiDAR / radar fusion</div>
+      </div>
+      <dl class="facts">
+        <dt>Fits 30 fps</dt><dd><span class="chip warn">▲ detector yes, crops to verify</span> Same detector as N2. A 1080p YUV420 frame (3.1 MB) needs the external PSRAM <span class="lbl">D</span>; JPEG speed for crops is not published.</dd>
+        <dt>Saves</dt><dd>Central camera input and compute follow scene content, not cameras × megapixels. Crops cover 5.5 % of the image on average, 18 % at p95 <span class="lbl">M</span>.</dd>
+        <dt>Evidence</dt><dd>Check A: crop recall matches the central detector (pedestrians 0.37 vs 0.35, vehicles 0.58 vs 0.54) with narrow nodes; a single wide 256 px gate fails beyond 15 m <span class="lbl">M</span>.</dd>
+        <dt>Autoware</dt><dd>Central TensorRT detector on crop images, publishing <span class="mono">rois{i}</span> in full-image coordinates.</dd>
+        <dt>Risk</dt><dd>Missed objects are never seen centrally; worst-case crop load needs a cap; up to one frame extra latency if crops are requested.</dd>
+      </dl>
+    </article>
+
+    <article class="opt">
+      <div class="opt-head"><h3>N4 · Free-space node</h3><span class="role">complement</span></div>
+      <div class="path">
+        <div class="box node"><span class="t">node</span>Segmentation at 256 px (DeepLabv3-MobileNetV2) → first obstacle per column</div>
+        <div class="link"><span class="arrow">→</span><span>64 B per frame</span><span>free-space columns</span></div>
+        <div class="box central"><span class="t">central</span>Merged with the LiDAR occupancy grid</div>
+      </div>
+      <dl class="facts">
+        <dt>Fits 30 fps</dt><dd><span class="chip good">● segmentation alone</span> DeepLabv3 256: 26.6 ms <span class="lbl">vendor</span>. <span class="chip bad">✕ with a detector</span> YOLOX-nano 256 + DeepLabv3 256 = 36.0 ms <span class="lbl">D</span>; with YOLOX-nano 192 exactly 33.2 ms, no headroom.</dd>
+        <dt>Evidence</dt><dd>Node free space alone wrongly clears 15 to 23 % of object area vs 5.6 % for LiDAR <span class="lbl">M</span>; useful as a second opinion, not as the source.</dd>
+        <dt>Thesis use</dt><dd>Adds camera coverage where LiDAR is sparse; can alternate frames with N2 (15 fps each) or run on a second node.</dd>
+      </dl>
+    </article>
+
+    <article class="opt">
+      <div class="opt-head"><h3>N5 · Mask node (painting)</h3><span class="role">option</span></div>
+      <div class="path">
+        <div class="box node"><span class="t">node</span>Segmentation at 256 px, reduced to 3 classes</div>
+        <div class="link"><span class="arrow">→</span><span>2-bit mask</span><span>≈ 50 to 65 B</span></div>
+        <div class="box central"><span class="t">central</span>LiDAR points painted with the class, clustered per class</div>
+      </div>
+      <dl class="facts">
+        <dt>Fits 30 fps</dt><dd><span class="chip good">● yes</span> DeepLabv3 256: 26.6 ms <span class="lbl">vendor</span> (we measured with SegFormer-B0, not deployable on the N6 as tested)</dd>
+        <dt>Evidence</dt><dd>Best single-frame route: mAP 0.201 with 12 narrow nodes per camera <span class="lbl">M</span>; with one node per camera only 0.055.</dd>
+        <dt>Risk</dt><dd>Fragile: nothing left when the LiDAR fails; 8-beam LiDAR costs 0.14 mAP <span class="lbl">M</span>.</dd>
+      </dl>
+    </article>
+
+    <article class="opt">
+      <div class="opt-head"><h3>N6 · Object node</h3><span class="role">negative control</span></div>
+      <div class="path">
+        <div class="box node"><span class="t">node</span>Detector + flat-ground 3D lift</div>
+        <div class="link"><span class="arrow">→</span><span>3D object list</span><span>≈ 16 B per object</span></div>
+        <div class="box central"><span class="t">central</span>Object-list merge with LiDAR and radar objects</div>
+      </div>
+      <dl class="facts">
+        <dt>Fits 30 fps</dt><dd><span class="chip good">● yes</span> Detector as in N2 plus a few ms of geometry <span class="lbl">D</span></dd>
+        <dt>Evidence</dt><dd>Bundle B2: 29 % of the baseline tracked mAP; objects are found but placed metres off <span class="lbl">M</span>.</dd>
+        <dt>Thesis use</dt><dd>Shows what is lost when nodes decide too much. Expected to drive worst; include it to make the trade-off visible.</dd>
+      </dl>
+    </article>
+
+    <article class="opt">
+      <div class="opt-head"><h3>N7 · Stixel node</h3><span class="role">research option</span></div>
+      <div class="path">
+        <div class="box node"><span class="t">node</span>Column network: obstacle top, bottom, depth per column</div>
+        <div class="link"><span class="arrow">→</span><span>≈ 100 to 300 B</span></div>
+        <div class="box central"><span class="t">central</span>Occupancy grid + class-agnostic obstacle ROIs</div>
+      </div>
+      <dl class="facts">
+        <dt>Fits 30 fps</dt><dd><span class="chip warn">▲ unknown</span> No stixel model runs on an MCU yet; published StixelNExT++ is GPU-sized (about 29 M parameters).</dd>
+        <dt>Thesis use</dt><dd>Novel, but a model would have to be designed and trained. Only if N4 proves too weak.</dd>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<section id="latency">
+  <div class="eyebrow">Does it fit 30 fps?</div>
+  <h2>Network time on the STM32N6 against the frame budget</h2>
+  <div class="chart" id="chart"></div>
+  <div class="legend">
+    <span><i style="background:var(--good)"></i>fits with the 5 ms headroom</span>
+    <span><i style="background:var(--warn)"></i>fits only without headroom</span>
+    <span><i style="background:var(--bad)"></i>does not fit</span>
+    <span>dashed: 28.3 ms (network budget) and 33.3 ms (frame)</span>
+  </div>
+  <p class="muted">ST model zoo, STM32N6570-DK, model time only <span class="lbl">vendor</span>. Combinations are sums <span class="lbl">D</span>. One forum report found a model 180× slower than its README, so these must be re-measured on our board before they go in the thesis.</p>
+</section>
+
+<section id="layout">
+  <div class="eyebrow">How many nodes per camera view?</div>
+  <h2>Node layout matters as much as what the node runs</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Layout</th><th>What it sees</th><th>Fits 30 fps</th><th>Measured effect</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 wide node per camera</b></td><td>Whole 65° view at 256 px (4 px per degree)</td><td><span class="chip good">● yes</span></td><td>Loses far objects: pedestrians 20 to 30 m recall 0.07 vs 0.35 central <span class="lbl">M</span></td></tr>
+      <tr><td><b>1 node, 2×2 tiles</b></td><td>Four 192 px tiles of one view</td><td><span class="chip good">● 26.5 ms</span> with YOLOX-nano 192 <span class="lbl">D</span></td><td>Not measured yet; about 2× the pixels per degree of one wide node</td></tr>
+      <tr><td><b>Wide node + narrow horizon nodes</b></td><td>One wide view for the near field, narrow nodes along the horizon for range</td><td><span class="chip good">● each node yes</span></td><td>Narrow nodes keep central-level recall at range <span class="lbl">M</span>; the wide node fixes near vehicles</td></tr>
+      <tr><td><b>12 narrow nodes per camera</b></td><td>11.6° each, native resolution (25 px per degree)</td><td><span class="chip good">● each node yes</span></td><td>Best recall; 72 nodes for 6 cameras, so cost and installation grow</td></tr>
+      <tr><td><b>MPU node (AM62A, Hailo-8)</b></td><td>One node runs a 416 to 640 px detector per camera</td><td><span class="chip good">● yes</span> AM62A YOLOX-nano 416: 8.7 ms; Hailo-8 YOLOv8n 640 at hundreds of fps <span class="lbl">vendor</span></td><td>Not measured; fewer nodes, more power per node (Hailo-8 about 2.5 W, AEC-Q100 grade 2 <span class="lbl">vendor</span>)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="compare">
+  <div class="eyebrow">Side by side</div>
+  <h2>What each setup changes compared with the baseline</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Setup</th><th>Central camera compute</th><th>Camera links</th><th>Perception (testbench)</th><th>Robustness</th><th>Build effort</th><th>Expected end to end</th></tr></thead>
+    <tbody>
+      <tr><td><b>Baseline</b></td><td>full</td><td>Gbit/s</td><td>reference</td><td>single central point of failure</td><td>low (Autoware default)</td><td>reference</td></tr>
+      <tr><td><b>N1 compression</b></td><td>full</td><td><span class="chip good">lower</span></td><td>≈ baseline</td><td>as baseline</td><td>low</td><td>≈ baseline</td></tr>
+      <tr><td><b>N2 ROI</b></td><td><span class="chip good">none</span></td><td><span class="chip good">&lt; 1 Mbit/s</span></td><td><span class="chip warn">72 % tracked mAP</span></td><td>needs calibration; LiDAR fallback to camera</td><td>medium</td><td>slightly below baseline</td></tr>
+      <tr><td><b>N3 gate + crop</b></td><td><span class="chip good">follows scene</span></td><td><span class="chip good">crops only</span></td><td><span class="chip good">recall ≈ central</span></td><td>misses at the node are final</td><td>high (crop path)</td><td>close to baseline if the gate holds</td></tr>
+      <tr><td><b>N4 free space</b></td><td>none (adds to grid)</td><td><span class="chip good">bytes</span></td><td><span class="chip warn">less safe than LiDAR</span></td><td>adds a second opinion</td><td>medium</td><td>complements N2 / N3</td></tr>
+      <tr><td><b>N5 mask</b></td><td><span class="chip good">none</span></td><td><span class="chip good">bytes</span></td><td><span class="chip good">best mAP (narrow nodes)</span></td><td><span class="chip bad">fails with LiDAR</span></td><td>medium</td><td>good while LiDAR works</td></tr>
+      <tr><td><b>N6 objects</b></td><td><span class="chip good">none</span></td><td><span class="chip good">bytes</span></td><td><span class="chip bad">29 % tracked mAP</span></td><td>graceful</td><td>low</td><td>clearly worse</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="carla">
+  <div class="eyebrow">For the CARLA partner</div>
+  <h2>How to run this end to end</h2>
+  <div class="plan">
+    <div>
+      <h3>Order of work</h3>
+      <ol>
+        <li><b>Baseline:</b> CARLA + Autoware with a rich sensor suite (cameras, LiDAR, radar), central camera detection.</li>
+        <li><b>N2 ROI:</b> replace the camera detector by node detectors that publish <span class="mono">rois{i}</span>.</li>
+        <li><b>N6 objects:</b> negative control, quick to build.</li>
+        <li><b>N3 gate + crop:</b> the scaling story; needs the crop path.</li>
+        <li><b>N4 / N5:</b> if time allows.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>How to emulate a node in CARLA</h3>
+      <ul>
+        <li>One CARLA camera per node, with the node's lens (field of view) and 256 px resolution.</li>
+        <li>Run the same int8 model as on the board (ONNX int8), capped at 30 Hz.</li>
+        <li>Add the measured node latency (board measurement) as a delay before publishing.</li>
+        <li>Publish exactly what the node would send: <span class="mono">rois{i}</span>, objects, grid columns, or crop images.</li>
+        <li>LiDAR and radar identical in every run.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>End-to-end metrics</h3>
+      <ul>
+        <li>CARLA Leaderboard driving score, route completion, infraction penalty.</li>
+        <li>Collisions, red-light violations, minimum time to collision.</li>
+        <li>Highest speed at which a crossing-pedestrian scenario is still passed.</li>
+        <li>Unnecessary braking (false alarms) and comfort (jerk).</li>
+        <li>Central GPU load, camera link Mbit/s, latency from capture to control.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Stress tests</h3>
+      <ul>
+        <li>More cameras and higher resolution: when does the baseline central computer saturate?</li>
+        <li>Camera calibration error of 0.5° and 1°.</li>
+        <li>LiDAR failure, single node failure, dirty lens.</li>
+        <li>Dense scenes (worst-case crop load for N3).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="recommend">
+  <div class="eyebrow">Proposal for the discussion</div>
+  <h2>Where we think the thesis should focus</h2>
+  <div class="col note">Build the baseline, then <b>N2 (ROI node)</b> as the first smart setup, because it fits 30 fps on the STM32N6 today and plugs into Autoware's existing ROI fusion unchanged. Then <b>N3 (gate + crop)</b> as the setup that can show the computational-scaling advantage with many high-resolution cameras. Keep <b>N6 (objects)</b> as the negative control and <b>N1 (compression)</b> as the "compression only" reference. Run every setup with the same LiDAR and radar, so the only difference is what the camera nodes do.</div>
+  <p class="muted col">All testbench numbers are relative results on nuScenes mini (10 scenes, 32-beam LiDAR, simplified Autoware fusion). Device timings are vendor figures and must be measured on our own STM32N6 board, including capture and post-processing.</p>
+</section>
+</main>
+
+<script>
+const ROWS = [
+  ["ST YOLO-LC v1, 256 px", 2.9], ["YOLOX-nano, 192 px", 6.6], ["YOLOX-nano, 256 px", 9.4], ["YOLOX-nano, 320 px", 13.3],
+  ["YOLOX-nano, 416 px", 21.3], ["YOLO26n, 256 px", 21.0], ["YOLOv8n, 256 px", 23.8], ["FastDepth, 224 px", 24.5],
+  ["YOLO11n, 256 px", 26.4], ["DeepLabv3-MNv2, 256 px", 26.6], ["YOLOv8n, 320 px", 29.9], ["YOLOv8n-pose, 256 px", 31.3],
+  ["YOLOv8n-seg, 256 px", 32.2], ["YOLOX-nano 192 + DeepLabv3 256", 33.2], ["YOLOX-nano 256 + DeepLabv3 256", 36.0],
+  ["DeepLabv3-MNv2, 320 px", 40.9], ["YOLOv8n, 416 px", 54.7], ["FastDepth, 256 px", 75.0],
+];
+const MAX = 80, NET = 28.3, FRAME = 33.3;
+const pct = (v) => (Math.min(v, MAX) / MAX * 100) + "%";
+const chart = document.getElementById("chart");
+let html = "";
+for (const [name, ms] of ROWS) {
+  const cls = ms <= NET ? "fit" : ms <= FRAME ? "tight" : "no";
+  html += `<div class="bar-row"><span class="name">${name}</span><div class="track">
+    <div class="bar ${cls}" style="width:${pct(ms)}"></div>
+    <span class="bar-val" style="left:calc(${pct(ms)} + 6px)">${ms.toFixed(1)} ms</span>
+    <span class="budget soft" style="left:${pct(NET)}"></span><span class="budget" style="left:${pct(FRAME)}"></span></div></div>`;
+}
+html += `<div class="axis"><span></span><div class="ticks">${[0, 10, 20, 30, 40, 50, 60, 70, 80].map((t) => `<span style="left:${t / MAX * 100}%">${t}</span>`).join("")}</div></div>`;
+chart.innerHTML = html;
+</script>
