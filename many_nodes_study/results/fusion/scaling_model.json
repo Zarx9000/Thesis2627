@@ -1,0 +1,23 @@
+{
+ "_about": "Coefficients for the interactive scaling chart; see fusion/scaling.py for labels.",
+ "gflop_per_mpx_central": 16.23263888888889,
+ "gflop_per_mpx_node": 15.869140625000002,
+ "seg_gflop_per_tile": 3.5291136,
+ "jpeg_b_per_px": 0.12361111111111112,
+ "tile_px": 65536,
+ "orin_effective_gops": 82500.0,
+ "orin_mem_bw_gb_s": 204.8,
+ "node_power_w": 1.0,
+ "lidar_obstacle_fraction": 0.3140440554936452,
+ "lidar_objects_per_sweep": 78.96782178217822,
+ "rois_per_camera": 7.9,
+ "bytes": {
+  "header": 16.0,
+  "roi": 12.0,
+  "obj": 16.0,
+  "lidar_point": 16.0,
+  "columns": 64,
+  "mask": 65,
+  "polar": 720
+ }
+}

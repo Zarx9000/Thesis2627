@@ -31,7 +31,7 @@ from nuscenes_detectors_analyse import nms                    # noqa: E402
 
 SOURCES = {"full1280": ("y11n", "full1280"), "n1": ("y11n_int8", "n1"), "t116": ("y11n_int8", "t116")}
 CACHE_GROUP = {0: "pedestrian", 1: "vehicle"}                 # group ids used by the detection cache
-PRIORS = {"vehicle": (4.6, 1.95, 1.75), "pedestrian": (0.7, 0.7, 1.75)}   # car / pedestrian priors of the lifter
+PRIORS = {"vehicle": (4.6, 1.95, 1.75), "pedestrian": (0.7, 0.7, 1.75), "unknown": (1.0, 1.0, 1.0)}   # lifter priors (car, pedestrian, unknown)
 PIXEL_SIGMA = 3.0
 MERGE_DISTANCE = 2.0
 MAX_LIFT_RANGE = 60.0
@@ -45,9 +45,10 @@ def _load_preds():
     return _preds
 
 
-def rois(source):
-    """dict img_idx -> array (n x 6): x0, y0, x1, y1, score, group id (1 vehicle, 2 pedestrian)."""
-    p = _load_preds()
+def rois(source, preds=None):
+    """dict img_idx -> array (n x 6): x0, y0, x1, y1, score, group id (1 vehicle, 2 pedestrian).
+    preds: a detection table in the preds.npy layout (default: the keyframe cache; sweeps: sweep_preds.npy)."""
+    p = _load_preds() if preds is None else preds
     det, til = SOURCES[source]
     p = p[(p[:, 1] == DETECTORS.index(det)) & (p[:, 2] == TILING_NAMES.index(til))]
     out = {}

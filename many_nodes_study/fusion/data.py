@@ -258,3 +258,80 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------------------------------------------
+# 12 Hz tracker steps (all sweeps, not only keyframes)
+STEPS = os.path.join(CACHE, "steps.pkl")
+
+
+def build_steps(max_dt_cam=0.06, max_dt_lidar=0.05, max_dt_radar=0.08):
+    """One Frame per CAM_FRONT image (keyframes and sweeps): reference = ego frame at that camera time.
+
+    Every other camera, the LiDAR and each radar contribute their reading closest in time (within the
+    given windows), motion-compensated into the reference frame. Frame.sample is the keyframe sample token
+    when CAM_FRONT is a keyframe, else ''. Camera img_idx points into sweep_images.csv.
+    """
+    import json
+    import pandas as pd
+    t = load_tables(cm.NUSC_ROOT)
+    with open(os.path.join(cm.NUSC_ROOT, "v1.0-mini", "scene.json")) as f:
+        scenes = {s["token"]: s["name"] for s in json.load(f)}
+    imgs = pd.read_csv(os.path.join(CACHE, "sweep_images.csv"))
+    img_idx = {tok: i for i, tok in enumerate(imgs.token)}
+    by = {}
+    for sd in t["sample_data"]:
+        ch = t["sensor"][t["calibrated_sensor"][sd["calibrated_sensor_token"]]["sensor_token"]]["channel"]
+        sc = scenes[t["sample"][sd["sample_token"]]["scene_token"]]
+        by.setdefault((sc, ch), []).append(sd)
+    for v in by.values():
+        v.sort(key=lambda s: s["timestamp"])
+    ts = {k: np.array([s["timestamp"] for s in v]) * 1e-6 for k, v in by.items()}
+
+    def ego(sd):
+        return _T(t["ego_pose"][sd["ego_pose_token"]])
+
+    def calib(sd):
+        return t["calibrated_sensor"][sd["calibrated_sensor_token"]]
+
+    def nearest(sc, ch, tt, win):
+        if (sc, ch) not in ts:
+            return None
+        j = int(np.argmin(np.abs(ts[(sc, ch)] - tt)))
+        return by[(sc, ch)][j] if abs(ts[(sc, ch)][j] - tt) <= win else None
+
+    steps = []
+    for sc in sorted(set(scenes.values())):
+        for sd0 in by[(sc, "CAM_FRONT")]:
+            t_ref = sd0["timestamp"] * 1e-6
+            E_ref = ego(sd0)
+            T_ref_global = geo.invert_T(E_ref)
+
+            def to_ref(sd):
+                return T_ref_global @ ego(sd) @ _T(calib(sd))
+
+            cams = {}
+            for ch in CAMS:
+                sd = sd0 if ch == "CAM_FRONT" else nearest(sc, ch, t_ref, max_dt_cam)
+                if sd is not None:
+                    cams[ch] = Camera(ch, np.array(calib(sd)["camera_intrinsic"]), to_ref(sd), sd["width"], sd["height"],
+                                      sd["filename"], img_idx[sd["token"]], sd["timestamp"] * 1e-6 - t_ref)
+            lsd = nearest(sc, LIDAR, t_ref, max_dt_lidar)
+            lidar = [(lsd["filename"], to_ref(lsd), lsd["timestamp"] * 1e-6 - t_ref)] if lsd else []
+            radar = []
+            for ch in RADARS:
+                rsd = nearest(sc, ch, t_ref, max_dt_radar)
+                if rsd is not None:
+                    radar.append((ch, rsd["filename"], to_ref(rsd), rsd["timestamp"] * 1e-6 - t_ref))
+            steps.append(Frame(sd0["sample_token"] if sd0["is_key_frame"] else "", sc, t_ref, E_ref, [], cams, lidar, radar))
+    with open(STEPS, "wb") as f:
+        pickle.dump(steps, f)
+    return steps
+
+
+def steps(rebuild=False):
+    if rebuild or not os.path.exists(STEPS):
+        import data
+        return data.build_steps()
+    with open(STEPS, "rb") as f:
+        return pickle.load(f)

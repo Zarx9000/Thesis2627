@@ -1,0 +1,7 @@
+option,px_at_25m,px_at_50m,nearest_visible_m,usable_from_m,usable_to_m,lateral_halfwidth_at_stop_m,covers_stop_50kmh,note
+"central crop (B0, 1600 px sensor)",15.19,7.59,9.84,10.00,37.00,14.55,True,camera link carries the image
+central detector input (1280 px),12.15,6.07,9.84,10.00,30.00,14.55,True,
+"node n1 (256 px, 64.6 deg)",2.43,1.21,9.84,,,14.55,False,
+"node t116 (256 px tile, 11.6 deg)",15.19,7.59,69.15,,,2.34,False,strip ends 64 px above the horizon
+"TL node 256 px, 20 deg, pitched up 7 deg",8.71,4.36,11.45,12.00,21.00,4.06,False,ASSUMED design
+"TL node 256 px, 12 deg, pitched up 6 deg",14.61,7.31,16.47,17.00,36.00,2.42,True,ASSUMED design

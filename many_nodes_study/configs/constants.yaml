@@ -91,6 +91,22 @@ constants:
   yolo11n_gflops_256:     {value: 1.04, unit: GFLOPs, label: MEASURED, note: "per 256x256 inference, scaled from MEASURED GFLOPs (results/analytic/h3_bandwidth_compute.log)"}
   yolo11n_gflops_1280:    {value: 14.96, unit: GFLOPs, label: MEASURED, note: "per 1600x900 image at 1280 px: 1076.82 GFLOPs/s / (6 cameras x 12 Hz), h3_bandwidth_compute.log"}
 
+  # ---------- computational scaling (fusion/scaling.py) ----------
+  orin_int8_tops:         {value: 275, unit: TOPS, label: SOURCED, ref: 18, note: "Jetson AGX Orin 64GB, INT8 (reported as sparse by third parties)"}
+  orin_mem_bw_gb_s:       {value: 204.8, unit: GB/s, label: SOURCED, ref: 18}
+  dnn_utilisation:        {value: 0.3, low: 0.15, high: 0.5, unit: "-", label: ASSUMED, note: "share of peak TOPS a detector reaches in practice"}
+  modern_cameras:         {value: 14, unit: cameras, label: SOURCED, ref: 19, note: "NVIDIA DRIVE Hyperion 9 (2022 announcement)"}
+  modern_radars:          {value: 9, unit: radars, label: SOURCED, ref: 19}
+  modern_lidars:          {value: 3, low: 1, high: 3, unit: lidars, label: SOURCED, ref: 19, note: "later NVIDIA pages list 1"}
+  modern_cam_mpx:         {value: 8, low: 2, high: 8, unit: Mpx, label: ASSUMED, note: "typical current automotive camera"}
+  modern_cam_fps:         {value: 30, low: 20, high: 30, unit: Hz, label: ASSUMED}
+  modern_lidar_points:    {value: 240000, low: 100000, high: 500000, unit: points, label: ASSUMED, note: "128-beam class sweep"}
+  modern_lidar_fps:       {value: 10, unit: Hz, label: ASSUMED}
+  tl_head_width_m:        {value: 0.3, low: 0.2, high: 0.35, unit: m, label: ASSUMED, note: "traffic light housing width"}
+  tl_height_above_cam_m:  {value: 3.5, low: 2.5, high: 5.0, unit: m, label: ASSUMED, note: "signal head about 5 m high, camera at 1.5 m"}
+  tl_min_px:              {value: 10, low: 5, high: 15, unit: px, label: ASSUMED, note: "housing width needed to classify the colour"}
+  tl_crop_bytes:          {value: 4000, low: 2000, high: 12000, unit: B, label: ASSUMED, note: "JPEG crop of one signal head on request"}
+
 references:
   1: 'H. Caesar et al., "nuScenes: A multimodal dataset for autonomous driving," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2020. arXiv:1903.11027.'
   2: 'STMicroelectronics, "Yolov8n object detection quantized," STM32 model zoo model card. [Online]. Available: https://huggingface.co/STMicroelectronics/yolov8n (accessed Nov. 9, 2026).'
@@ -109,3 +125,5 @@ references:
   15: 'S. Vora, A. H. Lang, B. Helou, and O. Beijbom, "PointPainting: Sequential fusion for 3D object detection," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2020, pp. 4604-4612.'
   16: 'R. Nabati and H. Qi, "CenterFusion: Center-based radar and camera fusion for 3D object detection," in Proc. IEEE/CVF Winter Conf. Appl. Comput. Vis. (WACV), 2021, pp. 1527-1536.'
   17: 'T. Yin, X. Zhou, and P. Krähenbühl, "Center-based 3D object detection and tracking," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2021, pp. 11784-11793.'
+  18: 'NVIDIA, "Jetson AGX Orin series: technical specifications," product page and technical brief. [Online]. Available: https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf (accessed Nov. 16, 2026).'
+  19: 'NVIDIA, "Introducing NVIDIA DRIVE Hyperion 9: Next-generation platform for software-defined autonomous vehicle fleets," NVIDIA blog, Mar. 22, 2022. [Online]. Available: https://blogs.nvidia.com/blog/2022/03/22/drive-hyperion-9-thor/ (accessed Nov. 16, 2026).'

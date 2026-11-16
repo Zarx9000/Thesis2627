@@ -38,6 +38,21 @@ def kind(cat):
     return "other"
 
 
+def obstacle_hits(fr, dets):
+    """(kinds, hit flags) for the non-target obstacles of one keyframe within 50 m."""
+    obs = [g for g in fr.gt if g["group"] == "ignore" and math.hypot(g["x"], g["y"]) <= D.MAX_RANGE]
+    if not obs:
+        return [], np.zeros(0, bool)
+    gx = np.array([[g["x"], g["y"]] for g in obs])
+    gate = EV.gate_default(np.hypot(gx[:, 0], gx[:, 1]))
+    hit = np.zeros(len(obs), bool)
+    if dets:
+        dx = np.array([[d["x"], d["y"]] for d in dets])
+        for gi, _ in EV.match_within(np.linalg.norm(gx[:, None] - dx[None], axis=2), gate):
+            hit[gi] = True
+    return [kind(g["category"]) for g in obs], hit
+
+
 def main():
     frames = D.frames()
     tables = {s: EC.rois(s) for s in RF.CAM_SOURCES}
