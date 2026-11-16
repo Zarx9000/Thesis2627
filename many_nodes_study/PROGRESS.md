@@ -2,7 +2,25 @@
 
 ## Current phase
 
-Phases 0 to 3 and the review round 1 additions are finished (2026-11-10). `meeting_brief.md` and `report.md` written; quiz pending.
+Fusion-level testbench (`fusion/`, plan approved 2026-11-16): phases F1 (data + single modality) and F2 (central fusion operators + interface costs) done; F3 (semantic masks + paint) and F4 (sensitivity, model export, figures, write-up) next.
+Earlier: phases 0 to 3 and review round 1 finished (2026-11-10); `meeting_brief.md` and `report.md` written; quiz pending.
+
+## Fusion-level testbench (2026-11-16)
+
+Question from the promotors: how does perception change between "nodes send object lists, centre fuses them" and the conventional Autoware approach (camera ROIs fused with LiDAR data), for camera, LiDAR and radar. Offline Python on nuScenes mini (404 keyframes, 10 scenes, 9,940 target boxes within 50 m); Autoware fusion nodes reimplemented in simplified form (Autoware itself is not run). Results are RELATIVE comparisons: 32-beam LiDAR, ARS408 radar, classical LiDAR clustering instead of CenterPoint, roof-mounted cameras (see the representativeness box in the plan and the report section to come).
+
+Scripts: `data.py` (loader, motion compensation, own LiDAR/radar readers), `edge_camera.py` (cached ROIs `full1280` / `n1` / `t116`, flat-ground lift), `edge_lidar.py` (ground removal, Euclidean clusters, L-shape boxes), `edge_radar.py`, `central.py` (late_merge, roi_cluster, roi_object, roi_depth, radar_attach, radar_roi; 35 architectures), `evaluate.py`, `run_fusion.py` (3.5 min CPU), `interfaces.py` (bandwidth and compute per architecture). Self-test passes: GT-as-detection gives recall/precision/mAP 1.000; re-projected GT vs cached 2D GT median IoU 1.000; LiDAR points in GT boxes / annotated count 1.00; radar radial velocity error 0.29 m/s median.
+
+Tuning done on evaluation frames (mildly optimistic, documented in the code): LiDAR ground neighbourhood 3x3 / margin 0.3 m (5x5 / 0.2 m merged raised sidewalks; near recall 0.40 -> 0.60); ROI association by horizontal IoU >= 0.5 (full 2D IoU: only 31 % of ROIs reach 0.3 because projected clusters lose their bottom).
+
+First results (MEASURED, all 404 keyframes; recall class-agnostic at 2 m + 5 % of range, 95 % scene-bootstrap interval; mAP nuScenes-style over vehicle and pedestrian):
+- Single sensor: camera 1280 px recall 0.31 [0.23, 0.38], mAP 0.057; 1 node/cam 0.19, 0.030; 12 nodes/cam 0.28, 0.033; LiDAR clusters 0.58 [0.56, 0.61], mAP 0.032 (class heuristic weak, class-aware recall 0.22); radar 0.52, no class.
+- Late fusion (everything L3, 0.2 to 0.5 Mbit/s with node cameras): highest class-agnostic recall (CL 0.68, CLR 0.71) but class-aware precision only 0.29 to 0.36 and mAP 0.06 to 0.08.
+- ROI depth (camera ROIs + LiDAR obstacle points, 20.7 Mbit/s LiDAR link): best mAP, 0.189 with the central camera, 0.148 with 12 nodes/cam, 0.076 with 1 node/cam; class-aware recall 0.44 and precision 0.59 to 0.84. Range from LiDAR is what late fusion cannot recover well (same finding as the error budget).
+- roi_cluster / roi_object (Autoware-like): class-aware precision highest (0.73 to 0.84) but class-aware recall only 0.17 to 0.26 and pedestrian AP near 0: crowds merge into one cluster that no single ROI matches. Bound by classical clustering; a learned LiDAR detector would change this row most.
+- Camera + radar: frustum association (CR_roi) raises mAP 0.057 -> 0.069 and gives velocity to 62 % of matched objects; radar range helps far less than LiDAR depth (ARS408 sparsity).
+- Bandwidth: camera JPEG 103 Mbit/s for 6 cameras vs 0.02 (n1) to 0.18 (t116) Mbit/s for node object lists; LiDAR 20.7 Mbit/s for obstacle points, 20.2 for clusters as point sets (almost the same: nearly every obstacle point is in a cluster), 0.2 for boxes; radar 0.34 (points) or 0.14 (objects).
+- Edge DNN load: 75 GFLOPs/s (1 node/cam) or 899 GFLOPs/s (12 nodes/cam) vs 1,077 GFLOPs/s centrally for 1280 px.
 
 ## ODD speed sweep (2026-11-10)
 

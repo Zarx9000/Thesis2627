@@ -82,6 +82,15 @@ constants:
   body_x_max:             {value: 3.42, unit: m, label: MEASURED, note: "front radar mount x in calibrated_sensor.json"}
   body_half_width:        {value: 0.87, unit: m, label: ASSUMED}
 
+  # ---------- fusion testbench (fusion/) ----------
+  msg_header_bytes:       {value: 16, low: 8, high: 32, unit: B, label: ASSUMED, note: "timestamp, sensor id, count per message"}
+  roi_bytes:              {value: 12, low: 8, high: 16, unit: B, label: ASSUMED, note: "2D ROI: 4 x uint16 box, class, score, 2 B camera/node id"}
+  obj3d_bytes:            {value: 16, low: 12, high: 32, unit: B, label: ASSUMED, note: "3D object: x, y, z int16 cm; l, w, h uint8 dm; yaw int8; class, score; 2 B sigma; 2 B velocity"}
+  cluster_header_bytes:   {value: 8, unit: B, label: ASSUMED, note: "per LiDAR cluster when clusters are sent as point sets"}
+  radar_point_bytes:      {value: 16, low: 8, high: 43, unit: B, label: ASSUMED, note: "x, y, vx, vy, rcs packed; high = nuScenes PCD record (43 B MEASURED from the header)"}
+  yolo11n_gflops_256:     {value: 1.04, unit: GFLOPs, label: MEASURED, note: "per 256x256 inference, scaled from MEASURED GFLOPs (results/analytic/h3_bandwidth_compute.log)"}
+  yolo11n_gflops_1280:    {value: 14.96, unit: GFLOPs, label: MEASURED, note: "per 1600x900 image at 1280 px: 1076.82 GFLOPs/s / (6 cameras x 12 Hz), h3_bandwidth_compute.log"}
+
 references:
   1: 'H. Caesar et al., "nuScenes: A multimodal dataset for autonomous driving," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2020. arXiv:1903.11027.'
   2: 'STMicroelectronics, "Yolov8n object detection quantized," STM32 model zoo model card. [Online]. Available: https://huggingface.co/STMicroelectronics/yolov8n (accessed Nov. 9, 2026).'
@@ -95,3 +104,7 @@ references:
   10: 'NVIDIA, "nuScenes dataset," NCore conversion notes. [Online]. Available: https://nvidia.github.io/ncore/conversions/nuscenes/nuscenes.html (accessed Nov. 9, 2026).'
   11: 'Road vehicles: Functional safety, Part 5: Product development at the hardware level, ISO 26262-5:2018, 2018.'
   12: 'A. Geiger, P. Lenz, C. Stiller, and R. Urtasun, "Vision meets robotics: The KITTI dataset," Int. J. Robot. Res., vol. 32, no. 11, pp. 1231-1237, 2013.'
+  13: 'Autoware Foundation, "Autoware Universe documentation: perception packages (image_projection_based_fusion, euclidean_cluster, shape_estimation, object_merger, radar_fusion_to_detected_object)." [Online]. Available: https://autowarefoundation.github.io/autoware_universe/main/ (accessed Nov. 16, 2026).'
+  14: 'X. Zhang, W. Xu, C. Dong, and J. M. Dolan, "Efficient L-shape fitting for vehicle detection using laser scanners," in Proc. IEEE Intell. Veh. Symp. (IV), 2017, pp. 54-59.'
+  15: 'S. Vora, A. H. Lang, B. Helou, and O. Beijbom, "PointPainting: Sequential fusion for 3D object detection," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2020, pp. 4604-4612.'
+  16: 'R. Nabati and H. Qi, "CenterFusion: Center-based radar and camera fusion for 3D object detection," in Proc. IEEE/CVF Winter Conf. Appl. Comput. Vis. (WACV), 2021, pp. 1527-1536.'
