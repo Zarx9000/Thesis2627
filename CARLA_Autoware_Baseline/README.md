@@ -55,7 +55,8 @@ Traffic lights are ground truth in both modes (no TL recognition models).
 | LiDAR yaw | -90 deg | 0 deg | relabels azimuth only for a 360 deg LiDAR |
 | LiDAR returns | HDL-32E dual return | single return, 0.7 M pts/s | CARLA ray-cast LiDAR |
 | Radar output | ARS408 clusters/objects | CARLA radar points, clustered by our bridge | CARLA has no object-level radar |
-| Traffic lights | n/a | not in the Town01 Lanelet2 map [1] | to be generated from CARLA light actors |
+| Traffic lights | n/a | 36 lights added to the Town01 map from CARLA's light actors (the map had none [1]); states are CARLA ground truth, no camera recognition | GPU budget; recognition models not run |
+| Ego speed | n/a | stock Autoware cap 4.17 m/s (15 km/h) | `max_vel` in autoware_launch common.param.yaml |
 
 ## References
 [1] Autoware Foundation, "autoware_carla_interface," Autoware Universe docs, v0.52.0.
