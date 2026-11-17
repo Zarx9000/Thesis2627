@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <osm version="0.6" generator="lanelet2">
   <node id="1002" visible="true" version="1" lat="-0.0000361456" lon="0.0031251228">
     <tag k="ele" v="0.000000" />
@@ -9240,6 +9240,726 @@
     <tag k="local_x" v="156.073026" />
     <tag k="local_y" v="-50.073054" />
   </node>
+  <node id="3541" visible="true" version="1" lat="-0.0000016618" lon="0.0028395949">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="316.411907" />
+    <tag k="local_y" v="-0.183781" />
+  </node>
+  <node id="3542" visible="true" version="1" lat="-0.0000341872" lon="0.0028395777">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="316.409993" />
+    <tag k="local_y" v="-3.783781" />
+  </node>
+  <node id="3544" visible="true" version="1" lat="-0.0000404775" lon="0.0029059006">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="323.800254" />
+    <tag k="local_y" v="-4.480000" />
+  </node>
+  <node id="3545" visible="true" version="1" lat="-0.0000495124" lon="0.0029058958">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="323.799722" />
+    <tag k="local_y" v="-5.480000" />
+  </node>
+  <node id="3548" visible="true" version="1" lat="0.0000022531" lon="0.0009865407">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="109.928839" />
+    <tag k="local_y" v="0.249269" />
+  </node>
+  <node id="3549" visible="true" version="1" lat="0.0000347785" lon="0.0009865442">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="109.929224" />
+    <tag k="local_y" v="3.849269" />
+  </node>
+  <node id="3551" visible="true" version="1" lat="0.0000355079" lon="0.0009163712">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="102.109947" />
+    <tag k="local_y" v="3.929990" />
+  </node>
+  <node id="3552" visible="true" version="1" lat="0.0000445428" lon="0.0009163721">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="102.110054" />
+    <tag k="local_y" v="4.929990" />
+  </node>
+  <node id="3555" visible="true" version="1" lat="-0.0001766338" lon="0.0008128339">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="90.572978" />
+    <tag k="local_y" v="-19.550418" />
+  </node>
+  <node id="3556" visible="true" version="1" lat="-0.0001766289" lon="0.0008451417">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="94.172978" />
+    <tag k="local_y" v="-19.549870" />
+  </node>
+  <node id="3558" visible="true" version="1" lat="-0.0001134773" lon="0.0008484355">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="94.540001" />
+    <tag k="local_y" v="-12.560086" />
+  </node>
+  <node id="3559" visible="true" version="1" lat="-0.0001134759" lon="0.0008574099">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="95.540001" />
+    <tag k="local_y" v="-12.559934" />
+  </node>
+  <node id="3562" visible="true" version="1" lat="-0.0000014508" lon="0.0006293879">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="70.131837" />
+    <tag k="local_y" v="-0.160738" />
+  </node>
+  <node id="3563" visible="true" version="1" lat="-0.0000339763" lon="0.0006293984">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="70.133010" />
+    <tag k="local_y" v="-3.760738" />
+  </node>
+  <node id="3565" visible="true" version="1" lat="-0.0000391195" lon="0.0006953315">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="77.479833" />
+    <tag k="local_y" v="-4.330000" />
+  </node>
+  <node id="3566" visible="true" version="1" lat="-0.0000481544" lon="0.0006953344">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="77.480159" />
+    <tag k="local_y" v="-5.330000" />
+  </node>
+  <node id="3569" visible="true" version="1" lat="0.0000021896" lon="0.0015708769">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="175.040549" />
+    <tag k="local_y" v="0.242320" />
+  </node>
+  <node id="3570" visible="true" version="1" lat="0.0000347150" lon="0.0015708804">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="175.040933" />
+    <tag k="local_y" v="3.842320" />
+  </node>
+  <node id="3572" visible="true" version="1" lat="0.0000355072" lon="0.0015054484">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="167.749947" />
+    <tag k="local_y" v="3.929990" />
+  </node>
+  <node id="3573" visible="true" version="1" lat="0.0000445420" lon="0.0015054494">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="167.750053" />
+    <tag k="local_y" v="4.929990" />
+  </node>
+  <node id="3576" visible="true" version="1" lat="-0.0001801967" lon="0.0014022947">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="156.255711" />
+    <tag k="local_y" v="-19.944687" />
+  </node>
+  <node id="3577" visible="true" version="1" lat="-0.0001802363" lon="0.0014346024">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="159.855709" />
+    <tag k="local_y" v="-19.949059" />
+  </node>
+  <node id="3579" visible="true" version="1" lat="-0.0001134718" lon="0.0014375127">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="160.179993" />
+    <tag k="local_y" v="-12.559392" />
+  </node>
+  <node id="3580" visible="true" version="1" lat="-0.0001134827" lon="0.0014464871">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="161.179992" />
+    <tag k="local_y" v="-12.560607" />
+  </node>
+  <node id="3583" visible="true" version="1" lat="-0.0000013859" lon="0.0012165773">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="135.561472" />
+    <tag k="local_y" v="-0.153467" />
+  </node>
+  <node id="3584" visible="true" version="1" lat="-0.0000339113" lon="0.0012165738">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="135.561087" />
+    <tag k="local_y" v="-3.753467" />
+  </node>
+  <node id="3586" visible="true" version="1" lat="-0.0000391204" lon="0.0012844107">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="143.120049" />
+    <tag k="local_y" v="-4.330009" />
+  </node>
+  <node id="3587" visible="true" version="1" lat="-0.0000481552" lon="0.0012844097">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="143.119942" />
+    <tag k="local_y" v="-5.330009" />
+  </node>
+  <node id="3590" visible="true" version="1" lat="-0.0019598220" lon="0.0030240783">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="336.968891" />
+    <tag k="local_y" v="-216.917965" />
+  </node>
+  <node id="3591" visible="true" version="1" lat="-0.0019598417" lon="0.0030563860">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="340.568890" />
+    <tag k="local_y" v="-216.920139" />
+  </node>
+  <node id="3593" visible="true" version="1" lat="-0.0018891848" lon="0.0030580117">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="340.750031" />
+    <tag k="local_y" v="-209.099658" />
+  </node>
+  <node id="3594" visible="true" version="1" lat="-0.0018891903" lon="0.0030669861">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="341.750030" />
+    <tag k="local_y" v="-209.100262" />
+  </node>
+  <node id="3597" visible="true" version="1" lat="-0.0017831029" lon="0.0028297982">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="315.320520" />
+    <tag k="local_y" v="-197.358264" />
+  </node>
+  <node id="3598" visible="true" version="1" lat="-0.0018156283" lon="0.0028297955">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="315.320227" />
+    <tag k="local_y" v="-200.958264" />
+  </node>
+  <node id="3600" visible="true" version="1" lat="-0.0018207946" lon="0.0029023973">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="323.410136" />
+    <tag k="local_y" v="-201.530075" />
+  </node>
+  <node id="3601" visible="true" version="1" lat="-0.0018298295" lon="0.0029023965">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="323.410055" />
+    <tag k="local_y" v="-202.530075" />
+  </node>
+  <node id="3604" visible="true" version="1" lat="-0.0015956669" lon="0.0030207076">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="336.593243" />
+    <tag k="local_y" v="-176.612339" />
+  </node>
+  <node id="3605" visible="true" version="1" lat="-0.0015956472" lon="0.0029883999">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="332.993244" />
+    <tag k="local_y" v="-176.610165" />
+  </node>
+  <node id="3607" visible="true" version="1" lat="-0.0016666626" lon="0.0029838837">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="332.490021" />
+    <tag k="local_y" v="-184.470334" />
+  </node>
+  <node id="3608" visible="true" version="1" lat="-0.0016666571" lon="0.0029749093">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="331.490021" />
+    <tag k="local_y" v="-184.469730" />
+  </node>
+  <node id="3611" visible="true" version="1" lat="-0.0013698469" lon="0.0030244332">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="337.008350" />
+    <tag k="local_y" v="-151.618008" />
+  </node>
+  <node id="3612" visible="true" version="1" lat="-0.0013698666" lon="0.0030567409">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="340.608349" />
+    <tag k="local_y" v="-151.620182" />
+  </node>
+  <node id="3614" visible="true" version="1" lat="-0.0012970410" lon="0.0030580125">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="340.750031" />
+    <tag k="local_y" v="-143.559650" />
+  </node>
+  <node id="3615" visible="true" version="1" lat="-0.0012970464" lon="0.0030669868">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="341.750030" />
+    <tag k="local_y" v="-143.560254" />
+  </node>
+  <node id="3618" visible="true" version="1" lat="-0.0011899774" lon="0.0028124660">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="313.389140" />
+    <tag k="local_y" v="-131.709613" />
+  </node>
+  <node id="3619" visible="true" version="1" lat="-0.0012225028" lon="0.0028124516">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="313.387532" />
+    <tag k="local_y" v="-135.309613" />
+  </node>
+  <node id="3621" visible="true" version="1" lat="-0.0012254171" lon="0.0028868742">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="321.680338" />
+    <tag k="local_y" v="-135.632156" />
+  </node>
+  <node id="3622" visible="true" version="1" lat="-0.0012344519" lon="0.0028868702">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="321.679891" />
+    <tag k="local_y" v="-136.632156" />
+  </node>
+  <node id="3625" visible="true" version="1" lat="-0.0010034065" lon="0.0030210635">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="336.632824" />
+    <tag k="local_y" v="-111.059437" />
+  </node>
+  <node id="3626" visible="true" version="1" lat="-0.0010033868" lon="0.0029887558">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="333.032825" />
+    <tag k="local_y" v="-111.057263" />
+  </node>
+  <node id="3628" visible="true" version="1" lat="-0.0010745188" lon="0.0029838844">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="332.490021" />
+    <tag k="local_y" v="-118.930340" />
+  </node>
+  <node id="3629" visible="true" version="1" lat="-0.0010745134" lon="0.0029749101">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="331.490021" />
+    <tag k="local_y" v="-118.929737" />
+  </node>
+  <node id="3632" visible="true" version="1" lat="-0.0006946939" lon="0.0030248388">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="337.053455" />
+    <tag k="local_y" v="-76.890331" />
+  </node>
+  <node id="3633" visible="true" version="1" lat="-0.0006947136" lon="0.0030571465">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="340.653454" />
+    <tag k="local_y" v="-76.892506" />
+  </node>
+  <node id="3635" visible="true" version="1" lat="-0.0006280106" lon="0.0030580133">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="340.750031" />
+    <tag k="local_y" v="-69.509654" />
+  </node>
+  <node id="3636" visible="true" version="1" lat="-0.0006280161" lon="0.0030669877">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="341.750030" />
+    <tag k="local_y" v="-69.510258" />
+  </node>
+  <node id="3639" visible="true" version="1" lat="0.0000017550" lon="0.0032073577">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="357.391164" />
+    <tag k="local_y" v="0.194449" />
+  </node>
+  <node id="3640" visible="true" version="1" lat="0.0000342805" lon="0.0032073749">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="357.393077" />
+    <tag k="local_y" v="3.794449" />
+  </node>
+  <node id="3642" visible="true" version="1" lat="0.0000359566" lon="0.0031269346">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="348.429727" />
+    <tag k="local_y" v="3.979961" />
+  </node>
+  <node id="3643" visible="true" version="1" lat="0.0000449915" lon="0.0031269393">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="348.430258" />
+    <tag k="local_y" v="4.979961" />
+  </node>
+  <node id="3646" visible="true" version="1" lat="-0.0001847734" lon="0.0030251457">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="337.087574" />
+    <tag k="local_y" v="-20.451017" />
+  </node>
+  <node id="3647" visible="true" version="1" lat="-0.0001847930" lon="0.0030574534">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="340.687573" />
+    <tag k="local_y" v="-20.453192" />
+  </node>
+  <node id="3649" visible="true" version="1" lat="-0.0001148321" lon="0.0030590008">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="340.859985" />
+    <tag k="local_y" v="-12.709737" />
+  </node>
+  <node id="3650" visible="true" version="1" lat="-0.0001148376" lon="0.0030679751">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="341.859985" />
+    <tag k="local_y" v="-12.710341" />
+  </node>
+  <node id="3653" visible="true" version="1" lat="-0.0005210654" lon="0.0028213422">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="314.378107" />
+    <tag k="local_y" v="-57.672710" />
+  </node>
+  <node id="3654" visible="true" version="1" lat="-0.0005535908" lon="0.0028213461">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="314.378546" />
+    <tag k="local_y" v="-61.272710" />
+  </node>
+  <node id="3656" visible="true" version="1" lat="-0.0005596204" lon="0.0028875903">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="321.760040" />
+    <tag k="local_y" v="-61.940075" />
+  </node>
+  <node id="3657" visible="true" version="1" lat="-0.0005686553" lon="0.0028875914">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="321.760162" />
+    <tag k="local_y" v="-62.940075" />
+  </node>
+  <node id="3660" visible="true" version="1" lat="-0.0003387992" lon="0.0030214632">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="336.677258" />
+    <tag k="local_y" v="-37.498997" />
+  </node>
+  <node id="3661" visible="true" version="1" lat="-0.0003387795" lon="0.0029891554">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="333.077259" />
+    <tag k="local_y" v="-37.496823" />
+  </node>
+  <node id="3663" visible="true" version="1" lat="-0.0004054885" lon="0.0029838853">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="332.490021" />
+    <tag k="local_y" v="-44.880341" />
+  </node>
+  <node id="3664" visible="true" version="1" lat="-0.0004054830" lon="0.0029749109">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="331.490021" />
+    <tag k="local_y" v="-44.879737" />
+  </node>
+  <node id="3667" visible="true" version="1" lat="-0.0005212594" lon="0.0012235523">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="136.338755" />
+    <tag k="local_y" v="-57.694404" />
+  </node>
+  <node id="3668" visible="true" version="1" lat="-0.0005537848" lon="0.0012235561">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="136.339193" />
+    <tag k="local_y" v="-61.294404" />
+  </node>
+  <node id="3670" visible="true" version="1" lat="-0.0005582625" lon="0.0012944606">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="144.239975" />
+    <tag k="local_y" v="-61.789997" />
+  </node>
+  <node id="3671" visible="true" version="1" lat="-0.0005672974" lon="0.0012944617">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="144.240097" />
+    <tag k="local_y" v="-62.789997" />
+  </node>
+  <node id="3674" visible="true" version="1" lat="-0.0003392631" lon="0.0013985127">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="155.834316" />
+    <tag k="local_y" v="-37.550564" />
+  </node>
+  <node id="3675" visible="true" version="1" lat="-0.0003392236" lon="0.0013662051">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="152.234318" />
+    <tag k="local_y" v="-37.546192" />
+  </node>
+  <node id="3677" visible="true" version="1" lat="-0.0004092842" lon="0.0013623965">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="151.809951" />
+    <tag k="local_y" v="-45.300683" />
+  </node>
+  <node id="3678" visible="true" version="1" lat="-0.0004092732" lon="0.0013534222">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="150.809952" />
+    <tag k="local_y" v="-45.299468" />
+  </node>
+  <node id="3681" visible="true" version="1" lat="-0.0005176010" lon="0.0015891714">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="177.079153" />
+    <tag k="local_y" v="-57.289437" />
+  </node>
+  <node id="3682" visible="true" version="1" lat="-0.0004850756" lon="0.0015891675">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="177.078714" />
+    <tag k="local_y" v="-53.689437" />
+  </node>
+  <node id="3684" visible="true" version="1" lat="-0.0004836353" lon="0.0015155000">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="168.870056" />
+    <tag k="local_y" v="-53.530037" />
+  </node>
+  <node id="3685" visible="true" version="1" lat="-0.0004746005" lon="0.0015154990">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="168.869934" />
+    <tag k="local_y" v="-52.530037" />
+  </node>
+  <node id="3688" visible="true" version="1" lat="-0.0029707490" lon="0.0028448498">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="316.997864" />
+    <tag k="local_y" v="-328.809985" />
+  </node>
+  <node id="3689" visible="true" version="1" lat="-0.0030032744" lon="0.0028448497">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="316.997864" />
+    <tag k="local_y" v="-332.409985" />
+  </node>
+  <node id="3691" visible="true" version="1" lat="-0.0030071593" lon="0.0029163946">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="324.970001" />
+    <tag k="local_y" v="-332.839966" />
+  </node>
+  <node id="3692" visible="true" version="1" lat="-0.0030161941" lon="0.0029163946">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="324.970001" />
+    <tag k="local_y" v="-333.839966" />
+  </node>
+  <node id="3695" visible="true" version="1" lat="-0.0027893630" lon="0.0030199899">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="336.513440" />
+    <tag k="local_y" v="-308.733692" />
+  </node>
+  <node id="3696" visible="true" version="1" lat="-0.0027893433" lon="0.0029876822">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="332.913440" />
+    <tag k="local_y" v="-308.731518" />
+  </node>
+  <node id="3698" visible="true" version="1" lat="-0.0028581787" lon="0.0029843302">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="332.539947" />
+    <tag k="local_y" v="-316.350400" />
+  </node>
+  <node id="3699" visible="true" version="1" lat="-0.0028581732" lon="0.0029753559">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="331.539948" />
+    <tag k="local_y" v="-316.349796" />
+  </node>
+  <node id="3702" visible="true" version="1" lat="-0.0029671355" lon="0.0032163750">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="358.396362" />
+    <tag k="local_y" v="-328.409985" />
+  </node>
+  <node id="3703" visible="true" version="1" lat="-0.0029346100" lon="0.0032163750">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="358.396362" />
+    <tag k="local_y" v="-324.809985" />
+  </node>
+  <node id="3705" visible="true" version="1" lat="-0.0029325328" lon="0.0031374333">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="349.600006" />
+    <tag k="local_y" v="-324.580078" />
+  </node>
+  <node id="3706" visible="true" version="1" lat="-0.0029234979" lon="0.0031374333">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="349.600006" />
+    <tag k="local_y" v="-323.580078" />
+  </node>
+  <node id="3709" visible="true" version="1" lat="-0.0029703874" lon="0.0005973651">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="66.563998" />
+    <tag k="local_y" v="-328.770282" />
+  </node>
+  <node id="3710" visible="true" version="1" lat="-0.0030029129" lon="0.0005973477">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="66.562070" />
+    <tag k="local_y" v="-332.370282" />
+  </node>
+  <node id="3712" visible="true" version="1" lat="-0.0030071568" lon="0.0006794471">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="75.710282" />
+    <tag k="local_y" v="-332.839996" />
+  </node>
+  <node id="3713" visible="true" version="1" lat="-0.0030161916" lon="0.0006794423">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="75.709746" />
+    <tag k="local_y" v="-333.839996" />
+  </node>
+  <node id="3716" visible="true" version="1" lat="-0.0027918900" lon="0.0008096357">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="90.216977" />
+    <tag k="local_y" v="-309.013703" />
+  </node>
+  <node id="3717" visible="true" version="1" lat="-0.0027918950" lon="0.0007773280">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="86.616977" />
+    <tag k="local_y" v="-309.014251" />
+  </node>
+  <node id="3719" visible="true" version="1" lat="-0.0028581722" lon="0.0007729571">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="86.129936" />
+    <tag k="local_y" v="-316.349991" />
+  </node>
+  <node id="3720" visible="true" version="1" lat="-0.0028581736" lon="0.0007639827">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="85.129936" />
+    <tag k="local_y" v="-316.350143" />
+  </node>
+  <node id="3723" visible="true" version="1" lat="-0.0029669623" lon="0.0010245880">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="114.168814" />
+    <tag k="local_y" v="-328.391125" />
+  </node>
+  <node id="3724" visible="true" version="1" lat="-0.0029344369" lon="0.0010245915">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="114.169199" />
+    <tag k="local_y" v="-324.791125" />
+  </node>
+  <node id="3726" visible="true" version="1" lat="-0.0029325295" lon="0.0009523544">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="106.119926" />
+    <tag k="local_y" v="-324.580017" />
+  </node>
+  <node id="3727" visible="true" version="1" lat="-0.0029234946" lon="0.0009523554">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="106.120033" />
+    <tag k="local_y" v="-323.580017" />
+  </node>
+  <node id="3730" visible="true" version="1" lat="-0.0016059949" lon="0.0008094582">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="90.197026" />
+    <tag k="local_y" v="-177.755784" />
+  </node>
+  <node id="3731" visible="true" version="1" lat="-0.0016059999" lon="0.0007771505">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="86.597026" />
+    <tag k="local_y" v="-177.756332" />
+  </node>
+  <node id="3733" visible="true" version="1" lat="-0.0016740646" lon="0.0007738565">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="86.229988" />
+    <tag k="local_y" v="-185.289917" />
+  </node>
+  <node id="3734" visible="true" version="1" lat="-0.0016740660" lon="0.0007648821">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="85.229988" />
+    <tag k="local_y" v="-185.290069" />
+  </node>
+  <node id="3737" visible="true" version="1" lat="-0.0017793366" lon="0.0009967163">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="111.062941" />
+    <tag k="local_y" v="-196.941663" />
+  </node>
+  <node id="3738" visible="true" version="1" lat="-0.0017468112" lon="0.0009967190">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="111.063234" />
+    <tag k="local_y" v="-193.341663" />
+  </node>
+  <node id="3740" visible="true" version="1" lat="-0.0017441760" lon="0.0009218433">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="102.719945" />
+    <tag k="local_y" v="-193.050003" />
+  </node>
+  <node id="3741" visible="true" version="1" lat="-0.0017351412" lon="0.0009218440">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="102.720027" />
+    <tag k="local_y" v="-192.050003" />
+  </node>
+  <node id="3744" visible="true" version="1" lat="-0.0019622845" lon="0.0008131013">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="90.603023" />
+    <tag k="local_y" v="-217.190826" />
+  </node>
+  <node id="3745" visible="true" version="1" lat="-0.0019622796" lon="0.0008454090">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="94.203023" />
+    <tag k="local_y" v="-217.190278" />
+  </node>
+  <node id="3747" visible="true" version="1" lat="-0.0018965944" lon="0.0008479842">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="94.489967" />
+    <tag k="local_y" v="-209.920074" />
+  </node>
+  <node id="3748" visible="true" version="1" lat="-0.0018965930" lon="0.0008569586">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="95.489967" />
+    <tag k="local_y" v="-209.919922" />
+  </node>
+  <node id="3751" visible="true" version="1" lat="-0.0010143025" lon="0.0008093696">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="90.187070" />
+    <tag k="local_y" v="-112.265740" />
+  </node>
+  <node id="3752" visible="true" version="1" lat="-0.0010143074" lon="0.0007770619">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="86.587070" />
+    <tag k="local_y" v="-112.266288" />
+  </node>
+  <node id="3754" visible="true" version="1" lat="-0.0010819209" lon="0.0007738572">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="86.229988" />
+    <tag k="local_y" v="-119.749924" />
+  </node>
+  <node id="3755" visible="true" version="1" lat="-0.0010819223" lon="0.0007648829">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="85.229988" />
+    <tag k="local_y" v="-119.750076" />
+  </node>
+  <node id="3758" visible="true" version="1" lat="-0.0011855455" lon="0.0009990524">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="111.323163" />
+    <tag k="local_y" v="-131.219327" />
+  </node>
+  <node id="3759" visible="true" version="1" lat="-0.0011530200" lon="0.0009990669">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="111.324771" />
+    <tag k="local_y" v="-127.619327" />
+  </node>
+  <node id="3761" visible="true" version="1" lat="-0.0011503157" lon="0.0009218424">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="102.719763" />
+    <tag k="local_y" v="-127.320015" />
+  </node>
+  <node id="3762" visible="true" version="1" lat="-0.0011412808" lon="0.0009218464">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="102.720209" />
+    <tag k="local_y" v="-126.320015" />
+  </node>
+  <node id="3765" visible="true" version="1" lat="-0.0013780506" lon="0.0008130138">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="90.593188" />
+    <tag k="local_y" v="-152.526321" />
+  </node>
+  <node id="3766" visible="true" version="1" lat="-0.0013780457" lon="0.0008453215">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="94.193188" />
+    <tag k="local_y" v="-152.525773" />
+  </node>
+  <node id="3768" visible="true" version="1" lat="-0.0013044508" lon="0.0008479850">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="94.489967" />
+    <tag k="local_y" v="-144.380096" />
+  </node>
+  <node id="3769" visible="true" version="1" lat="-0.0013044494" lon="0.0008569594">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="95.489967" />
+    <tag k="local_y" v="-144.379944" />
+  </node>
+  <node id="3772" visible="true" version="1" lat="-0.0003458917" lon="0.0008092695">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="90.175824" />
+    <tag k="local_y" v="-38.284314" />
+  </node>
+  <node id="3773" visible="true" version="1" lat="-0.0003458966" lon="0.0007769618">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="86.575824" />
+    <tag k="local_y" v="-38.284862" />
+  </node>
+  <node id="3775" visible="true" version="1" lat="-0.0004136133" lon="0.0007738581">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="86.229996" />
+    <tag k="local_y" v="-45.779923" />
+  </node>
+  <node id="3776" visible="true" version="1" lat="-0.0004136147" lon="0.0007648838">
+    <tag k="ele" v="3.104207" />
+    <tag k="local_x" v="85.229996" />
+    <tag k="local_y" v="-45.780075" />
+  </node>
+  <node id="3779" visible="true" version="1" lat="-0.0005176742" lon="0.0009869525">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="109.974798" />
+    <tag k="local_y" v="-57.297616" />
+  </node>
+  <node id="3780" visible="true" version="1" lat="-0.0004851487" lon="0.0009869486">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="109.974359" />
+    <tag k="local_y" v="-53.697616" />
+  </node>
+  <node id="3782" visible="true" version="1" lat="-0.0004820081" lon="0.0009218459">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="102.720062" />
+    <tag k="local_y" v="-53.350018" />
+  </node>
+  <node id="3783" visible="true" version="1" lat="-0.0004729733" lon="0.0009218448">
+    <tag k="ele" v="3.103262" />
+    <tag k="local_x" v="102.719940" />
+    <tag k="local_y" v="-52.350018" />
+  </node>
+  <node id="3786" visible="true" version="1" lat="-0.0007036180" lon="0.0008129128">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="90.581844" />
+    <tag k="local_y" v="-77.878387" />
+  </node>
+  <node id="3787" visible="true" version="1" lat="-0.0007036131" lon="0.0008452205">
+    <tag k="ele" v="0.000000" />
+    <tag k="local_x" v="94.181844" />
+    <tag k="local_y" v="-77.877839" />
+  </node>
+  <node id="3789" visible="true" version="1" lat="-0.0006361430" lon="0.0008479859">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="94.489975" />
+    <tag k="local_y" v="-70.410072" />
+  </node>
+  <node id="3790" visible="true" version="1" lat="-0.0006361416" lon="0.0008569603">
+    <tag k="ele" v="3.103242" />
+    <tag k="local_x" v="95.489975" />
+    <tag k="local_y" v="-70.409920" />
+  </node>
   <way id="1000" visible="true" version="1">
     <nd ref="1002" />
     <nd ref="1004" />
@@ -11904,6 +12624,438 @@
     <nd ref="1142" />
     <nd ref="1154" />
   </way>
+  <way id="3543" visible="true" version="1">
+    <nd ref="3542" />
+    <nd ref="3541" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3546" visible="true" version="1">
+    <nd ref="3544" />
+    <nd ref="3545" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3550" visible="true" version="1">
+    <nd ref="3549" />
+    <nd ref="3548" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3553" visible="true" version="1">
+    <nd ref="3551" />
+    <nd ref="3552" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3557" visible="true" version="1">
+    <nd ref="3556" />
+    <nd ref="3555" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3560" visible="true" version="1">
+    <nd ref="3558" />
+    <nd ref="3559" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3564" visible="true" version="1">
+    <nd ref="3563" />
+    <nd ref="3562" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3567" visible="true" version="1">
+    <nd ref="3565" />
+    <nd ref="3566" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3571" visible="true" version="1">
+    <nd ref="3570" />
+    <nd ref="3569" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3574" visible="true" version="1">
+    <nd ref="3572" />
+    <nd ref="3573" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3578" visible="true" version="1">
+    <nd ref="3577" />
+    <nd ref="3576" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3581" visible="true" version="1">
+    <nd ref="3579" />
+    <nd ref="3580" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3585" visible="true" version="1">
+    <nd ref="3584" />
+    <nd ref="3583" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3588" visible="true" version="1">
+    <nd ref="3586" />
+    <nd ref="3587" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3592" visible="true" version="1">
+    <nd ref="3591" />
+    <nd ref="3590" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3595" visible="true" version="1">
+    <nd ref="3593" />
+    <nd ref="3594" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3599" visible="true" version="1">
+    <nd ref="3598" />
+    <nd ref="3597" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3602" visible="true" version="1">
+    <nd ref="3600" />
+    <nd ref="3601" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3606" visible="true" version="1">
+    <nd ref="3605" />
+    <nd ref="3604" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3609" visible="true" version="1">
+    <nd ref="3607" />
+    <nd ref="3608" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3613" visible="true" version="1">
+    <nd ref="3612" />
+    <nd ref="3611" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3616" visible="true" version="1">
+    <nd ref="3614" />
+    <nd ref="3615" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3620" visible="true" version="1">
+    <nd ref="3619" />
+    <nd ref="3618" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3623" visible="true" version="1">
+    <nd ref="3621" />
+    <nd ref="3622" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3627" visible="true" version="1">
+    <nd ref="3626" />
+    <nd ref="3625" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3630" visible="true" version="1">
+    <nd ref="3628" />
+    <nd ref="3629" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3634" visible="true" version="1">
+    <nd ref="3633" />
+    <nd ref="3632" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3637" visible="true" version="1">
+    <nd ref="3635" />
+    <nd ref="3636" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3641" visible="true" version="1">
+    <nd ref="3640" />
+    <nd ref="3639" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3644" visible="true" version="1">
+    <nd ref="3642" />
+    <nd ref="3643" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3648" visible="true" version="1">
+    <nd ref="3647" />
+    <nd ref="3646" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3651" visible="true" version="1">
+    <nd ref="3649" />
+    <nd ref="3650" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3655" visible="true" version="1">
+    <nd ref="3654" />
+    <nd ref="3653" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3658" visible="true" version="1">
+    <nd ref="3656" />
+    <nd ref="3657" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3662" visible="true" version="1">
+    <nd ref="3661" />
+    <nd ref="3660" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3665" visible="true" version="1">
+    <nd ref="3663" />
+    <nd ref="3664" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3669" visible="true" version="1">
+    <nd ref="3668" />
+    <nd ref="3667" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3672" visible="true" version="1">
+    <nd ref="3670" />
+    <nd ref="3671" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3676" visible="true" version="1">
+    <nd ref="3675" />
+    <nd ref="3674" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3679" visible="true" version="1">
+    <nd ref="3677" />
+    <nd ref="3678" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3683" visible="true" version="1">
+    <nd ref="3682" />
+    <nd ref="3681" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3686" visible="true" version="1">
+    <nd ref="3684" />
+    <nd ref="3685" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3690" visible="true" version="1">
+    <nd ref="3689" />
+    <nd ref="3688" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3693" visible="true" version="1">
+    <nd ref="3691" />
+    <nd ref="3692" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3697" visible="true" version="1">
+    <nd ref="3696" />
+    <nd ref="3695" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3700" visible="true" version="1">
+    <nd ref="3698" />
+    <nd ref="3699" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3704" visible="true" version="1">
+    <nd ref="3703" />
+    <nd ref="3702" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3707" visible="true" version="1">
+    <nd ref="3705" />
+    <nd ref="3706" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3711" visible="true" version="1">
+    <nd ref="3710" />
+    <nd ref="3709" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3714" visible="true" version="1">
+    <nd ref="3712" />
+    <nd ref="3713" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3718" visible="true" version="1">
+    <nd ref="3717" />
+    <nd ref="3716" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3721" visible="true" version="1">
+    <nd ref="3719" />
+    <nd ref="3720" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3725" visible="true" version="1">
+    <nd ref="3724" />
+    <nd ref="3723" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3728" visible="true" version="1">
+    <nd ref="3726" />
+    <nd ref="3727" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3732" visible="true" version="1">
+    <nd ref="3731" />
+    <nd ref="3730" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3735" visible="true" version="1">
+    <nd ref="3733" />
+    <nd ref="3734" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3739" visible="true" version="1">
+    <nd ref="3738" />
+    <nd ref="3737" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3742" visible="true" version="1">
+    <nd ref="3740" />
+    <nd ref="3741" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3746" visible="true" version="1">
+    <nd ref="3745" />
+    <nd ref="3744" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3749" visible="true" version="1">
+    <nd ref="3747" />
+    <nd ref="3748" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3753" visible="true" version="1">
+    <nd ref="3752" />
+    <nd ref="3751" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3756" visible="true" version="1">
+    <nd ref="3754" />
+    <nd ref="3755" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3760" visible="true" version="1">
+    <nd ref="3759" />
+    <nd ref="3758" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3763" visible="true" version="1">
+    <nd ref="3761" />
+    <nd ref="3762" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3767" visible="true" version="1">
+    <nd ref="3766" />
+    <nd ref="3765" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3770" visible="true" version="1">
+    <nd ref="3768" />
+    <nd ref="3769" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3774" visible="true" version="1">
+    <nd ref="3773" />
+    <nd ref="3772" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3777" visible="true" version="1">
+    <nd ref="3775" />
+    <nd ref="3776" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3781" visible="true" version="1">
+    <nd ref="3780" />
+    <nd ref="3779" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3784" visible="true" version="1">
+    <nd ref="3782" />
+    <nd ref="3783" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
+  <way id="3788" visible="true" version="1">
+    <nd ref="3787" />
+    <nd ref="3786" />
+    <tag k="type" v="stop_line" />
+  </way>
+  <way id="3791" visible="true" version="1">
+    <nd ref="3789" />
+    <nd ref="3790" />
+    <tag k="type" v="traffic_light" />
+    <tag k="subtype" v="red_yellow_green" />
+    <tag k="height" v="0.8" />
+  </way>
   <relation id="1006" visible="true" version="1">
     <member type="way" ref="1001" role="left" />
     <member type="way" ref="1000" role="right" />
@@ -11915,36 +13067,42 @@
     <member type="way" ref="1007" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3645" role="regulatory_element" />
   </relation>
   <relation id="1020" visible="true" version="1">
     <member type="way" ref="1015" role="left" />
     <member type="way" ref="1014" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3547" role="regulatory_element" />
   </relation>
   <relation id="1027" visible="true" version="1">
     <member type="way" ref="1022" role="left" />
     <member type="way" ref="1021" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3575" role="regulatory_element" />
   </relation>
   <relation id="1034" visible="true" version="1">
     <member type="way" ref="1029" role="left" />
     <member type="way" ref="1028" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3589" role="regulatory_element" />
   </relation>
   <relation id="1043" visible="true" version="1">
     <member type="way" ref="1036" role="left" />
     <member type="way" ref="1035" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3554" role="regulatory_element" />
   </relation>
   <relation id="1050" visible="true" version="1">
     <member type="way" ref="1045" role="left" />
     <member type="way" ref="1044" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3568" role="regulatory_element" />
   </relation>
   <relation id="1057" visible="true" version="1">
     <member type="way" ref="1052" role="left" />
@@ -11957,12 +13115,14 @@
     <member type="way" ref="1058" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3764" role="regulatory_element" />
   </relation>
   <relation id="1071" visible="true" version="1">
     <member type="way" ref="1066" role="left" />
     <member type="way" ref="1065" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3624" role="regulatory_element" />
   </relation>
   <relation id="1078" visible="true" version="1">
     <member type="way" ref="1073" role="left" />
@@ -11975,24 +13135,28 @@
     <member type="way" ref="1079" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3715" role="regulatory_element" />
   </relation>
   <relation id="1094" visible="true" version="1">
     <member type="way" ref="1087" role="left" />
     <member type="way" ref="1086" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3729" role="regulatory_element" />
   </relation>
   <relation id="1101" visible="true" version="1">
     <member type="way" ref="1096" role="left" />
     <member type="way" ref="1095" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3694" role="regulatory_element" />
   </relation>
   <relation id="1108" visible="true" version="1">
     <member type="way" ref="1103" role="left" />
     <member type="way" ref="1102" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3708" role="regulatory_element" />
   </relation>
   <relation id="1115" visible="true" version="1">
     <member type="way" ref="1110" role="left" />
@@ -12017,24 +13181,28 @@
     <member type="way" ref="1130" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3785" role="regulatory_element" />
   </relation>
   <relation id="1143" visible="true" version="1">
     <member type="way" ref="1138" role="left" />
     <member type="way" ref="1137" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3673" role="regulatory_element" />
   </relation>
   <relation id="1150" visible="true" version="1">
     <member type="way" ref="1145" role="left" />
     <member type="way" ref="1144" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3687" role="regulatory_element" />
   </relation>
   <relation id="1157" visible="true" version="1">
     <member type="way" ref="1152" role="left" />
     <member type="way" ref="1151" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3659" role="regulatory_element" />
   </relation>
   <relation id="1192" visible="true" version="1">
     <member type="way" ref="1159" role="left" />
@@ -12053,12 +13221,14 @@
     <member type="way" ref="1228" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3743" role="regulatory_element" />
   </relation>
   <relation id="1241" visible="true" version="1">
     <member type="way" ref="1236" role="left" />
     <member type="way" ref="1235" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3603" role="regulatory_element" />
   </relation>
   <relation id="1280" visible="true" version="1">
     <member type="way" ref="1243" role="left" />
@@ -12101,48 +13271,56 @@
     <member type="way" ref="1406" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3652" role="regulatory_element" />
   </relation>
   <relation id="1419" visible="true" version="1">
     <member type="way" ref="1414" role="left" />
     <member type="way" ref="1413" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3666" role="regulatory_element" />
   </relation>
   <relation id="1426" visible="true" version="1">
     <member type="way" ref="1421" role="left" />
     <member type="way" ref="1420" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3638" role="regulatory_element" />
   </relation>
   <relation id="1433" visible="true" version="1">
     <member type="way" ref="1428" role="left" />
     <member type="way" ref="1427" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3631" role="regulatory_element" />
   </relation>
   <relation id="1440" visible="true" version="1">
     <member type="way" ref="1435" role="left" />
     <member type="way" ref="1434" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3617" role="regulatory_element" />
   </relation>
   <relation id="1447" visible="true" version="1">
     <member type="way" ref="1442" role="left" />
     <member type="way" ref="1441" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3610" role="regulatory_element" />
   </relation>
   <relation id="1454" visible="true" version="1">
     <member type="way" ref="1449" role="left" />
     <member type="way" ref="1448" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3596" role="regulatory_element" />
   </relation>
   <relation id="1461" visible="true" version="1">
     <member type="way" ref="1456" role="left" />
     <member type="way" ref="1455" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3701" role="regulatory_element" />
   </relation>
   <relation id="1498" visible="true" version="1">
     <member type="way" ref="1463" role="left" />
@@ -12161,60 +13339,70 @@
     <member type="way" ref="1536" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3561" role="regulatory_element" />
   </relation>
   <relation id="1549" visible="true" version="1">
     <member type="way" ref="1544" role="left" />
     <member type="way" ref="1543" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3778" role="regulatory_element" />
   </relation>
   <relation id="1556" visible="true" version="1">
     <member type="way" ref="1551" role="left" />
     <member type="way" ref="1550" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3792" role="regulatory_element" />
   </relation>
   <relation id="1563" visible="true" version="1">
     <member type="way" ref="1558" role="left" />
     <member type="way" ref="1557" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3757" role="regulatory_element" />
   </relation>
   <relation id="1570" visible="true" version="1">
     <member type="way" ref="1565" role="left" />
     <member type="way" ref="1564" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3771" role="regulatory_element" />
   </relation>
   <relation id="1577" visible="true" version="1">
     <member type="way" ref="1572" role="left" />
     <member type="way" ref="1571" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3736" role="regulatory_element" />
   </relation>
   <relation id="1584" visible="true" version="1">
     <member type="way" ref="1579" role="left" />
     <member type="way" ref="1578" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3750" role="regulatory_element" />
   </relation>
   <relation id="1591" visible="true" version="1">
     <member type="way" ref="1586" role="left" />
     <member type="way" ref="1585" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3722" role="regulatory_element" />
   </relation>
   <relation id="1598" visible="true" version="1">
     <member type="way" ref="1593" role="left" />
     <member type="way" ref="1592" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3582" role="regulatory_element" />
   </relation>
   <relation id="1605" visible="true" version="1">
     <member type="way" ref="1600" role="left" />
     <member type="way" ref="1599" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+    <member type="relation" ref="3680" role="regulatory_element" />
   </relation>
   <relation id="1640" visible="true" version="1">
     <member type="way" ref="1607" role="left" />
@@ -12647,5 +13835,221 @@
     <member type="way" ref="3533" role="right" />
     <tag k="subtype" v="road" />
     <tag k="type" v="lanelet" />
+  </relation>
+  <relation id="3547" visible="true" version="1">
+    <member type="way" ref="3546" role="refers" />
+    <member type="way" ref="3543" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3554" visible="true" version="1">
+    <member type="way" ref="3553" role="refers" />
+    <member type="way" ref="3550" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3561" visible="true" version="1">
+    <member type="way" ref="3560" role="refers" />
+    <member type="way" ref="3557" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3568" visible="true" version="1">
+    <member type="way" ref="3567" role="refers" />
+    <member type="way" ref="3564" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3575" visible="true" version="1">
+    <member type="way" ref="3574" role="refers" />
+    <member type="way" ref="3571" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3582" visible="true" version="1">
+    <member type="way" ref="3581" role="refers" />
+    <member type="way" ref="3578" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3589" visible="true" version="1">
+    <member type="way" ref="3588" role="refers" />
+    <member type="way" ref="3585" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3596" visible="true" version="1">
+    <member type="way" ref="3595" role="refers" />
+    <member type="way" ref="3592" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3603" visible="true" version="1">
+    <member type="way" ref="3602" role="refers" />
+    <member type="way" ref="3599" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3610" visible="true" version="1">
+    <member type="way" ref="3609" role="refers" />
+    <member type="way" ref="3606" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3617" visible="true" version="1">
+    <member type="way" ref="3616" role="refers" />
+    <member type="way" ref="3613" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3624" visible="true" version="1">
+    <member type="way" ref="3623" role="refers" />
+    <member type="way" ref="3620" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3631" visible="true" version="1">
+    <member type="way" ref="3630" role="refers" />
+    <member type="way" ref="3627" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3638" visible="true" version="1">
+    <member type="way" ref="3637" role="refers" />
+    <member type="way" ref="3634" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3645" visible="true" version="1">
+    <member type="way" ref="3644" role="refers" />
+    <member type="way" ref="3641" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3652" visible="true" version="1">
+    <member type="way" ref="3651" role="refers" />
+    <member type="way" ref="3648" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3659" visible="true" version="1">
+    <member type="way" ref="3658" role="refers" />
+    <member type="way" ref="3655" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3666" visible="true" version="1">
+    <member type="way" ref="3665" role="refers" />
+    <member type="way" ref="3662" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3673" visible="true" version="1">
+    <member type="way" ref="3672" role="refers" />
+    <member type="way" ref="3669" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3680" visible="true" version="1">
+    <member type="way" ref="3679" role="refers" />
+    <member type="way" ref="3676" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3687" visible="true" version="1">
+    <member type="way" ref="3686" role="refers" />
+    <member type="way" ref="3683" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3694" visible="true" version="1">
+    <member type="way" ref="3693" role="refers" />
+    <member type="way" ref="3690" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3701" visible="true" version="1">
+    <member type="way" ref="3700" role="refers" />
+    <member type="way" ref="3697" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3708" visible="true" version="1">
+    <member type="way" ref="3707" role="refers" />
+    <member type="way" ref="3704" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3715" visible="true" version="1">
+    <member type="way" ref="3714" role="refers" />
+    <member type="way" ref="3711" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3722" visible="true" version="1">
+    <member type="way" ref="3721" role="refers" />
+    <member type="way" ref="3718" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3729" visible="true" version="1">
+    <member type="way" ref="3728" role="refers" />
+    <member type="way" ref="3725" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3736" visible="true" version="1">
+    <member type="way" ref="3735" role="refers" />
+    <member type="way" ref="3732" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3743" visible="true" version="1">
+    <member type="way" ref="3742" role="refers" />
+    <member type="way" ref="3739" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3750" visible="true" version="1">
+    <member type="way" ref="3749" role="refers" />
+    <member type="way" ref="3746" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3757" visible="true" version="1">
+    <member type="way" ref="3756" role="refers" />
+    <member type="way" ref="3753" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3764" visible="true" version="1">
+    <member type="way" ref="3763" role="refers" />
+    <member type="way" ref="3760" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3771" visible="true" version="1">
+    <member type="way" ref="3770" role="refers" />
+    <member type="way" ref="3767" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3778" visible="true" version="1">
+    <member type="way" ref="3777" role="refers" />
+    <member type="way" ref="3774" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3785" visible="true" version="1">
+    <member type="way" ref="3784" role="refers" />
+    <member type="way" ref="3781" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
+  </relation>
+  <relation id="3792" visible="true" version="1">
+    <member type="way" ref="3791" role="refers" />
+    <member type="way" ref="3788" role="ref_line" />
+    <tag k="type" v="regulatory_element" />
+    <tag k="subtype" v="traffic_light" />
   </relation>
 </osm>

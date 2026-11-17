@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Start bridge + Autoware inside the container, logs into <run_dir>.
+# Usage: tools/stack.sh <run_dir> <gt|full> <sensor_mapping> <max_real_delta_s> <scenario_json> [lockstep true|false]
+#   sensor_mapping: nuscenes_800x450 | nuscenes_1600x900 | nuscenes_no_cameras
+# Stops everything on SIGTERM/SIGINT.
+set +u
+RUN=$1; MODE=$2; MAPPING=$3; DT=$4; SCEN=$5; LOCK=${6:-false}
+MAP=/home/aw/autoware_data/maps/Town01
+mkdir -p "$RUN"
+source /opt/autoware/setup.bash
+source /home/aw/baseline/ros2_ws/install/setup.bash
+pids=()
+cleanup() { for p in "${pids[@]}"; do kill -INT "$p" 2>/dev/null; done; sleep 8; for p in "${pids[@]}"; do kill -KILL "$p" 2>/dev/null; done; pkill -f ros2 2>/dev/null; exit 0; }
+trap cleanup INT TERM
+
+GT=false; PERC=camera_lidar_radar_fusion; EMPTY=false
+if [ "$MODE" = gt ]; then GT=true; PERC=lidar; EMPTY=true; fi
+
+ros2 launch nusc_carla_bridge nusc_carla_bridge.launch.xml map_path:=$MAP sensor_mapping:=$MAPPING \
+  max_real_delta_seconds:=$DT scenario_file:=$SCEN publish_gt_objects:=$GT lockstep:=$LOCK \
+  > "$RUN/bridge.log" 2>&1 &
+pids+=($!)
+for i in $(seq 1 120); do grep -q "scenario ready" "$RUN/bridge.log" && break; sleep 1; done
+grep -q "scenario ready" "$RUN/bridge.log" || { echo "bridge did not start"; tail -20 "$RUN/bridge.log"; cleanup; }
+echo "bridge up"
+
+ros2 launch autoware_launch e2e_simulator.launch.xml map_path:=$MAP vehicle_model:=sample_vehicle \
+  sensor_model:=nuscenes_sensor_kit simulator_type:=carla launch_simulator_interface:=false \
+  use_sim_time:=true rviz:=false perception_mode:=$PERC use_traffic_light_recognition:=false \
+  use_empty_dynamic_object_publisher:=$EMPTY data_path:=/home/aw/autoware_data/ml_models \
+  > "$RUN/autoware.log" 2>&1 &
+pids+=($!)
+echo "autoware launching"
+if [ "$MODE" = gt ]; then
+  # our bridge publishes ground-truth objects on the same topic; remove the empty publisher
+  for i in $(seq 1 180); do pkill -f empty_objects_publisher && { echo "empty_objects_publisher stopped"; break; }; sleep 1; done
+fi
+wait

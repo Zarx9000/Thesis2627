@@ -7,6 +7,7 @@
 #   ../                -> /home/aw/baseline                    (this project, read-write)
 #   ../maps            -> /home/aw/autoware_data/maps          (Town01 lanelet2 + pcd)
 #   ../data/ml_models  -> /home/aw/autoware_data/ml_models     (Autoware's default model dir)
+#   D:/Sim/CARLA_0.9.16/PythonAPI/carla -> /home/aw/carla_pythonapi (agents: route planner), read-only
 #   ../../Playground_Autoware_2/docker -> /home/aw/playground_docker (read-only, DDS config reused)
 services:
   autoware:
@@ -38,6 +39,7 @@ services:
       - ../maps:/home/aw/autoware_data/maps
       - ../data/ml_models:/home/aw/autoware_data/ml_models
       - ../../Playground_Autoware_2/docker:/home/aw/playground_docker:ro
+      - /mnt/d/Sim/CARLA_0.9.16/PythonAPI/carla:/home/aw/carla_pythonapi:ro
     working_dir: /home/aw/baseline
     deploy:
       resources:

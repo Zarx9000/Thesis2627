@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>nusc_carla_bridge</name>
+  <version>0.1.0</version>
+  <description>autoware_carla_interface 0.52 extended with nuScenes sensor kit support, radar, ground truth, scenario setup, event sensors and lockstep</description>
+  <maintainer email="thesis@example.com">thesis</maintainer>
+  <license>Apache License 2.0</license>
+  <exec_depend>autoware_carla_interface</exec_depend>
+  <exec_depend>autoware_raw_vehicle_cmd_converter</exec_depend>
+  <exec_depend>autoware_perception_msgs</exec_depend>
+  <exec_depend>autoware_planning_msgs</exec_depend>
+  <exec_depend>autoware_control_msgs</exec_depend>
+  <exec_depend>nuscenes_sensor_kit_description</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

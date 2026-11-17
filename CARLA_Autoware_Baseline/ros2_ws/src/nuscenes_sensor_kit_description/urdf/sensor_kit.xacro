@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<!-- nuScenes sensor kit. Frames:
+     CAM_*/camera_link (x fwd, y left, z up) -> CAM_*/camera_optical_link (z fwd, x right, y down)
+     velodyne_top_base_link -> velodyne_top (point cloud frame)
+     RADAR_*/radar_link, tamagawa/imu_link, gnss_link
+     Poses come from config/sensor_kit_calibration.yaml (ROS convention). -->
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:macro name="fixed_frame" params="parent child c">
+    <joint name="${child}_joint" type="fixed">
+      <origin xyz="${c['x']} ${c['y']} ${c['z']}" rpy="${c['roll']} ${c['pitch']} ${c['yaw']}"/>
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+    </joint>
+    <link name="${child}"/>
+  </xacro:macro>
+
+  <xacro:macro name="camera" params="name cal">
+    <xacro:fixed_frame parent="sensor_kit_base_link" child="${name}/camera_link" c="${cal[name + '/camera_link']}"/>
+    <joint name="${name}/camera_optical_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+      <parent link="${name}/camera_link"/>
+      <child link="${name}/camera_optical_link"/>
+    </joint>
+    <link name="${name}/camera_optical_link"/>
+  </xacro:macro>
+
+  <xacro:macro name="sensor_kit_macro" params="parent x y z roll pitch yaw">
+    <xacro:arg name="config_dir" default="$(find nuscenes_sensor_kit_description)/config"/>
+    <xacro:property name="cal" value="${xacro.load_yaml('$(arg config_dir)/sensor_kit_calibration.yaml')['sensor_kit_base_link']}"/>
+
+    <joint name="sensor_kit_base_link_joint" type="fixed">
+      <origin rpy="${roll} ${pitch} ${yaw}" xyz="${x} ${y} ${z}"/>
+      <parent link="${parent}"/>
+      <child link="sensor_kit_base_link"/>
+    </joint>
+    <link name="sensor_kit_base_link"/>
+
+    <xacro:camera name="CAM_FRONT" cal="${cal}"/>
+    <xacro:camera name="CAM_FRONT_LEFT" cal="${cal}"/>
+    <xacro:camera name="CAM_FRONT_RIGHT" cal="${cal}"/>
+    <xacro:camera name="CAM_BACK" cal="${cal}"/>
+    <xacro:camera name="CAM_BACK_LEFT" cal="${cal}"/>
+    <xacro:camera name="CAM_BACK_RIGHT" cal="${cal}"/>
+
+    <xacro:fixed_frame parent="sensor_kit_base_link" child="velodyne_top_base_link" c="${cal['velodyne_top_base_link']}"/>
+    <joint name="velodyne_top_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <parent link="velodyne_top_base_link"/>
+      <child link="velodyne_top"/>
+    </joint>
+    <link name="velodyne_top"/>
+
+    <xacro:fixed_frame parent="sensor_kit_base_link" child="RADAR_FRONT/radar_link" c="${cal['RADAR_FRONT/radar_link']}"/>
+    <xacro:fixed_frame parent="sensor_kit_base_link" child="RADAR_FRONT_LEFT/radar_link" c="${cal['RADAR_FRONT_LEFT/radar_link']}"/>
+    <xacro:fixed_frame parent="sensor_kit_base_link" child="RADAR_FRONT_RIGHT/radar_link" c="${cal['RADAR_FRONT_RIGHT/radar_link']}"/>
+    <xacro:fixed_frame parent="sensor_kit_base_link" child="RADAR_BACK_LEFT/radar_link" c="${cal['RADAR_BACK_LEFT/radar_link']}"/>
+    <xacro:fixed_frame parent="sensor_kit_base_link" child="RADAR_BACK_RIGHT/radar_link" c="${cal['RADAR_BACK_RIGHT/radar_link']}"/>
+
+    <xacro:fixed_frame parent="sensor_kit_base_link" child="tamagawa/imu_link" c="${cal['tamagawa/imu_link']}"/>
+    <xacro:fixed_frame parent="sensor_kit_base_link" child="gnss_link" c="${cal['gnss_link']}"/>
+  </xacro:macro>
+</robot>
