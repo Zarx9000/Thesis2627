@@ -82,6 +82,10 @@ What to run next: **[docs/RUNNING.md](docs/RUNNING.md)**. How it works:
 Numbers in docs and results are labelled **MEASURED** (this setup), **SOURCED** [ref] or
 **ASSUMED**. References in IEEE style. No em dashes in thesis text.
 
+Exception to the thesis-wide rules in `../CLAUDE.md`, agreed 2026-11-17 for this folder
+only: running Autoware, running CARLA together with GPU jobs (Autoware perception), and
+models with inputs larger than 256x256 are allowed here. All other rules hold.
+
 ## References
 [1] Autoware Foundation, "autoware_carla_interface," Autoware Universe, v0.52.0, https://autowarefoundation.github.io/autoware_universe/main/simulator/autoware_carla_interface/
 [2] CARLA Team, "autoware-contents: maps," https://bitbucket.org/carla-simulator/autoware-contents
