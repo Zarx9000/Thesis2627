@@ -77,10 +77,10 @@ a { color: var(--accent) }
   <div class="eyebrow">Proposal for discussion · smart camera nodes in CARLA + Autoware</div>
   <h1>Gate and crop: camera nodes decide where the central computer looks</h1>
   <p class="lede col">Each camera is covered by a few small nodes. Every node runs one 256 px detector per frame at 30 fps and reports where objects are. The central computer runs Autoware's own detector only on full-resolution crops of those places. LiDAR, radar, fusion, planning and control stay exactly as in the baseline.</p>
-  <div class="claim"><b>Claim to test end to end:</b> at the same driving quality as the conventional baseline, the central computer's camera workload follows the scene instead of the number of cameras and megapixels. With a fixed central computer, that lets the vehicle carry more or better cameras without losing safety.</div>
+  <div class="claim"><b>Claim to test end to end:</b> at the same driving quality as the conventional baseline, the central computer's camera workload becomes a fixed, designed budget. Two rules make that work: <b>one crop per object</b> (detections of the same object by several nodes are merged before any crop is requested) and <b>a fixed crop budget per frame</b> (filled by priority). The camera network then grows by adding nodes, while the central camera load stays the same.</div>
   <div class="grid">
     <div class="tile"><b>Baseline</b><span>nuScenes sensor setup in CARLA: 6 cameras 1600 × 900 at 12 Hz, one 32-beam LiDAR, 5 radars; Autoware does all perception centrally; intercity driving scenarios.</span></div>
-    <div class="tile"><b>Proposed setup</b><span>Same sensors. Each camera gets 5 gate nodes (30 nodes in total); the central detector runs on crops; everything after the detector is unchanged.</span></div>
+    <div class="tile"><b>Proposed setup</b><span>Same sensors. Each camera gets 5 gate nodes (30 nodes in total). A central region manager merges duplicate detections and requests at most N crops per frame; the central detector runs on those crops; everything after the detector is unchanged.</span></div>
     <div class="tile"><b>Node limit</b><span>One 256 px inference per frame at 30 fps on an STM32N6 (YOLO11n 26.4 ms <span class="lbl">vendor</span>). More resolution means more nodes, not a bigger network.</span></div>
     <div class="tile"><b>Success means</b><span>No measurable loss in driving score, collisions or stops at the stopping distance, and lower central camera load; then a camera-scaling sweep shows where the baseline breaks first.</span></div>
   </div>
@@ -101,18 +101,22 @@ flowchart LR
   subgraph NODES["Gate nodes (5 per camera, ROS 2 emulators)"]
     TILE["cut own 22 deg tile<br/>resize to 256 px"]
     DET["int8 detector<br/>30 Hz + board latency"]
-    CROP["crop server<br/>2x object, at least 192 px"]
+    CROP["crop server<br/>buffers frames, cuts<br/>2x object, at least 192 px"]
   end
   subgraph CENTRAL["Central computer: Autoware"]
-    YOLO["tensorrt_yolox<br/>on crops only"]
+    RM["region manager<br/>1. merge duplicates<br/>2. rank by priority<br/>3. keep top N crops"]
+    YOLO["tensorrt_yolox<br/>on at most N crops"]
     MAP["boxes back to<br/>image coordinates"]
     FUS["camera-LiDAR fusion<br/>+ radar (unchanged)"]
     TRK["tracking, prediction"]
     PLAN["planning, control"]
   end
-  CAM --> TILE --> DET -->|"regions"| CROP
+  CAM --> TILE --> DET -->|"regions (bytes)"| RM
+  RM -->|"crop requests:<br/>best view per object"| CROP
   CAM -. "full-res frame" .-> CROP
   CROP -->|"crops"| YOLO --> MAP -->|"rois i"| FUS
+  RM -->|"unchecked regions:<br/>node box as is"| FUS
+  LID -->|"clusters for matching"| RM
   CAM -. "baseline: full images" .-> YOLO
   LID --> FUS
   RAD --> FUS
@@ -124,7 +128,8 @@ flowchart LR
     <tbody>
       <tr><td><b>Sensors in CARLA</b></td><td colspan="2">nuScenes layout: 6 cameras, 1 LiDAR, 5 radars; identical in both</td><td>CARLA partner</td></tr>
       <tr><td><b>Camera node</b></td><td>none (image straight to central)</td><td>ROS 2 node per gate node: cut its tile from the CARLA image, resize to 256 px, run the same int8 model as on the board, publish at most 30 Hz with the latency measured on the STM32N6</td><td>node student (model, latency); partner (ROS wrapper)</td></tr>
-      <tr><td><b>Crop server</b></td><td>none</td><td>Cuts full-resolution crops around the regions (2x the object, at least 192 px), caps crops per camera, adds one full frame per second as a safety net</td><td>node student</td></tr>
+      <tr><td><b>Region manager</b> (central)</td><td>none</td><td>Collects all node regions per frame. <b>1. Merge duplicates:</b> regions from different nodes that belong to the same object (matched through the projected LiDAR clusters, or through overlapping camera geometry) become one. <b>2. Rank:</b> closest to the planned path first, then shortest time to collision, then small far objects that still need a class. <b>3. Budget:</b> request crops for the top N only, each from the view with the most pixels on the object. Regions over budget go to fusion with the node's own box.</td><td>both (design), partner (ROS)</td></tr>
+      <tr><td><b>Crop server</b> (node)</td><td>none</td><td>Keeps the last few frames (about 100 ms) and cuts the requested full-resolution crops (2x the object, at least 192 px) at the matching timestamp; one full frame per second as an extra safety net</td><td>node student</td></tr>
       <tr><td><b>Central detector</b></td><td>tensorrt_yolox on whole images</td><td>tensorrt_yolox on the batch of crops; boxes mapped back to image coordinates and published as <span class="mono">rois{i}</span></td><td>partner</td></tr>
       <tr><td><b>Fusion, tracking, planning, control</b></td><td colspan="2">Autoware, unchanged (camera-LiDAR ROI fusion, radar, multi_object_tracker, planning, control)</td><td>partner</td></tr>
     </tbody>
@@ -161,13 +166,32 @@ flowchart LR
   <p class="muted">Central compute: crops × YOLO11n at 256 px against YOLO11n on the whole image at 1280 px (per image, <span class="lbl">M</span> crop counts, <span class="lbl">M</span> GFLOPs). Node power at 1 W per node <span class="lbl">vendor</span>.</p>
 </section>
 
+<section id="scaling">
+  <div class="eyebrow">3b · Scaling rules</div>
+  <h2>One crop per object and a fixed budget keep the central load flat</h2>
+  <p class="col">Without rules, every node that sees an object sends a crop of it, so central work still grows with the number of cameras, only more slowly than the baseline. Two rules change that: merge duplicates before requesting crops, and never process more than N crops per frame.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>What you add</th><th>Baseline</th><th>Gate + crop, no rules</th><th>Gate + crop with merge + budget</th></tr></thead>
+    <tbody>
+      <tr><td><b>Higher-resolution cameras</b> (1.4 → 8 MP)</td><td><span class="chip bad">grows with megapixels (about 6x)</span></td><td><span class="chip good">flat: same crops, sharper</span></td><td><span class="chip good">flat</span></td></tr>
+      <tr><td><b>Cameras in new directions</b></td><td><span class="chip bad">grows linearly</span></td><td><span class="chip warn">grows with the objects there</span> (side and rear views empty in 36 to 53 % of frames <span class="lbl">M</span>)</td><td><span class="chip good">grows with new objects, capped</span></td></tr>
+      <tr><td><b>Cameras overlapping the same area</b> (redundancy)</td><td><span class="chip bad">grows linearly</span></td><td><span class="chip bad">grows linearly: every view sends a crop</span></td><td><span class="chip good">flat: one crop per object</span></td></tr>
+      <tr><td><b>Busier scenes</b></td><td><span class="chip good">constant</span></td><td><span class="chip warn">grows: busiest 5 % of images about 1x baseline, worst 1.7x <span class="lbl">M</span></span></td><td><span class="chip good">bounded by N</span></td></tr>
+    </tbody>
+  </table></div>
+  <figure><h3>Figure 3 · Central camera workload as cameras are added (each new camera overlaps the existing views)</h3>
+    <svg class="figsvg" id="scaleSvg" viewBox="0 0 900 340" role="img" aria-label="Central camera workload against number of cameras"></svg>
+    <div class="legend" id="scaleLegend"></div>
+    <figcaption>Workload in "whole-image detector runs per frame". Baseline: 1 per camera. Gate + crop without rules: 0.35 per camera on average and 1.04 in the busiest 5 % of frames <span class="lbl">M</span>, growing with every camera because overlapping views send duplicate crops. With merge and budget the curve stops at the budget. The budget of 2 whole-image runs (about 29 crops of 256 px) is an example <span class="lbl">A</span>; choosing it is part of the hardware sizing. The question E2 answers: what driving quality the budget costs in the densest scenes.</figcaption></figure>
+</section>
+
 <section id="images">
   <div class="eyebrow">4 · What it looks like on real data</div>
   <h2>One nuScenes moment: what nodes send and what the central computer gets</h2>
-  <figure><h3>Figure 3 · Node outputs on the front camera</h3>
+  <figure><h3>Figure 4 · Node outputs on the front camera</h3>
     <a href="scenario_node_outputs.png"><img class="shot" src="scenario_node_outputs.png" alt="Front camera with ground truth, central detections, node regions, crops and masks"></a>
     <figcaption>scene-0916, a crowd at a bus stop. Bottom left is the proposed output: only the crops (orange) reach the central computer, here 16 crops covering 29 % of a busy image. This picture uses the 12-node gate; the 5-node gate gives similar crops with slightly larger node views.</figcaption></figure>
-  <figure><h3>Figure 4 · What the central computer ends up with (top view)</h3>
+  <figure><h3>Figure 5 · What the central computer ends up with (top view)</h3>
     <a href="scenario_central_bev.png"><img class="shot" src="scenario_central_bev.png" alt="Top views of fused outputs for several setups"></a>
     <figcaption>Top left is the baseline. The gate + crop setup feeds the same central fusion, so its output looks like the baseline wherever the gate finds the object. Ground truth in black, outputs filled, declared free space green.</figcaption></figure>
 </section>
@@ -180,12 +204,13 @@ flowchart LR
       <p>Baseline against gate + crop on the nuScenes sensor setup, same intercity scenarios, several seeds each.</p>
       <ul><li><b>Goal:</b> show no measurable loss (non-inferiority).</li><li><b>Expect:</b> equal driving, about 3x lower central camera compute on average (measured 0.35x), peaks near the baseline.</li></ul></div>
     <div><h3>E2 · Camera scaling at fixed central compute</h3>
-      <p>Give the central detector a fixed budget (images per second it may process). Increase camera count and resolution: 6 → 10 → 14 cameras, 1.4 → 8 MP.</p>
-      <ul><li><b>Goal:</b> find where the baseline starts dropping frames or adding latency, and how that shows up as collisions, late braking or lower safe speed.</li><li><b>Expect:</b> gate + crop keeps up longer, because crops follow objects, not pixels.</li></ul></div>
+      <p>Give the central detector a fixed capacity (the same GPU budget for every run). Increase camera count and resolution: 6 → 10 → 14 cameras, 1.4 → 8 MP. Run three variants: baseline, gate + crop without rules, gate + crop with merge + budget.</p>
+      <ul><li><b>Goal:</b> plot central load and driving score against camera count. Find where the baseline starts dropping frames or adding latency, and how that shows up as collisions, late braking or lower safe speed.</li><li><b>Expect:</b> baseline load rises, plain gate + crop rises more slowly, gate + crop with rules stays flat at the budget.</li></ul></div>
     <div><h3>E3 · Stress and failure</h3>
-      <ul><li>Dense crowds and traffic (worst-case crop load, crop cap active).</li><li>One node fails; a node drops frames; a dirty lens.</li><li>LiDAR fails: does the camera path still carry the vehicle?</li><li>Camera calibration error of 0.5° and 1°.</li></ul></div>
+      <ul><li>Dense crowds and traffic: how many objects fall outside the budget, and does it change driving? Sweep the budget N to find the smallest N with no loss.</li>
+        <li>Merge errors: two nearby pedestrians merged into one crop.</li><li>One node fails; a node drops frames; a dirty lens.</li><li>LiDAR fails: does the camera path still carry the vehicle?</li><li>Camera calibration error of 0.5° and 1°.</li></ul></div>
     <div><h3>Metrics</h3>
-      <ul><li>CARLA driving score, route completion, infraction penalty.</li><li>Collisions, red-light violations, minimum time to collision.</li><li>Highest speed that still passes a crossing-pedestrian scenario.</li><li>Central GPU load, camera input Mbit/s, latency from capture to control.</li></ul></div>
+      <ul><li>CARLA driving score, route completion, infraction penalty.</li><li>Collisions, red-light violations, minimum time to collision.</li><li>Highest speed that still passes a crossing-pedestrian scenario.</li><li>Central GPU load, camera input Mbit/s, latency from capture to control.</li><li>Crops per frame before and after merging, and objects left unchecked by the budget.</li></ul></div>
   </div>
   <div class="claim"><b>Acceptance criterion (fix before running):</b> driving score and collision count not worse than the baseline beyond the run-to-run spread over the seeds, no extra collisions in the safety scenarios, and recall at the stopping distance within a few percent of the baseline. If E1 fails this, the gate design changes before E2 is run.</div>
 </section>
@@ -197,7 +222,9 @@ flowchart LR
     <thead><tr><th>Risk</th><th>What we measured</th><th>Mitigation in the design</th></tr></thead>
     <tbody>
       <tr><td><b>The gate misses an object; the central computer never sees it</b></td><td>5-node gate covers 75 % (pedestrians) and 91 % (vehicles) of labelled objects; recall after crops equals central <span class="lbl">M</span></td><td>LiDAR and radar still see the object; one full frame per second through the central detector</td></tr>
-      <tr><td><b>Busy scenes: crops add up</b></td><td>5-node gate: on average 0.35x, at p95 1.04x, at worst 1.67x the whole-image detector <span class="lbl">M</span></td><td>Cap crops per camera; merge overlapping crops; prioritise by distance</td></tr>
+      <tr><td><b>Busy scenes: crops add up</b></td><td>5-node gate: on average 0.35x, at p95 1.04x, at worst 1.67x the whole-image detector <span class="lbl">M</span></td><td>Fixed crop budget N per frame, filled by priority (path, time to collision, distance); regions over budget keep the node's box and the LiDAR</td></tr>
+      <tr><td><b>Duplicate crops from overlapping nodes</b></td><td>Not measured yet (nuScenes cameras barely overlap)</td><td>Merge regions of the same object first, through the projected LiDAR clusters or the camera geometry; request one crop from the best view</td></tr>
+      <tr><td><b>Merge errors</b></td><td>Not measured yet</td><td>Merge only when both the LiDAR cluster and the image positions agree; two people close together keep separate crops when in doubt</td></tr>
       <tr><td><b>Node latency adds delay</b></td><td>Not measured on the board yet</td><td>Measure on the STM32N6 and inject the measured delay in CARLA</td></tr>
       <tr><td><b>Little gain at nuScenes resolution</b></td><td>Baseline central computer is not saturated with 6 × 1.4 MP cameras <span class="lbl">D</span></td><td>That is why E2 scales cameras and resolution at fixed central compute</td></tr>
       <tr><td><b>Thirty nodes to install and calibrate</b></td><td>(practical)</td><td>Report it as a cost; compare with one MPU node per camera running a 416 px gate</td></tr>
@@ -207,7 +234,7 @@ flowchart LR
 
 <section id="caveats">
   <div class="eyebrow">Read before quoting a number</div>
-  <p class="col muted">Testbench numbers are relative results on nuScenes mini (10 scenes) with YOLO11n, not the Autoware YOLOX detector, and 2D recall only; crops in Figure 3 come from the 12-node gate. Node timings are vendor model-zoo figures without capture and post-processing and must be measured on our STM32N6 board. CARLA images differ from real images, so the gate model should be checked on CARLA data before E1.</p>
+  <p class="col muted">Testbench numbers are relative results on nuScenes mini (10 scenes) with YOLO11n, not the Autoware YOLOX detector, and 2D recall only; crops in Figure 4 come from the 12-node gate. Merging and the crop budget are design rules that have not been measured yet; Figure 3 is a model built on the measured per-image costs with an assumed budget. Node timings are vendor model-zoo figures without capture and post-processing and must be measured on our STM32N6 board. CARLA images differ from real images, so the gate model should be checked on CARLA data before E1.</p>
 </section>
 </main>
 
@@ -269,7 +296,26 @@ function table() {
   }).join("");
   document.getElementById("layoutTable").innerHTML = `<thead><tr><th>Layout</th><th>Nodes / camera</th><th>Nodes total</th><th>Recall ped. (vs central)</th><th>Recall veh. (vs central)</th><th>Gate coverage ped. / veh.</th><th>Crops / image</th><th>Central compute mean / p95 / max</th><th>Node power</th></tr></thead><tbody>${rows}</tbody>`;
 }
-function drawAll() { layouts(); recall("recPed", "pedestrian", "Pedestrians"); recall("recVeh", "vehicle", "Vehicles"); legend(); table() }
+function scaling() {
+  const svg = document.getElementById("scaleSvg"); svg.innerHTML = "";
+  const L = 56, R = 880, Tp = 20, B = 290, N = 20, YMAX = 22, BUDGET = 2;
+  const sx = (n) => L + (n - 1) / (N - 1) * (R - L), sy = (v) => B - Math.min(v, YMAX) / YMAX * (B - Tp);
+  for (const v of [0, 5, 10, 15, 20]) { E("line", { x1: L, x2: R, y1: sy(v), y2: sy(v), stroke: cv("--rule"), "stroke-dasharray": "2 3" }, svg); T(svg, L - 8, sy(v) + 4, v, { "text-anchor": "end" }) }
+  for (const n of [1, 5, 10, 15, 20]) T(svg, sx(n), B + 18, n, { "text-anchor": "middle" });
+  T(svg, (L + R) / 2, B + 38, "number of cameras", { "text-anchor": "middle" });
+  T(svg, L, 12, "whole-image detector runs per frame", {});
+  const series = [["--ink", 1, "baseline", 3, "0"], ["--s2", 1.04, "gate + crop, no rules, busiest 5 %", 2.4, "0"], ["--s4", 0.35, "gate + crop, no rules, average", 2.4, "0"], ["--s3", null, "gate + crop with merge + budget", 3.4, "0"]];
+  for (const [col, slope, name, w, dash] of series) {
+    const pts = [];
+    for (let n = 1; n <= N; n++) pts.push([sx(n), sy(slope === null ? Math.min(1.04 * n, BUDGET) : slope * n)]);
+    const pl = E("polyline", { points: pts.map((p) => p.join(",")).join(" "), fill: "none", stroke: cv(col), "stroke-width": w, "stroke-dasharray": dash }, svg);
+    const t = E("title", {}, pl); t.textContent = name;
+  }
+  E("line", { x1: L, x2: R, y1: sy(BUDGET), y2: sy(BUDGET), stroke: cv("--s3"), "stroke-width": 1, "stroke-dasharray": "6 4" }, svg);
+  T(svg, R - 4, sy(BUDGET) - 7, "example budget N = 2 runs (about 29 crops)", { "text-anchor": "end", style: `fill:${cv("--s3")}` });
+  document.getElementById("scaleLegend").innerHTML = series.map(([c, , n]) => `<span><i style="background:var(${c})"></i>${n}</span>`).join("");
+}
+function drawAll() { layouts(); recall("recPed", "pedestrian", "Pedestrians"); recall("recVeh", "vehicle", "Vehicles"); legend(); table(); scaling() }
 drawAll();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
 </script>
