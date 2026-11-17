@@ -153,6 +153,21 @@ flowchart LR
   </table></div>
 </section>
 
+<section id="onnode">
+  <div class="eyebrow">2b · What runs on each node</div>
+  <h2>Four tasks per node, all within the 30 fps budget</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>On the node</th><th>Fits 30 fps?</th><th>What Autoware receives</th><th>Autoware adjustment</th><th>Why it is there</th></tr></thead>
+    <tbody>
+      <tr><td><b>Image processing + accurate timestamps</b><br><span class="muted">debayer, exposure, HDR, lens correction, synchronised clock</span></td><td><span class="chip good">● yes</span> in the camera hardware</td><td>nothing extra; used for the node's own detector and crops</td><td>none</td><td>Removes per-pixel image processing from the central computer, one of its input limits. Fusion and crop requests need correct timestamps.</td></tr>
+      <tr><td><b>2D detection → regions</b><br><span class="muted">YOLO11n / YOLOv8n int8 at 256 px</span></td><td><span class="chip good">● yes</span> 23.8 to 26.4 ms <span class="lbl">vendor</span>; one inference per frame</td><td>regions (a few bytes each) to the region manager</td><td>region manager: merge duplicates, rank, crop budget</td><td>Decides where the central computer looks. With 5 nodes per camera, recall matches the central detector <span class="lbl">M</span>.</td></tr>
+      <tr><td><b>Frame buffer + crops on request</b><br><span class="muted">keeps about 100 ms of frames, cuts 2x the object, at least 192 px</span></td><td><span class="chip good">● yes</span> no network; full frames need the external RAM <span class="lbl">D</span></td><td>full-resolution crops → <span class="mono">tensorrt_yolox</span></td><td>crop adapter: boxes back to image coordinates, published as <span class="mono">rois{i}</span></td><td>Gives back central box quality within a fixed central budget: the scaling result.</td></tr>
+      <tr><td><b>Camera health checks</b><br><span class="muted">blocked or dirty lens, frozen image, exposure failure</span></td><td><span class="chip good">● yes</span> simple image statistics</td><td>status per node</td><td>small publisher to Autoware diagnostics</td><td>The system knows which views to distrust. Cheap, and important for the safety case.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted col">Not included: free-space columns, segmentation masks and traffic-light classification on the node. The full set of inputs Autoware needs (traffic lights among them) still comes from the conventional cameras and the LiDAR in this setup, so these node extras would add nothing.</p>
+</section>
+
 <section id="layouts">
   <div class="eyebrow">3 · How many nodes per camera? (measured)</div>
   <h2>Five nodes per camera match the central detector</h2>
