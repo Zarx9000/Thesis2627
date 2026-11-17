@@ -1,0 +1,275 @@
+<title>Gate and Crop Node Proposal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column for prose; figures and tables run wider; a node -> central signal path recurs as the visual motif. */
+:root {
+  --bg: #f4f6f6; --surface: #ffffff; --ink: #142023; --ink-2: #44555a; --ink-3: #738489; --rule: #d7dfe1;
+  --accent: #0e7c74; --accent-soft: #dcefec; --node: #2a78d6; --node-soft: #e3eefb; --central: #6b4fc8; --central-soft: #ece8fa;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #c98500; --s5: #8a8984;
+  --good: #1f8a4c; --good-bg: #e4f3ea; --warn: #a66a00; --warn-bg: #fbf0dc; --bad: #c0392b; --bad-bg: #f8e3e0;
+  --f-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1517; --surface: #172024; --ink: #e6eeef; --ink-2: #b2c0c3; --ink-3: #85969a; --rule: #2a373b;
+  --accent: #3fb8ad; --accent-soft: #163a37; --node: #5598e7; --node-soft: #172b44; --central: #9a85e8; --central-soft: #251f3d;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #8a8984;
+  --good: #4cc27f; --good-bg: #163222; --warn: #e0a84a; --warn-bg: #372a12; --bad: #ef6b5e; --bad-bg: #3b1c19; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1517; --surface: #172024; --ink: #e6eeef; --ink-2: #b2c0c3; --ink-3: #85969a; --rule: #2a373b;
+  --accent: #3fb8ad; --accent-soft: #163a37; --node: #5598e7; --node-soft: #172b44; --central: #9a85e8; --central-soft: #251f3d;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #8a8984;
+  --good: #4cc27f; --good-bg: #163222; --warn: #e0a84a; --warn-bg: #372a12; --bad: #ef6b5e; --bad-bg: #3b1c19; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16.5px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 72px }
+main { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 52px }
+.col { max-width: 70ch }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.12; text-wrap: balance }
+h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 700 }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600 }
+h3 { font-size: 1.2rem; font-weight: 600 }
+p { margin: 0 }
+section { display: flex; flex-direction: column; gap: 16px }
+.eyebrow { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent) }
+.lede { font-size: 1.12rem; color: var(--ink-2) }
+.muted { color: var(--ink-3); font-size: 0.88rem }
+.lbl { font-family: var(--f-mono); font-size: 0.66rem; padding: 0 5px; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink-2); white-space: nowrap; vertical-align: 1px }
+.mono { font-family: var(--f-mono); font-size: 0.88em }
+header.top { padding-top: 44px; padding-bottom: 26px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 14px }
+.claim { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 6px; padding: 16px 18px; font-size: 1.08rem; max-width: 80ch }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+.tile b { font-family: var(--f-display); font-size: 1.15rem; font-weight: 600 }
+.tile span { color: var(--ink-2); font-size: 0.92rem }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+figcaption { font-size: 0.86rem; color: var(--ink-3) }
+.figrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px }
+svg text { font-family: var(--f-mono); fill: var(--ink-2); font-size: 11px }
+svg .strong { fill: var(--ink); font-family: var(--f-body); font-weight: 600; font-size: 12.5px }
+.figsvg { width: 100%; height: auto; display: block }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--ink-2) }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px }
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top }
+th { font-family: var(--f-display); font-weight: 600; font-size: 0.98rem; color: var(--ink-2); white-space: nowrap }
+td.n { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap }
+tbody tr:last-child td { border-bottom: 0 }
+tr.pick td { background: var(--accent-soft) }
+.chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 1px 9px; font-size: 0.8rem; font-weight: 600; white-space: nowrap }
+.chip.good { background: var(--good-bg); color: var(--good) } .chip.warn { background: var(--warn-bg); color: var(--warn) } .chip.bad { background: var(--bad-bg); color: var(--bad) }
+.mermaid-wrap { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; overflow-x: auto }
+pre.mermaid { margin: 0; background: transparent }
+.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px }
+.plan > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+ul, ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px }
+img.shot { width: 100%; height: auto; border-radius: 4px; display: block }
+a { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+</style>
+
+<main>
+<header class="top">
+  <div class="eyebrow">Proposal for discussion · smart camera nodes in CARLA + Autoware</div>
+  <h1>Gate and crop: camera nodes decide where the central computer looks</h1>
+  <p class="lede col">Each camera is covered by a few small nodes. Every node runs one 256 px detector per frame at 30 fps and reports where objects are. The central computer runs Autoware's own detector only on full-resolution crops of those places. LiDAR, radar, fusion, planning and control stay exactly as in the baseline.</p>
+  <div class="claim"><b>Claim to test end to end:</b> at the same driving quality as the conventional baseline, the central computer's camera workload follows the scene instead of the number of cameras and megapixels. With a fixed central computer, that lets the vehicle carry more or better cameras without losing safety.</div>
+  <div class="grid">
+    <div class="tile"><b>Baseline</b><span>nuScenes sensor setup in CARLA: 6 cameras 1600 × 900 at 12 Hz, one 32-beam LiDAR, 5 radars; Autoware does all perception centrally; intercity driving scenarios.</span></div>
+    <div class="tile"><b>Proposed setup</b><span>Same sensors. Each camera gets 5 gate nodes (30 nodes in total); the central detector runs on crops; everything after the detector is unchanged.</span></div>
+    <div class="tile"><b>Node limit</b><span>One 256 px inference per frame at 30 fps on an STM32N6 (YOLO11n 26.4 ms <span class="lbl">vendor</span>). More resolution means more nodes, not a bigger network.</span></div>
+    <div class="tile"><b>Success means</b><span>No measurable loss in driving score, collisions or stops at the stopping distance, and lower central camera load; then a camera-scaling sweep shows where the baseline breaks first.</span></div>
+  </div>
+  <p class="muted">Labels: <span class="lbl">M</span> measured in our nuScenes testbench · <span class="lbl">vendor</span> chip maker's figure, to verify on our board · <span class="lbl">D</span> derived · <span class="lbl">A</span> assumed.</p>
+</header>
+
+<section id="setup">
+  <div class="eyebrow">1 · The setup in CARLA and Autoware</div>
+  <h2>Only the camera branch changes</h2>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart LR
+  subgraph CARLA["CARLA simulator"]
+    CAM["6 cameras<br/>1600 x 900"]
+    LID["LiDAR<br/>32-beam"]
+    RAD["5 radars"]
+    EGO["ego vehicle"]
+  end
+  subgraph NODES["Gate nodes (5 per camera, ROS 2 emulators)"]
+    TILE["cut own 22 deg tile<br/>resize to 256 px"]
+    DET["int8 detector<br/>30 Hz + board latency"]
+    CROP["crop server<br/>2x object, at least 192 px"]
+  end
+  subgraph CENTRAL["Central computer: Autoware"]
+    YOLO["tensorrt_yolox<br/>on crops only"]
+    MAP["boxes back to<br/>image coordinates"]
+    FUS["camera-LiDAR fusion<br/>+ radar (unchanged)"]
+    TRK["tracking, prediction"]
+    PLAN["planning, control"]
+  end
+  CAM --> TILE --> DET -->|"regions"| CROP
+  CAM -. "full-res frame" .-> CROP
+  CROP -->|"crops"| YOLO --> MAP -->|"rois i"| FUS
+  CAM -. "baseline: full images" .-> YOLO
+  LID --> FUS
+  RAD --> FUS
+  FUS --> TRK --> PLAN -->|"control"| EGO
+  </pre></div>
+  <p class="muted col">Dashed: the baseline path (full images straight to the central detector), used for the comparison runs. In the proposed setup the detector topic <span class="mono">rois{i}</span> keeps its format, so every Autoware node after it runs unchanged.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Component</th><th>Baseline</th><th>Proposed (gate + crop)</th><th>Who builds it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sensors in CARLA</b></td><td colspan="2">nuScenes layout: 6 cameras, 1 LiDAR, 5 radars; identical in both</td><td>CARLA partner</td></tr>
+      <tr><td><b>Camera node</b></td><td>none (image straight to central)</td><td>ROS 2 node per gate node: cut its tile from the CARLA image, resize to 256 px, run the same int8 model as on the board, publish at most 30 Hz with the latency measured on the STM32N6</td><td>node student (model, latency); partner (ROS wrapper)</td></tr>
+      <tr><td><b>Crop server</b></td><td>none</td><td>Cuts full-resolution crops around the regions (2x the object, at least 192 px), caps crops per camera, adds one full frame per second as a safety net</td><td>node student</td></tr>
+      <tr><td><b>Central detector</b></td><td>tensorrt_yolox on whole images</td><td>tensorrt_yolox on the batch of crops; boxes mapped back to image coordinates and published as <span class="mono">rois{i}</span></td><td>partner</td></tr>
+      <tr><td><b>Fusion, tracking, planning, control</b></td><td colspan="2">Autoware, unchanged (camera-LiDAR ROI fusion, radar, multi_object_tracker, planning, control)</td><td>partner</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="node">
+  <div class="eyebrow">2 · What one node can do at 30 fps</div>
+  <h2>A node sees 256 pixels; more detail needs more nodes</h2>
+  <p class="col">At 30 fps a frame lasts 33.3 ms. Keeping about 5 ms for capture, resize and post-processing <span class="lbl">A</span>, the network gets about 28 ms. On an STM32N6 that is one YOLO11n or YOLOv8n inference at 256 px <span class="lbl">vendor</span>. So a node's resolution is fixed and the design question becomes: how many nodes per camera, each with a narrower view?</p>
+  <figure><h3>Figure 1 · Node layouts on one camera image (drawn to scale on the 1600 × 900 nuScenes image)</h3>
+    <svg class="figsvg" id="layoutSvg" viewBox="0 0 1000 300" role="img" aria-label="Node layouts on a camera image"></svg>
+    <figcaption>Each square is one node's view, resized to 256 px. Pixels per degree on target: 1 node 4.0, 3 nodes 11.9, 5 nodes 11.9 with overlap, 12 nodes 24.8.</figcaption></figure>
+  <div class="scroll"><table>
+    <thead><tr><th>Node chip</th><th>Network at 30 fps (vendor timings)</th><th>Inferences per frame</th><th>Fits?</th></tr></thead>
+    <tbody>
+      <tr><td><b>STM32N6</b> (MCU, 0.6 TOPS)</td><td>YOLO11n 256 px: 26.4 ms; YOLOv8n 256: 23.8 ms</td><td class="n">1</td><td><span class="chip warn">▲ fits, little headroom</span></td></tr>
+      <tr><td><b>STM32N6</b></td><td>YOLOX-nano 256 px: 9.4 ms</td><td class="n">3</td><td><span class="chip good">● fits; accuracy not yet measured</span></td></tr>
+      <tr><td><b>TI AM62A</b> (MPU, 2 TOPS)</td><td>YOLOX-nano 416 px: 8.7 ms</td><td class="n">3</td><td><span class="chip good">● fits; one node could cover a camera</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="layouts">
+  <div class="eyebrow">3 · How many nodes per camera? (measured)</div>
+  <h2>Five nodes per camera match the central detector</h2>
+  <p class="col">Each layout gates the full-resolution crops; the central detector then runs on those crops. Recall is compared with the central detector on the whole image at 1280 px, on 2,424 nuScenes camera images <span class="lbl">M</span>.</p>
+  <figure><h3>Figure 2 · Recall by distance for each layout</h3>
+    <div class="figrow"><svg class="figsvg" id="recPed" viewBox="0 0 480 310" role="img" aria-label="Pedestrian recall"></svg>
+    <svg class="figsvg" id="recVeh" viewBox="0 0 480 310" role="img" aria-label="Vehicle recall"></svg></div>
+    <div class="legend" id="recLegend"></div>
+    <figcaption>2D recall at IoU 0.3, YOLO11n int8 gate per node, YOLO11n on 256 px crops (2x the object, at least 192 px) <span class="lbl">M</span>. The 1-node layout is also what a central gate on a 256 px downscaled stream would get.</figcaption></figure>
+  <div class="scroll"><table id="layoutTable"></table></div>
+  <p class="muted">Central compute: crops × YOLO11n at 256 px against YOLO11n on the whole image at 1280 px (per image, <span class="lbl">M</span> crop counts, <span class="lbl">M</span> GFLOPs). Node power at 1 W per node <span class="lbl">vendor</span>.</p>
+</section>
+
+<section id="images">
+  <div class="eyebrow">4 · What it looks like on real data</div>
+  <h2>One nuScenes moment: what nodes send and what the central computer gets</h2>
+  <figure><h3>Figure 3 · Node outputs on the front camera</h3>
+    <a href="scenario_node_outputs.png"><img class="shot" src="scenario_node_outputs.png" alt="Front camera with ground truth, central detections, node regions, crops and masks"></a>
+    <figcaption>scene-0916, a crowd at a bus stop. Bottom left is the proposed output: only the crops (orange) reach the central computer, here 16 crops covering 29 % of a busy image. This picture uses the 12-node gate; the 5-node gate gives similar crops with slightly larger node views.</figcaption></figure>
+  <figure><h3>Figure 4 · What the central computer ends up with (top view)</h3>
+    <a href="scenario_central_bev.png"><img class="shot" src="scenario_central_bev.png" alt="Top views of fused outputs for several setups"></a>
+    <figcaption>Top left is the baseline. The gate + crop setup feeds the same central fusion, so its output looks like the baseline wherever the gate finds the object. Ground truth in black, outputs filled, declared free space green.</figcaption></figure>
+</section>
+
+<section id="experiments">
+  <div class="eyebrow">5 · Experiments in CARLA</div>
+  <h2>Three experiments, judged end to end</h2>
+  <div class="plan">
+    <div><h3>E1 · Same sensors</h3>
+      <p>Baseline against gate + crop on the nuScenes sensor setup, same intercity scenarios, several seeds each.</p>
+      <ul><li><b>Goal:</b> show no measurable loss (non-inferiority).</li><li><b>Expect:</b> equal driving, about 3x lower central camera compute on average (measured 0.35x), peaks near the baseline.</li></ul></div>
+    <div><h3>E2 · Camera scaling at fixed central compute</h3>
+      <p>Give the central detector a fixed budget (images per second it may process). Increase camera count and resolution: 6 → 10 → 14 cameras, 1.4 → 8 MP.</p>
+      <ul><li><b>Goal:</b> find where the baseline starts dropping frames or adding latency, and how that shows up as collisions, late braking or lower safe speed.</li><li><b>Expect:</b> gate + crop keeps up longer, because crops follow objects, not pixels.</li></ul></div>
+    <div><h3>E3 · Stress and failure</h3>
+      <ul><li>Dense crowds and traffic (worst-case crop load, crop cap active).</li><li>One node fails; a node drops frames; a dirty lens.</li><li>LiDAR fails: does the camera path still carry the vehicle?</li><li>Camera calibration error of 0.5° and 1°.</li></ul></div>
+    <div><h3>Metrics</h3>
+      <ul><li>CARLA driving score, route completion, infraction penalty.</li><li>Collisions, red-light violations, minimum time to collision.</li><li>Highest speed that still passes a crossing-pedestrian scenario.</li><li>Central GPU load, camera input Mbit/s, latency from capture to control.</li></ul></div>
+  </div>
+  <div class="claim"><b>Acceptance criterion (fix before running):</b> driving score and collision count not worse than the baseline beyond the run-to-run spread over the seeds, no extra collisions in the safety scenarios, and recall at the stopping distance within a few percent of the baseline. If E1 fails this, the gate design changes before E2 is run.</div>
+</section>
+
+<section id="risks">
+  <div class="eyebrow">6 · Risks and how the design handles them</div>
+  <h2>What can go wrong</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Risk</th><th>What we measured</th><th>Mitigation in the design</th></tr></thead>
+    <tbody>
+      <tr><td><b>The gate misses an object; the central computer never sees it</b></td><td>5-node gate covers 75 % (pedestrians) and 91 % (vehicles) of labelled objects; recall after crops equals central <span class="lbl">M</span></td><td>LiDAR and radar still see the object; one full frame per second through the central detector</td></tr>
+      <tr><td><b>Busy scenes: crops add up</b></td><td>5-node gate: on average 0.35x, at p95 1.04x, at worst 1.67x the whole-image detector <span class="lbl">M</span></td><td>Cap crops per camera; merge overlapping crops; prioritise by distance</td></tr>
+      <tr><td><b>Node latency adds delay</b></td><td>Not measured on the board yet</td><td>Measure on the STM32N6 and inject the measured delay in CARLA</td></tr>
+      <tr><td><b>Little gain at nuScenes resolution</b></td><td>Baseline central computer is not saturated with 6 × 1.4 MP cameras <span class="lbl">D</span></td><td>That is why E2 scales cameras and resolution at fixed central compute</td></tr>
+      <tr><td><b>Thirty nodes to install and calibrate</b></td><td>(practical)</td><td>Report it as a cost; compare with one MPU node per camera running a 416 px gate</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="caveats">
+  <div class="eyebrow">Read before quoting a number</div>
+  <p class="col muted">Testbench numbers are relative results on nuScenes mini (10 scenes) with YOLO11n, not the Autoware YOLOX detector, and 2D recall only; crops in Figure 3 come from the 12-node gate. Node timings are vendor model-zoo figures without capture and post-processing and must be measured on our STM32N6 board. CARLA images differ from real images, so the gate model should be checked on CARLA data before E1.</p>
+</section>
+</main>
+
+<script>
+const D = {"n1@0.25": {"pedestrian": {"0-10": [0.716, 0.643], "10-20": [0.512, 0.3], "20-30": [0.351, 0.07], "30-40": [0.192, 0.032], "40-50": [0.091, 0.015], "50-200": [0.027, 0.016], "all": [0.351, 0.181, 0.452]}, "vehicle": {"0-10": [0.922, 0.943], "10-20": [0.656, 0.664], "20-30": [0.57, 0.503], "30-40": [0.512, 0.339], "40-50": [0.481, 0.283], "50-200": [0.385, 0.167], "all": [0.544, 0.429, 0.748]}, "cost": [2.02, 0.141, 0.417, 0.834]},
+ "n3@0.25": {"pedestrian": {"0-10": [0.716, 0.718], "10-20": [0.512, 0.509], "20-30": [0.351, 0.291], "30-40": [0.192, 0.16], "40-50": [0.091, 0.112], "50-200": [0.027, 0.045], "all": [0.351, 0.334, 0.731]}, "vehicle": {"0-10": [0.922, 0.929], "10-20": [0.656, 0.71], "20-30": [0.57, 0.594], "30-40": [0.512, 0.507], "40-50": [0.481, 0.481], "50-200": [0.385, 0.365], "all": [0.544, 0.555, 0.886]}, "cost": [4.02, 0.279, 0.904, 1.46]},
+ "n3o50@0.25": {"pedestrian": {"0-10": [0.716, 0.725], "10-20": [0.512, 0.517], "20-30": [0.351, 0.31], "30-40": [0.192, 0.167], "40-50": [0.091, 0.117], "50-200": [0.027, 0.056], "all": [0.351, 0.345, 0.748]}, "vehicle": {"0-10": [0.922, 0.943], "10-20": [0.656, 0.721], "20-30": [0.57, 0.626], "30-40": [0.512, 0.53], "40-50": [0.481, 0.513], "50-200": [0.385, 0.383], "all": [0.544, 0.577, 0.908]}, "cost": [5.06, 0.352, 1.043, 1.668]},
+ "t116@0.25": {"pedestrian": {"0-10": [0.716, 0.672], "10-20": [0.512, 0.519], "20-30": [0.351, 0.352], "30-40": [0.192, 0.226], "40-50": [0.091, 0.168], "50-200": [0.027, 0.088], "all": [0.351, 0.368, 0.762]}, "vehicle": {"0-10": [0.922, 0.789], "10-20": [0.656, 0.708], "20-30": [0.57, 0.606], "30-40": [0.512, 0.561], "40-50": [0.481, 0.558], "50-200": [0.385, 0.421], "all": [0.544, 0.58, 0.865]}, "cost": [7.36, 0.511, 1.738, 3.546]}};
+const LAYOUTS = [["n1@0.25", "1 node per camera", "--s5", 1], ["n3@0.25", "3 nodes, no overlap", "--s2", 3], ["n3o50@0.25", "5 nodes, overlapping (proposed)", "--s3", 5], ["t116@0.25", "12 nodes", "--s1", 12]];
+const BINS = ["0-10", "10-20", "20-30", "30-40", "40-50", "50-200"];
+const NS = "http://www.w3.org/2000/svg";
+const cv = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function E(t, a, p) { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n }
+function T(p, x, y, s, a = {}) { const t = E("text", { x, y, ...a }, p); t.textContent = s; return t }
+
+function layouts() {
+  const svg = document.getElementById("layoutSvg"); svg.innerHTML = "";
+  const W = 1600, H = 900, cy = 450, sc = 0.145, pw = W * sc, ph = H * sc;
+  const tiles = (w, n) => { const y0 = Math.min(Math.max(cy - 0.25 * w, 0), H - w); return Array.from({ length: n }, (_, k) => [(W - w) * k / Math.max(n - 1, 1), y0, w]) };
+  const sets = [["1 node · 4.0 px/°", [[0, 0, W, H]]], ["3 nodes · 11.9 px/°", tiles(1600 / 3, 3)], ["5 nodes · 11.9 px/° (proposed)", tiles(1600 / 3, 5)], ["12 nodes · 24.8 px/°", tiles(256, 12)]];
+  sets.forEach(([title, ts], i) => {
+    const g = E("g", { transform: `translate(${6 + i * (pw + 18)},26)` }, svg);
+    T(g, 0, -8, title, { class: "strong" });
+    E("rect", { x: 0, y: 0, width: pw, height: ph, fill: cv("--bg"), stroke: cv("--ink-3") }, g);
+    E("path", { d: `M${pw * 0.38},${cy * sc} L${pw * 0.62},${cy * sc} L${pw},${ph} L0,${ph} Z`, fill: cv("--rule") }, g);
+    E("line", { x1: 0, x2: pw, y1: cy * sc, y2: cy * sc, stroke: cv("--ink-3"), "stroke-dasharray": "3 3" }, g);
+    ts.forEach(([x, y, w, h]) => E("rect", { x: x * sc + 1, y: y * sc + 1, width: w * sc - 2, height: (h || w) * sc - 2, fill: cv("--node-soft"), "fill-opacity": 0.45, stroke: cv("--node"), "stroke-width": 1.4 }, g));
+    T(g, 0, ph + 18, `${ts.length} × 256 px inference per frame`, {});
+  });
+  T(svg, 6, 292, "Dashed line: horizon. Far objects appear close to it, so the narrower node views sit around the horizon.", {});
+}
+function recall(id, cls, title) {
+  const svg = document.getElementById(id); svg.innerHTML = "";
+  const L = 48, R = 470, Tp = 34, B = 262;
+  const sx = (i) => L + i * (R - L) / (BINS.length - 1), sy = (v) => B - v * (B - Tp);
+  T(svg, L, 18, title, { class: "strong" });
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) { E("line", { x1: L, x2: R, y1: sy(v), y2: sy(v), stroke: cv("--rule"), "stroke-dasharray": "2 3" }, svg); T(svg, L - 6, sy(v) + 4, (v * 100) + "%", { "text-anchor": "end" }) }
+  BINS.forEach((b, i) => T(svg, sx(i), B + 18, (b === "50-200" ? "50+" : b) + " m", { "text-anchor": "middle" }));
+  const ref = BINS.map((b) => D["n1@0.25"][cls][b][0]);
+  const line = (vals, col, w, dash) => E("polyline", { points: vals.map((v, i) => `${sx(i)},${sy(v)}`).join(" "), fill: "none", stroke: cv(col), "stroke-width": w, "stroke-dasharray": dash || "0" }, svg);
+  line(ref, "--ink", 3, "6 4");
+  for (const [g, name, col] of LAYOUTS) {
+    const vals = BINS.map((b) => D[g][cls][b][1]);
+    line(vals, col, g === "n3o50@0.25" ? 3.2 : 2);
+    vals.forEach((v, i) => { const c = E("circle", { cx: sx(i), cy: sy(v), r: 4.5, fill: cv(col), stroke: cv("--surface"), "stroke-width": 1.5 }, svg); const t = E("title", {}, c); t.textContent = `${name}, ${BINS[i]} m: ${(v * 100).toFixed(0)} % (central ${(ref[i] * 100).toFixed(0)} %)` });
+  }
+}
+function legend() {
+  document.getElementById("recLegend").innerHTML = `<span><i style="background:var(--ink)"></i>central detector, whole image (dashed)</span>` +
+    LAYOUTS.map(([, n, c]) => `<span><i style="background:var(${c})"></i>${n}</span>`).join("");
+}
+function table() {
+  const rows = LAYOUTS.map(([g, name, , k]) => {
+    const p = D[g].pedestrian.all, v = D[g].vehicle.all, c = D[g].cost;
+    return `<tr class="${g === "n3o50@0.25" ? "pick" : ""}"><td><b>${name}</b></td><td class="n">${k}</td><td class="n">${k * 6}</td>
+      <td class="n">${p[1].toFixed(2)} <span class="muted">/ ${p[0].toFixed(2)}</span></td><td class="n">${v[1].toFixed(2)} <span class="muted">/ ${v[0].toFixed(2)}</span></td>
+      <td class="n">${(p[2] * 100).toFixed(0)} % / ${(v[2] * 100).toFixed(0)} %</td><td class="n">${c[0].toFixed(1)}</td>
+      <td class="n">${c[1].toFixed(2)}x / ${c[2].toFixed(2)}x / ${c[3].toFixed(2)}x</td><td class="n">${k * 6} W</td></tr>`;
+  }).join("");
+  document.getElementById("layoutTable").innerHTML = `<thead><tr><th>Layout</th><th>Nodes / camera</th><th>Nodes total</th><th>Recall ped. (vs central)</th><th>Recall veh. (vs central)</th><th>Gate coverage ped. / veh.</th><th>Crops / image</th><th>Central compute mean / p95 / max</th><th>Node power</th></tr></thead><tbody>${rows}</tbody>`;
+}
+function drawAll() { layouts(); recall("recPed", "pedestrian", "Pedestrians"); recall("recVeh", "vehicle", "Vehicles"); legend(); table() }
+drawAll();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+</script>

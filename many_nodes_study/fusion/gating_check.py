@@ -83,6 +83,7 @@ def main():
     p.add_argument("--grow", type=float, default=CROP_GROW, help="crop side / ROI side")
     p.add_argument("--min-side", type=float, default=CROP_MIN, help="minimum crop side [px]")
     p.add_argument("--tag", default="", help="suffix for the output files")
+    p.add_argument("--gates", help="comma-separated camera sources to use as gates at conf 0.25, e.g. n2,n3,n3o50")
     a = p.parse_args()
     CROP_GROW, CROP_MIN = a.grow, a.min_side
     import torch
@@ -96,7 +97,10 @@ def main():
     gt = pd.read_csv(os.path.join(DET_CACHE, "gt.csv"))
     preds = np.load(os.path.join(DET_CACHE, "preds.npy"))
     ref = preds[(preds[:, 1] == DETECTORS.index("y11n")) & (preds[:, 2] == TILING_NAMES.index("full1280"))]
-    gates = {s: EC.rois(s) for s in ("n1", "t116")}
+    global GATES
+    if a.gates:
+        GATES = [(g, 0.25) for g in a.gates.split(",")]
+    gates = {s: EC.rois(s) for s in sorted({g for g, _ in GATES})}
     imgs = sorted(files)[:a.max_images]
 
     rec_rows, cost_rows = [], []

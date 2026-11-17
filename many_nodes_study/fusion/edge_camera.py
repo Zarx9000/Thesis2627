@@ -29,7 +29,10 @@ import data as D                                              # noqa: E402
 from nuscenes_detectors import CACHE as DET_CACHE, DETECTORS, TILING_NAMES   # noqa: E402
 from nuscenes_detectors_analyse import nms                    # noqa: E402
 
-SOURCES = {"full1280": ("y11n", "full1280"), "n1": ("y11n_int8", "n1"), "t116": ("y11n_int8", "t116")}
+SOURCES = {"full1280": ("y11n", "full1280"), "n1": ("y11n_int8", "n1"), "t116": ("y11n_int8", "t116"),
+           # intermediate node layouts (gate studies only): 3 nodes at 7.9 px/deg (overlapping), 3 nodes at
+           # 11.9 px/deg (no overlap), 5 nodes at 11.9 px/deg (50 % overlap); one 256 px inference per node
+           "n2": ("y11n_int8", "n2"), "n3": ("y11n_int8", "n3_o0"), "n3o50": ("y11n_int8", "n3_o50")}
 CACHE_GROUP = {0: "pedestrian", 1: "vehicle"}                 # group ids used by the detection cache
 PRIORS = {"vehicle": (4.6, 1.95, 1.75), "pedestrian": (0.7, 0.7, 1.75), "unknown": (1.0, 1.0, 1.0)}   # lifter priors (car, pedestrian, unknown)
 PIXEL_SIGMA = 3.0
