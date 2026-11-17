@@ -1,7 +1,33 @@
 # Progress
 
+Lab notebook of this sub-project, newest decisions first, then a dated log. File paths in
+older entries may predate the 2026-11-17 reorganisation (one-time tools moved to
+`tools/offline/`, Windows scripts to `scripts/`, `run.sh` replaced by `scripts/container.sh`).
+
 Plan: phases 0 to 6 (feasibility, CARLA, stock Autoware with GT, slow-motion tuning,
 nuScenes sensor kit, full perception fit, scenario harness, results).
+
+## Handoff status (2026-11-17)
+
+**Works:** setup from scratch (docs/SETUP.md), bridge with nuScenes sensor kit, Town01 with
+traffic lights, gt and full perception modes, scenario runner with Leaderboard-style metrics,
+demo recording and video, Windows matrix driver with CARLA restart per run, unit tests (8).
+
+**Fixed but not yet verified in a complete run** (the first run after the fixes should check):
+- radar velocity sign -1 (expect few radar objects from static scenery while driving);
+- runner sends the reference route as waypoints (route completion should rise smoothly to 1.0);
+- runner waits for confirmed AUTONOMOUS mode; container cleaned before each run;
+- `km_driven` is now an odometer value.
+
+**Open decisions (agree before the baseline matrix):**
+1. Speed cap: stock Autoware `max_vel` 4.17 m/s (15 km/h), or overlay the config to ~8.33 m/s?
+2. Departure: keep `enable_keep_stopped_until_steer_convergence` (35 s sim wait after engaging,
+   only at the start), or disable it?
+3. Pacing for full mode (0.40 s/tick used in the demo, RTF 0.124) and whether to use lockstep.
+4. Matrix size: 2 routes x 3 traffic levels x 5 seeds x 2 modes = 60 runs, about 37 h of
+   compute (ASSUMED: ~60 min per full run as measured in the demo, ~15 min per gt run).
+
+**Rule:** the baseline matrix is only started on an explicit go from the project owner.
 
 ## 2026-11-17
 

@@ -66,6 +66,19 @@ def _quat_yaw(yaw):
     return Quaternion(w=w, x=x, y=y, z=z)
 
 
+def compensated_radial_speed(carla_velocity, ray_dirs, v_ego, sign=-1.0):
+    """Radial speed of the reflecting object over ground, per radar detection [m/s].
+
+    carla_velocity: CARLA RadarDetection.velocity, which points TOWARDS the sensor, i.e. it is
+                    minus the range rate (hence sign=-1).
+    ray_dirs:       (N, 3) unit vectors sensor -> detection, world frame.
+    v_ego:          (3,) ego velocity, world frame (sensor velocity, ego rotation ignored).
+    range_rate = (v_obj - v_ego) . u   =>   v_obj . u = range_rate + v_ego . u
+    A static object therefore gives ~0, whatever the ego speed.
+    """
+    return sign * np.asarray(carla_velocity) + np.asarray(ray_dirs) @ np.asarray(v_ego)
+
+
 # --------------------------------------------------------------------------- patch 1
 def _ros_baselink_to_carla_center(self, t):
     """ROS base_link (y left, rad) -> CARLA vehicle centre (y right, deg)."""
@@ -383,8 +396,7 @@ class BridgeExtension:
                                    meas.transform.location.z])
             u = world_pts - sensor_pos
             u /= np.linalg.norm(u, axis=1, keepdims=True) + 1e-9
-            # range rate = (v_obj - v_sensor).u  ->  v_obj.u = range_rate + v_sensor.u
-            v_obj_r = self.radar_velocity_sign * vel + u @ v_ego
+            v_obj_r = compensated_radial_speed(vel, u, v_ego, self.radar_velocity_sign)
             pts.append(world_pts)
             vrad.append(v_obj_r)
             dirs.append(u)
@@ -587,7 +599,7 @@ def _load_world(self):
     sc = EXT.scenario if EXT else {}
     if "ego_spawn_carla" in sc:
         self.spawn_point = ",".join(str(v) for v in sc["ego_spawn_carla"])
-    # CARLA is restarted before every run (tools/run_matrix.ps1): reloading a world in a
+    # CARLA is restarted before every run (scripts/run_matrix.ps1): reloading a world in a
     # running server with sensors of an earlier client still registered crashed CARLA
     # (EXCEPTION_ACCESS_VIOLATION, 2026-11-17). Here we only wait until the fresh server answers.
     client = carla.Client(self.local_host, self.port)

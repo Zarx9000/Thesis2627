@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the baseline test matrix, resumable: a run whose summary.json exists is skipped.
 
-Normally driven from Windows by tools/run_matrix.ps1 (restarts CARLA before every run).
+Normally driven from Windows by scripts/run_matrix.ps1 (restarts CARLA before every run).
 Run inside the container (CARLA must be running on Windows):
   python3 tools/run_matrix.py scenarios/matrix.json [--dry-run] [--only <substring>]
 

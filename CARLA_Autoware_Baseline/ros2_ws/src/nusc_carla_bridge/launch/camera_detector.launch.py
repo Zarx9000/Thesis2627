@@ -7,7 +7,7 @@ This launch provides those topics:
   /sensing/camera/camera{i}/image_raw -> TrtYoloXNode -> .../detection/rois{i} (+ mask{i})
 
 One container instead of 6 processes: they share a single CUDA context. Learned in
-Playground_Autoware_2 (camera_perception.launch.py): 6 separate YOLOX processes needed
+an earlier project of this thesis (Playground_Autoware_2): 6 separate YOLOX processes needed
 ~1.8 GB RAM each and swapped the 12 GB WSL VM.
 
 Usage: ros2 launch nusc_carla_bridge camera_detector.launch.py [cameras:=0,1,2,3,4,5]

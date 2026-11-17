@@ -11,11 +11,13 @@ lanelet that contains each waypoint and adds, per CARLA light:
 It writes the CARLA-light -> regulatory-element id map used by the bridge to publish
 ground-truth light states as Autoware TrafficLightGroup messages.
 
-The original map is kept as lanelet2_map.osm.orig. The edit is done on the XML directly
-so nothing else in the map changes.
+The original map is kept as lanelet2_map.osm.orig (SHA-256 5e3c0873...a8afa2, as downloaded
+from carla-simulator/autoware-contents). The edit is done on the XML directly so nothing else
+in the map changes. The edited map and the id map are in git; re-run only for another town
+(put the downloaded .osm in maps/<Town>/lanelet2_map.osm first).
 
-Usage (CARLA running, map loaded by this tool):
-  python3 add_traffic_lights.py <map dir> [carla town]
+Usage (CARLA running; the tool loads the town):
+  scripts/container.sh exec python3 tools/offline/add_traffic_lights.py maps/Town01 Town01
 """
 import json
 import math
@@ -36,6 +38,9 @@ def load(map_dir):
     osm = Path(map_dir) / "lanelet2_map.osm"
     orig = osm.with_suffix(".osm.orig")
     if not orig.exists():
+        if 'v="traffic_light"' in osm.read_text(encoding="utf-8"):
+            sys.exit(f"{osm} already has traffic lights and there is no {orig.name} to start from; "
+                     "put the original downloaded map there first")
         shutil.copy(osm, orig)
     tree = ET.parse(orig)
     return osm, tree

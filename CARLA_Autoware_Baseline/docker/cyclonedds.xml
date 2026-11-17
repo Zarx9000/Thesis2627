@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  CycloneDDS settings for this container (all ROS 2 traffic stays on loopback).
+  Six camera streams of raw images need a large socket receive buffer, otherwise messages
+  are dropped silently. The Docker Desktop VM caps net.core.rmem_max at 8 MB, and asking
+  CycloneDDS for more than the cap makes every node fail at start-up, so 8 MB it is.
+-->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain Id="any">
+    <General>
+      <Interfaces>
+        <NetworkInterface name="lo" priority="default" multicast="default"/>
+      </Interfaces>
+      <AllowMulticast>default</AllowMulticast>
+      <MaxMessageSize>65500B</MaxMessageSize>
+    </General>
+    <Discovery><ParticipantIndex>none</ParticipantIndex></Discovery>
+    <Internal>
+      <SocketReceiveBufferSize min="8MB"/>
+      <Watermarks><WhcHigh>500kB</WhcHigh></Watermarks>
+    </Internal>
+  </Domain>
+</CycloneDDS>

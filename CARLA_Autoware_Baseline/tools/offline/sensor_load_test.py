@@ -3,7 +3,7 @@
 (read separately with nvidia-smi) VRAM. Sensors are placed from our sensor kit calibration
 (ROS base_link) and converted to CARLA vehicle coordinates the same way the bridge does.
 
-Usage: python3 sensor_load_test.py <calibration yaml> <cam_w> <cam_h> [n_ticks] [--no-cams]
+Usage: scripts/container.sh exec python3 tools/offline/sensor_load_test.py \n         ros2_ws/src/nuscenes_sensor_kit_description/config/sensor_kit_calibration.yaml 800 450 200
 """
 import math
 import os

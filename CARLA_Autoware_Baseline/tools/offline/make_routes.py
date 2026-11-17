@@ -3,7 +3,8 @@
 them in ROS map coordinates, so the scenario runner can measure route completion without
 being a second CARLA client.
 
-Usage (CARLA running Town01): PYTHONPATH=<CARLA PythonAPI/carla> python3 make_routes.py <out json>
+Usage (CARLA running Town01):
+  scripts/container.sh exec PYTHONPATH=/home/aw/carla_pythonapi python3 tools/offline/make_routes.py scenarios/routes.json
 """
 import json
 import math

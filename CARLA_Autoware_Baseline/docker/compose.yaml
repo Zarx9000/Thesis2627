@@ -1,19 +1,17 @@
-# One container runs Autoware, the CARLA bridge and our scenario tools.
-# CARLA itself runs natively on Windows (D:\Sim\CARLA_0.9.16) and is reached via
-# host.docker.internal:2000. Start from WSL:
-#   cd /mnt/d/Uni/Thesis/CARLA_Autoware_Baseline && ./run.sh
+# One container runs Autoware, the CARLA bridge and the scenario tools. CARLA itself runs
+# natively on Windows and is reached via host.docker.internal:2000.
+# Do not call this file directly: use scripts/container.sh (it loads ../.env).
 #
-# Paths:
-#   ../                -> /home/aw/baseline                    (this project, read-write)
-#   ../maps            -> /home/aw/autoware_data/maps          (Town01 lanelet2 + pcd)
-#   ../data/ml_models  -> /home/aw/autoware_data/ml_models     (Autoware's default model dir)
-#   D:/Sim/CARLA_0.9.16/PythonAPI/carla -> /home/aw/carla_pythonapi (agents: route planner), read-only
-#   ../../Playground_Autoware_2/docker -> /home/aw/playground_docker (read-only, DDS config reused)
+# Mounts:
+#   ..                         -> /home/aw/baseline                 this project (read-write)
+#   ../maps                    -> /home/aw/autoware_data/maps       Town01 Lanelet2 + point cloud
+#   ../data/ml_models          -> /home/aw/autoware_data/ml_models  Autoware's default model dir
+#   $CARLA_ROOT_WSL/PythonAPI/carla -> /home/aw/carla_pythonapi     CARLA 'agents' (route planner), read-only
 services:
   autoware:
     build: .
     image: carla-autoware-baseline:jazzy-cuda
-    privileged: true
+    privileged: true            # lets the base image entrypoint tune network buffers for DDS
     stdin_open: true
     tty: true
     shm_size: 4gb
@@ -28,8 +26,8 @@ services:
       - HOST_UID=${HOST_UID:-1000}
       - HOST_GID=${HOST_GID:-1000}
       - QT_X11_NO_MITSHM=1
-      - ROS_DOMAIN_ID=43
-      - CYCLONEDDS_URI=file:///home/aw/playground_docker/cyclonedds.xml
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-43}
+      - CYCLONEDDS_URI=file:///home/aw/baseline/docker/cyclonedds.xml
       - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
       - CARLA_HOST=host.docker.internal
     volumes:
@@ -38,8 +36,7 @@ services:
       - ..:/home/aw/baseline
       - ../maps:/home/aw/autoware_data/maps
       - ../data/ml_models:/home/aw/autoware_data/ml_models
-      - ../../Playground_Autoware_2/docker:/home/aw/playground_docker:ro
-      - /mnt/d/Sim/CARLA_0.9.16/PythonAPI/carla:/home/aw/carla_pythonapi:ro
+      - ${CARLA_ROOT_WSL:?set CARLA_ROOT_WSL in .env}/PythonAPI/carla:/home/aw/carla_pythonapi:ro
     working_dir: /home/aw/baseline
     deploy:
       resources:

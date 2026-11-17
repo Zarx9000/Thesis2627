@@ -2,7 +2,7 @@
 """Phase 1 smoke test: load a map, enable synchronous mode with a fixed step and check
 that simulated time advances exactly one step per tick. Prints wall time per tick.
 
-Usage: python3 carla_smoke.py [map] [n_ticks]
+Usage: scripts/container.sh exec python3 tools/offline/carla_smoke.py [map=Town01] [n_ticks=100]
 """
 import os
 import sys
