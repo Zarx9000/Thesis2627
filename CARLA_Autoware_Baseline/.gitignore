@@ -1,0 +1,10 @@
+# Large or downloaded content stays out of git (lives on D: only)
+_upstream_ref/
+maps/*/pointcloud_map.pcd
+maps/*/*.osm.orig
+data/
+results/raw/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+__pycache__/

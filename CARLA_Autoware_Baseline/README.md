@@ -1,0 +1,46 @@
+# CARLA + Autoware baseline (nuScenes sensor suite)
+
+Side project, separate from `many_nodes_study/`. Goal: an end-to-end baseline of how often
+a conventional AD stack (Autoware 0.52) fails on fixed CARLA courses under varying traffic
+when it sees the world through the **nuScenes sensor suite** (6 cameras, 1 LiDAR, 5 radars),
+plus a **ground-truth perception** run as upper bound.
+
+## Rule exception (agreed 2026-11-17)
+For this folder only, three CLAUDE.md rules are lifted: running Autoware, running CARLA
+together with GPU jobs (Autoware perception), and models larger than 256x256 input.
+All other rules hold (number labels, IEEE refs, no em dashes, read-only outside this folder).
+
+## Layout
+| Path | What |
+|---|---|
+| `D:\Sim\CARLA_0.9.16\` | CARLA server, native Windows (outside git, 18.1 GB) |
+| `docker/` | image `carla-autoware-baseline:jazzy-cuda` = Autoware jazzy-cuda + `carla==0.9.16` |
+| `run.sh` | shell in the container (run from WSL) |
+| `maps/Town01/` | y-inverted CARLA Lanelet2 map + point cloud map [2] (pcd gitignored) |
+| `ros2_ws/src/nuscenes_sensor_kit_description/` | nuScenes extrinsics in ROS base_link |
+| `tools/` | smoke tests, extrinsics generator, CARLA start script |
+| `_upstream_ref/` | read-only copy of the installed upstream bridge, for reading (gitignored) |
+
+## Quick start
+```powershell
+D:\Uni\Thesis\CARLA_Autoware_Baseline\tools\start_carla.ps1          # Windows
+```
+```bash
+cd /mnt/d/Uni/Thesis/CARLA_Autoware_Baseline && ./run.sh           # WSL
+python3 tools/carla_smoke.py Town01 200
+```
+
+## Deviations from the real nuScenes suite
+| Item | nuScenes | Here | Why |
+|---|---|---|---|
+| Ego vehicle | Renault Zoe | CARLA Toyota Prius | bridge actuation maps are calibrated for the Prius [1] |
+| LiDAR yaw | -90 deg | 0 deg | relabels azimuth only for a 360 deg LiDAR |
+| LiDAR returns | HDL-32E dual return | single return, 0.7 M pts/s | CARLA ray-cast LiDAR |
+| Radar output | ARS408 clusters/objects | CARLA radar points, clustered by our bridge | CARLA has no object-level radar |
+| Traffic lights | n/a | not in the Town01 Lanelet2 map [1] | to be generated from CARLA light actors |
+
+## References
+[1] Autoware Foundation, "autoware_carla_interface," Autoware Universe docs, v0.52.0.
+[2] CARLA Team, "autoware-contents: maps," Bitbucket, https://bitbucket.org/carla-simulator/autoware-contents
+[3] H. Caesar et al., "nuScenes: A multimodal dataset for autonomous driving," in Proc. CVPR, 2020.
+[4] CARLA Team, "CARLA 0.9.16 Release," Sep. 2025, https://carla.org/2025/09/16/release-0.9.16
