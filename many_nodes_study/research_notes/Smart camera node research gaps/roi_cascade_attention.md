@@ -1,3 +1,5 @@
+> **Correction (17 Nov 2026).** The ROI cover of 5.5 % mean / 18.4 % p95 used below came from tight crops (1.2x the box, at least 64 px), which lose recall. Check A (`fusion/gating_check.py`) showed that crops which keep recall at the level of the central detector need 2x the box and at least 192 px; those cover 20 % of the image on average and 51 % in the busiest 5 % of frames (MEASURED). The central input saving of a gate + crop design is therefore about 5x on average and 2x in busy frames, and the derived Orin shares in this text (about 3.6 % and 12 %) should be read as about 13 % and 34 % under the same linear-cost assumption.
+
 # ROI / attention-gated cascade perception for multi-camera systems
 
 Scope note: about 19 tool calls. Most numbers come from search-result abstracts and arXiv/CVF abstract pages, not full-paper reads. Items marked (abstract only) need checking in the full paper before they go into the thesis. Own measurement (nuScenes mini ROI coverage 5.5 % mean) is MEASURED and not from these sources.
