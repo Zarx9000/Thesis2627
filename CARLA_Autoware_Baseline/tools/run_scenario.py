@@ -185,6 +185,10 @@ class Runner(Node):
         if not (r and r.status.success):
             res["outcome"] = f"engage_failed: {r.status.message if r else 'no service'}"
             return res
+        # the latched mode state is still the old one right after the service call
+        if not self.spin_until(lambda: self.op_mode == OperationModeState.AUTONOMOUS, 60, "AUTONOMOUS mode state"):
+            res["outcome"] = "engage_not_confirmed"
+            return res
         t_start, wall_start = self.sim_t, time.time()
         self.get_logger().info(f"engaged at sim {t_start:.1f}")
         limit = self.route["length_m"] / a.min_avg_speed + 60.0

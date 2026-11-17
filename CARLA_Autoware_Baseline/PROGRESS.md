@@ -61,6 +61,27 @@ nuScenes sensor kit, full perception fit, scenario harness, results).
 - Bug fixed: lockstep/stats compared CARLA episode time with the bridge's game time (/clock).
 - Runner `tools/run_scenario.py` + `tools/run_one.sh` + `tools/stop_stack.sh`.
 
+### Harness fixes (2026-11-17)
+- CARLA crash #2: EXCEPTION_ACCESS_VIOLATION when the bridge reloaded the world in a running
+  server that still had sensors of a killed client. Now CARLA is restarted before every
+  run (`tools/run_matrix.ps1`, `tools/start_carla.ps1 -Restart`); bridge only waits for it.
+- Orphaned node from an earlier run (same name) -> Autoware duplicated_node_checker ->
+  autonomous mode never available. `run_one.sh` / `demo.sh` now clean the container first.
+- Runner read the stale latched mode right after engaging; now waits for AUTONOMOUS.
+- Radar velocity sign: CARLA radar velocity is towards the sensor; with +1 static clutter
+  became ~29 'moving' objects per scan while driving (MEASURED) -> sign -1.
+
+### Full perception mode, first start (demo, not a baseline run)
+- Autoware 0.52 does not launch YOLOX (enable_2d_detection=false); our
+  `camera_detector.launch.py` runs 6 YOLOX in one container -> rois0..5.
+- YOLOX INT8 engine build (once, single node): 8 min 10 s (MEASURED).
+- Full stack (windowed CARLA 1280x720, 6 cams 800x450, 20 vehicles + 10 walkers, CenterPoint,
+  6x YOLOX, radar, fusion, planning, control): VRAM 4.40 GB of 6 GB, WSL RAM 10.2 GB of
+  12 GB, swap 0.2 GB (MEASURED, nvidia-smi / free). Pacing target 0.40 s/tick (RTF 0.125);
+  tick_stats samples are single ticks and noisy (one read 335 ms), run average from summary.
+  Perception objects ~8 Hz sim.
+- After engaging, the ego took ~100 s wall to depart (to be measured in sim time).
+
 ### Visualisation request (later)
 User wants to see the drive (passenger view, sensor views, Autoware controls). Plan: CARLA
 recorder during runs + rosbag of control topics, render offline with replay cameras.

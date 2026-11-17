@@ -20,6 +20,8 @@
   <arg name="lockstep_lag_objects" default="0.30"/>
   <arg name="lockstep_lag_trajectory" default="0.30"/>
   <arg name="lockstep_lag_control" default="0.10"/>
+  <arg name="demo_dir" default="" description="demo only: save passenger + chase camera JPEGs here"/>
+  <arg name="spectator" default="off" description="demo only: chase = CARLA window follows the ego"/>
 
   <node pkg="nusc_carla_bridge" exec="nusc_carla_bridge" name="autoware_carla_interface" output="screen">
     <param name="use_sim_time" value="false"/>
@@ -43,6 +45,8 @@
     <param name="lockstep_lag_objects" value="$(var lockstep_lag_objects)"/>
     <param name="lockstep_lag_trajectory" value="$(var lockstep_lag_trajectory)"/>
     <param name="lockstep_lag_control" value="$(var lockstep_lag_control)"/>
+    <param name="demo_dir" value="$(var demo_dir)"/>
+    <param name="spectator" value="$(var spectator)"/>
   </node>
 
   <node pkg="autoware_raw_vehicle_cmd_converter" exec="autoware_raw_vehicle_cmd_converter_node" name="autoware_raw_vehicle_cmd_converter" output="screen">

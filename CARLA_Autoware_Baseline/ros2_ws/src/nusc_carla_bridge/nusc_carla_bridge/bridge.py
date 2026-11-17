@@ -136,7 +136,15 @@ class BridgeExtension:
         self.lockstep_timeout = p("lockstep_timeout", 5.0)
         self.radar_min_speed = p("radar_min_speed", 1.0)
         self.radar_cluster_radius = p("radar_cluster_radius", 2.5)
-        self.radar_velocity_sign = p("radar_velocity_sign", 1.0)
+        # CARLA radar 'velocity' is towards the sensor (= minus the range rate). Measured
+        # 2026-11-17 with +1: static clutter showed up as ~29 moving objects per scan while
+        # the ego drove, 0.3 while it stood still -> -1 is correct.
+        self.radar_velocity_sign = p("radar_velocity_sign", -1.0)
+        # demo / visualisation (not used in baseline runs)
+        self.demo_dir = p("demo_dir", "")          # save passenger + chase camera JPEGs here
+        self.spectator = p("spectator", "off")     # off | chase: CARLA window follows the ego
+        self.time_offset = None                    # CARLA episode time - bridge game time
+        self.demo_queue = None
 
         rel = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                          history=HistoryPolicy.KEEP_LAST)
@@ -248,6 +256,8 @@ class BridgeExtension:
         lane = world.spawn_actor(bp, carla.Transform(), attach_to=ego)
         lane.listen(self._on_lane_invasion)
         self.event_sensors = [col, lane]
+        if self.demo_dir:
+            self._setup_demo_cameras(world, ego, bpl)
         # traffic lights and their stop waypoints (red-light infraction check)
         self.lights = list(world.get_actors().filter("traffic.traffic_light"))
         for tl in self.lights:
@@ -262,6 +272,53 @@ class BridgeExtension:
         self.pub_scenario.publish(String(data=json.dumps(info)))
         self.iface.logger.info(f"[nusc_bridge] scenario ready: {info}")
 
+    def _setup_demo_cameras(self, world, ego, bpl):
+        """Two extra RGB cameras for the demo video, 10 Hz sim, saved as JPEG named by game time.
+        Passenger: driver's eye position of the Prius (ASSUMED x 0.0, y -0.36 (left), z 1.2 m
+        from the vehicle centre). Chase: 7 m behind, 3 m up."""
+        import queue
+        import cv2
+        self.demo_queue = queue.Queue(maxsize=200)
+        views = {"passenger": carla.Transform(carla.Location(x=0.0, y=-0.36, z=1.2), carla.Rotation(pitch=-3)),
+                 "chase": carla.Transform(carla.Location(x=-7.0, z=3.0), carla.Rotation(pitch=-15))}
+        for name, tf in views.items():
+            os.makedirs(os.path.join(self.demo_dir, name), exist_ok=True)
+            bp = bpl.find("sensor.camera.rgb")
+            bp.set_attribute("image_size_x", "960")
+            bp.set_attribute("image_size_y", "540")
+            bp.set_attribute("fov", "90")
+            bp.set_attribute("sensor_tick", "0.1")
+            cam = world.spawn_actor(bp, tf, attach_to=ego)
+            cam.listen(lambda img, n=name: self._demo_frame(n, img))
+            self.event_sensors.append(cam)
+
+        def writer():
+            while True:
+                item = self.demo_queue.get()
+                if item is None:
+                    return
+                path, arr = item
+                cv2.imwrite(path, arr, [cv2.IMWRITE_JPEG_QUALITY, 85])
+        threading.Thread(target=writer, daemon=True).start()
+
+    def _demo_frame(self, name, img):
+        if self.time_offset is None or self.demo_queue is None:
+            return
+        t = img.timestamp - self.time_offset
+        arr = np.frombuffer(img.raw_data, dtype=np.uint8).reshape(img.height, img.width, 4)[:, :, :3].copy()
+        try:
+            self.demo_queue.put_nowait((os.path.join(self.demo_dir, name, f"{t:010.3f}.jpg"), arr))
+        except Exception:
+            pass  # writer behind: drop a demo frame rather than stall the simulation
+
+    def update_spectator(self):
+        if self.spectator != "chase" or self.world is None:
+            return
+        tf = self.ego.get_transform()
+        back = tf.transform(carla.Location(x=-9.0, z=4.0))
+        self.world.get_spectator().set_transform(
+            carla.Transform(back, carla.Rotation(pitch=-15, yaw=tf.rotation.yaw)))
+
     def _on_collision(self, e):
         other = e.other_actor
         imp = e.normal_impulse
@@ -274,6 +331,8 @@ class BridgeExtension:
         self.event("lane_invasion", None,markings=kinds)
 
     def cleanup(self):
+        if self.demo_queue is not None:
+            self.demo_queue.put(None)
         for s in self.event_sensors:
             try:
                 s.stop()
@@ -528,15 +587,24 @@ def _load_world(self):
     sc = EXT.scenario if EXT else {}
     if "ego_spawn_carla" in sc:
         self.spawn_point = ",".join(str(v) for v in sc["ego_spawn_carla"])
-    # always start from a freshly loaded world: no actors left over from earlier runs
+    # CARLA is restarted before every run (tools/run_matrix.ps1): reloading a world in a
+    # running server with sensors of an earlier client still registered crashed CARLA
+    # (EXCEPTION_ACCESS_VIOLATION, 2026-11-17). Here we only wait until the fresh server answers.
     client = carla.Client(self.local_host, self.port)
-    client.set_timeout(max(60.0, float(self.timeout)))
-    world = client.get_world()
+    client.set_timeout(10.0)
+    t0 = time.time()
+    while True:
+        try:
+            world = client.get_world()
+            break
+        except RuntimeError:
+            if time.time() - t0 > 300:
+                raise
+            time.sleep(5)
     s = world.get_settings()
-    if s.synchronous_mode:  # a crashed earlier run may have left sync mode on
+    if s.synchronous_mode:  # a crashed earlier client may have left sync mode on
         s.synchronous_mode, s.fixed_delta_seconds = False, None
         world.apply_settings(s)
-    client.load_world(self.carla_map)
     _orig_load_world(self)
     world = CarlaDataProvider.get_world()
     EXT.setup_world(CarlaDataProvider.get_client(), world, self.ego_actor)
@@ -550,9 +618,11 @@ _orig_tick_sensor = ca.SensorLoop._tick_sensor
 def _tick_sensor(self, timestamp):
     if EXT is not None and self.running:
         EXT.wait_for_autoware(GameTime.get_time())
-    t0 = time.time()
     _orig_tick_sensor(self, timestamp)
     if EXT is not None:
+        if EXT.time_offset is None and GameTime.get_time() > 0:
+            EXT.time_offset = timestamp.elapsed_seconds - GameTime.get_time()
+        EXT.update_spectator()
         now = time.time()
         if EXT.last_tick_wall is not None:
             EXT.stats(GameTime.get_time(), now - EXT.last_tick_wall)

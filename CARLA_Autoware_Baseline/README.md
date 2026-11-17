@@ -30,6 +30,24 @@ cd /mnt/d/Uni/Thesis/CARLA_Autoware_Baseline && ./run.sh           # WSL
 python3 tools/carla_smoke.py Town01 200
 ```
 
+## Running the baseline
+```bash
+# WSL, once: start the persistent container and build the workspace
+cd /mnt/d/Uni/Thesis/CARLA_Autoware_Baseline
+docker compose -f docker/compose.yaml run -d --name cab autoware sleep infinity
+docker exec -u aw cab bash -lc "cd /home/aw/baseline/ros2_ws && source /opt/autoware/setup.bash && colcon build --symlink-install"
+```
+```powershell
+# Windows: run the matrix (restarts CARLA before every run, resumable)
+D:\Uni\Thesis\CARLA_Autoware_Baseline\tools\run_matrix.ps1 -Matrix scenarios/matrix.json
+# then, in the container: python3 tools/analyse.py  -> results/summary.csv, results/results.md
+```
+One run = `tools/run_one.sh` (stack up, `tools/run_scenario.py` drives the AD API, stack down).
+Modes: `gt` = ground-truth objects from CARLA (LiDAR still used for localisation and
+obstacle segmentation); `full` = camera + LiDAR + radar fusion (CenterPoint, 6x YOLOX in
+one container via `camera_detector.launch.py`, clustered radar objects).
+Traffic lights are ground truth in both modes (no TL recognition models).
+
 ## Deviations from the real nuScenes suite
 | Item | nuScenes | Here | Why |
 |---|---|---|---|
