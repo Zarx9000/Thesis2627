@@ -320,6 +320,21 @@ svg .lbl-strong { fill: var(--ink); font-family: var(--f-body); font-weight: 600
 </section>
 
 
+<section id="scenario">
+  <div class="eyebrow">Figures 7 to 9 · one nuScenes moment through every setup</div>
+  <h2>What goes in, what the nodes send, what the central computer ends up with</h2>
+  <p class="col">One keyframe of nuScenes scene-0916 (Singapore, a bus stop with a crowd on the left, parked cars on the right), run through the same code that produced the measured results. Click an image to open it full size.</p>
+  <figure><h3>Figure 7 · Input: six cameras, LiDAR and radar</h3>
+    <a href="scenario_input.png"><img src="scenario_input.png" alt="Six nuScenes camera images and a top view of the LiDAR sweep and radar points" style="width:100%;height:auto;border-radius:4px"></a>
+    <figcaption>Everything the baseline sends to the central computer. In every node setup only the camera part changes; LiDAR and radar stay the same.</figcaption></figure>
+  <figure><h3>Figure 8 · What the camera nodes produce (front camera)</h3>
+    <a href="scenario_node_outputs.png"><img src="scenario_node_outputs.png" alt="Front camera image with ground truth, central detections, node ROIs, crops and node masks" style="width:100%;height:auto;border-radius:4px"></a>
+    <figcaption>The single 256 px node (N2, 1 node) sees only one car: the pedestrians are too small at 4 px per degree. The 12 narrow nodes find what the central detector finds. N3 sends 16 crops covering 29 % of this busy image. The node masks (N4 / N5) separate road, people and cars; the white line is the free-space boundary a node would send.</figcaption></figure>
+  <figure><h3>Figure 9 · What the central computer ends up with (top view)</h3>
+    <a href="scenario_central_bev.png"><img src="scenario_central_bev.png" alt="Top views of the fused output for six setups" style="width:100%;height:auto;border-radius:4px"></a>
+    <figcaption>In the baseline and N2 the crowd becomes one large "pedestrian" box: the LiDAR merges the people into one cluster and fusion takes the class from the camera. Painting (N5) splits the crowd into people. The object-list setups (N6, no LiDAR) report many grey "unknown" blobs from the node masks: high recall in this frame, but most reports are false. Recall here is for this single frame only; the averages are in Figure 5.</figcaption></figure>
+</section>
+
 <section id="evidence">
   <div class="eyebrow">Figures 4 and 5 · measured on nuScenes</div>
   <h2>What our testbench says about the setups</h2>
