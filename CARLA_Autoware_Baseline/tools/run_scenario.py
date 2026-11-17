@@ -174,6 +174,18 @@ class Runner(Node):
         req.header.frame_id = "map"
         req.goal.position.x, req.goal.position.y = gx, gy
         req.goal.orientation.z, req.goal.orientation.w = math.sin(gyaw / 2), math.cos(gyaw / 2)
+        # Force Autoware onto the same path as the reference polyline (CARLA route planner):
+        # without waypoints Autoware may pick another route to the goal and route completion
+        # against the polyline is meaningless (seen in demo1, 2026-11-17).
+        from geometry_msgs.msg import Pose
+        step = max(1, int(a.waypoint_spacing_m / 2.0))  # polyline is sampled every 2 m
+        for i in range(step, len(self.poly) - step, step):
+            (x0, y0), (x1, y1) = self.poly[i], self.poly[min(i + 1, len(self.poly) - 1)]
+            yaw = math.atan2(y1 - y0, x1 - x0)
+            p = Pose()
+            p.position.x, p.position.y = x0, y0
+            p.orientation.z, p.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
+            req.waypoints.append(p)
         r = self.call(self.cli_route, req)
         if not (r and r.status.success):
             res["outcome"] = f"route_failed: {r.status.message if r else 'no service'}"
@@ -238,9 +250,10 @@ class Runner(Node):
         wall = time.time() - wall_start
         sim = self.sim_t - t_start
         vram = [float(l.split(",")[1]) for l in open(gpu_log) if l.count(",") >= 2]
+        odo = sum(math.dist(p[1:3], q[1:3]) for p, q in zip(self.track, self.track[1:]))
         res.update(outcome=outcome, route_completion=round(rc, 4), infraction_score=round(is_, 4),
                    driving_score=round(rc * is_, 4), infractions=counts,
-                   km_driven=round(rc * self.route["length_m"] / 1000, 3),
+                   km_driven=round(odo / 1000, 3),  # odometer from the 1 Hz pose track
                    sim_duration_s=round(sim, 1), wall_duration_s=round(wall, 1),
                    real_time_factor=round(sim / wall, 3) if wall else None,
                    vram_peak_mib=max(vram) if vram else None,
@@ -260,6 +273,8 @@ def main():
     ap.add_argument("--min-avg-speed", type=float, default=2.0, help="m/s for the sim-time limit")
     ap.add_argument("--stuck-s", type=float, default=120.0, help="sim s below 0.1 m/s = stuck")
     ap.add_argument("--wall-limit-s", type=float, default=7200.0)
+    ap.add_argument("--waypoint-spacing-m", type=float, default=40.0,
+                    help="route waypoints along the reference polyline, so Autoware takes the same path")
     a = ap.parse_args()
     Path(a.run_dir).mkdir(parents=True, exist_ok=True)
     route = json.load(open(a.routes))[a.route]

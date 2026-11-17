@@ -1,0 +1,289 @@
+<title>From Pixel to Pedal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; the loop is an ordered sequence of stage rows (the order is real). Road-sign palette: asphalt neutrals, lane-marking amber. */
+:root {
+  --bg: #f4f5f3;
+  --surface: #ffffff;
+  --fg: #1d2124;
+  --muted: #5d666c;
+  --line: #d9ddda;
+  --accent: #b77800;
+  --accent-soft: #f6e6c4;
+  --sim: #2f6f8f;
+  --sim-soft: #dcebf2;
+  --aw: #3d7a46;
+  --aw-soft: #e0efe2;
+  --warn: #a8432f;
+  --warn-soft: #f5e0da;
+  --display: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15181a; --surface: #1d2124; --fg: #e6e8e6; --muted: #9aa3a8; --line: #333a3e;
+    --accent: #f0b23a; --accent-soft: #3a2f17; --sim: #7cc0e0; --sim-soft: #1c2f38;
+    --aw: #8fcf98; --aw-soft: #1f3122; --warn: #ef9a85; --warn-soft: #3a221c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15181a; --surface: #1d2124; --fg: #e6e8e6; --muted: #9aa3a8; --line: #333a3e;
+  --accent: #f0b23a; --accent-soft: #3a2f17; --sim: #7cc0e0; --sim-soft: #1c2f38;
+  --aw: #8fcf98; --aw-soft: #1f3122; --warn: #ef9a85; --warn-soft: #3a221c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 700; letter-spacing: 0.01em; }
+h2 { font-size: 1.9rem; font-weight: 600; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.lede { font-size: 1.12rem; color: var(--muted); }
+.eyebrow { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+section { display: flex; flex-direction: column; gap: 16px; }
+code, .topic { font-family: var(--mono); font-size: 0.82em; overflow-wrap: anywhere; }
+.topic { background: var(--accent-soft); color: var(--fg); padding: 1px 6px; border-radius: 4px; }
+header { display: flex; flex-direction: column; gap: 14px; }
+.dash { height: 4px; width: 120px; background: repeating-linear-gradient(90deg, var(--accent) 0 26px, transparent 26px 40px); }
+
+/* the loop */
+.loop { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.stage { display: grid; grid-template-columns: 56px 1fr; gap: 0 18px; position: relative; }
+.stage .rail { display: flex; flex-direction: column; align-items: center; }
+.stage .num {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--display); font-weight: 700; font-size: 1.15rem; border: 2px solid var(--line);
+  background: var(--surface); flex: none;
+}
+.stage .rail::after { content: ""; flex: 1; width: 2px; background: var(--line); margin: 4px 0; }
+.stage:last-child .rail::after { background: repeating-linear-gradient(var(--accent) 0 8px, transparent 8px 14px); }
+.stage.sim .num { border-color: var(--sim); color: var(--sim); }
+.stage.aw .num { border-color: var(--aw); color: var(--aw); }
+.stage .body { padding-bottom: 30px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.who { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.sim .who { color: var(--sim); }
+.aw .who { color: var(--aw); }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.88rem; color: var(--muted); }
+.facts b { color: var(--fg); font-weight: 600; }
+.saw { font-size: 0.92rem; border-left: 3px solid var(--line); padding-left: 12px; color: var(--muted); }
+.saw strong { color: var(--fg); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.88rem; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.legend .l-sim::before { background: var(--sim); }
+.legend .l-aw::before { background: var(--aw); }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 560px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-family: var(--mono); font-size: 0.7rem; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.tag.m { background: var(--aw-soft); color: var(--aw); }
+.tag.s { background: var(--sim-soft); color: var(--sim); }
+.tag.a { background: var(--accent-soft); color: var(--accent); }
+
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.finding { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.finding h3 { font-size: 1.1rem; }
+.finding p { font-size: 0.92rem; color: var(--muted); }
+.finding .state { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.state.fixed { color: var(--aw); }
+.state.open { color: var(--warn); }
+
+.clock { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.clock div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.clock .big { font-family: var(--display); font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.clock .cap { font-size: 0.86rem; color: var(--muted); }
+footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 6px; }
+a { color: var(--sim); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">CARLA 0.9.16 + Autoware 0.52 · nuScenes sensor suite · Town01</div>
+    <h1>From pixel to pedal</h1>
+    <div class="dash" aria-hidden="true"></div>
+    <p class="lede">How one moment of simulated driving travels through the stack: CARLA renders what the
+      12 nuScenes sensors see, Autoware turns that into objects, a plan and a steering, throttle and brake command,
+      and the bridge applies it to the car before the world takes its next 0.05 s step.</p>
+    <div class="legend"><span class="l-sim">Simulator side (CARLA + our bridge)</span><span class="l-aw">Autoware</span></div>
+  </header>
+
+  <section aria-labelledby="demo-h">
+    <h2 id="demo-h">The first full drive</h2>
+    <p>Route A in Town01 (about 1 km, 6 junction turns), with 20 background cars and 10 pedestrians, full nuScenes perception.
+      This was a demo, not a baseline run. Video: <code>CARLA_Autoware_Baseline/results/demo/demo1_full_A.mp4</code> (7 min 51 s, plays at real speed).</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Result</th><th>Value</th><th>Label</th></tr></thead>
+        <tbody>
+          <tr><td>Outcome</td><td>arrived at the goal</td><td><span class="tag m">MEASURED</span></td></tr>
+          <tr><td>Collisions / red-light crossings / lane invasions</td><td class="num">0 / 0 / 0</td><td><span class="tag m">MEASURED</span></td></tr>
+          <tr><td>Emergency stops (MRM)</td><td class="num">7, each under 1 s</td><td><span class="tag m">MEASURED</span></td></tr>
+          <tr><td>Distance driven</td><td class="num">1022 m</td><td><span class="tag m">MEASURED</span></td></tr>
+          <tr><td>Simulated time / laptop time</td><td class="num">444 s / 3592 s (0.124x)</td><td><span class="tag m">MEASURED</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>All 7 emergency stops followed a localisation warning: the scan matcher briefly lost confidence, for example in a junction turn. That is a real weakness of map matching with a sparse 32-beam LiDAR, and exactly the kind of failure the baseline should count.</p>
+  </section>
+
+  <section aria-labelledby="loop-h">
+    <h2 id="loop-h">The loop, one step at a time</h2>
+    <ol class="loop">
+      <li class="stage sim">
+        <div class="rail"><div class="num">1</div></div>
+        <div class="body">
+          <div class="who">CARLA, Windows</div>
+          <h3>The world takes one 0.05 s step</h3>
+          <p>CARLA runs in synchronous mode: nothing moves until the bridge says "tick". Each tick advances physics,
+            the 20 background cars (Traffic Manager) and 10 pedestrians by exactly 0.05 s of simulated time, then renders
+            every sensor that is due.</p>
+          <div class="facts"><span><b>20</b> ticks per simulated second</span><span>cameras <b>12 Hz</b>, LiDAR <b>20 Hz</b>, radars <b>13 Hz</b> (nuScenes rates)</span></div>
+        </div>
+      </li>
+      <li class="stage sim">
+        <div class="rail"><div class="num">2</div></div>
+        <div class="body">
+          <div class="who">Our bridge (nusc_carla_bridge)</div>
+          <h3>Sensor data becomes ROS messages</h3>
+          <p>The bridge is Autoware's CARLA interface plus our patches. It publishes the simulated time on
+            <span class="topic">/clock</span>, so every Autoware node lives in simulation time, and converts each sensor:</p>
+          <ul>
+            <li>6 cameras, 800x450, at the nuScenes mounting poses → <span class="topic">/sensing/camera/camera0..5/image_raw</span></li>
+            <li>32-beam roof LiDAR (HDL-32E-like) → <span class="topic">/sensing/lidar/top/pointcloud_before_sync</span></li>
+            <li>5 radars: raw returns, corrected for the car's own motion and clustered into moving objects → <span class="topic">/sensing/radar/detected_objects</span></li>
+            <li>GNSS, IMU and wheel speed for localisation</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stage aw">
+        <div class="rail"><div class="num">3</div></div>
+        <div class="body">
+          <div class="who">Autoware · sensing + localisation</div>
+          <h3>Where am I, exactly?</h3>
+          <p>The LiDAR cloud is cropped (the car's own body removed) and matched against the Town01 point-cloud map
+            (NDT scan matching). An extended Kalman filter fuses that with IMU and wheel speed into the ego pose,
+            <span class="topic">/localization/kinematic_state</span>.</p>
+          <p class="saw">In the demo the pose matched CARLA's spawn point to the centimetre once the frame conversion was right:
+            <strong>(104.12, -133.79)</strong> = CARLA (105.57, 133.78) mirrored and shifted 1.43 m back to the rear axle.</p>
+        </div>
+      </li>
+      <li class="stage aw">
+        <div class="rail"><div class="num">4</div></div>
+        <div class="body">
+          <div class="who">Autoware · perception (the part our sensor nodes would replace)</div>
+          <h3>What is around me?</h3>
+          <p>Three detectors run side by side and are fused:</p>
+          <ul>
+            <li><b>CenterPoint</b> finds cars, trucks, cyclists and pedestrians as 3D boxes in the LiDAR cloud.</li>
+            <li><b>YOLOX</b> draws 2D boxes in each of the 6 camera images; <code>roi_cluster_fusion</code> uses them to label LiDAR clusters.</li>
+            <li><b>Radar</b> objects add speed measurements, merged in the tracking step.</li>
+          </ul>
+          <p>A multi-object tracker keeps identities over time and a map-based predictor gives every object its likely
+            path for the next seconds → <span class="topic">/perception/object_recognition/objects</span>.</p>
+          <p class="saw">Seen in the demo: YOLOX boxed a car in <strong>CAM_BACK</strong>, and the same car appeared as a tracked box behind the ego in the top view. Objects arrive at about <strong>8 Hz</strong> in simulated time.</p>
+        </div>
+      </li>
+      <li class="stage aw">
+        <div class="rail"><div class="num">5</div></div>
+        <div class="body">
+          <div class="who">Autoware · planning</div>
+          <h3>Where do I go, and how fast?</h3>
+          <p>The route (start to goal over lanelets) is fixed once. Every cycle, the behaviour planner builds the path along
+            the route (lane following, turns at junctions); the velocity planners then add stops: traffic lights, crosswalks,
+            and obstacles from perception. A smoother turns that into a comfortable speed profile →
+            <span class="topic">/planning/trajectory</span>.</p>
+          <p class="saw">The dashboard line "planning: traffic-signal in 150 m" is this stage talking. Lights come from CARLA's own
+            light states; the 36 lights were added to the Town01 map by us, because the downloaded map had none.</p>
+        </div>
+      </li>
+      <li class="stage aw">
+        <div class="rail"><div class="num">6</div></div>
+        <div class="body">
+          <div class="who">Autoware · control</div>
+          <h3>Steer and accelerate along the plan</h3>
+          <p>An MPC controller computes the tyre angle that keeps the car on the trajectory; a PID controller computes the
+            acceleration that tracks its speed profile. A gate applies safety limits (jerk, steering rate) and the converter
+            maps acceleration to throttle or brake pedal values for the Prius → <span class="topic">/control/command/actuation_cmd</span>.</p>
+        </div>
+      </li>
+      <li class="stage sim">
+        <div class="rail"><div class="num">7</div></div>
+        <div class="body">
+          <div class="who">Our bridge → CARLA</div>
+          <h3>The command reaches the car, and the loop closes</h3>
+          <p>The bridge applies throttle, brake and steering to the CARLA vehicle, logs collisions, lane invasions and red-light
+            crossings, and ticks the world again. Back to step 1.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="time-h">
+    <h2 id="time-h">Why slow motion still gives honest results</h2>
+    <p>Because every node runs on <span class="topic">/clock</span>, a slow laptop does not make Autoware "late": the world simply
+      waits. Physics, other traffic and Autoware's timers all slow down together. What the laptop speed changes is only how long
+      we wait for a result.</p>
+    <div class="clock">
+      <div><div class="big">0.5x</div><div class="cap">ground-truth mode, no cameras (MEASURED, RTF 0.497)</div></div>
+      <div><div class="big">≈0.13x</div><div class="cap">full nuScenes perception, 0.40 s per tick (target pacing)</div></div>
+      <div><div class="big">0.09x</div><div class="cap">CARLA alone with 1600x900 cameras (MEASURED, before Autoware)</div></div>
+    </div>
+    <p>One caveat to keep in mind for the baseline: pacing does not force Autoware to finish each cycle before the next tick.
+      If the laptop is too slow even in slow motion, perception would still lag. The bridge has a lockstep mode that waits for
+      Autoware; it is built but not yet used.</p>
+  </section>
+
+  <section aria-labelledby="fit-h">
+    <h2 id="fit-h">What it costs on this laptop</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Quantity</th><th>Value</th><th>Label</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>GPU memory, full stack</td><td class="num">4.40 GB of 6 GB</td><td><span class="tag m">MEASURED</span></td><td>CARLA window + 6 cameras, CenterPoint, 6x YOLOX</td></tr>
+          <tr><td>WSL memory, full stack</td><td class="num">10.2 GB of 12 GB</td><td><span class="tag m">MEASURED</span></td><td>swap 0.2 GB; tight but stable</td></tr>
+          <tr><td>YOLOX engine build</td><td class="num">8 min 10 s</td><td><span class="tag m">MEASURED</span></td><td>once; reused by all 6 cameras</td></tr>
+          <tr><td>CARLA, 6 cams 800x450 + LiDAR + 5 radars</td><td class="num">151 ms per tick</td><td><span class="tag m">MEASURED</span></td><td>without Autoware</td></tr>
+          <tr><td>Camera rate / LiDAR rate / radar rate</td><td class="num">12 / 20 / 13 Hz</td><td><span class="tag s">SOURCED</span></td><td>nuScenes [1]</td></tr>
+          <tr><td>Radar field of view</td><td class="num">±45°, 100 m</td><td><span class="tag a">ASSUMED</span></td><td>one CARLA cone instead of ARS408 near + far beams</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="find-h">
+    <h2 id="find-h">What the first drives taught us</h2>
+    <div class="findings">
+      <div class="finding"><div class="state fixed">fixed</div><h3>Radar saw ghosts</h3>
+        <p>CARLA reports radar speed towards the sensor; we had the sign flipped. Static walls became about 29 moving objects per scan while driving, 0.3 while standing still.</p></div>
+      <div class="finding"><div class="state fixed">fixed</div><h3>Mirrored left and right</h3>
+        <p>The stock CARLA sensor kit stores positions in CARLA's left-handed frame and feeds the same file to ROS, which flips left and right cameras. Our kit uses ROS coordinates.</p></div>
+      <div class="finding"><div class="state fixed">fixed</div><h3>No traffic lights in the map</h3>
+        <p>The downloaded Town01 map had zero lights, so Autoware would never stop for red. 36 lights and stop lines were generated from CARLA's own light positions.</p></div>
+      <div class="finding"><div class="state open">your call</div><h3>35 s wait before departure</h3>
+        <p>After engaging, the controller held the car for 35 simulated seconds: it waits until the steering command settles, and at standstill it keeps wobbling (0.051 rad/s against a 0.01 rad/s threshold). It happened only at the start, not after red lights. Stock behaviour, or switch that check off?</p></div>
+      <div class="finding"><div class="state open">your call</div><h3>15 km/h speed cap</h3>
+        <p>Stock Autoware caps speed at 4.17 m/s. Town01 traffic drives about 30 km/h. Keep the stock cap, or raise it with a config overlay?</p></div>
+      <div class="finding"><div class="state open">known gap</div><h3>Lights are ground truth</h3>
+        <p>Light colours come straight from CARLA, in both modes. Camera-based light recognition would need more GPU memory and its own models.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Numbers are labelled MEASURED (this setup, 2026-11-17), SOURCED or ASSUMED. Details and logs: <code>CARLA_Autoware_Baseline/PROGRESS.md</code>.</span>
+    <span>[1] H. Caesar et al., "nuScenes: A multimodal dataset for autonomous driving," in Proc. CVPR, 2020.</span>
+  </footer>
+</main>

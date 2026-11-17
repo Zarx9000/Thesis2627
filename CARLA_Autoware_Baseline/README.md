@@ -62,3 +62,15 @@ Traffic lights are ground truth in both modes (no TL recognition models).
 [2] CARLA Team, "autoware-contents: maps," Bitbucket, https://bitbucket.org/carla-simulator/autoware-contents
 [3] H. Caesar et al., "nuScenes: A multimodal dataset for autonomous driving," in Proc. CVPR, 2020.
 [4] CARLA Team, "CARLA 0.9.16 Release," Sep. 2025, https://carla.org/2025/09/16/release-0.9.16
+
+## Demo video (not a baseline run)
+```bash
+# in the container, CARLA running:
+bash tools/demo.sh demo1_full_A full nuscenes_800x450 0.40 20 10 0 A
+```
+```bash
+# render (Windows venv or container), then shrink to H.264 with the container's ffmpeg:
+.venv/Scripts/python tools/render_demo.py results/demo/demo1_full_A results/demo/demo1_full_A.mp4
+ffmpeg -i in.mp4 -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p out.mp4
+```
+Pipeline explainer: `docs/pipeline.html`.

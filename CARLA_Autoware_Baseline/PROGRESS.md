@@ -80,7 +80,24 @@ nuScenes sensor kit, full perception fit, scenario harness, results).
   12 GB, swap 0.2 GB (MEASURED, nvidia-smi / free). Pacing target 0.40 s/tick (RTF 0.125);
   tick_stats samples are single ticks and noisy (one read 335 ms), run average from summary.
   Perception objects ~8 Hz sim.
-- After engaging, the ego took ~100 s wall to depart (to be measured in sim time).
+- After engaging, the PID controller held the ego STOPPED for 35.0 s sim (27.2 -> 62.2) while
+  the trajectory asked 0.25 m/s: `enable_keep_stopped_until_steer_convergence` and the
+  standstill steering command jitters at median 0.051 rad/s vs `mpc_converged_threshold_rps`
+  0.01 (MEASURED from control.jsonl). Not seen after later stops (red light wait 27 s).
+  Decision for the user: keep stock or disable for the sim.
+- Autoware stock speed cap: `max_vel` 4.17 m/s (15 km/h); the velocity-limit topic can only
+  lower it. Runs now keep the stock cap (decision for the user).
+
+### Demo 1 (full perception, route A, 20 vehicles + 10 walkers, seed 0) -- 2026-11-17
+- Outcome ARRIVED. Collisions 0, red-light crossings 0, lane invasions 0 (MEASURED).
+- 7 MRM emergency-stop events, each < 1 s, all after localization scan_matching_status WARN
+  (NDT on the 32-beam LiDAR), e.g. during a junction turn.
+- Sim 443.8 s, wall 3591 s, RTF 0.124; VRAM peak 4.48 GB, mean 4.45 GB (MEASURED).
+- Driven 1022 m (odometer from poses) vs reference route 1006 m: Autoware chose a different
+  path to the goal, so route completion against the reference stalled at 0.37. Fixed: the
+  runner now sends the reference route as waypoints every 40 m; km_driven is now an odometer.
+- Video: results/demo/demo1_full_A.mp4 (tools/render_demo.py). Pipeline explainer page:
+  docs/pipeline.html (published as a private artifact).
 
 ### Visualisation request (later)
 User wants to see the drive (passenger view, sensor views, Autoware controls). Plan: CARLA
