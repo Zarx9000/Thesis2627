@@ -217,6 +217,7 @@ def evaluate(name, pods, car, req, models, surf_pts):
                 max_beyond_mirror_width_mm=pods_df.beyond_mirror_width_mm.max(), max_above_roof_mm=pods_df.above_roof_mm.max(),
                 worst_self_occlusion=nodes_df.self_occlusion.max(),
                 azimuth_covered=float(np.mean(prof > 0)))
+    summ["_met50"], summ["_met90"], summ["_seen2"] = met50, met90, two
     for (scen, cls), g in cov.groupby(["scenario", "cls"]):
         summ[f"{scen}|{cls}|h50"] = float(g.met_h50.iloc[0])
         summ[f"{scen}|{cls}|h90"] = float(g.met_h90.iloc[0])
@@ -243,7 +244,7 @@ def main():
         S.append(s); C.append(c); N.append(n); PD.append(pdf); PR.append(prf)
         print(f"{name}: {s['nodes']} nodes / {s['modules']} modules / {s['pods']} pods, housing conflicts {s['housing_conflicts']}, "
               f"worst self-occlusion {s['worst_self_occlusion']:.2f}")
-    S = pd.DataFrame(S)
+    S = pd.DataFrame([{k: v for k, v in s.items() if not k.startswith("_")} for s in S])
     S.round(3).to_csv(pp.out("check_summary.csv"), index=False)
     pd.concat(C).round(3).to_csv(pp.out("check_coverage.csv"), index=False)
     pd.concat(N).round(3).to_csv(pp.out("check_nodes.csv"), index=False)
