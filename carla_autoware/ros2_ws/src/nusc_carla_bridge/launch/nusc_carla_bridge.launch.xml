@@ -21,7 +21,7 @@
   <arg name="lockstep_lag_trajectory" default="0.30"/>
   <arg name="lockstep_lag_control" default="0.10"/>
   <arg name="demo_dir" default="" description="demo only: save passenger + chase camera JPEGs here"/>
-  <arg name="spectator" default="off" description="demo only: chase = CARLA window follows the ego"/>
+  <arg name="spectator" default="none" description="demo only: chase = CARLA window follows the ego (default none: YAML reads 'off' as a boolean)"/>
 
   <node pkg="nusc_carla_bridge" exec="nusc_carla_bridge" name="autoware_carla_interface" output="screen">
     <param name="use_sim_time" value="false"/>

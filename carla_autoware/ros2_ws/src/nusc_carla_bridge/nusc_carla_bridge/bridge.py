@@ -158,7 +158,7 @@ class BridgeExtension:
         self.radar_velocity_sign = p("radar_velocity_sign", 1.0)
         # demo / visualisation (not used in baseline runs)
         self.demo_dir = p("demo_dir", "")          # save passenger + chase camera JPEGs here
-        self.spectator = p("spectator", "off")     # off | chase: CARLA window follows the ego
+        self.spectator = str(p("spectator", "none"))   # none | chase: CARLA window follows the ego
         self.time_offset = None                    # CARLA episode time - bridge game time
         self.demo_queue = None
 

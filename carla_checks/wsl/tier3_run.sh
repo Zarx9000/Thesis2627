@@ -3,4 +3,4 @@
 # Usage: tier3_run.sh <run_id> <layout name> <mode emu|full|gt> <mapping> <pacing> <vehicles> <walkers> <seed> [route A|B]
 ID=$1; LAYOUT=$2; MODE=$3; MAPPING=$4; DT=$5; NV=$6; NW=$7; SEED=$8; ROUTE=${9:-A}
 cd /mnt/d/Uni/Node_Placement_Study/carla_autoware
-scripts/container.sh exec "NODE_LAYOUT=/home/aw/placement/layouts/$LAYOUT.yaml NODE_SEED=$SEED tools/run_one.sh $ID $ROUTE $MODE $MAPPING $DT $NV $NW $SEED ClearNoon false 8.33"
+scripts/container.sh exec "RUNNER_EXTRA=\"$RUNNER_EXTRA\" NODE_LAYOUT=/home/aw/placement/layouts/$LAYOUT.yaml NODE_SEED=$SEED tools/run_one.sh $ID $ROUTE $MODE $MAPPING $DT $NV $NW $SEED ClearNoon false 8.33"

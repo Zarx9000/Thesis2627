@@ -19,6 +19,6 @@ PY
 echo "{\"id\":\"$ID\",\"route\":\"$ROUTE\",\"mode\":\"$MODE\",\"sensor_mapping\":\"$MAPPING\",\"max_real_delta_s\":$DT,\"vehicles\":$NV,\"walkers\":$NW,\"seed\":$SEED,\"weather\":\"$WEATHER\",\"lockstep\":$LOCK,\"max_velocity\":$VMAX}" > "$RUN/config.json"
 $B/tools/stack.sh "$RUN" "$MODE" "$MAPPING" "$DT" "$RUN/scenario.json" "$LOCK" > "$RUN/stack.log" 2>&1 &
 source /opt/autoware/setup.bash
-python3 $B/tools/run_scenario.py --route "$ROUTE" --mode "$MODE" --run-dir "$RUN" --max-velocity "$VMAX" > "$RUN/runner.log" 2>&1
+python3 $B/tools/run_scenario.py --route "$ROUTE" --mode "$MODE" --run-dir "$RUN" --max-velocity "$VMAX" $RUNNER_EXTRA > "$RUN/runner.log" 2>&1
 bash $B/tools/stop_stack.sh >> "$RUN/stack.log" 2>&1
 cat "$RUN/summary.json"

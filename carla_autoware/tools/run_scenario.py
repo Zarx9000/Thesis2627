@@ -179,7 +179,16 @@ class Runner(Node):
         # against the polyline is meaningless (seen in demo1, 2026-11-17).
         from geometry_msgs.msg import Pose
         step = max(1, int(a.waypoint_spacing_m / 2.0))  # polyline is sampled every 2 m
-        for i in range(step, len(self.poly) - step, step):
+        # Waypoints only on straight stretches (heading within 5 deg over +-20 m): a waypoint inside a junction can
+        # snap to a crossing lanelet and the mission planner then returns an empty route (MEASURED 2026-11-18)
+        hd = [math.atan2(self.poly[j + 1][1] - self.poly[j][1], self.poly[j + 1][0] - self.poly[j][0])
+              for j in range(len(self.poly) - 1)]
+        def straight(i, w=10):
+            seg = hd[max(0, i - w):min(len(hd), i + w)]
+            return all(abs(math.remainder(h - hd[i], math.tau)) < math.radians(5) for h in seg)
+        for i in (range(step, len(self.poly) - step, step) if a.waypoint_spacing_m > 0 else []):   # <= 0: goal only
+            if not straight(i):
+                continue
             (x0, y0), (x1, y1) = self.poly[i], self.poly[min(i + 1, len(self.poly) - 1)]
             yaw = math.atan2(y1 - y0, x1 - x0)
             p = Pose()
