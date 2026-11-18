@@ -1,0 +1,56 @@
+# Perception requirements for ONE sensor setup covering the whole ODD (user decision 2026-11-18):
+# town and intercity driving, ego speed up to 50 km/h. The requirement at each azimuth is the maximum
+# over all scenarios below (envelope), per object class. Used by scripts/requirements.py.
+# Every parameter carries SOURCED [ref] or ASSUMED. Refs R1.. listed at the bottom.
+
+odd:
+  ego_speed_max_kmh: {value: 50, label: ASSUMED, note: "ODD definition by the author: town + intercity up to 50 km/h"}
+  ego_speed_min_kmh: {value: 20, label: ASSUMED, note: "lowest speed of the Euro NCAP VRU crossing tests [R3]"}
+  other_traffic_speed_kmh: {value: 50, label: ASSUMED, note: "other vehicles on the same roads drive at most the ODD limit; sensitivity at 70 km/h is reported"}
+
+stopping:
+  latency_s: {value: 0.5, label: ASSUMED, note: "parent study constant system_latency_s"}
+  decel_ms2: {value: 6.0, label: ASSUMED, note: "parent study constant decel_ms2"}
+  confirm_frames: {value: 3, label: ASSUMED, note: "parent study constant; frames at node_fps before a track is trusted"}
+
+classes:
+  person:
+    height_m: {value: 1.75, label: MEASURED, note: "parent study ped_height_m"}
+    note: "pedestrians and cyclists (a rider is detected as a person by the YOLO classes)"
+  vehicle:
+    height_m: {value: 1.75, label: MEASURED, note: "parent study car_height_m (size prior)"}
+
+scenarios:
+  forward_stopping:
+    classes: [person, vehicle]
+    text: "stationary or slow object in the ego path: detect at the stopping distance (latency + braking + confirmation)"
+  vru_crossing:
+    classes: [person]
+    pedestrian_speed_kmh: {value: 5, label: SOURCED, ref: R3, note: "Euro NCAP CPNC-50 / CPLA, secondary source"}
+    cyclist_speed_kmh: {value: 15, label: SOURCED, ref: R3, note: "Euro NCAP CBNA / CBLA, secondary source"}
+    text: "VRU crossing the ego path: at detection (ego at stopping distance from the conflict point) the VRU is still v_vru * t_arrive to the side"
+  junction_departure:
+    classes: [vehicle]
+    gap_left_turn_s: {value: 7.5, label: SOURCED, ref: R1, note: "AASHTO Case B1, passenger car, via TxDOT"}
+    gap_right_turn_s: {value: 6.5, label: SOURCED, ref: R1, note: "AASHTO Case B2"}
+    stopline_to_lane_centre_m: {values: [2.0, 5.5], label: ASSUMED, note: "near lane and far lane of a two-lane crossroad, lane width 3.5 m"}
+    text: "ego stopped at a minor-road stop line; crossing traffic on both sides must be seen gap * v_other away along the crossroad"
+  turn_across_path:
+    classes: [vehicle]
+    gap_s: {value: 5.5, label: SOURCED, ref: R2, note: "AASHTO Case F, left turn from the major road, passenger car, two-lane undivided, via TxDOT"}
+    oncoming_lateral_offset_m: {value: 3.5, label: ASSUMED, note: "oncoming lane centre one lane width to the left"}
+    text: "ego turning left across oncoming traffic: oncoming vehicle seen gap * v_other ahead"
+  rear_adjacent_lane:
+    classes: [vehicle]
+    status: PENDING_ISO_17387
+    placeholder_range_m: {value: 30, label: ASSUMED, note: "placeholder until the ISO 17387 coverage zone and closing-speed values are entered"}
+    lateral_offset_m: {value: 3.5, label: ASSUMED}
+  near_field:
+    classes: [person]
+    full_body_from_m: {value: 2.0, label: ASSUMED, note: "parent study near_min: a standing person fully in view from 2 m around the body"}
+
+references:
+  R1: 'Texas Department of Transportation, "Roadway Design Manual, 13.5.2 Case B: Intersections with stop control on the minor road," citing AASHTO, A Policy on Geometric Design of Highways and Streets. [Online]. Available: https://www.txdot.gov/manuals/des/rdw/chapter-13--intersections/13-5-intersection-sight-distance/13-5-2-case-b-intersections-with-stop-control-on-t.html (accessed Nov. 18, 2026).'
+  R2: 'Texas Department of Transportation, "Roadway Design Manual, 13.5.6 Case F: Left turns from the major road." [Online]. Available: https://www.txdot.gov/manuals/des/rdw/chapter-13--intersections/13-5-intersection-sight-distance/13-5-6-case-f-left-turns-from-the-major-road.html (accessed Nov. 18, 2026).'
+  R3: 'J. Gamerdinger, S. Teufel, S. Roller, and O. Bringmann, "CarlaNCAP: A framework for quantifying the safety of vulnerable road users in infrastructure-assisted collective perception using EuroNCAP scenarios," arXiv:2512.11551, 2025 (Table of Euro NCAP VRU scenario speeds; secondary source for the Euro NCAP AEB VRU protocol).'
+  R4: 'Intelligent transport systems: Lane change decision aid systems (LCDAS): Performance requirements and test procedures, ISO 17387:2026 (values pending).'

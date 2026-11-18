@@ -1,0 +1,1183 @@
+x_m,y_m,scenario,cls,note,range_from_centre_m,azimuth_from_centre_deg,px_per_deg_h50,px_per_deg_h90
+9.563,-0.945,forward_stopping,person,v=20,8.217,-6.604,2.851,4.846
+9.563,-0.709,forward_stopping,person,v=20,8.193,-4.963,2.843,4.832
+9.563,-0.472,forward_stopping,person,v=20,8.176,-3.313,2.837,4.822
+9.563,-0.236,forward_stopping,person,v=20,8.166,-1.658,2.833,4.816
+9.563,0.0,forward_stopping,person,v=20,8.162,0.0,2.832,4.814
+9.563,0.236,forward_stopping,person,v=20,8.166,1.658,2.833,4.816
+9.563,0.473,forward_stopping,person,v=20,8.176,3.313,2.837,4.822
+9.563,0.709,forward_stopping,person,v=20,8.193,4.963,2.843,4.832
+9.563,0.945,forward_stopping,person,v=20,8.217,6.604,2.851,4.846
+9.563,-0.945,forward_stopping,vehicle,v=20,8.217,-6.604,0.877,1.717
+9.563,-0.709,forward_stopping,vehicle,v=20,8.193,-4.963,0.874,1.712
+9.563,-0.472,forward_stopping,vehicle,v=20,8.176,-3.313,0.872,1.709
+9.563,-0.236,forward_stopping,vehicle,v=20,8.166,-1.658,0.871,1.707
+9.563,0.0,forward_stopping,vehicle,v=20,8.162,0.0,0.871,1.706
+9.563,0.236,forward_stopping,vehicle,v=20,8.166,1.658,0.871,1.707
+9.563,0.473,forward_stopping,vehicle,v=20,8.176,3.313,0.872,1.709
+9.563,0.709,forward_stopping,vehicle,v=20,8.193,4.963,0.874,1.712
+9.563,0.945,forward_stopping,vehicle,v=20,8.217,6.604,0.877,1.717
+9.563,0.0,vru_crossing,person,pedestrian v=20,8.162,0.0,2.832,4.814
+9.563,0.484,vru_crossing,person,pedestrian v=20,8.176,3.395,2.837,4.822
+9.563,0.969,vru_crossing,person,pedestrian v=20,8.219,6.767,2.852,4.847
+9.563,1.453,vru_crossing,person,pedestrian v=20,8.29,10.093,2.877,4.889
+9.563,1.937,vru_crossing,person,pedestrian v=20,8.389,13.351,2.911,4.947
+9.563,2.421,vru_crossing,person,pedestrian v=20,8.514,16.523,2.954,5.021
+9.563,0.0,vru_crossing,person,pedestrian v=20,8.162,0.0,2.832,4.814
+9.563,-0.484,vru_crossing,person,pedestrian v=20,8.176,-3.395,2.837,4.822
+9.563,-0.969,vru_crossing,person,pedestrian v=20,8.219,-6.767,2.852,4.847
+9.563,-1.453,vru_crossing,person,pedestrian v=20,8.29,-10.093,2.877,4.889
+9.563,-1.937,vru_crossing,person,pedestrian v=20,8.389,-13.351,2.911,4.947
+9.563,-2.421,vru_crossing,person,pedestrian v=20,8.514,-16.523,2.954,5.021
+9.563,0.0,vru_crossing,person,cyclist v=20,8.162,0.0,2.832,4.814
+9.563,0.489,vru_crossing,person,cyclist v=20,8.177,3.425,2.837,4.822
+9.563,0.977,vru_crossing,person,cyclist v=20,8.22,6.826,2.852,4.848
+9.563,1.466,vru_crossing,person,cyclist v=20,8.293,10.18,2.877,4.891
+9.563,1.954,vru_crossing,person,cyclist v=20,8.393,13.464,2.912,4.95
+9.563,2.443,vru_crossing,person,cyclist v=20,8.52,16.661,2.956,5.025
+9.563,2.931,vru_crossing,person,cyclist v=20,8.673,19.755,3.009,5.115
+9.563,3.42,vru_crossing,person,cyclist v=20,8.85,22.733,3.071,5.219
+9.563,3.908,vru_crossing,person,cyclist v=20,9.05,25.587,3.14,5.337
+9.563,4.397,vru_crossing,person,cyclist v=20,9.271,28.311,3.217,5.468
+9.563,4.885,vru_crossing,person,cyclist v=20,9.512,30.903,3.301,5.61
+9.563,5.374,vru_crossing,person,cyclist v=20,9.772,33.361,3.391,5.763
+9.563,0.0,vru_crossing,person,cyclist v=20,8.162,0.0,2.832,4.814
+9.563,-0.489,vru_crossing,person,cyclist v=20,8.177,-3.425,2.837,4.822
+9.563,-0.977,vru_crossing,person,cyclist v=20,8.22,-6.826,2.852,4.848
+9.563,-1.466,vru_crossing,person,cyclist v=20,8.293,-10.18,2.877,4.891
+9.563,-1.954,vru_crossing,person,cyclist v=20,8.393,-13.464,2.912,4.95
+9.563,-2.443,vru_crossing,person,cyclist v=20,8.52,-16.661,2.956,5.025
+9.563,-2.931,vru_crossing,person,cyclist v=20,8.673,-19.755,3.009,5.115
+9.563,-3.42,vru_crossing,person,cyclist v=20,8.85,-22.733,3.071,5.219
+9.563,-3.908,vru_crossing,person,cyclist v=20,9.05,-25.587,3.14,5.337
+9.563,-4.397,vru_crossing,person,cyclist v=20,9.271,-28.311,3.217,5.468
+9.563,-4.885,vru_crossing,person,cyclist v=20,9.512,-30.903,3.301,5.61
+9.563,-5.374,vru_crossing,person,cyclist v=20,9.772,-33.361,3.391,5.763
+11.843,-0.945,forward_stopping,person,v=25,10.485,-5.171,3.638,6.183
+11.843,-0.709,forward_stopping,person,v=25,10.466,-3.883,3.632,6.172
+11.843,-0.472,forward_stopping,person,v=25,10.453,-2.591,3.627,6.165
+11.843,-0.236,forward_stopping,person,v=25,10.445,-1.296,3.624,6.16
+11.843,0.0,forward_stopping,person,v=25,10.442,0.0,3.623,6.158
+11.843,0.236,forward_stopping,person,v=25,10.445,1.296,3.624,6.16
+11.843,0.473,forward_stopping,person,v=25,10.453,2.591,3.627,6.165
+11.843,0.709,forward_stopping,person,v=25,10.466,3.883,3.632,6.172
+11.843,0.945,forward_stopping,person,v=25,10.485,5.171,3.638,6.183
+11.843,-0.945,forward_stopping,vehicle,v=25,10.485,-5.171,1.119,2.191
+11.843,-0.709,forward_stopping,vehicle,v=25,10.466,-3.883,1.117,2.187
+11.843,-0.472,forward_stopping,vehicle,v=25,10.453,-2.591,1.115,2.185
+11.843,-0.236,forward_stopping,vehicle,v=25,10.445,-1.296,1.115,2.183
+11.843,0.0,forward_stopping,vehicle,v=25,10.442,0.0,1.114,2.182
+11.843,0.236,forward_stopping,vehicle,v=25,10.445,1.296,1.115,2.183
+11.843,0.473,forward_stopping,vehicle,v=25,10.453,2.591,1.115,2.185
+11.843,0.709,forward_stopping,vehicle,v=25,10.466,3.883,1.117,2.187
+11.843,0.945,forward_stopping,vehicle,v=25,10.485,5.171,1.119,2.191
+11.843,0.0,vru_crossing,person,pedestrian v=25,10.442,0.0,3.623,6.158
+11.843,0.43,vru_crossing,person,pedestrian v=25,10.451,2.36,3.626,6.164
+11.843,0.861,vru_crossing,person,pedestrian v=25,10.478,4.712,3.636,6.179
+11.843,1.291,vru_crossing,person,pedestrian v=25,10.522,7.048,3.651,6.205
+11.843,1.721,vru_crossing,person,pedestrian v=25,10.583,9.361,3.672,6.241
+11.843,2.152,vru_crossing,person,pedestrian v=25,10.662,11.644,3.699,6.288
+11.843,2.582,vru_crossing,person,pedestrian v=25,10.757,13.889,3.732,6.344
+11.843,0.0,vru_crossing,person,pedestrian v=25,10.442,0.0,3.623,6.158
+11.843,-0.43,vru_crossing,person,pedestrian v=25,10.451,-2.36,3.626,6.164
+11.843,-0.861,vru_crossing,person,pedestrian v=25,10.478,-4.712,3.636,6.179
+11.843,-1.291,vru_crossing,person,pedestrian v=25,10.522,-7.048,3.651,6.205
+11.843,-1.721,vru_crossing,person,pedestrian v=25,10.583,-9.361,3.672,6.241
+11.843,-2.152,vru_crossing,person,pedestrian v=25,10.662,-11.644,3.699,6.288
+11.843,-2.582,vru_crossing,person,pedestrian v=25,10.757,-13.889,3.732,6.344
+11.843,0.0,vru_crossing,person,cyclist v=25,10.442,0.0,3.623,6.158
+11.843,0.488,vru_crossing,person,cyclist v=25,10.454,2.676,3.627,6.165
+11.843,0.976,vru_crossing,person,cyclist v=25,10.488,5.34,3.639,6.185
+11.843,1.464,vru_crossing,person,cyclist v=25,10.544,7.981,3.659,6.219
+11.843,1.952,vru_crossing,person,cyclist v=25,10.623,10.589,3.686,6.265
+11.843,2.44,vru_crossing,person,cyclist v=25,10.724,13.153,3.721,6.324
+11.843,2.928,vru_crossing,person,cyclist v=25,10.845,15.664,3.763,6.396
+11.843,3.416,vru_crossing,person,cyclist v=25,10.987,18.115,3.812,6.479
+11.843,3.904,vru_crossing,person,cyclist v=25,11.148,20.5,3.868,6.575
+11.843,4.392,vru_crossing,person,cyclist v=25,11.328,22.813,3.931,6.681
+11.843,4.88,vru_crossing,person,cyclist v=25,11.526,25.049,3.999,6.798
+11.843,5.368,vru_crossing,person,cyclist v=25,11.741,27.207,4.074,6.924
+11.843,5.856,vru_crossing,person,cyclist v=25,11.972,29.285,4.154,7.061
+11.843,0.0,vru_crossing,person,cyclist v=25,10.442,0.0,3.623,6.158
+11.843,-0.488,vru_crossing,person,cyclist v=25,10.454,-2.676,3.627,6.165
+11.843,-0.976,vru_crossing,person,cyclist v=25,10.488,-5.34,3.639,6.185
+11.843,-1.464,vru_crossing,person,cyclist v=25,10.544,-7.981,3.659,6.219
+11.843,-1.952,vru_crossing,person,cyclist v=25,10.623,-10.589,3.686,6.265
+11.843,-2.44,vru_crossing,person,cyclist v=25,10.724,-13.153,3.721,6.324
+11.843,-2.928,vru_crossing,person,cyclist v=25,10.845,-15.664,3.763,6.396
+11.843,-3.416,vru_crossing,person,cyclist v=25,10.987,-18.115,3.812,6.479
+11.843,-3.904,vru_crossing,person,cyclist v=25,11.148,-20.5,3.868,6.575
+11.843,-4.392,vru_crossing,person,cyclist v=25,11.328,-22.813,3.931,6.681
+11.843,-4.88,vru_crossing,person,cyclist v=25,11.526,-25.049,3.999,6.798
+11.843,-5.368,vru_crossing,person,cyclist v=25,11.741,-27.207,4.074,6.924
+11.843,-5.856,vru_crossing,person,cyclist v=25,11.972,-29.285,4.154,7.061
+14.445,-0.945,forward_stopping,person,v=30,13.078,-4.144,4.538,7.713
+14.445,-0.709,forward_stopping,person,v=30,13.063,-3.11,4.533,7.704
+14.445,-0.472,forward_stopping,person,v=30,13.052,-2.075,4.529,7.698
+14.445,-0.236,forward_stopping,person,v=30,13.046,-1.038,4.527,7.694
+14.445,0.0,forward_stopping,person,v=30,13.044,0.0,4.526,7.693
+14.445,0.236,forward_stopping,person,v=30,13.046,1.038,4.527,7.694
+14.445,0.473,forward_stopping,person,v=30,13.052,2.075,4.529,7.698
+14.445,0.709,forward_stopping,person,v=30,13.063,3.11,4.533,7.704
+14.445,0.945,forward_stopping,person,v=30,13.078,4.144,4.538,7.713
+14.445,-0.945,forward_stopping,vehicle,v=30,13.078,-4.144,1.395,2.733
+14.445,-0.709,forward_stopping,vehicle,v=30,13.063,-3.11,1.394,2.73
+14.445,-0.472,forward_stopping,vehicle,v=30,13.052,-2.075,1.393,2.728
+14.445,-0.236,forward_stopping,vehicle,v=30,13.046,-1.038,1.392,2.727
+14.445,0.0,forward_stopping,vehicle,v=30,13.044,0.0,1.392,2.726
+14.445,0.236,forward_stopping,vehicle,v=30,13.046,1.038,1.392,2.727
+14.445,0.473,forward_stopping,vehicle,v=30,13.052,2.075,1.393,2.728
+14.445,0.709,forward_stopping,vehicle,v=30,13.063,3.11,1.394,2.73
+14.445,0.945,forward_stopping,vehicle,v=30,13.078,4.144,1.395,2.733
+14.445,0.0,vru_crossing,person,pedestrian v=30,13.044,0.0,4.526,7.693
+14.445,0.457,vru_crossing,person,pedestrian v=30,13.052,2.007,4.529,7.697
+14.445,0.914,vru_crossing,person,pedestrian v=30,13.076,4.009,4.537,7.711
+14.445,1.371,vru_crossing,person,pedestrian v=30,13.116,6.002,4.551,7.735
+14.445,1.829,vru_crossing,person,pedestrian v=30,13.171,7.98,4.57,7.768
+14.445,2.286,vru_crossing,person,pedestrian v=30,13.243,9.939,4.595,7.81
+14.445,2.743,vru_crossing,person,pedestrian v=30,13.329,11.875,4.625,7.861
+14.445,0.0,vru_crossing,person,pedestrian v=30,13.044,0.0,4.526,7.693
+14.445,-0.457,vru_crossing,person,pedestrian v=30,13.052,-2.007,4.529,7.697
+14.445,-0.914,vru_crossing,person,pedestrian v=30,13.076,-4.009,4.537,7.711
+14.445,-1.371,vru_crossing,person,pedestrian v=30,13.116,-6.002,4.551,7.735
+14.445,-1.829,vru_crossing,person,pedestrian v=30,13.171,-7.98,4.57,7.768
+14.445,-2.286,vru_crossing,person,pedestrian v=30,13.243,-9.939,4.595,7.81
+14.445,-2.743,vru_crossing,person,pedestrian v=30,13.329,-11.875,4.625,7.861
+14.445,0.0,vru_crossing,person,cyclist v=30,13.044,0.0,4.526,7.693
+14.445,0.488,vru_crossing,person,cyclist v=30,13.053,2.141,4.529,7.698
+14.445,0.975,vru_crossing,person,cyclist v=30,13.08,4.275,4.539,7.714
+14.445,1.463,vru_crossing,person,cyclist v=30,13.126,6.398,4.554,7.741
+14.445,1.95,vru_crossing,person,cyclist v=30,13.189,8.504,4.576,7.778
+14.445,2.438,vru_crossing,person,cyclist v=30,13.27,10.586,4.604,7.826
+14.445,2.925,vru_crossing,person,cyclist v=30,13.368,12.641,4.638,7.884
+14.445,3.413,vru_crossing,person,cyclist v=30,13.483,14.663,4.678,7.952
+14.445,3.901,vru_crossing,person,cyclist v=30,13.615,16.649,4.724,8.029
+14.445,4.388,vru_crossing,person,cyclist v=30,13.762,18.594,4.775,8.116
+14.445,4.876,vru_crossing,person,cyclist v=30,13.925,20.496,4.832,8.212
+14.445,5.363,vru_crossing,person,cyclist v=30,14.103,22.352,4.894,8.317
+14.445,5.851,vru_crossing,person,cyclist v=30,14.296,24.159,4.96,8.431
+14.445,6.339,vru_crossing,person,cyclist v=30,14.502,25.917,5.032,8.553
+14.445,0.0,vru_crossing,person,cyclist v=30,13.044,0.0,4.526,7.693
+14.445,-0.488,vru_crossing,person,cyclist v=30,13.053,-2.141,4.529,7.698
+14.445,-0.975,vru_crossing,person,cyclist v=30,13.08,-4.275,4.539,7.714
+14.445,-1.463,vru_crossing,person,cyclist v=30,13.126,-6.398,4.554,7.741
+14.445,-1.95,vru_crossing,person,cyclist v=30,13.189,-8.504,4.576,7.778
+14.445,-2.438,vru_crossing,person,cyclist v=30,13.27,-10.586,4.604,7.826
+14.445,-2.925,vru_crossing,person,cyclist v=30,13.368,-12.641,4.638,7.884
+14.445,-3.413,vru_crossing,person,cyclist v=30,13.483,-14.663,4.678,7.952
+14.445,-3.901,vru_crossing,person,cyclist v=30,13.615,-16.649,4.724,8.029
+14.445,-4.388,vru_crossing,person,cyclist v=30,13.762,-18.594,4.775,8.116
+14.445,-4.876,vru_crossing,person,cyclist v=30,13.925,-20.496,4.832,8.212
+14.445,-5.363,vru_crossing,person,cyclist v=30,14.103,-22.352,4.894,8.317
+14.445,-5.851,vru_crossing,person,cyclist v=30,14.296,-24.159,4.96,8.431
+14.445,-6.339,vru_crossing,person,cyclist v=30,14.502,-25.917,5.032,8.553
+17.368,-0.945,forward_stopping,person,v=35,15.995,-3.387,5.55,9.433
+17.368,-0.709,forward_stopping,person,v=35,15.983,-2.542,5.546,9.426
+17.368,-0.472,forward_stopping,person,v=35,15.974,-1.695,5.543,9.421
+17.368,-0.236,forward_stopping,person,v=35,15.969,-0.848,5.541,9.418
+17.368,0.0,forward_stopping,person,v=35,15.967,0.0,5.54,9.416
+17.368,0.236,forward_stopping,person,v=35,15.969,0.848,5.541,9.418
+17.368,0.473,forward_stopping,person,v=35,15.974,1.695,5.543,9.421
+17.368,0.709,forward_stopping,person,v=35,15.983,2.542,5.546,9.426
+17.368,0.945,forward_stopping,person,v=35,15.995,3.387,5.55,9.433
+17.368,-0.945,forward_stopping,vehicle,v=35,15.995,-3.387,1.707,3.343
+17.368,-0.709,forward_stopping,vehicle,v=35,15.983,-2.542,1.705,3.34
+17.368,-0.472,forward_stopping,vehicle,v=35,15.974,-1.695,1.704,3.338
+17.368,-0.236,forward_stopping,vehicle,v=35,15.969,-0.848,1.704,3.337
+17.368,0.0,forward_stopping,vehicle,v=35,15.967,0.0,1.704,3.337
+17.368,0.236,forward_stopping,vehicle,v=35,15.969,0.848,1.704,3.337
+17.368,0.473,forward_stopping,vehicle,v=35,15.974,1.695,1.704,3.338
+17.368,0.709,forward_stopping,vehicle,v=35,15.983,2.542,1.705,3.34
+17.368,0.945,forward_stopping,vehicle,v=35,15.995,3.387,1.707,3.343
+17.368,0.0,vru_crossing,person,pedestrian v=35,15.967,0.0,5.54,9.416
+17.368,0.484,vru_crossing,person,pedestrian v=35,15.974,1.736,5.543,9.421
+17.368,0.968,vru_crossing,person,pedestrian v=35,15.996,3.469,5.55,9.434
+17.368,1.452,vru_crossing,person,pedestrian v=35,16.033,5.195,5.563,9.455
+17.368,1.936,vru_crossing,person,pedestrian v=35,16.084,6.912,5.581,9.485
+17.368,2.42,vru_crossing,person,pedestrian v=35,16.149,8.617,5.603,9.524
+17.368,2.904,vru_crossing,person,pedestrian v=35,16.229,10.307,5.631,9.571
+17.368,0.0,vru_crossing,person,pedestrian v=35,15.967,0.0,5.54,9.416
+17.368,-0.484,vru_crossing,person,pedestrian v=35,15.974,-1.736,5.543,9.421
+17.368,-0.968,vru_crossing,person,pedestrian v=35,15.996,-3.469,5.55,9.434
+17.368,-1.452,vru_crossing,person,pedestrian v=35,16.033,-5.195,5.563,9.455
+17.368,-1.936,vru_crossing,person,pedestrian v=35,16.084,-6.912,5.581,9.485
+17.368,-2.42,vru_crossing,person,pedestrian v=35,16.149,-8.617,5.603,9.524
+17.368,-2.904,vru_crossing,person,pedestrian v=35,16.229,-10.307,5.631,9.571
+17.368,0.0,vru_crossing,person,cyclist v=35,15.967,0.0,5.54,9.416
+17.368,0.487,vru_crossing,person,cyclist v=35,15.974,1.748,5.543,9.421
+17.368,0.974,vru_crossing,person,cyclist v=35,15.997,3.492,5.551,9.434
+17.368,1.462,vru_crossing,person,cyclist v=35,16.034,5.23,5.563,9.456
+17.368,1.949,vru_crossing,person,cyclist v=35,16.085,6.959,5.581,9.486
+17.368,2.436,vru_crossing,person,cyclist v=35,16.152,8.674,5.604,9.525
+17.368,2.923,vru_crossing,person,cyclist v=35,16.232,10.375,5.632,9.573
+17.368,3.41,vru_crossing,person,cyclist v=35,16.327,12.057,5.665,9.629
+17.368,3.898,vru_crossing,person,cyclist v=35,16.436,13.718,5.703,9.693
+17.368,4.385,vru_crossing,person,cyclist v=35,16.558,15.356,5.745,9.765
+17.368,4.872,vru_crossing,person,cyclist v=35,16.694,16.969,5.792,9.845
+17.368,5.359,vru_crossing,person,cyclist v=35,16.842,18.554,5.844,9.933
+17.368,5.846,vru_crossing,person,cyclist v=35,17.004,20.111,5.9,10.028
+17.368,6.334,vru_crossing,person,cyclist v=35,17.177,21.637,5.96,10.13
+17.368,6.821,vru_crossing,person,cyclist v=35,17.363,23.131,6.025,10.24
+17.368,0.0,vru_crossing,person,cyclist v=35,15.967,0.0,5.54,9.416
+17.368,-0.487,vru_crossing,person,cyclist v=35,15.974,-1.748,5.543,9.421
+17.368,-0.974,vru_crossing,person,cyclist v=35,15.997,-3.492,5.551,9.434
+17.368,-1.462,vru_crossing,person,cyclist v=35,16.034,-5.23,5.563,9.456
+17.368,-1.949,vru_crossing,person,cyclist v=35,16.085,-6.959,5.581,9.486
+17.368,-2.436,vru_crossing,person,cyclist v=35,16.152,-8.674,5.604,9.525
+17.368,-2.923,vru_crossing,person,cyclist v=35,16.232,-10.375,5.632,9.573
+17.368,-3.41,vru_crossing,person,cyclist v=35,16.327,-12.057,5.665,9.629
+17.368,-3.898,vru_crossing,person,cyclist v=35,16.436,-13.718,5.703,9.693
+17.368,-4.385,vru_crossing,person,cyclist v=35,16.558,-15.356,5.745,9.765
+17.368,-4.872,vru_crossing,person,cyclist v=35,16.694,-16.969,5.792,9.845
+17.368,-5.359,vru_crossing,person,cyclist v=35,16.842,-18.554,5.844,9.933
+17.368,-5.846,vru_crossing,person,cyclist v=35,17.004,-20.111,5.9,10.028
+17.368,-6.334,vru_crossing,person,cyclist v=35,17.177,-21.637,5.96,10.13
+17.368,-6.821,vru_crossing,person,cyclist v=35,17.363,-23.131,6.025,10.24
+20.613,-0.945,forward_stopping,person,v=40,19.235,-2.816,6.674,11.344
+20.613,-0.709,forward_stopping,person,v=40,19.225,-2.113,6.671,11.338
+20.613,-0.472,forward_stopping,person,v=40,19.217,-1.409,6.668,11.333
+20.613,-0.236,forward_stopping,person,v=40,19.213,-0.705,6.667,11.331
+20.613,0.0,forward_stopping,person,v=40,19.211,0.0,6.666,11.33
+20.613,0.236,forward_stopping,person,v=40,19.213,0.705,6.667,11.331
+20.613,0.473,forward_stopping,person,v=40,19.217,1.409,6.668,11.333
+20.613,0.709,forward_stopping,person,v=40,19.225,2.113,6.671,11.338
+20.613,0.945,forward_stopping,person,v=40,19.235,2.816,6.674,11.344
+20.613,-0.945,forward_stopping,vehicle,v=40,19.235,-2.816,2.052,4.02
+20.613,-0.709,forward_stopping,vehicle,v=40,19.225,-2.113,2.051,4.018
+20.613,-0.472,forward_stopping,vehicle,v=40,19.217,-1.409,2.051,4.016
+20.613,-0.236,forward_stopping,vehicle,v=40,19.213,-0.705,2.05,4.015
+20.613,0.0,forward_stopping,vehicle,v=40,19.211,0.0,2.05,4.015
+20.613,0.236,forward_stopping,vehicle,v=40,19.213,0.705,2.05,4.015
+20.613,0.473,forward_stopping,vehicle,v=40,19.217,1.409,2.051,4.016
+20.613,0.709,forward_stopping,vehicle,v=40,19.225,2.113,2.051,4.018
+20.613,0.945,forward_stopping,vehicle,v=40,19.235,2.816,2.052,4.02
+20.613,0.0,vru_crossing,person,pedestrian v=40,19.211,0.0,6.666,11.33
+20.613,0.438,vru_crossing,person,pedestrian v=40,19.216,1.305,6.668,11.333
+20.613,0.876,vru_crossing,person,pedestrian v=40,19.231,2.609,6.673,11.342
+20.613,1.313,vru_crossing,person,pedestrian v=40,19.256,3.911,6.682,11.356
+20.613,1.751,vru_crossing,person,pedestrian v=40,19.291,5.208,6.694,11.377
+20.613,2.189,vru_crossing,person,pedestrian v=40,19.336,6.5,6.709,11.403
+20.613,2.627,vru_crossing,person,pedestrian v=40,19.39,7.785,6.728,11.435
+20.613,3.064,vru_crossing,person,pedestrian v=40,19.454,9.063,6.75,11.473
+20.613,0.0,vru_crossing,person,pedestrian v=40,19.211,0.0,6.666,11.33
+20.613,-0.438,vru_crossing,person,pedestrian v=40,19.216,-1.305,6.668,11.333
+20.613,-0.876,vru_crossing,person,pedestrian v=40,19.231,-2.609,6.673,11.342
+20.613,-1.313,vru_crossing,person,pedestrian v=40,19.256,-3.911,6.682,11.356
+20.613,-1.751,vru_crossing,person,pedestrian v=40,19.291,-5.208,6.694,11.377
+20.613,-2.189,vru_crossing,person,pedestrian v=40,19.336,-6.5,6.709,11.403
+20.613,-2.627,vru_crossing,person,pedestrian v=40,19.39,-7.785,6.728,11.435
+20.613,-3.064,vru_crossing,person,pedestrian v=40,19.454,-9.063,6.75,11.473
+20.613,0.0,vru_crossing,person,cyclist v=40,19.211,0.0,6.666,11.33
+20.613,0.487,vru_crossing,person,cyclist v=40,19.218,1.452,6.668,11.334
+20.613,0.974,vru_crossing,person,cyclist v=40,19.236,2.902,6.675,11.345
+20.613,1.461,vru_crossing,person,cyclist v=40,19.267,4.348,6.685,11.363
+20.613,1.947,vru_crossing,person,cyclist v=40,19.31,5.788,6.7,11.388
+20.613,2.434,vru_crossing,person,cyclist v=40,19.365,7.222,6.719,11.421
+20.613,2.921,vru_crossing,person,cyclist v=40,19.432,8.646,6.743,11.46
+20.613,3.408,vru_crossing,person,cyclist v=40,19.511,10.06,6.77,11.507
+20.613,3.895,vru_crossing,person,cyclist v=40,19.602,11.461,6.802,11.56
+20.613,4.382,vru_crossing,person,cyclist v=40,19.705,12.848,6.837,11.621
+20.613,4.869,vru_crossing,person,cyclist v=40,19.819,14.221,6.877,11.688
+20.613,5.356,vru_crossing,person,cyclist v=40,19.944,15.577,6.92,11.762
+20.613,5.842,vru_crossing,person,cyclist v=40,20.08,16.915,6.967,11.842
+20.613,6.329,vru_crossing,person,cyclist v=40,20.227,18.235,7.019,11.929
+20.613,6.816,vru_crossing,person,cyclist v=40,20.385,19.534,7.073,12.022
+20.613,7.303,vru_crossing,person,cyclist v=40,20.553,20.814,7.131,12.121
+20.613,0.0,vru_crossing,person,cyclist v=40,19.211,0.0,6.666,11.33
+20.613,-0.487,vru_crossing,person,cyclist v=40,19.218,-1.452,6.668,11.334
+20.613,-0.974,vru_crossing,person,cyclist v=40,19.236,-2.902,6.675,11.345
+20.613,-1.461,vru_crossing,person,cyclist v=40,19.267,-4.348,6.685,11.363
+20.613,-1.947,vru_crossing,person,cyclist v=40,19.31,-5.788,6.7,11.388
+20.613,-2.434,vru_crossing,person,cyclist v=40,19.365,-7.222,6.719,11.421
+20.613,-2.921,vru_crossing,person,cyclist v=40,19.432,-8.646,6.743,11.46
+20.613,-3.408,vru_crossing,person,cyclist v=40,19.511,-10.06,6.77,11.507
+20.613,-3.895,vru_crossing,person,cyclist v=40,19.602,-11.461,6.802,11.56
+20.613,-4.382,vru_crossing,person,cyclist v=40,19.705,-12.848,6.837,11.621
+20.613,-4.869,vru_crossing,person,cyclist v=40,19.819,-14.221,6.877,11.688
+20.613,-5.356,vru_crossing,person,cyclist v=40,19.944,-15.577,6.92,11.762
+20.613,-5.842,vru_crossing,person,cyclist v=40,20.08,-16.915,6.967,11.842
+20.613,-6.329,vru_crossing,person,cyclist v=40,20.227,-18.235,7.019,11.929
+20.613,-6.816,vru_crossing,person,cyclist v=40,20.385,-19.534,7.073,12.022
+20.613,-7.303,vru_crossing,person,cyclist v=40,20.553,-20.814,7.131,12.121
+24.179,-0.945,forward_stopping,person,v=45,22.797,-2.376,7.91,13.445
+24.179,-0.709,forward_stopping,person,v=45,22.789,-1.782,7.907,13.44
+24.179,-0.472,forward_stopping,person,v=45,22.782,-1.188,7.905,13.436
+24.179,-0.236,forward_stopping,person,v=45,22.779,-0.594,7.904,13.434
+24.179,0.0,forward_stopping,person,v=45,22.778,0.0,7.903,13.433
+24.179,0.236,forward_stopping,person,v=45,22.779,0.594,7.904,13.434
+24.179,0.473,forward_stopping,person,v=45,22.782,1.188,7.905,13.436
+24.179,0.709,forward_stopping,person,v=45,22.789,1.782,7.907,13.44
+24.179,0.945,forward_stopping,person,v=45,22.797,2.376,7.91,13.445
+24.179,-0.945,forward_stopping,vehicle,v=45,22.797,-2.376,2.433,4.765
+24.179,-0.709,forward_stopping,vehicle,v=45,22.789,-1.782,2.432,4.763
+24.179,-0.472,forward_stopping,vehicle,v=45,22.782,-1.188,2.431,4.761
+24.179,-0.236,forward_stopping,vehicle,v=45,22.779,-0.594,2.431,4.761
+24.179,0.0,forward_stopping,vehicle,v=45,22.778,0.0,2.43,4.76
+24.179,0.236,forward_stopping,vehicle,v=45,22.779,0.594,2.431,4.761
+24.179,0.473,forward_stopping,vehicle,v=45,22.782,1.188,2.431,4.761
+24.179,0.709,forward_stopping,vehicle,v=45,22.789,1.782,2.432,4.763
+24.179,0.945,forward_stopping,vehicle,v=45,22.797,2.376,2.433,4.765
+24.179,0.0,vru_crossing,person,pedestrian v=45,22.778,0.0,7.903,13.433
+24.179,0.461,vru_crossing,person,pedestrian v=45,22.782,1.159,7.905,13.436
+24.179,0.921,vru_crossing,person,pedestrian v=45,22.796,2.317,7.91,13.444
+24.179,1.382,vru_crossing,person,pedestrian v=45,22.819,3.473,7.918,13.458
+24.179,1.843,vru_crossing,person,pedestrian v=45,22.852,4.626,7.929,13.477
+24.179,2.304,vru_crossing,person,pedestrian v=45,22.894,5.775,7.944,13.502
+24.179,2.764,vru_crossing,person,pedestrian v=45,22.945,6.92,7.961,13.532
+24.179,3.225,vru_crossing,person,pedestrian v=45,23.005,8.059,7.982,13.567
+24.179,0.0,vru_crossing,person,pedestrian v=45,22.778,0.0,7.903,13.433
+24.179,-0.461,vru_crossing,person,pedestrian v=45,22.782,-1.159,7.905,13.436
+24.179,-0.921,vru_crossing,person,pedestrian v=45,22.796,-2.317,7.91,13.444
+24.179,-1.382,vru_crossing,person,pedestrian v=45,22.819,-3.473,7.918,13.458
+24.179,-1.843,vru_crossing,person,pedestrian v=45,22.852,-4.626,7.929,13.477
+24.179,-2.304,vru_crossing,person,pedestrian v=45,22.894,-5.775,7.944,13.502
+24.179,-2.764,vru_crossing,person,pedestrian v=45,22.945,-6.92,7.961,13.532
+24.179,-3.225,vru_crossing,person,pedestrian v=45,23.005,-8.059,7.982,13.567
+24.179,0.0,vru_crossing,person,cyclist v=45,22.778,0.0,7.903,13.433
+24.179,0.487,vru_crossing,person,cyclist v=45,22.783,1.224,7.905,13.436
+24.179,0.973,vru_crossing,person,cyclist v=45,22.798,2.446,7.911,13.445
+24.179,1.46,vru_crossing,person,cyclist v=45,22.824,3.667,7.92,13.461
+24.179,1.946,vru_crossing,person,cyclist v=45,22.861,4.884,7.932,13.482
+24.179,2.433,vru_crossing,person,cyclist v=45,22.907,6.097,7.948,13.509
+24.179,2.919,vru_crossing,person,cyclist v=45,22.964,7.304,7.968,13.543
+24.179,3.406,vru_crossing,person,cyclist v=45,23.031,8.505,7.991,13.582
+24.179,3.893,vru_crossing,person,cyclist v=45,23.108,9.698,8.018,13.628
+24.179,4.379,vru_crossing,person,cyclist v=45,23.195,10.883,8.048,13.679
+24.179,4.866,vru_crossing,person,cyclist v=45,23.292,12.058,8.082,13.736
+24.179,5.352,vru_crossing,person,cyclist v=45,23.398,13.224,8.119,13.799
+24.179,5.839,vru_crossing,person,cyclist v=45,23.514,14.378,8.159,13.867
+24.179,6.326,vru_crossing,person,cyclist v=45,23.64,15.52,8.203,13.941
+24.179,6.812,vru_crossing,person,cyclist v=45,23.774,16.65,8.249,14.021
+24.179,7.299,vru_crossing,person,cyclist v=45,23.918,17.767,8.299,14.106
+24.179,7.785,vru_crossing,person,cyclist v=45,24.071,18.87,8.352,14.196
+24.179,0.0,vru_crossing,person,cyclist v=45,22.778,0.0,7.903,13.433
+24.179,-0.487,vru_crossing,person,cyclist v=45,22.783,-1.224,7.905,13.436
+24.179,-0.973,vru_crossing,person,cyclist v=45,22.798,-2.446,7.911,13.445
+24.179,-1.46,vru_crossing,person,cyclist v=45,22.824,-3.667,7.92,13.461
+24.179,-1.946,vru_crossing,person,cyclist v=45,22.861,-4.884,7.932,13.482
+24.179,-2.433,vru_crossing,person,cyclist v=45,22.907,-6.097,7.948,13.509
+24.179,-2.919,vru_crossing,person,cyclist v=45,22.964,-7.304,7.968,13.543
+24.179,-3.406,vru_crossing,person,cyclist v=45,23.031,-8.505,7.991,13.582
+24.179,-3.893,vru_crossing,person,cyclist v=45,23.108,-9.698,8.018,13.628
+24.179,-4.379,vru_crossing,person,cyclist v=45,23.195,-10.883,8.048,13.679
+24.179,-4.866,vru_crossing,person,cyclist v=45,23.292,-12.058,8.082,13.736
+24.179,-5.352,vru_crossing,person,cyclist v=45,23.398,-13.224,8.119,13.799
+24.179,-5.839,vru_crossing,person,cyclist v=45,23.514,-14.378,8.159,13.867
+24.179,-6.326,vru_crossing,person,cyclist v=45,23.64,-15.52,8.203,13.941
+24.179,-6.812,vru_crossing,person,cyclist v=45,23.774,-16.65,8.249,14.021
+24.179,-7.299,vru_crossing,person,cyclist v=45,23.918,-17.767,8.299,14.106
+24.179,-7.785,vru_crossing,person,cyclist v=45,24.071,-18.87,8.352,14.196
+28.066,-0.945,forward_stopping,person,v=50,26.682,-2.03,9.258,15.736
+28.066,-0.709,forward_stopping,person,v=50,26.675,-1.523,9.256,15.731
+28.066,-0.472,forward_stopping,person,v=50,26.669,-1.015,9.254,15.728
+28.066,-0.236,forward_stopping,person,v=50,26.666,-0.508,9.253,15.726
+28.066,0.0,forward_stopping,person,v=50,26.665,0.0,9.252,15.726
+28.066,0.236,forward_stopping,person,v=50,26.666,0.508,9.253,15.726
+28.066,0.473,forward_stopping,person,v=50,26.669,1.015,9.254,15.728
+28.066,0.709,forward_stopping,person,v=50,26.675,1.523,9.256,15.731
+28.066,0.945,forward_stopping,person,v=50,26.682,2.03,9.258,15.736
+28.066,-0.945,forward_stopping,vehicle,v=50,26.682,-2.03,2.847,5.576
+28.066,-0.709,forward_stopping,vehicle,v=50,26.675,-1.523,2.846,5.575
+28.066,-0.472,forward_stopping,vehicle,v=50,26.669,-1.015,2.846,5.574
+28.066,-0.236,forward_stopping,vehicle,v=50,26.666,-0.508,2.845,5.573
+28.066,0.0,forward_stopping,vehicle,v=50,26.665,0.0,2.845,5.573
+28.066,0.236,forward_stopping,vehicle,v=50,26.666,0.508,2.845,5.573
+28.066,0.473,forward_stopping,vehicle,v=50,26.669,1.015,2.846,5.574
+28.066,0.709,forward_stopping,vehicle,v=50,26.675,1.523,2.846,5.575
+28.066,0.945,forward_stopping,vehicle,v=50,26.682,2.03,2.847,5.576
+28.066,0.0,vru_crossing,person,pedestrian v=50,26.665,0.0,9.252,15.726
+28.066,0.484,vru_crossing,person,pedestrian v=50,26.67,1.039,9.254,15.728
+28.066,0.967,vru_crossing,person,pedestrian v=50,26.683,2.078,9.258,15.736
+28.066,1.451,vru_crossing,person,pedestrian v=50,26.705,3.115,9.266,15.749
+28.066,1.935,vru_crossing,person,pedestrian v=50,26.735,4.15,9.277,15.767
+28.066,2.418,vru_crossing,person,pedestrian v=50,26.775,5.182,9.29,15.79
+28.066,2.902,vru_crossing,person,pedestrian v=50,26.823,6.211,9.307,15.819
+28.066,3.386,vru_crossing,person,pedestrian v=50,26.879,7.236,9.327,15.852
+28.066,0.0,vru_crossing,person,pedestrian v=50,26.665,0.0,9.252,15.726
+28.066,-0.484,vru_crossing,person,pedestrian v=50,26.67,-1.039,9.254,15.728
+28.066,-0.967,vru_crossing,person,pedestrian v=50,26.683,-2.078,9.258,15.736
+28.066,-1.451,vru_crossing,person,pedestrian v=50,26.705,-3.115,9.266,15.749
+28.066,-1.935,vru_crossing,person,pedestrian v=50,26.735,-4.15,9.277,15.767
+28.066,-2.418,vru_crossing,person,pedestrian v=50,26.775,-5.182,9.29,15.79
+28.066,-2.902,vru_crossing,person,pedestrian v=50,26.823,-6.211,9.307,15.819
+28.066,-3.386,vru_crossing,person,pedestrian v=50,26.879,-7.236,9.327,15.852
+28.066,0.0,vru_crossing,person,cyclist v=50,26.665,0.0,9.252,15.726
+28.066,0.486,vru_crossing,person,cyclist v=50,26.67,1.045,9.254,15.728
+28.066,0.973,vru_crossing,person,cyclist v=50,26.683,2.089,9.259,15.736
+28.066,1.459,vru_crossing,person,cyclist v=50,26.705,3.132,9.266,15.749
+28.066,1.945,vru_crossing,person,cyclist v=50,26.736,4.172,9.277,15.768
+28.066,2.432,vru_crossing,person,cyclist v=50,26.776,5.21,9.291,15.791
+28.066,2.918,vru_crossing,person,cyclist v=50,26.824,6.245,9.308,15.82
+28.066,3.404,vru_crossing,person,cyclist v=50,26.882,7.275,9.327,15.853
+28.066,3.891,vru_crossing,person,cyclist v=50,26.948,8.301,9.35,15.892
+28.066,4.377,vru_crossing,person,cyclist v=50,27.022,9.322,9.376,15.936
+28.066,4.863,vru_crossing,person,cyclist v=50,27.105,10.336,9.405,15.985
+28.066,5.35,vru_crossing,person,cyclist v=50,27.197,11.344,9.437,16.039
+28.066,5.836,vru_crossing,person,cyclist v=50,27.296,12.345,9.471,16.098
+28.066,6.322,vru_crossing,person,cyclist v=50,27.404,13.338,9.509,16.162
+28.066,6.809,vru_crossing,person,cyclist v=50,27.521,14.324,9.549,16.23
+28.066,7.295,vru_crossing,person,cyclist v=50,27.645,15.3,9.592,16.304
+28.066,7.781,vru_crossing,person,cyclist v=50,27.777,16.268,9.638,16.382
+28.066,8.268,vru_crossing,person,cyclist v=50,27.917,17.226,9.687,16.464
+28.066,0.0,vru_crossing,person,cyclist v=50,26.665,0.0,9.252,15.726
+28.066,-0.486,vru_crossing,person,cyclist v=50,26.67,-1.045,9.254,15.728
+28.066,-0.973,vru_crossing,person,cyclist v=50,26.683,-2.089,9.259,15.736
+28.066,-1.459,vru_crossing,person,cyclist v=50,26.705,-3.132,9.266,15.749
+28.066,-1.945,vru_crossing,person,cyclist v=50,26.736,-4.172,9.277,15.768
+28.066,-2.432,vru_crossing,person,cyclist v=50,26.776,-5.21,9.291,15.791
+28.066,-2.918,vru_crossing,person,cyclist v=50,26.824,-6.245,9.308,15.82
+28.066,-3.404,vru_crossing,person,cyclist v=50,26.882,-7.275,9.327,15.853
+28.066,-3.891,vru_crossing,person,cyclist v=50,26.948,-8.301,9.35,15.892
+28.066,-4.377,vru_crossing,person,cyclist v=50,27.022,-9.322,9.376,15.936
+28.066,-4.863,vru_crossing,person,cyclist v=50,27.105,-10.336,9.405,15.985
+28.066,-5.35,vru_crossing,person,cyclist v=50,27.197,-11.344,9.437,16.039
+28.066,-5.836,vru_crossing,person,cyclist v=50,27.296,-12.345,9.471,16.098
+28.066,-6.322,vru_crossing,person,cyclist v=50,27.404,-13.338,9.509,16.162
+28.066,-6.809,vru_crossing,person,cyclist v=50,27.521,-14.324,9.549,16.23
+28.066,-7.295,vru_crossing,person,cyclist v=50,27.645,-15.3,9.592,16.304
+28.066,-7.781,vru_crossing,person,cyclist v=50,27.777,-16.268,9.638,16.382
+28.066,-8.268,vru_crossing,person,cyclist v=50,27.917,-17.226,9.687,16.464
+5.658,0.0,junction_departure,vehicle,lane at 2.0 m,4.257,0.0,0.454,0.89
+5.658,0.992,junction_departure,vehicle,lane at 2.0 m,4.371,13.119,0.466,0.913
+5.658,1.984,junction_departure,vehicle,lane at 2.0 m,4.696,24.991,0.501,0.982
+5.658,2.976,junction_departure,vehicle,lane at 2.0 m,5.194,34.96,0.554,1.086
+5.658,3.968,junction_departure,vehicle,lane at 2.0 m,5.82,42.991,0.621,1.216
+5.658,4.96,junction_departure,vehicle,lane at 2.0 m,6.536,49.365,0.697,1.366
+5.658,5.952,junction_departure,vehicle,lane at 2.0 m,7.318,54.43,0.781,1.529
+5.658,6.944,junction_departure,vehicle,lane at 2.0 m,8.145,58.493,0.869,1.702
+5.658,7.937,junction_departure,vehicle,lane at 2.0 m,9.006,61.793,0.961,1.882
+5.658,8.929,junction_departure,vehicle,lane at 2.0 m,9.891,64.51,1.055,2.067
+5.658,9.921,junction_departure,vehicle,lane at 2.0 m,10.795,66.777,1.152,2.256
+5.658,10.913,junction_departure,vehicle,lane at 2.0 m,11.714,68.691,1.25,2.448
+5.658,11.905,junction_departure,vehicle,lane at 2.0 m,12.643,70.325,1.349,2.642
+5.658,12.897,junction_departure,vehicle,lane at 2.0 m,13.581,71.734,1.449,2.838
+5.658,13.889,junction_departure,vehicle,lane at 2.0 m,14.527,72.96,1.55,3.036
+5.658,14.881,junction_departure,vehicle,lane at 2.0 m,15.478,74.037,1.652,3.235
+5.658,15.873,junction_departure,vehicle,lane at 2.0 m,16.434,74.988,1.754,3.435
+5.658,16.865,junction_departure,vehicle,lane at 2.0 m,17.394,75.834,1.856,3.635
+5.658,17.857,junction_departure,vehicle,lane at 2.0 m,18.357,76.592,1.959,3.837
+5.658,18.849,junction_departure,vehicle,lane at 2.0 m,19.324,77.274,2.062,4.039
+5.658,19.841,junction_departure,vehicle,lane at 2.0 m,20.293,77.891,2.165,4.241
+5.658,20.833,junction_departure,vehicle,lane at 2.0 m,21.264,78.452,2.269,4.444
+5.658,21.825,junction_departure,vehicle,lane at 2.0 m,22.237,78.964,2.373,4.647
+5.658,22.817,junction_departure,vehicle,lane at 2.0 m,23.211,79.433,2.477,4.851
+5.658,23.81,junction_departure,vehicle,lane at 2.0 m,24.187,79.864,2.581,5.055
+5.658,24.802,junction_departure,vehicle,lane at 2.0 m,25.164,80.261,2.685,5.259
+5.658,25.794,junction_departure,vehicle,lane at 2.0 m,26.143,80.629,2.79,5.464
+5.658,26.786,junction_departure,vehicle,lane at 2.0 m,27.122,80.97,2.894,5.668
+5.658,27.778,junction_departure,vehicle,lane at 2.0 m,28.102,81.288,2.999,5.873
+5.658,28.77,junction_departure,vehicle,lane at 2.0 m,29.083,81.584,3.103,6.078
+5.658,29.762,junction_departure,vehicle,lane at 2.0 m,30.065,81.86,3.208,6.283
+5.658,30.754,junction_departure,vehicle,lane at 2.0 m,31.047,82.12,3.313,6.489
+5.658,31.746,junction_departure,vehicle,lane at 2.0 m,32.03,82.363,3.418,6.694
+5.658,32.738,junction_departure,vehicle,lane at 2.0 m,33.014,82.592,3.523,6.9
+5.658,33.73,junction_departure,vehicle,lane at 2.0 m,33.998,82.807,3.628,7.105
+5.658,34.722,junction_departure,vehicle,lane at 2.0 m,34.982,83.011,3.733,7.311
+5.658,35.714,junction_departure,vehicle,lane at 2.0 m,35.967,83.203,3.838,7.517
+5.658,36.706,junction_departure,vehicle,lane at 2.0 m,36.952,83.385,3.943,7.723
+5.658,37.698,junction_departure,vehicle,lane at 2.0 m,37.938,83.558,4.048,7.929
+5.658,38.69,junction_departure,vehicle,lane at 2.0 m,38.924,83.722,4.153,8.135
+5.658,39.683,junction_departure,vehicle,lane at 2.0 m,39.91,83.877,4.259,8.341
+5.658,40.675,junction_departure,vehicle,lane at 2.0 m,40.897,84.026,4.364,8.547
+5.658,41.667,junction_departure,vehicle,lane at 2.0 m,41.884,84.167,4.469,8.753
+5.658,42.659,junction_departure,vehicle,lane at 2.0 m,42.871,84.302,4.574,8.96
+5.658,43.651,junction_departure,vehicle,lane at 2.0 m,43.858,84.43,4.68,9.166
+5.658,44.643,junction_departure,vehicle,lane at 2.0 m,44.845,84.553,4.785,9.372
+5.658,45.635,junction_departure,vehicle,lane at 2.0 m,45.833,84.671,4.891,9.579
+5.658,46.627,junction_departure,vehicle,lane at 2.0 m,46.821,84.784,4.996,9.785
+5.658,47.619,junction_departure,vehicle,lane at 2.0 m,47.809,84.892,5.101,9.992
+5.658,48.611,junction_departure,vehicle,lane at 2.0 m,48.797,84.996,5.207,10.198
+5.658,49.603,junction_departure,vehicle,lane at 2.0 m,49.785,85.095,5.312,10.405
+5.658,50.595,junction_departure,vehicle,lane at 2.0 m,50.774,85.191,5.418,10.612
+5.658,51.587,junction_departure,vehicle,lane at 2.0 m,51.763,85.283,5.523,10.818
+5.658,52.579,junction_departure,vehicle,lane at 2.0 m,52.751,85.372,5.629,11.025
+5.658,53.571,junction_departure,vehicle,lane at 2.0 m,53.74,85.457,5.734,11.231
+5.658,54.563,junction_departure,vehicle,lane at 2.0 m,54.729,85.539,5.84,11.438
+5.658,55.556,junction_departure,vehicle,lane at 2.0 m,55.718,85.618,5.945,11.645
+5.658,56.548,junction_departure,vehicle,lane at 2.0 m,56.708,85.695,6.051,11.852
+5.658,57.54,junction_departure,vehicle,lane at 2.0 m,57.697,85.769,6.157,12.058
+5.658,58.532,junction_departure,vehicle,lane at 2.0 m,58.686,85.84,6.262,12.265
+5.658,59.524,junction_departure,vehicle,lane at 2.0 m,59.676,85.91,6.368,12.472
+5.658,60.516,junction_departure,vehicle,lane at 2.0 m,60.665,85.976,6.473,12.679
+5.658,61.508,junction_departure,vehicle,lane at 2.0 m,61.655,86.041,6.579,12.886
+5.658,62.5,junction_departure,vehicle,lane at 2.0 m,62.645,86.104,6.684,13.092
+5.658,63.492,junction_departure,vehicle,lane at 2.0 m,63.635,86.164,6.79,13.299
+5.658,64.484,junction_departure,vehicle,lane at 2.0 m,64.624,86.223,6.896,13.506
+5.658,65.476,junction_departure,vehicle,lane at 2.0 m,65.614,86.28,7.001,13.713
+5.658,66.468,junction_departure,vehicle,lane at 2.0 m,66.604,86.336,7.107,13.92
+5.658,67.46,junction_departure,vehicle,lane at 2.0 m,67.594,86.389,7.213,14.127
+5.658,68.452,junction_departure,vehicle,lane at 2.0 m,68.585,86.442,7.318,14.334
+5.658,69.444,junction_departure,vehicle,lane at 2.0 m,69.575,86.492,7.424,14.541
+5.658,70.437,junction_departure,vehicle,lane at 2.0 m,70.565,86.542,7.53,14.748
+5.658,71.429,junction_departure,vehicle,lane at 2.0 m,71.555,86.59,7.635,14.955
+5.658,72.421,junction_departure,vehicle,lane at 2.0 m,72.546,86.636,7.741,15.162
+5.658,73.413,junction_departure,vehicle,lane at 2.0 m,73.536,86.681,7.847,15.369
+5.658,74.405,junction_departure,vehicle,lane at 2.0 m,74.526,86.726,7.952,15.576
+5.658,75.397,junction_departure,vehicle,lane at 2.0 m,75.517,86.769,8.058,15.783
+5.658,76.389,junction_departure,vehicle,lane at 2.0 m,76.507,86.811,8.164,15.99
+5.658,77.381,junction_departure,vehicle,lane at 2.0 m,77.498,86.851,8.269,16.197
+5.658,78.373,junction_departure,vehicle,lane at 2.0 m,78.489,86.891,8.375,16.404
+5.658,79.365,junction_departure,vehicle,lane at 2.0 m,79.479,86.93,8.481,16.611
+5.658,80.357,junction_departure,vehicle,lane at 2.0 m,80.47,86.968,8.587,16.818
+5.658,81.349,junction_departure,vehicle,lane at 2.0 m,81.461,87.005,8.692,17.025
+5.658,82.341,junction_departure,vehicle,lane at 2.0 m,82.451,87.041,8.798,17.232
+5.658,83.333,junction_departure,vehicle,lane at 2.0 m,83.442,87.076,8.904,17.439
+5.658,84.325,junction_departure,vehicle,lane at 2.0 m,84.433,87.11,9.009,17.646
+5.658,85.317,junction_departure,vehicle,lane at 2.0 m,85.424,87.144,9.115,17.853
+5.658,86.31,junction_departure,vehicle,lane at 2.0 m,86.414,87.176,9.221,18.06
+5.658,87.302,junction_departure,vehicle,lane at 2.0 m,87.405,87.209,9.327,18.267
+5.658,88.294,junction_departure,vehicle,lane at 2.0 m,88.396,87.24,9.432,18.474
+5.658,89.286,junction_departure,vehicle,lane at 2.0 m,89.387,87.27,9.538,18.682
+5.658,90.278,junction_departure,vehicle,lane at 2.0 m,90.378,87.3,9.644,18.889
+5.658,91.27,junction_departure,vehicle,lane at 2.0 m,91.369,87.33,9.75,19.096
+5.658,92.262,junction_departure,vehicle,lane at 2.0 m,92.36,87.358,9.855,19.303
+5.658,93.254,junction_departure,vehicle,lane at 2.0 m,93.351,87.386,9.961,19.51
+5.658,94.246,junction_departure,vehicle,lane at 2.0 m,94.342,87.414,10.067,19.717
+5.658,95.238,junction_departure,vehicle,lane at 2.0 m,95.333,87.441,10.173,19.924
+5.658,96.23,junction_departure,vehicle,lane at 2.0 m,96.324,87.467,10.278,20.131
+5.658,97.222,junction_departure,vehicle,lane at 2.0 m,97.315,87.493,10.384,20.339
+5.658,98.214,junction_departure,vehicle,lane at 2.0 m,98.306,87.518,10.49,20.546
+5.658,99.206,junction_departure,vehicle,lane at 2.0 m,99.298,87.543,10.596,20.753
+5.658,100.198,junction_departure,vehicle,lane at 2.0 m,100.289,87.567,10.701,20.96
+5.658,101.19,junction_departure,vehicle,lane at 2.0 m,101.28,87.591,10.807,21.167
+5.658,102.183,junction_departure,vehicle,lane at 2.0 m,102.271,87.615,10.913,21.374
+5.658,103.175,junction_departure,vehicle,lane at 2.0 m,103.262,87.637,11.019,21.581
+5.658,104.167,junction_departure,vehicle,lane at 2.0 m,104.254,87.66,11.124,21.789
+5.658,0.0,junction_departure,vehicle,lane at 2.0 m,4.257,0.0,0.454,0.89
+5.658,-0.992,junction_departure,vehicle,lane at 2.0 m,4.371,-13.119,0.466,0.913
+5.658,-1.984,junction_departure,vehicle,lane at 2.0 m,4.696,-24.991,0.501,0.982
+5.658,-2.976,junction_departure,vehicle,lane at 2.0 m,5.194,-34.96,0.554,1.086
+5.658,-3.968,junction_departure,vehicle,lane at 2.0 m,5.82,-42.991,0.621,1.216
+5.658,-4.96,junction_departure,vehicle,lane at 2.0 m,6.536,-49.365,0.697,1.366
+5.658,-5.952,junction_departure,vehicle,lane at 2.0 m,7.318,-54.43,0.781,1.529
+5.658,-6.944,junction_departure,vehicle,lane at 2.0 m,8.145,-58.493,0.869,1.702
+5.658,-7.937,junction_departure,vehicle,lane at 2.0 m,9.006,-61.793,0.961,1.882
+5.658,-8.929,junction_departure,vehicle,lane at 2.0 m,9.891,-64.51,1.055,2.067
+5.658,-9.921,junction_departure,vehicle,lane at 2.0 m,10.795,-66.777,1.152,2.256
+5.658,-10.913,junction_departure,vehicle,lane at 2.0 m,11.714,-68.691,1.25,2.448
+5.658,-11.905,junction_departure,vehicle,lane at 2.0 m,12.643,-70.325,1.349,2.642
+5.658,-12.897,junction_departure,vehicle,lane at 2.0 m,13.581,-71.734,1.449,2.838
+5.658,-13.889,junction_departure,vehicle,lane at 2.0 m,14.527,-72.96,1.55,3.036
+5.658,-14.881,junction_departure,vehicle,lane at 2.0 m,15.478,-74.037,1.652,3.235
+5.658,-15.873,junction_departure,vehicle,lane at 2.0 m,16.434,-74.988,1.754,3.435
+5.658,-16.865,junction_departure,vehicle,lane at 2.0 m,17.394,-75.834,1.856,3.635
+5.658,-17.857,junction_departure,vehicle,lane at 2.0 m,18.357,-76.592,1.959,3.837
+5.658,-18.849,junction_departure,vehicle,lane at 2.0 m,19.324,-77.274,2.062,4.039
+5.658,-19.841,junction_departure,vehicle,lane at 2.0 m,20.293,-77.891,2.165,4.241
+5.658,-20.833,junction_departure,vehicle,lane at 2.0 m,21.264,-78.452,2.269,4.444
+5.658,-21.825,junction_departure,vehicle,lane at 2.0 m,22.237,-78.964,2.373,4.647
+5.658,-22.817,junction_departure,vehicle,lane at 2.0 m,23.211,-79.433,2.477,4.851
+5.658,-23.81,junction_departure,vehicle,lane at 2.0 m,24.187,-79.864,2.581,5.055
+5.658,-24.802,junction_departure,vehicle,lane at 2.0 m,25.164,-80.261,2.685,5.259
+5.658,-25.794,junction_departure,vehicle,lane at 2.0 m,26.143,-80.629,2.79,5.464
+5.658,-26.786,junction_departure,vehicle,lane at 2.0 m,27.122,-80.97,2.894,5.668
+5.658,-27.778,junction_departure,vehicle,lane at 2.0 m,28.102,-81.288,2.999,5.873
+5.658,-28.77,junction_departure,vehicle,lane at 2.0 m,29.083,-81.584,3.103,6.078
+5.658,-29.762,junction_departure,vehicle,lane at 2.0 m,30.065,-81.86,3.208,6.283
+5.658,-30.754,junction_departure,vehicle,lane at 2.0 m,31.047,-82.12,3.313,6.489
+5.658,-31.746,junction_departure,vehicle,lane at 2.0 m,32.03,-82.363,3.418,6.694
+5.658,-32.738,junction_departure,vehicle,lane at 2.0 m,33.014,-82.592,3.523,6.9
+5.658,-33.73,junction_departure,vehicle,lane at 2.0 m,33.998,-82.807,3.628,7.105
+5.658,-34.722,junction_departure,vehicle,lane at 2.0 m,34.982,-83.011,3.733,7.311
+5.658,-35.714,junction_departure,vehicle,lane at 2.0 m,35.967,-83.203,3.838,7.517
+5.658,-36.706,junction_departure,vehicle,lane at 2.0 m,36.952,-83.385,3.943,7.723
+5.658,-37.698,junction_departure,vehicle,lane at 2.0 m,37.938,-83.558,4.048,7.929
+5.658,-38.69,junction_departure,vehicle,lane at 2.0 m,38.924,-83.722,4.153,8.135
+5.658,-39.683,junction_departure,vehicle,lane at 2.0 m,39.91,-83.877,4.259,8.341
+5.658,-40.675,junction_departure,vehicle,lane at 2.0 m,40.897,-84.026,4.364,8.547
+5.658,-41.667,junction_departure,vehicle,lane at 2.0 m,41.884,-84.167,4.469,8.753
+5.658,-42.659,junction_departure,vehicle,lane at 2.0 m,42.871,-84.302,4.574,8.96
+5.658,-43.651,junction_departure,vehicle,lane at 2.0 m,43.858,-84.43,4.68,9.166
+5.658,-44.643,junction_departure,vehicle,lane at 2.0 m,44.845,-84.553,4.785,9.372
+5.658,-45.635,junction_departure,vehicle,lane at 2.0 m,45.833,-84.671,4.891,9.579
+5.658,-46.627,junction_departure,vehicle,lane at 2.0 m,46.821,-84.784,4.996,9.785
+5.658,-47.619,junction_departure,vehicle,lane at 2.0 m,47.809,-84.892,5.101,9.992
+5.658,-48.611,junction_departure,vehicle,lane at 2.0 m,48.797,-84.996,5.207,10.198
+5.658,-49.603,junction_departure,vehicle,lane at 2.0 m,49.785,-85.095,5.312,10.405
+5.658,-50.595,junction_departure,vehicle,lane at 2.0 m,50.774,-85.191,5.418,10.612
+5.658,-51.587,junction_departure,vehicle,lane at 2.0 m,51.763,-85.283,5.523,10.818
+5.658,-52.579,junction_departure,vehicle,lane at 2.0 m,52.751,-85.372,5.629,11.025
+5.658,-53.571,junction_departure,vehicle,lane at 2.0 m,53.74,-85.457,5.734,11.231
+5.658,-54.563,junction_departure,vehicle,lane at 2.0 m,54.729,-85.539,5.84,11.438
+5.658,-55.556,junction_departure,vehicle,lane at 2.0 m,55.718,-85.618,5.945,11.645
+5.658,-56.548,junction_departure,vehicle,lane at 2.0 m,56.708,-85.695,6.051,11.852
+5.658,-57.54,junction_departure,vehicle,lane at 2.0 m,57.697,-85.769,6.157,12.058
+5.658,-58.532,junction_departure,vehicle,lane at 2.0 m,58.686,-85.84,6.262,12.265
+5.658,-59.524,junction_departure,vehicle,lane at 2.0 m,59.676,-85.91,6.368,12.472
+5.658,-60.516,junction_departure,vehicle,lane at 2.0 m,60.665,-85.976,6.473,12.679
+5.658,-61.508,junction_departure,vehicle,lane at 2.0 m,61.655,-86.041,6.579,12.886
+5.658,-62.5,junction_departure,vehicle,lane at 2.0 m,62.645,-86.104,6.684,13.092
+5.658,-63.492,junction_departure,vehicle,lane at 2.0 m,63.635,-86.164,6.79,13.299
+5.658,-64.484,junction_departure,vehicle,lane at 2.0 m,64.624,-86.223,6.896,13.506
+5.658,-65.476,junction_departure,vehicle,lane at 2.0 m,65.614,-86.28,7.001,13.713
+5.658,-66.468,junction_departure,vehicle,lane at 2.0 m,66.604,-86.336,7.107,13.92
+5.658,-67.46,junction_departure,vehicle,lane at 2.0 m,67.594,-86.389,7.213,14.127
+5.658,-68.452,junction_departure,vehicle,lane at 2.0 m,68.585,-86.442,7.318,14.334
+5.658,-69.444,junction_departure,vehicle,lane at 2.0 m,69.575,-86.492,7.424,14.541
+5.658,-70.437,junction_departure,vehicle,lane at 2.0 m,70.565,-86.542,7.53,14.748
+5.658,-71.429,junction_departure,vehicle,lane at 2.0 m,71.555,-86.59,7.635,14.955
+5.658,-72.421,junction_departure,vehicle,lane at 2.0 m,72.546,-86.636,7.741,15.162
+5.658,-73.413,junction_departure,vehicle,lane at 2.0 m,73.536,-86.681,7.847,15.369
+5.658,-74.405,junction_departure,vehicle,lane at 2.0 m,74.526,-86.726,7.952,15.576
+5.658,-75.397,junction_departure,vehicle,lane at 2.0 m,75.517,-86.769,8.058,15.783
+5.658,-76.389,junction_departure,vehicle,lane at 2.0 m,76.507,-86.811,8.164,15.99
+5.658,-77.381,junction_departure,vehicle,lane at 2.0 m,77.498,-86.851,8.269,16.197
+5.658,-78.373,junction_departure,vehicle,lane at 2.0 m,78.489,-86.891,8.375,16.404
+5.658,-79.365,junction_departure,vehicle,lane at 2.0 m,79.479,-86.93,8.481,16.611
+5.658,-80.357,junction_departure,vehicle,lane at 2.0 m,80.47,-86.968,8.587,16.818
+5.658,-81.349,junction_departure,vehicle,lane at 2.0 m,81.461,-87.005,8.692,17.025
+5.658,-82.341,junction_departure,vehicle,lane at 2.0 m,82.451,-87.041,8.798,17.232
+5.658,-83.333,junction_departure,vehicle,lane at 2.0 m,83.442,-87.076,8.904,17.439
+5.658,-84.325,junction_departure,vehicle,lane at 2.0 m,84.433,-87.11,9.009,17.646
+5.658,-85.317,junction_departure,vehicle,lane at 2.0 m,85.424,-87.144,9.115,17.853
+5.658,-86.31,junction_departure,vehicle,lane at 2.0 m,86.414,-87.176,9.221,18.06
+5.658,-87.302,junction_departure,vehicle,lane at 2.0 m,87.405,-87.209,9.327,18.267
+5.658,-88.294,junction_departure,vehicle,lane at 2.0 m,88.396,-87.24,9.432,18.474
+5.658,-89.286,junction_departure,vehicle,lane at 2.0 m,89.387,-87.27,9.538,18.682
+5.658,-90.278,junction_departure,vehicle,lane at 2.0 m,90.378,-87.3,9.644,18.889
+5.658,-91.27,junction_departure,vehicle,lane at 2.0 m,91.369,-87.33,9.75,19.096
+5.658,-92.262,junction_departure,vehicle,lane at 2.0 m,92.36,-87.358,9.855,19.303
+5.658,-93.254,junction_departure,vehicle,lane at 2.0 m,93.351,-87.386,9.961,19.51
+5.658,-94.246,junction_departure,vehicle,lane at 2.0 m,94.342,-87.414,10.067,19.717
+5.658,-95.238,junction_departure,vehicle,lane at 2.0 m,95.333,-87.441,10.173,19.924
+5.658,-96.23,junction_departure,vehicle,lane at 2.0 m,96.324,-87.467,10.278,20.131
+5.658,-97.222,junction_departure,vehicle,lane at 2.0 m,97.315,-87.493,10.384,20.339
+5.658,-98.214,junction_departure,vehicle,lane at 2.0 m,98.306,-87.518,10.49,20.546
+5.658,-99.206,junction_departure,vehicle,lane at 2.0 m,99.298,-87.543,10.596,20.753
+5.658,-100.198,junction_departure,vehicle,lane at 2.0 m,100.289,-87.567,10.701,20.96
+5.658,-101.19,junction_departure,vehicle,lane at 2.0 m,101.28,-87.591,10.807,21.167
+5.658,-102.183,junction_departure,vehicle,lane at 2.0 m,102.271,-87.615,10.913,21.374
+5.658,-103.175,junction_departure,vehicle,lane at 2.0 m,103.262,-87.637,11.019,21.581
+5.658,-104.167,junction_departure,vehicle,lane at 2.0 m,104.254,-87.66,11.124,21.789
+9.158,0.0,junction_departure,vehicle,lane at 5.5 m,7.757,0.0,0.828,1.621
+9.158,0.992,junction_departure,vehicle,lane at 5.5 m,7.82,7.288,0.834,1.634
+9.158,1.984,junction_departure,vehicle,lane at 5.5 m,8.006,14.348,0.854,1.673
+9.158,2.976,junction_departure,vehicle,lane at 5.5 m,8.308,20.991,0.887,1.736
+9.158,3.968,junction_departure,vehicle,lane at 5.5 m,8.713,27.094,0.93,1.821
+9.158,4.96,junction_departure,vehicle,lane at 5.5 m,9.207,32.598,0.982,1.924
+9.158,5.952,junction_departure,vehicle,lane at 5.5 m,9.777,37.502,1.043,2.043
+9.158,6.944,junction_departure,vehicle,lane at 5.5 m,10.411,41.837,1.111,2.176
+9.158,7.937,junction_departure,vehicle,lane at 5.5 m,11.098,45.656,1.184,2.319
+9.158,8.929,junction_departure,vehicle,lane at 5.5 m,11.827,49.017,1.262,2.472
+9.158,9.921,junction_departure,vehicle,lane at 5.5 m,12.593,51.979,1.344,2.632
+9.158,10.913,junction_departure,vehicle,lane at 5.5 m,13.389,54.595,1.429,2.798
+9.158,11.905,junction_departure,vehicle,lane at 5.5 m,14.209,56.913,1.516,2.97
+9.158,12.897,junction_departure,vehicle,lane at 5.5 m,15.05,58.975,1.606,3.145
+9.158,13.889,junction_departure,vehicle,lane at 5.5 m,15.908,60.817,1.697,3.325
+9.158,14.881,junction_departure,vehicle,lane at 5.5 m,16.781,62.469,1.791,3.507
+9.158,15.873,junction_departure,vehicle,lane at 5.5 m,17.667,63.956,1.885,3.692
+9.158,16.865,junction_departure,vehicle,lane at 5.5 m,18.563,65.301,1.981,3.88
+9.158,17.857,junction_departure,vehicle,lane at 5.5 m,19.469,66.521,2.077,4.069
+9.158,18.849,junction_departure,vehicle,lane at 5.5 m,20.383,67.632,2.175,4.26
+9.158,19.841,junction_departure,vehicle,lane at 5.5 m,21.304,68.647,2.273,4.452
+9.158,20.833,junction_departure,vehicle,lane at 5.5 m,22.23,69.578,2.372,4.646
+9.158,21.825,junction_departure,vehicle,lane at 5.5 m,23.163,70.435,2.472,4.841
+9.158,22.817,junction_departure,vehicle,lane at 5.5 m,24.1,71.225,2.572,5.037
+9.158,23.81,junction_departure,vehicle,lane at 5.5 m,25.041,71.955,2.672,5.234
+9.158,24.802,junction_departure,vehicle,lane at 5.5 m,25.986,72.633,2.773,5.431
+9.158,25.794,junction_departure,vehicle,lane at 5.5 m,26.935,73.263,2.874,5.629
+9.158,26.786,junction_departure,vehicle,lane at 5.5 m,27.886,73.85,2.976,5.828
+9.158,27.778,junction_departure,vehicle,lane at 5.5 m,28.84,74.398,3.077,6.028
+9.158,28.77,junction_departure,vehicle,lane at 5.5 m,29.797,74.911,3.179,6.227
+9.158,29.762,junction_departure,vehicle,lane at 5.5 m,30.756,75.392,3.282,6.428
+9.158,30.754,junction_departure,vehicle,lane at 5.5 m,31.717,75.844,3.384,6.629
+9.158,31.746,junction_departure,vehicle,lane at 5.5 m,32.68,76.27,3.487,6.83
+9.158,32.738,junction_departure,vehicle,lane at 5.5 m,33.644,76.671,3.59,7.032
+9.158,33.73,junction_departure,vehicle,lane at 5.5 m,34.611,77.049,3.693,7.233
+9.158,34.722,junction_departure,vehicle,lane at 5.5 m,35.578,77.407,3.796,7.436
+9.158,35.714,junction_departure,vehicle,lane at 5.5 m,36.547,77.746,3.9,7.638
+9.158,36.706,junction_departure,vehicle,lane at 5.5 m,37.517,78.068,4.003,7.841
+9.158,37.698,junction_departure,vehicle,lane at 5.5 m,38.488,78.373,4.107,8.044
+9.158,38.69,junction_departure,vehicle,lane at 5.5 m,39.46,78.664,4.211,8.247
+9.158,39.683,junction_departure,vehicle,lane at 5.5 m,40.434,78.94,4.314,8.45
+9.158,40.675,junction_departure,vehicle,lane at 5.5 m,41.408,79.203,4.418,8.654
+9.158,41.667,junction_departure,vehicle,lane at 5.5 m,42.383,79.454,4.522,8.858
+9.158,42.659,junction_departure,vehicle,lane at 5.5 m,43.358,79.694,4.627,9.062
+9.158,43.651,junction_departure,vehicle,lane at 5.5 m,44.335,79.924,4.731,9.266
+9.158,44.643,junction_departure,vehicle,lane at 5.5 m,45.312,80.143,4.835,9.47
+9.158,45.635,junction_departure,vehicle,lane at 5.5 m,46.289,80.353,4.939,9.674
+9.158,46.627,junction_departure,vehicle,lane at 5.5 m,47.268,80.555,5.044,9.879
+9.158,47.619,junction_departure,vehicle,lane at 5.5 m,48.247,80.748,5.148,10.083
+9.158,48.611,junction_departure,vehicle,lane at 5.5 m,49.226,80.934,5.253,10.288
+9.158,49.603,junction_departure,vehicle,lane at 5.5 m,50.206,81.112,5.357,10.493
+9.158,50.595,junction_departure,vehicle,lane at 5.5 m,51.186,81.284,5.462,10.698
+9.158,51.587,junction_departure,vehicle,lane at 5.5 m,52.167,81.449,5.566,10.903
+9.158,52.579,junction_departure,vehicle,lane at 5.5 m,53.148,81.608,5.671,11.108
+9.158,53.571,junction_departure,vehicle,lane at 5.5 m,54.13,81.761,5.776,11.313
+9.158,54.563,junction_departure,vehicle,lane at 5.5 m,55.112,81.909,5.881,11.518
+9.158,55.556,junction_departure,vehicle,lane at 5.5 m,56.094,82.052,5.986,11.724
+9.158,56.548,junction_departure,vehicle,lane at 5.5 m,57.077,82.189,6.09,11.929
+9.158,57.54,junction_departure,vehicle,lane at 5.5 m,58.06,82.322,6.195,12.134
+9.158,58.532,junction_departure,vehicle,lane at 5.5 m,59.043,82.451,6.3,12.34
+9.158,59.524,junction_departure,vehicle,lane at 5.5 m,60.027,82.575,6.405,12.545
+9.158,60.516,junction_departure,vehicle,lane at 5.5 m,61.011,82.696,6.51,12.751
+9.158,61.508,junction_departure,vehicle,lane at 5.5 m,61.995,82.812,6.615,12.957
+9.158,62.5,junction_departure,vehicle,lane at 5.5 m,62.979,82.925,6.72,13.162
+9.158,63.492,junction_departure,vehicle,lane at 5.5 m,63.964,83.035,6.825,13.368
+9.158,64.484,junction_departure,vehicle,lane at 5.5 m,64.949,83.141,6.93,13.574
+9.158,65.476,junction_departure,vehicle,lane at 5.5 m,65.934,83.244,7.035,13.78
+9.158,66.468,junction_departure,vehicle,lane at 5.5 m,66.919,83.344,7.141,13.986
+9.158,67.46,junction_departure,vehicle,lane at 5.5 m,67.905,83.441,7.246,14.192
+9.158,68.452,junction_departure,vehicle,lane at 5.5 m,68.89,83.535,7.351,14.398
+9.158,69.444,junction_departure,vehicle,lane at 5.5 m,69.876,83.627,7.456,14.604
+9.158,70.437,junction_departure,vehicle,lane at 5.5 m,70.862,83.716,7.561,14.81
+9.158,71.429,junction_departure,vehicle,lane at 5.5 m,71.849,83.802,7.667,15.016
+9.158,72.421,junction_departure,vehicle,lane at 5.5 m,72.835,83.887,7.772,15.222
+9.158,73.413,junction_departure,vehicle,lane at 5.5 m,73.821,83.969,7.877,15.428
+9.158,74.405,junction_departure,vehicle,lane at 5.5 m,74.808,84.048,7.982,15.635
+9.158,75.397,junction_departure,vehicle,lane at 5.5 m,75.795,84.126,8.088,15.841
+9.158,76.389,junction_departure,vehicle,lane at 5.5 m,76.782,84.202,8.193,16.047
+9.158,77.381,junction_departure,vehicle,lane at 5.5 m,77.769,84.276,8.298,16.253
+9.158,78.373,junction_departure,vehicle,lane at 5.5 m,78.756,84.348,8.404,16.46
+9.158,79.365,junction_departure,vehicle,lane at 5.5 m,79.743,84.418,8.509,16.666
+9.158,80.357,junction_departure,vehicle,lane at 5.5 m,80.731,84.486,8.614,16.872
+9.158,81.349,junction_departure,vehicle,lane at 5.5 m,81.718,84.553,8.72,17.079
+9.158,82.341,junction_departure,vehicle,lane at 5.5 m,82.706,84.618,8.825,17.285
+9.158,83.333,junction_departure,vehicle,lane at 5.5 m,83.694,84.682,8.931,17.492
+9.158,84.325,junction_departure,vehicle,lane at 5.5 m,84.681,84.744,9.036,17.698
+9.158,85.317,junction_departure,vehicle,lane at 5.5 m,85.669,84.805,9.141,17.905
+9.158,86.31,junction_departure,vehicle,lane at 5.5 m,86.657,84.865,9.247,18.111
+9.158,87.302,junction_departure,vehicle,lane at 5.5 m,87.646,84.923,9.352,18.318
+9.158,88.294,junction_departure,vehicle,lane at 5.5 m,88.634,84.979,9.458,18.524
+9.158,89.286,junction_departure,vehicle,lane at 5.5 m,89.622,85.035,9.563,18.731
+9.158,90.278,junction_departure,vehicle,lane at 5.5 m,90.61,85.089,9.669,18.937
+9.158,91.27,junction_departure,vehicle,lane at 5.5 m,91.599,85.142,9.774,19.144
+9.158,92.262,junction_departure,vehicle,lane at 5.5 m,92.587,85.194,9.88,19.35
+9.158,93.254,junction_departure,vehicle,lane at 5.5 m,93.576,85.245,9.985,19.557
+9.158,94.246,junction_departure,vehicle,lane at 5.5 m,94.565,85.295,10.091,19.764
+9.158,95.238,junction_departure,vehicle,lane at 5.5 m,95.553,85.344,10.196,19.97
+9.158,96.23,junction_departure,vehicle,lane at 5.5 m,96.542,85.392,10.302,20.177
+9.158,97.222,junction_departure,vehicle,lane at 5.5 m,97.531,85.438,10.407,20.384
+9.158,98.214,junction_departure,vehicle,lane at 5.5 m,98.52,85.484,10.513,20.59
+9.158,99.206,junction_departure,vehicle,lane at 5.5 m,99.509,85.529,10.618,20.797
+9.158,100.198,junction_departure,vehicle,lane at 5.5 m,100.498,85.573,10.724,21.004
+9.158,101.19,junction_departure,vehicle,lane at 5.5 m,101.487,85.617,10.829,21.21
+9.158,102.183,junction_departure,vehicle,lane at 5.5 m,102.477,85.659,10.935,21.417
+9.158,103.175,junction_departure,vehicle,lane at 5.5 m,103.466,85.701,11.04,21.624
+9.158,104.167,junction_departure,vehicle,lane at 5.5 m,104.455,85.741,11.146,21.831
+9.158,0.0,junction_departure,vehicle,lane at 5.5 m,7.757,0.0,0.828,1.621
+9.158,-0.992,junction_departure,vehicle,lane at 5.5 m,7.82,-7.288,0.834,1.634
+9.158,-1.984,junction_departure,vehicle,lane at 5.5 m,8.006,-14.348,0.854,1.673
+9.158,-2.976,junction_departure,vehicle,lane at 5.5 m,8.308,-20.991,0.887,1.736
+9.158,-3.968,junction_departure,vehicle,lane at 5.5 m,8.713,-27.094,0.93,1.821
+9.158,-4.96,junction_departure,vehicle,lane at 5.5 m,9.207,-32.598,0.982,1.924
+9.158,-5.952,junction_departure,vehicle,lane at 5.5 m,9.777,-37.502,1.043,2.043
+9.158,-6.944,junction_departure,vehicle,lane at 5.5 m,10.411,-41.837,1.111,2.176
+9.158,-7.937,junction_departure,vehicle,lane at 5.5 m,11.098,-45.656,1.184,2.319
+9.158,-8.929,junction_departure,vehicle,lane at 5.5 m,11.827,-49.017,1.262,2.472
+9.158,-9.921,junction_departure,vehicle,lane at 5.5 m,12.593,-51.979,1.344,2.632
+9.158,-10.913,junction_departure,vehicle,lane at 5.5 m,13.389,-54.595,1.429,2.798
+9.158,-11.905,junction_departure,vehicle,lane at 5.5 m,14.209,-56.913,1.516,2.97
+9.158,-12.897,junction_departure,vehicle,lane at 5.5 m,15.05,-58.975,1.606,3.145
+9.158,-13.889,junction_departure,vehicle,lane at 5.5 m,15.908,-60.817,1.697,3.325
+9.158,-14.881,junction_departure,vehicle,lane at 5.5 m,16.781,-62.469,1.791,3.507
+9.158,-15.873,junction_departure,vehicle,lane at 5.5 m,17.667,-63.956,1.885,3.692
+9.158,-16.865,junction_departure,vehicle,lane at 5.5 m,18.563,-65.301,1.981,3.88
+9.158,-17.857,junction_departure,vehicle,lane at 5.5 m,19.469,-66.521,2.077,4.069
+9.158,-18.849,junction_departure,vehicle,lane at 5.5 m,20.383,-67.632,2.175,4.26
+9.158,-19.841,junction_departure,vehicle,lane at 5.5 m,21.304,-68.647,2.273,4.452
+9.158,-20.833,junction_departure,vehicle,lane at 5.5 m,22.23,-69.578,2.372,4.646
+9.158,-21.825,junction_departure,vehicle,lane at 5.5 m,23.163,-70.435,2.472,4.841
+9.158,-22.817,junction_departure,vehicle,lane at 5.5 m,24.1,-71.225,2.572,5.037
+9.158,-23.81,junction_departure,vehicle,lane at 5.5 m,25.041,-71.955,2.672,5.234
+9.158,-24.802,junction_departure,vehicle,lane at 5.5 m,25.986,-72.633,2.773,5.431
+9.158,-25.794,junction_departure,vehicle,lane at 5.5 m,26.935,-73.263,2.874,5.629
+9.158,-26.786,junction_departure,vehicle,lane at 5.5 m,27.886,-73.85,2.976,5.828
+9.158,-27.778,junction_departure,vehicle,lane at 5.5 m,28.84,-74.398,3.077,6.028
+9.158,-28.77,junction_departure,vehicle,lane at 5.5 m,29.797,-74.911,3.179,6.227
+9.158,-29.762,junction_departure,vehicle,lane at 5.5 m,30.756,-75.392,3.282,6.428
+9.158,-30.754,junction_departure,vehicle,lane at 5.5 m,31.717,-75.844,3.384,6.629
+9.158,-31.746,junction_departure,vehicle,lane at 5.5 m,32.68,-76.27,3.487,6.83
+9.158,-32.738,junction_departure,vehicle,lane at 5.5 m,33.644,-76.671,3.59,7.032
+9.158,-33.73,junction_departure,vehicle,lane at 5.5 m,34.611,-77.049,3.693,7.233
+9.158,-34.722,junction_departure,vehicle,lane at 5.5 m,35.578,-77.407,3.796,7.436
+9.158,-35.714,junction_departure,vehicle,lane at 5.5 m,36.547,-77.746,3.9,7.638
+9.158,-36.706,junction_departure,vehicle,lane at 5.5 m,37.517,-78.068,4.003,7.841
+9.158,-37.698,junction_departure,vehicle,lane at 5.5 m,38.488,-78.373,4.107,8.044
+9.158,-38.69,junction_departure,vehicle,lane at 5.5 m,39.46,-78.664,4.211,8.247
+9.158,-39.683,junction_departure,vehicle,lane at 5.5 m,40.434,-78.94,4.314,8.45
+9.158,-40.675,junction_departure,vehicle,lane at 5.5 m,41.408,-79.203,4.418,8.654
+9.158,-41.667,junction_departure,vehicle,lane at 5.5 m,42.383,-79.454,4.522,8.858
+9.158,-42.659,junction_departure,vehicle,lane at 5.5 m,43.358,-79.694,4.627,9.062
+9.158,-43.651,junction_departure,vehicle,lane at 5.5 m,44.335,-79.924,4.731,9.266
+9.158,-44.643,junction_departure,vehicle,lane at 5.5 m,45.312,-80.143,4.835,9.47
+9.158,-45.635,junction_departure,vehicle,lane at 5.5 m,46.289,-80.353,4.939,9.674
+9.158,-46.627,junction_departure,vehicle,lane at 5.5 m,47.268,-80.555,5.044,9.879
+9.158,-47.619,junction_departure,vehicle,lane at 5.5 m,48.247,-80.748,5.148,10.083
+9.158,-48.611,junction_departure,vehicle,lane at 5.5 m,49.226,-80.934,5.253,10.288
+9.158,-49.603,junction_departure,vehicle,lane at 5.5 m,50.206,-81.112,5.357,10.493
+9.158,-50.595,junction_departure,vehicle,lane at 5.5 m,51.186,-81.284,5.462,10.698
+9.158,-51.587,junction_departure,vehicle,lane at 5.5 m,52.167,-81.449,5.566,10.903
+9.158,-52.579,junction_departure,vehicle,lane at 5.5 m,53.148,-81.608,5.671,11.108
+9.158,-53.571,junction_departure,vehicle,lane at 5.5 m,54.13,-81.761,5.776,11.313
+9.158,-54.563,junction_departure,vehicle,lane at 5.5 m,55.112,-81.909,5.881,11.518
+9.158,-55.556,junction_departure,vehicle,lane at 5.5 m,56.094,-82.052,5.986,11.724
+9.158,-56.548,junction_departure,vehicle,lane at 5.5 m,57.077,-82.189,6.09,11.929
+9.158,-57.54,junction_departure,vehicle,lane at 5.5 m,58.06,-82.322,6.195,12.134
+9.158,-58.532,junction_departure,vehicle,lane at 5.5 m,59.043,-82.451,6.3,12.34
+9.158,-59.524,junction_departure,vehicle,lane at 5.5 m,60.027,-82.575,6.405,12.545
+9.158,-60.516,junction_departure,vehicle,lane at 5.5 m,61.011,-82.696,6.51,12.751
+9.158,-61.508,junction_departure,vehicle,lane at 5.5 m,61.995,-82.812,6.615,12.957
+9.158,-62.5,junction_departure,vehicle,lane at 5.5 m,62.979,-82.925,6.72,13.162
+9.158,-63.492,junction_departure,vehicle,lane at 5.5 m,63.964,-83.035,6.825,13.368
+9.158,-64.484,junction_departure,vehicle,lane at 5.5 m,64.949,-83.141,6.93,13.574
+9.158,-65.476,junction_departure,vehicle,lane at 5.5 m,65.934,-83.244,7.035,13.78
+9.158,-66.468,junction_departure,vehicle,lane at 5.5 m,66.919,-83.344,7.141,13.986
+9.158,-67.46,junction_departure,vehicle,lane at 5.5 m,67.905,-83.441,7.246,14.192
+9.158,-68.452,junction_departure,vehicle,lane at 5.5 m,68.89,-83.535,7.351,14.398
+9.158,-69.444,junction_departure,vehicle,lane at 5.5 m,69.876,-83.627,7.456,14.604
+9.158,-70.437,junction_departure,vehicle,lane at 5.5 m,70.862,-83.716,7.561,14.81
+9.158,-71.429,junction_departure,vehicle,lane at 5.5 m,71.849,-83.802,7.667,15.016
+9.158,-72.421,junction_departure,vehicle,lane at 5.5 m,72.835,-83.887,7.772,15.222
+9.158,-73.413,junction_departure,vehicle,lane at 5.5 m,73.821,-83.969,7.877,15.428
+9.158,-74.405,junction_departure,vehicle,lane at 5.5 m,74.808,-84.048,7.982,15.635
+9.158,-75.397,junction_departure,vehicle,lane at 5.5 m,75.795,-84.126,8.088,15.841
+9.158,-76.389,junction_departure,vehicle,lane at 5.5 m,76.782,-84.202,8.193,16.047
+9.158,-77.381,junction_departure,vehicle,lane at 5.5 m,77.769,-84.276,8.298,16.253
+9.158,-78.373,junction_departure,vehicle,lane at 5.5 m,78.756,-84.348,8.404,16.46
+9.158,-79.365,junction_departure,vehicle,lane at 5.5 m,79.743,-84.418,8.509,16.666
+9.158,-80.357,junction_departure,vehicle,lane at 5.5 m,80.731,-84.486,8.614,16.872
+9.158,-81.349,junction_departure,vehicle,lane at 5.5 m,81.718,-84.553,8.72,17.079
+9.158,-82.341,junction_departure,vehicle,lane at 5.5 m,82.706,-84.618,8.825,17.285
+9.158,-83.333,junction_departure,vehicle,lane at 5.5 m,83.694,-84.682,8.931,17.492
+9.158,-84.325,junction_departure,vehicle,lane at 5.5 m,84.681,-84.744,9.036,17.698
+9.158,-85.317,junction_departure,vehicle,lane at 5.5 m,85.669,-84.805,9.141,17.905
+9.158,-86.31,junction_departure,vehicle,lane at 5.5 m,86.657,-84.865,9.247,18.111
+9.158,-87.302,junction_departure,vehicle,lane at 5.5 m,87.646,-84.923,9.352,18.318
+9.158,-88.294,junction_departure,vehicle,lane at 5.5 m,88.634,-84.979,9.458,18.524
+9.158,-89.286,junction_departure,vehicle,lane at 5.5 m,89.622,-85.035,9.563,18.731
+9.158,-90.278,junction_departure,vehicle,lane at 5.5 m,90.61,-85.089,9.669,18.937
+9.158,-91.27,junction_departure,vehicle,lane at 5.5 m,91.599,-85.142,9.774,19.144
+9.158,-92.262,junction_departure,vehicle,lane at 5.5 m,92.587,-85.194,9.88,19.35
+9.158,-93.254,junction_departure,vehicle,lane at 5.5 m,93.576,-85.245,9.985,19.557
+9.158,-94.246,junction_departure,vehicle,lane at 5.5 m,94.565,-85.295,10.091,19.764
+9.158,-95.238,junction_departure,vehicle,lane at 5.5 m,95.553,-85.344,10.196,19.97
+9.158,-96.23,junction_departure,vehicle,lane at 5.5 m,96.542,-85.392,10.302,20.177
+9.158,-97.222,junction_departure,vehicle,lane at 5.5 m,97.531,-85.438,10.407,20.384
+9.158,-98.214,junction_departure,vehicle,lane at 5.5 m,98.52,-85.484,10.513,20.59
+9.158,-99.206,junction_departure,vehicle,lane at 5.5 m,99.509,-85.529,10.618,20.797
+9.158,-100.198,junction_departure,vehicle,lane at 5.5 m,100.498,-85.573,10.724,21.004
+9.158,-101.19,junction_departure,vehicle,lane at 5.5 m,101.487,-85.617,10.829,21.21
+9.158,-102.183,junction_departure,vehicle,lane at 5.5 m,102.477,-85.659,10.935,21.417
+9.158,-103.175,junction_departure,vehicle,lane at 5.5 m,103.466,-85.701,11.04,21.624
+9.158,-104.167,junction_departure,vehicle,lane at 5.5 m,104.455,-85.741,11.146,21.831
+3.658,3.5,turn_across_path,vehicle,,4.164,57.187,0.444,0.87
+4.65,3.5,turn_across_path,vehicle,,4.775,47.132,0.51,0.998
+5.642,3.5,turn_across_path,vehicle,,5.499,39.533,0.587,1.149
+6.634,3.5,turn_across_path,vehicle,,6.296,33.776,0.672,1.316
+7.626,3.5,turn_across_path,vehicle,,7.141,29.347,0.762,1.493
+8.618,3.5,turn_across_path,vehicle,,8.021,25.872,0.856,1.676
+9.61,3.5,turn_across_path,vehicle,,8.924,23.091,0.952,1.865
+10.602,3.5,turn_across_path,vehicle,,9.844,20.826,1.05,2.057
+11.595,3.5,turn_across_path,vehicle,,10.777,18.951,1.15,2.252
+12.587,3.5,turn_across_path,vehicle,,11.72,17.375,1.251,2.449
+13.579,3.5,turn_across_path,vehicle,,12.67,16.036,1.352,2.648
+14.571,3.5,turn_across_path,vehicle,,13.627,14.883,1.454,2.848
+15.563,3.5,turn_across_path,vehicle,,14.588,13.882,1.557,3.049
+16.555,3.5,turn_across_path,vehicle,,15.553,13.005,1.66,3.25
+17.547,3.5,turn_across_path,vehicle,,16.521,12.231,1.763,3.453
+18.539,3.5,turn_across_path,vehicle,,17.491,11.543,1.866,3.656
+19.531,3.5,turn_across_path,vehicle,,18.465,10.927,1.97,3.859
+20.523,3.5,turn_across_path,vehicle,,19.44,10.372,2.074,4.063
+21.515,3.5,turn_across_path,vehicle,,20.416,9.871,2.178,4.267
+22.507,3.5,turn_across_path,vehicle,,21.394,9.416,2.283,4.471
+23.499,3.5,turn_across_path,vehicle,,22.373,9.0,2.387,4.676
+24.491,3.5,turn_across_path,vehicle,,23.354,8.619,2.492,4.881
+25.483,3.5,turn_across_path,vehicle,,24.335,8.269,2.597,5.086
+26.475,3.5,turn_across_path,vehicle,,25.317,7.946,2.701,5.291
+27.468,3.5,turn_across_path,vehicle,,26.3,7.648,2.806,5.497
+28.46,3.5,turn_across_path,vehicle,,27.284,7.37,2.911,5.702
+29.452,3.5,turn_across_path,vehicle,,28.268,7.112,3.016,5.908
+30.444,3.5,turn_across_path,vehicle,,29.253,6.872,3.121,6.114
+31.436,3.5,turn_across_path,vehicle,,30.238,6.647,3.227,6.32
+32.428,3.5,turn_across_path,vehicle,,31.223,6.436,3.332,6.526
+33.42,3.5,turn_across_path,vehicle,,32.209,6.238,3.437,6.732
+34.412,3.5,turn_across_path,vehicle,,33.196,6.052,3.542,6.938
+35.404,3.5,turn_across_path,vehicle,,34.182,5.877,3.647,7.144
+36.396,3.5,turn_across_path,vehicle,,35.169,5.711,3.753,7.35
+37.388,3.5,turn_across_path,vehicle,,36.157,5.555,3.858,7.557
+38.38,3.5,turn_across_path,vehicle,,37.144,5.407,3.963,7.763
+39.372,3.5,turn_across_path,vehicle,,38.132,5.266,4.069,7.969
+40.364,3.5,turn_across_path,vehicle,,39.12,5.133,4.174,8.176
+41.356,3.5,turn_across_path,vehicle,,40.108,5.006,4.28,8.382
+42.348,3.5,turn_across_path,vehicle,,41.097,4.886,4.385,8.589
+43.341,3.5,turn_across_path,vehicle,,42.085,4.771,4.491,8.796
+44.333,3.5,turn_across_path,vehicle,,43.074,4.661,4.596,9.002
+45.325,3.5,turn_across_path,vehicle,,44.063,4.556,4.702,9.209
+46.317,3.5,turn_across_path,vehicle,,45.052,4.456,4.807,9.416
+47.309,3.5,turn_across_path,vehicle,,46.041,4.36,4.913,9.622
+48.301,3.5,turn_across_path,vehicle,,47.03,4.268,5.018,9.829
+49.293,3.5,turn_across_path,vehicle,,48.019,4.18,5.124,10.036
+50.285,3.5,turn_across_path,vehicle,,49.009,4.095,5.229,10.243
+51.277,3.5,turn_across_path,vehicle,,49.998,4.014,5.335,10.449
+52.269,3.5,turn_across_path,vehicle,,50.988,3.936,5.441,10.656
+53.261,3.5,turn_across_path,vehicle,,51.978,3.861,5.546,10.863
+54.253,3.5,turn_across_path,vehicle,,52.968,3.789,5.652,11.07
+55.245,3.5,turn_across_path,vehicle,,53.958,3.719,5.758,11.277
+56.237,3.5,turn_across_path,vehicle,,54.948,3.652,5.863,11.484
+57.229,3.5,turn_across_path,vehicle,,55.938,3.587,5.969,11.691
+58.221,3.5,turn_across_path,vehicle,,56.928,3.525,6.074,11.898
+59.214,3.5,turn_across_path,vehicle,,57.918,3.465,6.18,12.105
+60.206,3.5,turn_across_path,vehicle,,58.908,3.406,6.286,12.312
+61.198,3.5,turn_across_path,vehicle,,59.899,3.35,6.391,12.519
+62.19,3.5,turn_across_path,vehicle,,60.889,3.295,6.497,12.726
+63.182,3.5,turn_across_path,vehicle,,61.88,3.242,6.603,12.933
+64.174,3.5,turn_across_path,vehicle,,62.87,3.191,6.709,13.14
+65.166,3.5,turn_across_path,vehicle,,63.861,3.142,6.814,13.347
+66.158,3.5,turn_across_path,vehicle,,64.851,3.094,6.92,13.554
+67.15,3.5,turn_across_path,vehicle,,65.842,3.047,7.026,13.761
+68.142,3.5,turn_across_path,vehicle,,66.833,3.002,7.131,13.968
+69.134,3.5,turn_across_path,vehicle,,67.823,2.958,7.237,14.175
+70.126,3.5,turn_across_path,vehicle,,68.814,2.915,7.343,14.382
+71.118,3.5,turn_across_path,vehicle,,69.805,2.874,7.449,14.589
+72.11,3.5,turn_across_path,vehicle,,70.796,2.834,7.554,14.796
+73.102,3.5,turn_across_path,vehicle,,71.787,2.795,7.66,15.003
+74.095,3.5,turn_across_path,vehicle,,72.777,2.757,7.766,15.21
+75.087,3.5,turn_across_path,vehicle,,73.768,2.719,7.871,15.417
+76.079,3.5,turn_across_path,vehicle,,74.759,2.683,7.977,15.624
+77.071,3.5,turn_across_path,vehicle,,75.75,2.648,8.083,15.832
+78.063,3.5,turn_across_path,vehicle,,76.741,2.614,8.189,16.039
+79.055,3.5,turn_across_path,vehicle,,77.732,2.581,8.294,16.246
+80.047,3.5,turn_across_path,vehicle,,78.723,2.548,8.4,16.453
+-0.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,4.164,122.813,0.444,0.87
+-1.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,4.781,132.938,0.51,0.999
+-2.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,5.511,140.572,0.588,1.152
+-3.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,6.315,146.344,0.674,1.32
+-4.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,7.169,150.778,0.765,1.498
+-5.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,8.057,154.252,0.86,1.684
+-6.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,8.968,157.028,0.957,1.874
+-7.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,9.896,159.288,1.056,2.068
+-8.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,10.837,161.158,1.156,2.265
+-9.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,11.788,162.728,1.258,2.464
+-10.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,12.747,164.063,1.36,2.664
+-11.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,13.711,165.21,1.463,2.866
+-12.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,14.68,166.207,1.566,3.068
+-13.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,15.653,167.08,1.67,3.271
+-14.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,16.629,167.85,1.774,3.475
+-15.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,17.608,168.535,1.879,3.68
+-16.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,18.589,169.148,1.984,3.885
+-17.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,19.572,169.699,2.088,4.091
+-18.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,20.557,170.197,2.194,4.296
+-19.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,21.543,170.65,2.299,4.502
+-20.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,22.53,171.063,2.404,4.709
+-21.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,23.519,171.442,2.51,4.915
+-22.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,24.508,171.789,2.615,5.122
+-23.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,25.498,172.11,2.721,5.329
+-24.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,26.489,172.407,2.827,5.536
+-25.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,27.481,172.683,2.932,5.743
+-26.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,28.473,172.939,3.038,5.951
+-27.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,29.465,173.178,3.144,6.158
+-28.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,30.459,173.402,3.25,6.366
+-29.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,31.452,173.611,3.356,6.573
+-30.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,32.446,173.807,3.462,6.781
+-0.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,4.164,-122.813,0.444,0.87
+-1.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,4.781,-132.938,0.51,0.999
+-2.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,5.511,-140.572,0.588,1.152
+-3.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,6.315,-146.344,0.674,1.32
+-4.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,7.169,-150.778,0.765,1.498
+-5.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,8.057,-154.252,0.86,1.684
+-6.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,8.968,-157.028,0.957,1.874
+-7.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,9.896,-159.288,1.056,2.068
+-8.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,10.837,-161.158,1.156,2.265
+-9.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,11.788,-162.728,1.258,2.464
+-10.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,12.747,-164.063,1.36,2.664
+-11.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,13.711,-165.21,1.463,2.866
+-12.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,14.68,-166.207,1.566,3.068
+-13.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,15.653,-167.08,1.67,3.271
+-14.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,16.629,-167.85,1.774,3.475
+-15.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,17.608,-168.535,1.879,3.68
+-16.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,18.589,-169.148,1.984,3.885
+-17.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,19.572,-169.699,2.088,4.091
+-18.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,20.557,-170.197,2.194,4.296
+-19.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,21.543,-170.65,2.299,4.502
+-20.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,22.53,-171.063,2.404,4.709
+-21.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,23.519,-171.442,2.51,4.915
+-22.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,24.508,-171.789,2.615,5.122
+-23.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,25.498,-172.11,2.721,5.329
+-24.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,26.489,-172.407,2.827,5.536
+-25.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,27.481,-172.683,2.932,5.743
+-26.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,28.473,-172.939,3.038,5.951
+-27.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,29.465,-173.178,3.144,6.158
+-28.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,30.459,-173.402,3.25,6.366
+-29.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,31.452,-173.611,3.356,6.573
+-30.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,32.446,-173.807,3.462,6.781
+-2.856,-0.0,near_field,person,full body,4.257,-180.0,,
+-2.854,-0.149,near_field,person,full body,4.258,-178.0,,
+-2.851,-0.297,near_field,person,full body,4.262,-176.0,,
+-2.845,-0.446,near_field,person,full body,4.269,-174.0,,
+-2.836,-0.596,near_field,person,full body,4.279,-172.0,,
+-2.825,-0.745,near_field,person,full body,4.292,-170.0,,
+-2.812,-0.896,near_field,person,full body,4.307,-168.0,,
+-2.796,-1.047,near_field,person,full body,4.326,-166.0,,
+-2.778,-1.198,near_field,person,full body,4.348,-164.0,,
+-2.758,-1.351,near_field,person,full body,4.373,-162.0,,
+-2.735,-1.505,near_field,person,full body,4.402,-160.0,,
+-2.71,-1.661,near_field,person,full body,4.434,-158.0,,
+-2.548,-1.758,near_field,person,full body,4.323,-156.0,,
+-2.334,-1.822,near_field,person,full body,4.156,-154.0,,
+-2.142,-1.884,near_field,person,full body,4.013,-152.0,,
+-1.968,-1.945,near_field,person,full body,3.89,-150.0,,
+-1.807,-2.005,near_field,person,full body,3.783,-148.0,,
+-1.658,-2.063,near_field,person,full body,3.69,-146.0,,
+-1.517,-2.121,near_field,person,full body,3.608,-144.0,,
+-1.384,-2.176,near_field,person,full body,3.535,-142.0,,
+-1.257,-2.231,near_field,person,full body,3.47,-140.0,,
+-1.135,-2.283,near_field,person,full body,3.412,-138.0,,
+-1.016,-2.334,near_field,person,full body,3.36,-136.0,,
+-0.901,-2.384,near_field,person,full body,3.314,-134.0,,
+-0.788,-2.431,near_field,person,full body,3.272,-132.0,,
+-0.677,-2.477,near_field,person,full body,3.234,-130.0,,
+-0.568,-2.521,near_field,person,full body,3.199,-128.0,,
+-0.461,-2.563,near_field,person,full body,3.168,-126.0,,
+-0.355,-2.603,near_field,person,full body,3.14,-124.0,,
+-0.249,-2.641,near_field,person,full body,3.114,-122.0,,
+-0.144,-2.677,near_field,person,full body,3.091,-120.0,,
+-0.04,-2.711,near_field,person,full body,3.07,-118.0,,
+0.064,-2.743,near_field,person,full body,3.051,-116.0,,
+0.167,-2.772,near_field,person,full body,3.034,-114.0,,
+0.27,-2.799,near_field,person,full body,3.019,-112.0,,
+0.373,-2.824,near_field,person,full body,3.006,-110.0,,
+0.476,-2.847,near_field,person,full body,2.994,-108.0,,
+0.579,-2.868,near_field,person,full body,2.983,-106.0,,
+0.682,-2.886,near_field,person,full body,2.974,-104.0,,
+0.785,-2.901,near_field,person,full body,2.966,-102.0,,
+0.887,-2.915,near_field,person,full body,2.96,-100.0,,
+0.99,-2.926,near_field,person,full body,2.954,-98.0,,
+1.093,-2.934,near_field,person,full body,2.95,-96.0,,
+1.196,-2.94,near_field,person,full body,2.947,-94.0,,
+1.298,-2.944,near_field,person,full body,2.946,-92.0,,
+1.401,-2.945,near_field,person,full body,2.945,-90.0,,
+1.504,-2.944,near_field,person,full body,2.946,-88.0,,
+1.607,-2.94,near_field,person,full body,2.947,-86.0,,
+1.71,-2.934,near_field,person,full body,2.95,-84.0,,
+1.812,-2.926,near_field,person,full body,2.954,-82.0,,
+1.915,-2.915,near_field,person,full body,2.96,-80.0,,
+2.018,-2.901,near_field,person,full body,2.966,-78.0,,
+2.121,-2.886,near_field,person,full body,2.974,-76.0,,
+2.223,-2.868,near_field,person,full body,2.983,-74.0,,
+2.326,-2.847,near_field,person,full body,2.994,-72.0,,
+2.429,-2.824,near_field,person,full body,3.006,-70.0,,
+2.532,-2.799,near_field,person,full body,3.019,-68.0,,
+2.635,-2.772,near_field,person,full body,3.034,-66.0,,
+2.739,-2.743,near_field,person,full body,3.051,-64.0,,
+2.843,-2.711,near_field,person,full body,3.07,-62.0,,
+2.947,-2.677,near_field,person,full body,3.091,-60.0,,
+3.052,-2.641,near_field,person,full body,3.114,-58.0,,
+3.157,-2.603,near_field,person,full body,3.14,-56.0,,
+3.263,-2.563,near_field,person,full body,3.168,-54.0,,
+3.371,-2.521,near_field,person,full body,3.199,-52.0,,
+3.48,-2.477,near_field,person,full body,3.234,-50.0,,
+3.59,-2.431,near_field,person,full body,3.272,-48.0,,
+3.703,-2.384,near_field,person,full body,3.314,-46.0,,
+3.819,-2.334,near_field,person,full body,3.36,-44.0,,
+3.937,-2.283,near_field,person,full body,3.412,-42.0,,
+4.06,-2.231,near_field,person,full body,3.47,-40.0,,
+4.187,-2.176,near_field,person,full body,3.535,-38.0,,
+4.32,-2.121,near_field,person,full body,3.608,-36.0,,
+4.46,-2.063,near_field,person,full body,3.69,-34.0,,
+4.61,-2.005,near_field,person,full body,3.783,-32.0,,
+4.77,-1.945,near_field,person,full body,3.89,-30.0,,
+4.944,-1.884,near_field,person,full body,4.013,-28.0,,
+5.136,-1.822,near_field,person,full body,4.156,-26.0,,
+5.351,-1.758,near_field,person,full body,4.323,-24.0,,
+5.512,-1.661,near_field,person,full body,4.434,-22.0,,
+5.537,-1.505,near_field,person,full body,4.402,-20.0,,
+5.56,-1.351,near_field,person,full body,4.373,-18.0,,
+5.581,-1.198,near_field,person,full body,4.348,-16.0,,
+5.599,-1.047,near_field,person,full body,4.326,-14.0,,
+5.614,-0.896,near_field,person,full body,4.307,-12.0,,
+5.628,-0.745,near_field,person,full body,4.292,-10.0,,
+5.639,-0.596,near_field,person,full body,4.279,-8.0,,
+5.647,-0.446,near_field,person,full body,4.269,-6.0,,
+5.653,-0.297,near_field,person,full body,4.262,-4.0,,
+5.657,-0.149,near_field,person,full body,4.258,-2.0,,
+5.658,0.0,near_field,person,full body,4.257,0.0,,
+5.657,0.149,near_field,person,full body,4.258,2.0,,
+5.653,0.297,near_field,person,full body,4.262,4.0,,
+5.647,0.446,near_field,person,full body,4.269,6.0,,
+5.639,0.596,near_field,person,full body,4.279,8.0,,
+5.628,0.745,near_field,person,full body,4.292,10.0,,
+5.614,0.896,near_field,person,full body,4.307,12.0,,
+5.599,1.047,near_field,person,full body,4.326,14.0,,
+5.581,1.198,near_field,person,full body,4.348,16.0,,
+5.56,1.351,near_field,person,full body,4.373,18.0,,
+5.537,1.505,near_field,person,full body,4.402,20.0,,
+5.512,1.661,near_field,person,full body,4.434,22.0,,
+5.351,1.758,near_field,person,full body,4.323,24.0,,
+5.136,1.822,near_field,person,full body,4.156,26.0,,
+4.944,1.884,near_field,person,full body,4.013,28.0,,
+4.77,1.945,near_field,person,full body,3.89,30.0,,
+4.61,2.005,near_field,person,full body,3.783,32.0,,
+4.46,2.063,near_field,person,full body,3.69,34.0,,
+4.32,2.121,near_field,person,full body,3.608,36.0,,
+4.187,2.176,near_field,person,full body,3.535,38.0,,
+4.06,2.231,near_field,person,full body,3.47,40.0,,
+3.937,2.283,near_field,person,full body,3.412,42.0,,
+3.819,2.334,near_field,person,full body,3.36,44.0,,
+3.703,2.384,near_field,person,full body,3.314,46.0,,
+3.59,2.431,near_field,person,full body,3.272,48.0,,
+3.48,2.477,near_field,person,full body,3.234,50.0,,
+3.371,2.521,near_field,person,full body,3.199,52.0,,
+3.263,2.563,near_field,person,full body,3.168,54.0,,
+3.157,2.603,near_field,person,full body,3.14,56.0,,
+3.052,2.641,near_field,person,full body,3.114,58.0,,
+2.947,2.677,near_field,person,full body,3.091,60.0,,
+2.843,2.711,near_field,person,full body,3.07,62.0,,
+2.739,2.743,near_field,person,full body,3.051,64.0,,
+2.635,2.772,near_field,person,full body,3.034,66.0,,
+2.532,2.799,near_field,person,full body,3.019,68.0,,
+2.429,2.824,near_field,person,full body,3.006,70.0,,
+2.326,2.847,near_field,person,full body,2.994,72.0,,
+2.223,2.868,near_field,person,full body,2.983,74.0,,
+2.121,2.886,near_field,person,full body,2.974,76.0,,
+2.018,2.901,near_field,person,full body,2.966,78.0,,
+1.915,2.915,near_field,person,full body,2.96,80.0,,
+1.812,2.926,near_field,person,full body,2.954,82.0,,
+1.71,2.934,near_field,person,full body,2.95,84.0,,
+1.607,2.94,near_field,person,full body,2.947,86.0,,
+1.504,2.944,near_field,person,full body,2.946,88.0,,
+1.401,2.945,near_field,person,full body,2.945,90.0,,
+1.298,2.944,near_field,person,full body,2.946,92.0,,
+1.196,2.94,near_field,person,full body,2.947,94.0,,
+1.093,2.934,near_field,person,full body,2.95,96.0,,
+0.99,2.926,near_field,person,full body,2.954,98.0,,
+0.887,2.915,near_field,person,full body,2.96,100.0,,
+0.785,2.901,near_field,person,full body,2.966,102.0,,
+0.682,2.886,near_field,person,full body,2.974,104.0,,
+0.579,2.868,near_field,person,full body,2.983,106.0,,
+0.476,2.847,near_field,person,full body,2.994,108.0,,
+0.373,2.824,near_field,person,full body,3.006,110.0,,
+0.27,2.799,near_field,person,full body,3.019,112.0,,
+0.167,2.772,near_field,person,full body,3.034,114.0,,
+0.064,2.743,near_field,person,full body,3.051,116.0,,
+-0.04,2.711,near_field,person,full body,3.07,118.0,,
+-0.144,2.677,near_field,person,full body,3.091,120.0,,
+-0.249,2.641,near_field,person,full body,3.114,122.0,,
+-0.355,2.603,near_field,person,full body,3.14,124.0,,
+-0.461,2.563,near_field,person,full body,3.168,126.0,,
+-0.568,2.521,near_field,person,full body,3.199,128.0,,
+-0.677,2.477,near_field,person,full body,3.234,130.0,,
+-0.788,2.431,near_field,person,full body,3.272,132.0,,
+-0.901,2.384,near_field,person,full body,3.314,134.0,,
+-1.016,2.334,near_field,person,full body,3.36,136.0,,
+-1.135,2.283,near_field,person,full body,3.412,138.0,,
+-1.257,2.231,near_field,person,full body,3.47,140.0,,
+-1.384,2.176,near_field,person,full body,3.535,142.0,,
+-1.517,2.121,near_field,person,full body,3.608,144.0,,
+-1.658,2.063,near_field,person,full body,3.69,146.0,,
+-1.807,2.005,near_field,person,full body,3.783,148.0,,
+-1.968,1.945,near_field,person,full body,3.89,150.0,,
+-2.142,1.884,near_field,person,full body,4.013,152.0,,
+-2.334,1.822,near_field,person,full body,4.156,154.0,,
+-2.548,1.758,near_field,person,full body,4.323,156.0,,
+-2.71,1.661,near_field,person,full body,4.434,158.0,,
+-2.735,1.505,near_field,person,full body,4.402,160.0,,
+-2.758,1.351,near_field,person,full body,4.373,162.0,,
+-2.778,1.198,near_field,person,full body,4.348,164.0,,
+-2.796,1.047,near_field,person,full body,4.326,166.0,,
+-2.812,0.896,near_field,person,full body,4.307,168.0,,
+-2.825,0.745,near_field,person,full body,4.292,170.0,,
+-2.836,0.596,near_field,person,full body,4.279,172.0,,
+-2.845,0.446,near_field,person,full body,4.269,174.0,,
+-2.851,0.297,near_field,person,full body,4.262,176.0,,
+-2.854,0.149,near_field,person,full body,4.258,178.0,,
