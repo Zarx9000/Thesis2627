@@ -346,17 +346,48 @@ notes(s, "E1 to E5 are offline Python studies in many_nodes_study/ (scripts in e
 # ---------------- 2c. one frame through the testbench ----------------
 s = slide("One nuScenes keyframe through the testbench", "what the simulations look like")
 badge(s, "E3")
-pic(s, FIG / "scenario_input.png", 0.6, 1.6, w=6.6)
-textbox(s, 0.6, 4.35, 6.6, 2.2, [
-    "**Input (left):** real nuScenes data of one keyframe (scene-0916): 6 cameras 1600x900, one 32-beam LiDAR "
-    "sweep, radar points, 3D labels.",
-    "**Right, CAM_FRONT:** labels, the central 1280 px detector, 1 node per camera, 12 nodes per camera, "
-    "full-resolution crops, node masks.",
-    "Every setup is scored against the same labels; only the camera path differs.",
-], size=14, bullets=True)
-pic(s, FIG / "scenario_node_outputs.png", 7.45, 1.55, h=5.0)
-notes(s, "Figures from the 17 Nov scenario script (figures/scenario_*.png). The central top view figure "
-         "scenario_central_bev.png is in the backup if asked.")
+pic(s, FIG / "scenario_input.png", 0.6, 1.5, w=12.1)
+textbox(s, 0.6, 6.25, 12.1, 0.4, "Input to every setup: real nuScenes data of one keyframe (scene-0916): 6 cameras "
+                                 "1600x900, one 32-beam LiDAR sweep, radar points, 3D labels. Only the camera path "
+                                 "differs between setups; all are scored against the same labels.", size=13,
+        color=MUTED)
+notes(s, "Figure from the 17 Nov scenario script (figures/scenario_input.png). The next slide shows what each "
+         "camera setup detects in CAM_FRONT for this same moment.")
+
+# ---------------- 2d. CAM_FRONT, annotated ----------------
+s = slide("Same camera, same frame: why one 256 px node finds one car", "what the simulations look like")
+badge(s, "E3")
+crop = (0.0, 0.085, 0.0, 0.31)      # keep the top two rows: labels, central, 1 node, 12 nodes
+p_img, iw, ih = pic(s, FIG / "scenario_node_outputs.png", 0.6, 1.5, h=5.0, crop=crop)
+
+
+def panel_tag(letter, fx, fy, col):
+    """Letter marker placed at a fraction of the original figure (fx, fy)."""
+    x = 0.6 + iw * fx
+    y = 1.5 + ih * (fy - crop[1]) / (1 - crop[1] - crop[3])
+    c = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x), Inches(y), Inches(0.42), Inches(0.42))
+    c.fill.solid()
+    c.fill.fore_color.rgb = col
+    c.line.color.rgb = WHITE
+    c.line.width = Pt(1.5)
+    c.text_frame.margin_left = c.text_frame.margin_right = 0
+    c.text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
+    rich(c.text_frame.paragraphs[0], letter, size=14, color=WHITE, bold=True)
+
+
+panel_tag("A", 0.035, 0.415, RED)
+panel_tag("B", 0.53, 0.415, TEAL)
+textbox(s, 0.6 + iw + 0.3, 1.55, 12.75 - (0.6 + iw + 0.3), 5.0, [
+    "Top: labels and the central detector on the full image.",
+    "**A: 1 node per camera.** 65 deg in 256 px = **4.0 px/deg**. A pedestrian at 20 m is then about 20 px tall; "
+    "the detector needs 35 px [M]. Only the near car is found.",
+    "**B: 12 nodes per camera.** Tiles of about 10 deg at 256 px = **24.8 px/deg**, the camera's own resolution. "
+    "Pedestrians and cars come back [M].",
+    "Same sensor, same network: only px/deg differs.",
+], size=13, bullets=True, space=7)
+notes(s, "Pedestrian height 1.75 m (nuScenes class mean). At 20 m a pedestrian spans about 5.0 deg; at 4.0 px/deg "
+         "that is 20 px. The int8 YOLO11n node detector reaches 50 % of its plateau recall at 34.8 px (E1). "
+         "The thin grey lines in panel B are the 12 node tiles.")
 
 # ---------------- 3. baseline pipeline ----------------
 s = slide("Baseline: nuScenes suite, all central in Autoware", "1 · the reference")
@@ -613,20 +644,23 @@ ch.category_axis.tick_labels.font.color.rgb = INK
 textbox(s, 0.6, 6.45, 7, 0.3, "Green: fits with 5 ms headroom (28.3 ms). Amber: fits the 33.3 ms frame only. "
                               "Red: does not fit.", size=11, color=MUTED, space=0)
 rows = [
-    ["Device class", "Detector at 30 fps", "Per frame"],
+    ["Device", "Published timing", "Per frame"],
     ["STM32N6 MCU, 0.6 TOPS", "YOLOv8n 256: 23.8 ms [S]", "1 inference"],
     ["STM32N6 MCU", "YOLOX-nano 256: 9.4 ms [S]", "3 inferences"],
-    ["TI AM62A MPU, 2 TOPS", "YOLOX-nano 416: 8.7 ms [S]", "3 inferences"],
-    ["Hailo-8, 26 TOPS", "YOLOv8n 640: 1036 FPS [S]", "many"],
+    [("NXP i.MX 93 MPU, Ethos-U65 0.5 TOPS", AMBER_SOFT), ("hand detection, 2 models: 19.9 ms [S] [11]", AMBER_SOFT),
+     ("fits, 2 models", AMBER_SOFT)],
+    ["NXP i.MX 8M Plus, 2.3 TOPS", "same pipeline: 41.1 ms [S] [11]", "over 33.3 ms"],
 ]
-table(s, 7.85, 1.6, [1.9, 2.15, 0.95], rows, size=12, row_h=0.5)
-textbox(s, 7.85, 4.35, 5.0, 2.3, [
-    "Vendor times are model-only: no capture, ISP, NMS or copy.",
-    "One ST forum thread reports a model 180x slower than its README [9]: **measure on a board first**.",
-    "Int8 costs almost nothing in emulation: 34.8 vs 35.5 px for 50 % recall [M].",
+table(s, 7.85, 1.6, [1.95, 2.15, 0.9], rows, size=12, row_h=0.55)
+textbox(s, 7.85, 4.5, 5.0, 2.1, [
+    "**i.MX 93:** NXP publishes no YOLO timing for it. My i.MX 93 plan estimates YOLO11n at 256 px at 5 to 30 ms, "
+    "scaled from the STM32N6 [D].",
+    "All vendor times are model or demo only: **measure on a board first** [9].",
 ], size=14, bullets=True)
-notes(s, "Device not chosen yet; the STM32N6 is the reference because ST publishes per-model timings. "
-         "The MPU step-up (AM62A) could cover a whole camera with three inferences per frame.")
+notes(s, "Device not chosen yet. STM32N6 is the MCU reference because ST publishes per-model timings. The NXP "
+         "i.MX 93 is the MPU candidate (Linux on 2x Cortex-A55, Ethos-U65 behind a Cortex-M33, GbE with TSN). NXP's "
+         "AN14272 shows the i.MX 93 faster than the 2.3 TOPS i.MX 8M Plus on the same 2-model vision pipeline "
+         "(19.9 vs 41.1 ms) despite the lower TOPS.")
 
 # ---------------- 8b. sources for the timings ----------------
 s = slide("Source: the node timings, and why to re-measure", "evidence for feasibility")
@@ -641,9 +675,80 @@ textbox(s, 0.6, 4.75, 6.6, 1.8, [
     "The forum case shows how far a real deployment can drift (layers falling back to the CPU).",
     "So the first board task is an end-to-end timing of my own model.",
 ], size=14, bullets=True)
-textbox(s, 0.6, 6.72, 12, 0.3, "Screenshots: GitHub STMicroelectronics/stm32ai-modelzoo (main) and community.st.com, "
-                               "accessed 18 Nov 2026. Highlights added.", size=11, color=MUTED, space=0)
+_, _, nh = pic(s, SRC / "nxp_an14272_imx93_timing.png", 7.55, 4.3, w=4.3)
+textbox(s, 7.55, 4.32 + nh, 5.2, 0.3, "NXP AN14272, Table 3: i.MX 93 vs i.MX 8M Plus [11]", size=10, color=MUTED,
+        space=0)
+textbox(s, 0.6, 6.72, 12, 0.3, "Screenshots: GitHub STMicroelectronics/stm32ai-modelzoo (main), community.st.com and "
+                               "NXP AN14272 Rev. 2.0, accessed 18 Nov 2026. Highlights added.", size=11, color=MUTED,
+        space=0)
 notes(s, "This is why every node timing in the deck carries the S label and 'verify on board'.")
+
+# ---------------- 8c. pixels per degree ----------------
+import math
+PED_H = 1.75          # m, nuScenes pedestrian class mean (constants.yaml, MEASURED)
+H50, H90 = 34.8, 59.1  # px box height for 50 % / 90 % of plateau recall, YOLO11n int8 node detector (E1, MEASURED)
+
+
+def ped_deg(d):
+    return math.degrees(2 * math.atan(PED_H / 2 / d))
+
+
+def ped_range(ppd, px):
+    return PED_H / 2 / math.tan(math.radians(px / ppd / 2))
+
+
+s = slide("How many pixels per degree does a pedestrian need?", "7 · why not just downscale")
+badge(s, "E1")
+dists = [10, 15, 20, 25, 30, 35, 40, 45, 50]
+cd = CategoryChartData()
+cd.categories = [f"{d} m" for d in dists]
+cd.add_series("needed for 50 % recall", [round(H50 / ped_deg(d), 1) for d in dists])
+cd.add_series("needed for 90 % recall", [round(H90 / ped_deg(d), 1) for d in dists])
+cd.add_series("1 node per camera (4.0)", [4.0] * len(dists))
+cd.add_series("3 or 5 nodes per camera (11.9)", [11.9] * len(dists))
+cd.add_series("full camera / 12 nodes (24.8)", [24.8] * len(dists))
+gf = s.shapes.add_chart(XL_CHART_TYPE.LINE, Inches(0.5), Inches(1.5), Inches(7.4), Inches(5.0), cd)
+ch = gf.chart
+ch.has_title = True
+ch.chart_title.text_frame.text = "Pixels per degree vs pedestrian distance [D from M]"
+ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(13)
+ch.has_legend = True
+ch.legend.position = XL_LEGEND_POSITION.BOTTOM
+ch.legend.include_in_layout = False
+ch.legend.font.size = Pt(11)
+styles = [(INK, 3, None), (INK, 3, 4), (RED, 2, 7), (AMBER, 2, 7), (TEAL, 2, 7)]
+for ser, (col, wd, dash) in zip(ch.plots[0].series, styles):
+    ser.format.line.color.rgb = col
+    ser.format.line.width = Pt(wd)
+    if dash:
+        ser.format.line.dash_style = dash
+    ser.smooth = False
+va = ch.value_axis
+va.minimum_scale, va.maximum_scale = 0, 30
+va.has_title = True
+va.axis_title.text_frame.text = "px / deg"
+va.axis_title.text_frame.paragraphs[0].runs[0].font.size = Pt(11)
+va.major_gridlines.format.line.color.rgb = GREY
+va.tick_labels.font.size = Pt(11)
+va.tick_labels.font.color.rgb = MUTED
+ch.category_axis.tick_labels.font.size = Pt(11)
+ch.category_axis.tick_labels.font.color.rgb = MUTED
+rows = [["Layout per camera", "px/deg", "Ped. 50 %", "Ped. 90 %"]]
+for name, ppd in [("1 node (= downscale to 256)", 256 / 64.6), ("3 or 5 nodes", 11.9), ("full camera / 12 nodes", 24.8)]:
+    rows.append([name, f"{ppd:.1f}", f"{ped_range(ppd, H50):.0f} m", f"{ped_range(ppd, H90):.0f} m"])
+table(s, 8.1, 1.55, [2.2, 0.75, 0.8, 0.8], rows, size=12, row_h=0.42)
+textbox(s, 8.2, 3.45, 4.6, 3.1, [
+    "Needed at the 50 km/h stopping distance of 24.4 m [A]: **8.5 px/deg** (50 %) or **14.4 px/deg** (90 %) [D].",
+    "Downscaling the same camera to 256 px gives 4.0 px/deg: pedestrians only to about 11 m. **Not an option.**",
+    "A 256 px node reaches 14.4 px/deg with a lens of 256 / 14.4 = 18 deg, so about 4 nodes per 65 deg camera, "
+    "5 with overlap.",
+], size=14, bullets=True, space=8)
+textbox(s, 0.6, 6.55, 12.2, 0.35, "Pedestrian 1.75 m tall [M]; node detector YOLO11n int8 needs 34.8 px (50 %) and "
+                                  "59.1 px (90 % of plateau recall) box height [M, E1]. Ranges by geometry [D].",
+        size=11, color=MUTED, space=0)
+notes(s, "Key slide for 'why not just run the same cameras at 256 px'. Detection depends on pixels on target. "
+         "Required px/deg = needed box height in px / angular height of a pedestrian. The 24.4 m stopping "
+         "distance is the requirement assumed in r1_requirement_layout.py (50 km/h).")
 
 # ---------------- 9. how many nodes ----------------
 s = slide("A 256 px node needs a narrow view: several nodes per camera", "7 · layout")
@@ -696,6 +801,44 @@ legend_labels(s)
 notes(s, "Measured with fusion/gating_check.py on 2,424 nuScenes camera images: YOLO11n int8 gate per node, then "
          "YOLO11n on 256 px crops (2x the object, at least 192 px), IoU 0.3. Absolute recall is low because the "
          "model is small and labels include occluded objects; compare the lines with each other.")
+
+# ---------------- 9b. why five nodes, and what is not covered yet ----------------
+s = slide("Five nodes per nuScenes camera came out best, so far", "7 · layout choice")
+badge(s, "E1", "E2", "E5")
+rows = [
+    ["Layout per camera", "px/deg", "Overlap", "Recall ped.", "Recall veh.", "Central cost mean / p95"],
+    ["Central detector, full image", "24.8", "", "0.35", "0.54", "1.00 / 1.00"],
+    ["1 node", "4.0", "", "0.18", "0.43", "0.14 / 0.42"],
+    ["3 nodes", "11.9", "0 %", "0.33", "0.56", "0.28 / 0.90"],
+    [("5 nodes (chosen)", AMBER_SOFT), ("11.9", AMBER_SOFT), ("50 %", AMBER_SOFT), ("0.35", AMBER_SOFT),
+     ("0.58", AMBER_SOFT), ("0.35 / 1.04", AMBER_SOFT)],
+    ["12 nodes", "24.8", "", "0.37", "0.58", "0.51 / 1.74"],
+]
+table(s, 0.6, 1.55, [2.9, 0.85, 0.95, 1.15, 1.15, 1.9], rows, size=13, row_h=0.42)
+textbox(s, 0.6, 4.2, 8.9, 2.4, [
+    "**5 is the smallest count that matches the central detector** on both classes [M, E5].",
+    "Why the overlap: without it 22 % of objects are cut by a tile seam and keep only 0.84 relative recall; "
+    "adding nodes for overlap lifts overall relative recall 0.85, 0.94, 0.98 for 3, 4, 5 nodes [M, E1].",
+    "12 nodes only add far range, at 2.4x the nodes and 1.5x the central crop cost [M].",
+], size=14, bullets=True, space=8)
+note = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(9.75), Inches(1.55), Inches(3.0), Inches(5.0))
+note.adjustments[0] = 0.05
+note.fill.solid()
+note.fill.fore_color.rgb = AMBER_SOFT
+note.line.fill.background()
+textbox(s, 9.9, 1.65, 2.75, 4.85, [
+    "**Not covered yet**",
+    "**Body positions:** all nodes sit at the 6 roof camera poses. Low nodes on bumpers or mirrors see less "
+    "over parked cars and get dirty together [E2].",
+    "**Redundancy:** this is 1x coverage. Seeing every direction twice takes 34 instead of 18 nodes at "
+    "50 km/h [E2, A].",
+    "**Lens per sector:** forward needs range, sides need width; not equal tiles.",
+    "**Near field:** a wide node per camera is still needed below 10 m [M].",
+], size=12, space=6)
+notes(s, "The 5-node result re-tiles each existing nuScenes camera image (gating_check.py layouts). It answers 'how "
+         "many 256 px nodes replace one nuScenes camera', not 'where should nodes sit on the car'. The requirement-"
+         "driven layout (r1_requirement_layout.py, requirements assumed) and the Monte Carlo simulator cover "
+         "positions and failures at geometry level only.")
 
 # ---------------- 10. expected effect ----------------
 s = slide("Expected effect: node ROIs keep most of the baseline", "8 · measured in the testbench")
@@ -811,7 +954,7 @@ s = slide("Decisions I need from you", "12 · discussion", dark=True)
 qs = [
     "Is the 2D detection stage (rois{i}) the agreed edit point, with everything after it unchanged?",
     "May nodes send boxes only, or also masks and crops? Masks or crops change mAP by a factor 2 to 3 [M].",
-    "Target device: STM32N6-class MCU only, or is an MPU (AM62A, Hailo) acceptable as a node?",
+    "Target device: STM32N6-class MCU only, or is an NXP i.MX 93-class MPU acceptable as a node?",
     "Which board can I measure on, and is 30 Hz a requirement or a target?",
     "Is LiDAR part of the target sensor set? Without it, node free space clears 23 % of object area [M].",
 ]
@@ -834,6 +977,7 @@ refs = [
     "[8] NVIDIA, \"Jetson AGX Orin series data sheet,\" DS-10662-001 v1.5.",
     "[9] ST Community, \"Model inference on STM32N6570-DK much slower than reported (3.6 s vs 20 ms),\" forum thread.",
     "[10] Avnet, \"Will Ethernet cancel CAN?\" (10BASE-T1S), web article.",
+    "[11] NXP Semiconductors, \"Computer vision with i.MX MPUs,\" Application Note AN14272, Rev. 2.0, Feb. 2025.",
     "Own sources: many_nodes_study/PROGRESS.md, report.md sections 9 and 11, research_notes/, CARLA_Autoware_Baseline/docs/ARCHITECTURE.md.",
 ]
 textbox(s, 0.6, 1.6, 12.2, 5.2, refs, size=13, space=5)
