@@ -67,15 +67,15 @@ def test_ros_to_carla_mirrors_y_and_angles():
 
 
 def test_radar_static_object_has_zero_speed():
-    # ego drives +x at 5 m/s, static wall straight ahead: range shrinks at 5 m/s,
-    # CARLA reports +5 ("towards the sensor")
-    v = bridge.compensated_radial_speed([5.0], [[1.0, 0.0, 0.0]], [5.0, 0.0, 0.0])
+    # ego drives +x at 5 m/s, static wall straight ahead: range shrinks at 5 m/s, CARLA reports the
+    # range rate -5 (MEASURED 2026-11-18, carla_checks/radar_check.py: static returns = -(u . v_ego))
+    v = bridge.compensated_radial_speed([-5.0], [[1.0, 0.0, 0.0]], [5.0, 0.0, 0.0])
     assert v[0] == pytest.approx(0.0)
 
 
 def test_radar_oncoming_car():
-    # ego +5 m/s, oncoming car -10 m/s ahead: closing at 15 m/s; car's own radial speed -10
-    v = bridge.compensated_radial_speed([15.0], [[1.0, 0.0, 0.0]], [5.0, 0.0, 0.0])
+    # ego +5 m/s, oncoming car -10 m/s ahead: closing at 15 m/s (range rate -15); car's own radial speed -10
+    v = bridge.compensated_radial_speed([-15.0], [[1.0, 0.0, 0.0]], [5.0, 0.0, 0.0])
     assert v[0] == pytest.approx(-10.0)
 
 

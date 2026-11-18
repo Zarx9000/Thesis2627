@@ -27,7 +27,7 @@ import numpy as np
 import cc
 import scenarios as SC
 
-ACTOR_TAGS = {4, 10, 12, 13, 14, 15, 16, 18, 19}             # CARLA semantic tags that belong to actors (pedestrian, vehicles, riders)
+ACTOR_TAGS = {12, 13, 14, 15, 16, 17, 18, 19}                 # CARLA 0.9.16 tags: pedestrian, rider, car, truck, bus, train, motorcycle, bicycle
 
 
 def git_commit():
@@ -82,7 +82,7 @@ def main():
     try:
         # ego
         ego_tf0 = sc["ego"]["tf"] if "tf" in sc["ego"] else sc["ego"]["path"][0]
-        ego = cc.spawn_ego(world, SC.offset(ego_tf0, up=2.0))   # spawn clear of the road, then place exactly
+        ego = cc.spawn_ego(world, SC.offset(ego_tf0, up=120.0))   # spawn clear of everything, then place exactly
         ego.set_transform(SC.offset(ego_tf0, up=0.04))
         spawned.append(ego)
         # scenario actors
@@ -91,7 +91,9 @@ def main():
             if bp.has_attribute("is_invincible"):
                 bp.set_attribute("is_invincible", "false")
             tf0 = act["tf"] if "tf" in act else act["path"][0]
-            x = world.try_spawn_actor(bp, SC.offset(tf0, up=2.0 if act["kind"] != "walker" else 0.0))
+            # kinematic actors: spawn far above the map (always free), then place exactly; walkers spawn in place
+            sp_tf = SC.offset(tf0, up=150.0 + 10.0 * len(scripted)) if act["kind"] != "walker" else tf0
+            x = world.try_spawn_actor(bp, sp_tf)
             if x is None:
                 raise RuntimeError(f"could not spawn {act['id']} ({act['bp']})")
             spawned.append(x)

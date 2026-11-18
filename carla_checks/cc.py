@@ -99,16 +99,46 @@ def camera_specs(layout_name, arm=None):
     return out
 
 
+_GLASS = None
+
+
+def gt_mount(sp):
+    """Mount of the ground-truth (segmentation) twin. Segmentation cameras render the ego's window glass as opaque
+    'Car', so for a camera behind glass the twin sits on the optical axis 5 cm in front of the glass (found by ray
+    casting on the MEASURED Prius mesh); the RGB camera stays behind the glass. Parallax <= ~0.15 m."""
+    global _GLASS
+    import math as m
+    x, y, z, roll, pitch, yaw = sp["pose_ego"]
+    if _GLASS is None:
+        sys.path.insert(0, os.path.join(PLACEMENT, "scripts"))
+        import placement as P
+        _GLASS = P.Car()
+    car = _GLASS
+    d = np.array([m.cos(m.radians(pitch)) * m.cos(m.radians(yaw)), m.cos(m.radians(pitch)) * m.sin(m.radians(yaw)), m.sin(m.radians(pitch))])
+    g = car.glass_hit((x, y, z), d)
+    if np.isnan(g) or g > 0.5:
+        return sp["tf"]
+    ego = [x + d[0] * (g + 0.05), y + d[1] * (g + 0.05), z + d[2] * (g + 0.05), roll, pitch, yaw]
+    lay = {"vehicle": {"ego_origin_in_actor_frame_m": json_origin()}}
+    return layout_io.to_carla_transform(ego, lay)
+
+
+def json_origin():
+    import json
+    return json.load(open(os.path.join(PLACEMENT, "data", "carla_prius", "frames.json")))["ego_origin_in_actor_frame_m"]
+
+
 def attach_cameras(world, ego, specs, kinds=("rgb", "inst")):
-    """Spawn one camera per spec and kind, each with its own queue. Returns list of (spec, kind, actor, queue)."""
+    """Spawn one camera per spec and kind, each with its own queue. Returns list of (spec, kind, actor, queue).
+    Segmentation twins of cameras behind window glass are moved in front of the glass (gt_mount)."""
     import carla
     lib = world.get_blueprint_library()
     bps = {"rgb": "sensor.camera.rgb", "inst": "sensor.camera.instance_segmentation", "sem": "sensor.camera.semantic_segmentation"}
     out = []
     for sp in specs:
-        x, y, z, roll, pitch, yaw = sp["tf"]
-        tf = carla.Transform(carla.Location(x=x, y=y, z=z), carla.Rotation(pitch=pitch, yaw=yaw, roll=roll))
         for kind in kinds:
+            x, y, z, roll, pitch, yaw = sp["tf"] if kind == "rgb" else gt_mount(sp)
+            tf = carla.Transform(carla.Location(x=x, y=y, z=z), carla.Rotation(pitch=pitch, yaw=yaw, roll=roll))
             bp = lib.find(bps[kind])
             bp.set_attribute("image_size_x", str(sp["render"][0]))
             bp.set_attribute("image_size_y", str(sp["render"][1]))

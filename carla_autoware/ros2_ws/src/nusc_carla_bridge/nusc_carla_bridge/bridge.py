@@ -66,11 +66,11 @@ def _quat_yaw(yaw):
     return Quaternion(w=w, x=x, y=y, z=z)
 
 
-def compensated_radial_speed(carla_velocity, ray_dirs, v_ego, sign=-1.0):
+def compensated_radial_speed(carla_velocity, ray_dirs, v_ego, sign=1.0):
     """Radial speed of the reflecting object over ground, per radar detection [m/s].
 
-    carla_velocity: CARLA RadarDetection.velocity, which points TOWARDS the sensor, i.e. it is
-                    minus the range rate (hence sign=-1).
+    carla_velocity: CARLA RadarDetection.velocity = range rate (MEASURED in the node-placement copy:
+                    static returns give -(u . v_ego) when the radar fires every world tick), sign +1.
     ray_dirs:       (N, 3) unit vectors sensor -> detection, world frame.
     v_ego:          (3,) ego velocity, world frame (sensor velocity, ego rotation ignored).
     range_rate = (v_obj - v_ego) . u   =>   v_obj . u = range_rate + v_ego . u
@@ -149,10 +149,13 @@ class BridgeExtension:
         self.lockstep_timeout = p("lockstep_timeout", 5.0)
         self.radar_min_speed = p("radar_min_speed", 1.0)
         self.radar_cluster_radius = p("radar_cluster_radius", 2.5)
-        # CARLA radar 'velocity' is towards the sensor (= minus the range rate). Measured
-        # 2026-11-17 with +1: static clutter showed up as ~29 moving objects per scan while
-        # the ego drove, 0.3 while it stood still -> -1 is correct.
-        self.radar_velocity_sign = p("radar_velocity_sign", -1.0)
+        # CARLA radar 'velocity' is the range rate: for static world returns it equals -(u . v_ego)
+        # to 0.015 m/s (MEASURED 2026-11-18, carla_checks/radar_check.py), so the sign is +1.
+        # The original baseline switched to -1 on 2026-11-17 after seeing static clutter as moving
+        # objects with +1; that clutter came from sensor_tick 0.0769 s in a 0.05 s world, which
+        # scales CARLA's static-return velocity by sensor_tick / world dt (slope -1.587, MEASURED).
+        # In this copy the radars fire every world tick (sensor_tick 0.05) and the sign is +1.
+        self.radar_velocity_sign = p("radar_velocity_sign", 1.0)
         # demo / visualisation (not used in baseline runs)
         self.demo_dir = p("demo_dir", "")          # save passenger + chase camera JPEGs here
         self.spectator = p("spectator", "off")     # off | chase: CARLA window follows the ego
@@ -382,6 +385,9 @@ class BridgeExtension:
         ego_inv = np.array(ego_tf.get_inverse_matrix())
         v = self.ego.get_velocity()
         v_ego = np.array([v.x, v.y, v.z])
+        w = self.ego.get_angular_velocity()                    # deg/s, CARLA axes
+        omega = np.radians([w.x, w.y, w.z])
+        ego_pos = np.array([ego_tf.location.x, ego_tf.location.y, ego_tf.location.z])
         pts, vrad, dirs = [], [], []
         for _, (_, meas) in radar_data.items():
             raw = np.frombuffer(meas.raw_data, dtype=np.float32).reshape(-1, 4)
@@ -396,7 +402,11 @@ class BridgeExtension:
                                    meas.transform.location.z])
             u = world_pts - sensor_pos
             u /= np.linalg.norm(u, axis=1, keepdims=True) + 1e-9
-            v_obj_r = compensated_radial_speed(vel, u, v_ego, self.radar_velocity_sign)
+            # rigid-body velocity of the sensor (ego linear velocity + omega x lever arm): without the
+            # rotation term 7.0 % of static returns were 'moving' while turning, with it 0.0 % (MEASURED,
+            # carla_checks/radar_check.py, empty Town01, 90 s autopilot)
+            v_sensor = v_ego + np.cross(omega, sensor_pos - ego_pos)
+            v_obj_r = compensated_radial_speed(vel, u, v_sensor, self.radar_velocity_sign)
             pts.append(world_pts)
             vrad.append(v_obj_r)
             dirs.append(u)

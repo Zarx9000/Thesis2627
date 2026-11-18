@@ -38,9 +38,13 @@ def lane_path(start_wp, length, step=0.5, prefer="straight"):
         nxt = wp.next(step)
         if not nxt:
             break
-        if len(nxt) > 1:
+        if len(nxt) > 1:                                      # judge branches by their heading 8 m further on
             h0 = wp.transform.rotation.yaw
-            nxt = sorted(nxt, key=lambda w: abs((w.transform.rotation.yaw - h0 + 180) % 360 - 180))
+
+            def ahead(w):
+                f = w.next(8.0)
+                return (f[0] if f else w).transform.rotation.yaw
+            nxt = sorted(nxt, key=lambda w: abs((ahead(w) - h0 + 180) % 360 - 180))
         wp = nxt[0]
         out.append(wp)
     return [w.transform for w in out]

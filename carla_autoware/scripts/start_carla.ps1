@@ -1,10 +1,11 @@
 # Start the CARLA 0.9.16 server on Windows (Low quality, no sound) and wait until it accepts
 # clients on port 2000. The install folder comes from CARLA_ROOT_WIN in ..\.env.
 #
-# Usage: scripts\start_carla.ps1 [-Restart] [-Windowed]
+# Usage: scripts\start_carla.ps1 [-Restart] [-Windowed] [-Quality Low|Epic]
 #   -Restart   kill a running CARLA first (a fresh server per run avoids known CARLA crashes)
 #   -Windowed  1280x720 window instead of off-screen (to watch live; costs extra GPU memory)
-param([switch]$Restart, [switch]$Windowed)
+#   -Quality   CARLA render quality (default Low as in the original baseline; Epic for the rendering-artifact checks)
+param([switch]$Restart, [switch]$Windowed, [ValidateSet('Low', 'Epic')][string]$Quality = 'Low')
 
 $root = Split-Path $PSScriptRoot -Parent
 $envFile = Join-Path $root ".env"
@@ -19,7 +20,7 @@ if (-not (Test-Path $exe)) { "CarlaUE4.exe not found at $exe (set CARLA_ROOT_WIN
 if ($Restart) { Get-Process CarlaUE4* -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 3 }
 if (Get-Process CarlaUE4-Win64-Shipping -ErrorAction SilentlyContinue) { "CARLA already running"; exit 0 }
 
-$carlaArgs = @("-quality-level=Low", "-carla-rpc-port=2000", "-nosound")
+$carlaArgs = @("-quality-level=$Quality", "-carla-rpc-port=2000", "-nosound")
 if ($Windowed) { $carlaArgs += @("-windowed", "-ResX=1280", "-ResY=720") } else { $carlaArgs += "-RenderOffScreen" }
 Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe) -ArgumentList $carlaArgs
 

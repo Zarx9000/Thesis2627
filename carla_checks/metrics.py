@@ -159,6 +159,14 @@ def confirm(obs, rate, gate=None):
     return None, None, None
 
 
+def gate_for(scenario, lat0=None):
+    """Crossing scenarios: only observations after the target has stepped out (lateral offset at least 0.3 m
+    smaller than its start offset, i.e. moving into the road) and while it is ahead of the ego count."""
+    if scenario in ("S1", "S2") and lat0 is not None:
+        return lambda lon, lat: abs(lat) <= abs(lat0) - 0.3 and lon > 0
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
@@ -182,16 +190,15 @@ def main():
             name = meta["arm"] + ("" if st == "det" else f"_{st}")
             per[name] = (meta, obs, fp, n_img, max(rates))
             for tname, o in obs.items():
-                v = [x[0] for x in o if x[2]]
+                g = gate_for(meta["scenario"], o[0][6] if o else None)
+                v = [x[0] for x in o if x[2] and (g is None or g(x[5], x[6]))]
                 if v:
                     vis_first.append(min(v))
-    t_vis = min(vis_first) if vis_first else None
+    t_vis = min(vis_first) if vis_first else None             # same gate as the confirmation (amendment A3)
     for name, (meta, obs, fp, n_img, rate) in per.items():
         r = {}
-        gate = None
-        if meta["scenario"] in ("S1", "S2"):
-            gate = lambda lon, lat: abs(lat) <= EGO_HALF_W + 0.5 + 2.5 and lon > 0   # noqa: E731
         for tname, o in obs.items():
+            gate = gate_for(meta["scenario"], o[0][6] if o else None)
             t_c, rng_c, lon_c = confirm(o, rate, gate)
             ego_v = (meta["params"].get("v_kmh", 0) or 0) / 3.6
             r[tname] = dict(first_confirm_t=t_c, range_at_confirm_m=rng_c,
