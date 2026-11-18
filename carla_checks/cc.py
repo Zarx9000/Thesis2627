@@ -255,3 +255,30 @@ def lens_point(sp, cam_actor, loc):
         f = W / (2 * math.tan(math.radians(sp["fov"]) / 2))
         r = f * math.tan(th)
     return W / 2 + r * math.cos(phi), H / 2 + r * math.sin(phi)
+
+
+def pixel_ground_point(sp, u, v, ego_z0=0.0):
+    """Ground point (ego frame x forward, y left, on the road plane z = 0) seen at network pixel (u, v) of a camera,
+    through its lens model (equisolid for remapped wide crops, pinhole otherwise). None if the ray does not hit
+    the ground ahead of the camera."""
+    W, H = sp["net"]
+    dx, dy = u - W / 2, v - H / 2
+    r = math.hypot(dx, dy)
+    if "remap" in sp:
+        th = 2 * math.asin(min(1.0, r / (2 * sp["remap"]["fo"])))
+    else:
+        f = W / (2 * math.tan(math.radians(sp["fov"]) / 2))
+        th = math.atan2(r, f)
+    phi = math.atan2(dy, dx)
+    # camera frame (x right, y down, z forward)
+    cxr, cyd, czf = math.sin(th) * math.cos(phi), math.sin(th) * math.sin(phi), math.cos(th)
+    x, y, z, roll, pitch, yaw = sp["pose_ego"]
+    p_, y_ = math.radians(pitch), math.radians(yaw)
+    fwd = np.array([math.cos(p_) * math.cos(y_), math.cos(p_) * math.sin(y_), math.sin(p_)])
+    left = np.array([-math.sin(y_), math.cos(y_), 0.0])
+    up = np.cross(fwd, left)
+    d = czf * fwd - cxr * left - cyd * up                      # ego frame direction
+    if d[2] >= -1e-6:
+        return None
+    t = (ego_z0 - z) / d[2]
+    return x + t * d[0], y + t * d[1]
