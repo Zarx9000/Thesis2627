@@ -154,6 +154,7 @@ class Emulator(Node):
             centre_w = np.mean(corners_w, axis=0)
             top_z, bot_z = max(c[2] for c in corners_w), min(c[2] for c in corners_w)
             best = None
+            vis_cache = {}                                     # one ray set per pod (its cameras share one position, mm apart)
             for c in self.cams:
                 cam_w = self.ego_to_world(E, c["pose_xyz_rpy"][:3])
                 fwd, left, up = axes(c["pose_xyz_rpy"][5], c["pose_xyz_rpy"][4])
@@ -169,7 +170,9 @@ class Emulator(Node):
                     continue
                 rng = float(np.linalg.norm(d))
                 full_px = self.lens_px(c, (top_z - bot_z), rng)
-                vis = self.visible_share(cam_w, centre_w, bot_z, top_z, x)
+                if c["pod"] not in vis_cache:
+                    vis_cache[c["pod"]] = self.visible_share(cam_w, centre_w, bot_z, top_z, x)
+                vis = vis_cache[c["pod"]]
                 px = full_px * vis
                 if best is None or px > best[1]:
                     best = (c, px, vis)
