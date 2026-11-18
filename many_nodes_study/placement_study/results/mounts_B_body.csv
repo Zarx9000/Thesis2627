@@ -1,0 +1,28 @@
+pod,zone,zone_desc,behind_glass,pod_x_mm,pod_y_mm,pod_z_mm,pod_w_mm,pod_h_mm,pod_d_mm,module,part,lens_x_mm,lens_y_mm,lens_z_mm,module_yaw_deg,module_pitch_deg,crops,tier,mode,crop_hfov_deg,crop_vfov_deg,px_per_deg,crop_yaws_deg,node_fps
+B_front,front_bumper,"front bumper, centre",False,3689.1,-2.6,557.2,162.0,68.0,73.3,B_front_m00,LI-AR0233-GW5400-GMSL2-060H,3715.2,62.4,573.2,30.0,0.0,1,tele,bin2,15.0,15.0,17.0,30.0,30.0
+B_front,front_bumper,"front bumper, centre",False,3689.1,-2.6,557.2,162.0,68.0,73.3,B_front_m01,LI-AR0233-GW5400-GMSL2-060H,3715.2,16.4,573.2,18.0,0.0,1,tele,bin2,15.0,15.0,17.0,18.0,30.0
+B_front,front_bumper,"front bumper, centre",False,3689.1,-2.6,557.2,162.0,68.0,73.3,B_front_m02,LI-AR0233-GW5400-GMSL2-060H,3715.2,-27.6,573.2,6.0,0.0,1,tele,bin2,15.0,15.0,17.0,6.0,30.0
+B_front,front_bumper,"front bumper, centre",False,3689.1,-2.6,557.2,162.0,68.0,73.3,B_front_m03,LI-AR0233-GW5400-GMSL2-120H,3715.2,-65.6,573.2,0.0,7.2,1,wide_full,full,120.3,65.3,2.1,0.0,30.0
+B_front,front_bumper,"front bumper, centre",False,3689.1,-2.6,557.2,162.0,68.0,73.3,B_front_m04,LI-AR0233-GW5400-GMSL2-060H,3715.2,43.4,541.2,-6.0,0.0,1,tele,bin2,15.0,15.0,17.0,-6.0,30.0
+B_front,front_bumper,"front bumper, centre",False,3689.1,-2.6,557.2,162.0,68.0,73.3,B_front_m05,LI-AR0233-GW5400-GMSL2-060H,3715.2,-0.6,541.2,-18.0,0.0,1,tele,bin2,15.0,15.0,17.0,-18.0,30.0
+B_front,front_bumper,"front bumper, centre",False,3689.1,-2.6,557.2,162.0,68.0,73.3,B_front_m06,LI-AR0233-GW5400-GMSL2-060H,3715.2,-46.6,541.2,-30.0,0.0,1,tele,bin2,15.0,15.0,17.0,-30.0,30.0
+B_fcl,front_corner_l,"front bumper, left corner",False,3543.2,829.5,580.2,163.8,68.0,70.5,B_fcl_m00,LI-AR0233-GW5400-GMSL2-060H,3487.9,872.8,596.2,93.0,0.0,1,tele,bin2,15.0,15.0,17.0,93.0,30.0
+B_fcl,front_corner_l,"front bumper, left corner",False,3543.2,829.5,580.2,163.8,68.0,70.5,B_fcl_m01,LI-AR0233-GW5400-GMSL2-060H,3530.4,861.4,596.2,81.0,0.0,1,tele,bin2,15.0,15.0,17.0,81.0,30.0
+B_fcl,front_corner_l,"front bumper, left corner",False,3543.2,829.5,580.2,163.8,68.0,70.5,B_fcl_m02,LI-AR0233-GW5400-GMSL2-060H,3572.9,850.1,596.2,69.0,0.0,1,tele,bin2,15.0,15.0,17.0,69.0,30.0
+B_fcl,front_corner_l,"front bumper, left corner",False,3543.2,829.5,580.2,163.8,68.0,70.5,B_fcl_m03,LI-AR0233-GW5400-GMSL2-120H,3612.5,839.4,596.2,60.0,6.7,1,wide_full,full,120.3,65.3,2.1,60.0,30.0
+B_fcl,front_corner_l,"front bumper, left corner",False,3543.2,829.5,580.2,163.8,68.0,70.5,B_fcl_m04,LI-AR0233-GW5400-GMSL2-060H,3550.2,856.1,564.2,57.0,0.0,1,tele,bin2,15.0,15.0,17.0,57.0,30.0
+B_fcr,front_corner_r,"front bumper, right corner",False,3541.4,-827.9,580.6,157.2,68.0,70.5,B_fcr_m00,LI-AR0233-GW5400-GMSL2-060H,3607.8,-838.7,596.6,-57.0,0.0,1,tele,bin2,15.0,15.0,17.0,-57.0,30.0
+B_fcr,front_corner_r,"front bumper, right corner",False,3541.4,-827.9,580.6,157.2,68.0,70.5,B_fcr_m01,LI-AR0233-GW5400-GMSL2-120H,3572.1,-848.3,596.6,-60.0,6.7,1,wide_full,full,120.3,65.3,2.1,-60.0,30.0
+B_fcr,front_corner_r,"front bumper, right corner",False,3541.4,-827.9,580.6,157.2,68.0,70.5,B_fcr_m02,LI-AR0233-GW5400-GMSL2-060H,3532.5,-858.9,596.6,-69.0,0.0,1,tele,bin2,15.0,15.0,17.0,-69.0,30.0
+B_fcr,front_corner_r,"front bumper, right corner",False,3541.4,-827.9,580.6,157.2,68.0,70.5,B_fcr_m03,LI-AR0233-GW5400-GMSL2-060H,3490.0,-870.3,596.6,-81.0,0.0,1,tele,bin2,15.0,15.0,17.0,-81.0,30.0
+B_fcr,front_corner_r,"front bumper, right corner",False,3541.4,-827.9,580.6,157.2,68.0,70.5,B_fcr_m04,LI-AR0233-GW5400-GMSL2-060H,3548.9,-854.5,564.6,-93.0,0.0,1,tele,bin2,15.0,15.0,17.0,-93.0,30.0
+B_mirl,mirror_l,under the left mirror housing (surround-view camera position),False,2390.3,997.6,969.6,100.6,36.0,70.6,B_mirl_m00,LI-AR0233-GW5400-GMSL2-060H,2347.7,998.0,969.6,165.0,0.0,1,tele,bin2,15.0,15.0,17.0,165.0,30.0
+B_mirl,mirror_l,under the left mirror housing (surround-view camera position),False,2390.3,997.6,969.6,100.6,36.0,70.6,B_mirl_m01,LI-AR0233-GW5400-GMSL2-120H,2407.4,1032.5,969.6,120.0,-2.3,1,wide_full,full,120.3,65.3,2.1,120.0,30.0
+B_mirr,mirror_r,under the right mirror housing,False,2390.3,-997.6,970.0,100.6,36.0,70.6,B_mirr_m00,LI-AR0233-GW5400-GMSL2-120H,2407.4,-1032.5,970.0,-120.0,-2.3,1,wide_full,full,120.3,65.3,2.1,-120.0,30.0
+B_mirr,mirror_r,under the right mirror housing,False,2390.3,-997.6,970.0,100.6,36.0,70.6,B_mirr_m01,LI-AR0233-GW5400-GMSL2-060H,2347.7,-998.0,970.0,-165.0,0.0,1,tele,bin2,15.0,15.0,17.0,-165.0,30.0
+B_rcl,rear_corner_l,"rear bumper, left corner",False,-770.7,668.1,599.2,36.0,36.0,60.0,B_rcl_m00,LI-AR0233-GW5400-GMSL2-120H,-789.8,687.2,599.2,135.0,6.6,1,wide_full,full,120.3,65.3,2.1,135.0,30.0
+B_rcr,rear_corner_r,"rear bumper, right corner",False,-770.3,-667.7,599.2,36.0,36.0,60.0,B_rcr_m00,LI-AR0233-GW5400-GMSL2-120H,-789.4,-686.8,599.2,-135.0,6.6,1,wide_full,full,120.3,65.3,2.1,-135.0,30.0
+B_rear,rear_bumper,"rear bumper, centre",False,-882.7,-1.7,491.3,166.5,36.0,70.5,B_rear_m00,LI-AR0233-GW5400-GMSL2-060H,-910.3,-67.7,491.3,198.0,0.0,1,tele,bin2,15.0,15.0,17.0,198.0,30.0
+B_rear,rear_bumper,"rear bumper, centre",False,-882.7,-1.7,491.3,166.5,36.0,70.5,B_rear_m01,LI-AR0233-GW5400-GMSL2-060H,-910.3,-23.7,491.3,186.0,0.0,1,tele,bin2,15.0,15.0,17.0,186.0,30.0
+B_rear,rear_bumper,"rear bumper, centre",False,-882.7,-1.7,491.3,166.5,36.0,70.5,B_rear_m02,LI-AR0233-GW5400-GMSL2-060H,-910.3,20.3,491.3,174.0,0.0,1,tele,bin2,15.0,15.0,17.0,174.0,30.0
+B_rear,rear_bumper,"rear bumper, centre",False,-882.7,-1.7,491.3,166.5,36.0,70.5,B_rear_m03,LI-AR0233-GW5400-GMSL2-060H,-910.3,64.3,491.3,162.0,0.0,1,tele,bin2,15.0,15.0,17.0,162.0,30.0

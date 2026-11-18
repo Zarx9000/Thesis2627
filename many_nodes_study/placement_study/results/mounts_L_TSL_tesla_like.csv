@@ -1,0 +1,17 @@
+pod,zone,zone_desc,behind_glass,pod_x_mm,pod_y_mm,pod_z_mm,pod_w_mm,pod_h_mm,pod_d_mm,module,part,lens_x_mm,lens_y_mm,lens_z_mm,module_yaw_deg,module_pitch_deg,crops,tier,mode,crop_hfov_deg,crop_vfov_deg,px_per_deg,crop_yaws_deg,node_fps
+TSL_ws,windscreen_top_in,"behind the windscreen top, centre",True,1962.7,0.0,1324.9,156.6,68.0,72.2,TSL_ws_m00,LI-AR0233-GW5400-GMSL2-060H,1989.5,61.7,1340.9,24.8,0.0,1,mid,square,31.1,31.1,8.0,24.8,30.0
+TSL_ws,windscreen_top_in,"behind the windscreen top, centre",True,1962.7,0.0,1324.9,156.6,68.0,72.2,TSL_ws_m01,LI-AR0233-GW5400-GMSL2-060H,1989.5,15.7,1340.9,12.0,0.0,1,tele,bin2,15.0,15.0,17.0,12.0,30.0
+TSL_ws,windscreen_top_in,"behind the windscreen top, centre",True,1962.7,0.0,1324.9,156.6,68.0,72.2,TSL_ws_m02,LI-AR0233-GW5400-GMSL2-060H,1989.5,-28.3,1340.9,0.0,0.0,1,tele,bin2,15.0,15.0,17.0,0.0,30.0
+TSL_ws,windscreen_top_in,"behind the windscreen top, centre",True,1962.7,0.0,1324.9,156.6,68.0,72.2,TSL_ws_m03,LI-AR0233-GW5400-GMSL2-060H,1989.5,-60.3,1340.9,0.0,0.0,1,mid,square,31.1,31.1,8.0,0.0,30.0
+TSL_ws,windscreen_top_in,"behind the windscreen top, centre",True,1962.7,0.0,1324.9,156.6,68.0,72.2,TSL_ws_m04,LI-AR0233-GW5400-GMSL2-120H,1989.5,45.7,1308.9,0.0,-10.0,1,wide_full,full,120.3,65.3,2.1,0.0,30.0
+TSL_ws,windscreen_top_in,"behind the windscreen top, centre",True,1962.7,0.0,1324.9,156.6,68.0,72.2,TSL_ws_m05,LI-AR0233-GW5400-GMSL2-060H,1989.5,1.7,1308.9,-12.0,0.0,1,tele,bin2,15.0,15.0,17.0,-12.0,30.0
+TSL_ws,windscreen_top_in,"behind the windscreen top, centre",True,1962.7,0.0,1324.9,156.6,68.0,72.2,TSL_ws_m06,LI-AR0233-GW5400-GMSL2-060H,1989.5,-44.3,1308.9,-24.8,0.0,1,mid,square,31.1,31.1,8.0,-24.8,30.0
+TSL_bpl,b_pillar_l,left B-pillar area,False,1200.9,739.5,1229.5,143.2,36.0,71.3,TSL_bpl_m00,LI-AR0233-GW5400-GMSL2-060H,1158.2,783.0,1229.5,94.8,0.0,1,mid,square,31.1,31.1,8.0,94.8,30.0
+TSL_bpl,b_pillar_l,left B-pillar area,False,1200.9,739.5,1229.5,143.2,36.0,71.3,TSL_bpl_m01,LI-AR0233-GW5400-GMSL2-060H,1209.9,764.2,1229.5,70.0,0.0,1,mid,square,31.1,31.1,8.0,70.0,30.0
+TSL_bpl,b_pillar_l,left B-pillar area,False,1200.9,739.5,1229.5,143.2,36.0,71.3,TSL_bpl_m02,LI-AR0233-GW5400-GMSL2-060H,1261.6,745.4,1229.5,45.2,0.0,1,mid,square,31.1,31.1,8.0,45.2,30.0
+TSL_bpr,b_pillar_r,right B-pillar area,False,1200.9,-738.7,1229.5,143.2,36.0,71.3,TSL_bpr_m00,LI-AR0233-GW5400-GMSL2-060H,1261.6,-744.6,1229.5,-45.2,0.0,1,mid,square,31.1,31.1,8.0,-45.2,30.0
+TSL_bpr,b_pillar_r,right B-pillar area,False,1200.9,-738.7,1229.5,143.2,36.0,71.3,TSL_bpr_m01,LI-AR0233-GW5400-GMSL2-060H,1209.9,-763.4,1229.5,-70.0,0.0,1,mid,square,31.1,31.1,8.0,-70.0,30.0
+TSL_bpr,b_pillar_r,right B-pillar area,False,1200.9,-738.7,1229.5,143.2,36.0,71.3,TSL_bpr_m02,LI-AR0233-GW5400-GMSL2-060H,1158.2,-782.3,1229.5,-94.8,0.0,1,mid,square,31.1,31.1,8.0,-94.8,30.0
+TSL_fl,fender_l,left front fender behind the wheel (Tesla badge position),False,2250.8,911.1,873.3,36.0,36.0,60.0,TSL_fl_m00,LI-AR0233-GW5400-GMSL2-120H,2227.4,924.6,873.3,150.0,-5.0,1,wide_sq,square,58.1,58.1,4.0,150.0,30.0
+TSL_fr,fender_r,right front fender behind the wheel,False,2250.8,-910.3,873.3,36.0,36.0,60.0,TSL_fr_m00,LI-AR0233-GW5400-GMSL2-120H,2227.4,-923.8,873.3,-150.0,-5.0,1,wide_sq,square,58.1,58.1,4.0,-150.0,30.0
+TSL_rear,rear_mid,"tailgate below the lower rear glass, centre",False,-746.3,-0.2,925.6,36.0,36.0,60.0,TSL_rear_m00,LI-AR0233-GW5400-GMSL2-120H,-773.3,-0.2,925.6,180.0,-1.2,1,wide_full,full,120.3,65.3,2.1,180.0,30.0
