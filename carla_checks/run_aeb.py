@@ -145,7 +145,7 @@ def main():
             if a.gt_perception:                                # perfect perception: the target's near edge (as a camera's box bottom sees it)
                 half_len = target.bounding_box.extent.x
                 if abs(ty_e) < 6 and tx_e > 0:
-                    dets.append((tx_e - half_len, ty_e, int(t / slot)))
+                    dets.append((tx_e - half_len, ty_e, t, 30.0))
             else:
                 for sp, kind, actor, q in sensors:
                     while not q.empty():
@@ -162,31 +162,32 @@ def main():
                             inside_ego = g is not None and -0.9 < g[0] < EGO_FRONT_X + 0.2 and abs(g[1]) < 1.1   # own bonnet / body
                             if g is not None and 0 < g[0] < 150 and abs(g[1]) < 40 and not inside_ego:
                                 t_img = t - (frame_prev + 1 - img.frame) * cc.TICK          # capture time of this image
-                                dets.append((g[0], g[1], int(t_img / slot)))
+                                dets.append((g[0], g[1], t_img, sp["rate"]))
                         if raw_n:
                             ftr.write(json.dumps(dict(t=round(t, 4), event="image", camera=sp["name"], img_frame=img.frame, shape=list(arr.shape),
                                                       raw=raw_n)) + chr(10))
             ks = int(t / slot)
-            for gx, gy, kc in dets:                            # kc = slot of the image's capture time
+            for gx, gy, tc, rc in dets:                        # tc = capture time, rc = rate of the camera that saw it
                 best = min(tracks, key=lambda tr: math.hypot(tr["x"] - gx, tr["y"] - gy), default=None)
                 if best is not None and math.hypot(best["x"] - gx, best["y"] - gy) <= ASSOC_M:
-                    best.update(x=gx, y=gy, last=max(best["last"], kc))
-                    best["slots"].add(kc)
+                    best.update(x=gx, y=gy, last=max(best["last"], tc))
+                    best["times"].add(round(tc, 4))
+                    best["rate"] = min(best["rate"], rc)
                 else:
-                    tracks.append(dict(x=gx, y=gy, slots={kc}, last=kc))
-            tracks = [tr for tr in tracks if ks - tr["last"] <= 3]
+                    tracks.append(dict(x=gx, y=gy, times={round(tc, 4)}, last=tc, rate=rc))
+            tracks = [tr for tr in tracks if t - tr["last"] <= 3.0 / tr["rate"] + 1e-6]
             stop_d = stopping(v)
             if k % 6 == 0:
                 ftr.write(json.dumps(dict(t=round(t, 4), event="tracks", ks=ks, true_target=[round(tx_e, 2), round(ty_e, 2)],
                                           v=round(v, 2), stop_d=round(stop_d, 2),
-                                          tracks=[[round(tr["x"], 1), round(tr["y"], 1), len(tr["slots"]), tr["last"],
-                                                   all((max(tr["slots"]) - j) in tr["slots"] for j in range(3)),
+                                          tracks=[[round(tr["x"], 1), round(tr["y"], 1), len(tr["times"]), round(tr["last"], 3), tr["rate"],
                                                    round(tr["x"] - EGO_FRONT_X, 2)] for tr in tracks][:8])) + chr(10))
             for tr in tracks:
-                # confirmed on RECEIVED data: the track's newest three slots are consecutive and the newest is recent
-                # (images arrive 1 to 2 ticks after capture; checking the current slot penalised 30 Hz arms)
-                L = max(tr["slots"])
-                conf = all((L - j) in tr["slots"] for j in range(3)) and ks - L <= 3
+                # confirmed on RECEIVED data at the observing camera's own rate: 3 detections within 3 frame periods
+                # of the slowest camera that saw the track (images arrive 1 to 2 ticks late; multi-crop nodes run at
+                # 10 to 15 Hz, so fixed 30 Hz slots penalised them a second time)
+                win = 3.0 / tr["rate"] + 1e-6
+                conf = len([x for x in tr["times"] if x >= tr["last"] - win + 1.0 / tr["rate"] - 1e-6]) >= 3 and t - tr["last"] <= win
                 if conf and abs(tr["y"]) <= CORRIDOR and 0 < tr["x"] - EGO_FRONT_X <= stop_d and brake_cmd_t is None and v > 0:
                     brake_cmd_t = t
                     ftr.write(json.dumps(dict(t=round(t, 4), event="brake_command", track=[round(tr["x"], 2), round(tr["y"], 2)],
