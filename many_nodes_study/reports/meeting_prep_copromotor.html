@@ -1,0 +1,372 @@
+<title>Copromotor Meeting Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column in meeting order, wide tables scroll in place, charts full column width */
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --fg:#1b2329; --muted:#5b6770; --line:#d9dee2;
+  --accent:#0f6e7a; --accent-soft:#e0f0f1;
+  --ok:#2f7d4a; --warn:#a86b0c; --bad:#b03a2e;
+  --m:#0f6e7a; --s:#6a4fa3; --d:#4d6b85; --a:#a86b0c;
+  --bar:#9fb7c2;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171b; --surface:#192026; --fg:#e3e8eb; --muted:#9aa6ae; --line:#2c363e;
+  --accent:#5cc3cf; --accent-soft:#16343a; --ok:#6cc58a; --warn:#e0a84a; --bad:#ec7f72;
+  --m:#5cc3cf; --s:#b49cf0; --d:#93b3cf; --a:#e0a84a; --bar:#4f6b78; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171b; --surface:#192026; --fg:#e3e8eb; --muted:#9aa6ae; --line:#2c363e;
+  --accent:#5cc3cf; --accent-soft:#16343a; --ok:#6cc58a; --warn:#e0a84a; --bad:#ec7f72;
+  --m:#5cc3cf; --s:#b49cf0; --d:#93b3cf; --a:#e0a84a; --bar:#4f6b78; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15.5px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+header{display:grid;gap:10px;border-bottom:2px solid var(--fg);padding-bottom:20px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,5vw,40px)}
+h2{font-size:24px;display:flex;gap:12px;align-items:baseline}
+h2 .n{font-family:var(--f-mono);font-size:14px;color:var(--accent);font-weight:500;min-width:2.2em}
+h3{font-size:17px;margin-top:6px}
+section{display:grid;gap:14px;min-width:0}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0;padding-left:1.3em;display:grid;gap:6px;max-width:72ch}
+.say{background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 16px;max-width:none}
+.say b{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:2px;font-weight:500}
+.lab{font-family:var(--f-mono);font-size:10.5px;font-weight:500;padding:1px 5px;border-radius:3px;border:1px solid currentColor;vertical-align:1px;white-space:nowrap}
+.M{color:var(--m)}.S{color:var(--s)}.D{color:var(--d)}.A{color:var(--a)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;white-space:nowrap}
+.pill{font-size:12px;font-weight:600;white-space:nowrap}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+figure{margin:0;display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);padding:14px}
+figure img{display:block;width:100%;height:auto;background:#fff}
+figcaption{font-size:13px;color:var(--muted)}
+svg text{fill:var(--fg);font-family:var(--f-mono);font-size:11px}
+svg .mut{fill:var(--muted)}
+.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;counter-reset:a;padding:0;list-style:none;max-width:none}
+.agenda li{background:var(--surface);border:1px solid var(--line);padding:10px 12px;font-size:14px;counter-increment:a;display:grid;gap:2px}
+.agenda li::before{content:counter(a) " · " attr(data-min) " min";font-family:var(--f-mono);font-size:11px;color:var(--accent)}
+.ask{display:grid;gap:10px;counter-reset:q;padding:0;list-style:none;max-width:none}
+.ask li{counter-increment:q;display:grid;grid-template-columns:2.2em 1fr;gap:4px 8px;background:var(--surface);border:1px solid var(--line);padding:12px}
+.ask li::before{content:"Q" counter(q);font-family:var(--f-mono);color:var(--accent);font-weight:500}
+.ask li>*{grid-column:2}
+.small{font-size:13px;color:var(--muted)}
+.refs{font-size:13px;color:var(--muted);display:grid;gap:4px;padding-left:2.4em}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details{border:1px solid var(--line);background:var(--surface);padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:10px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Node track · meeting with the copromotor · week of 16 Nov 2026</div>
+  <h1>Smart camera nodes: what I found in the literature phase</h1>
+  <p>My part of the meeting, in speaking order. Each section opens with the one sentence to say, then the evidence. Previous brief: 11 Nov.</p>
+  <div class="legend">
+    <span><span class="lab M">M</span> measured by my scripts (nuScenes mini)</span>
+    <span><span class="lab S">S</span> sourced, reference below (vendor figures still to verify)</span>
+    <span><span class="lab D">D</span> derived by arithmetic</span>
+    <span><span class="lab A">A</span> assumed</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="n">0</span>Agenda for my part (about 25 min)</h2>
+  <ol class="agenda">
+    <li data-min="2">Framing: where the value of a node can be</li>
+    <li data-min="4">Literature: what exists, where the gap is</li>
+    <li data-min="5">Which DL preprocessing fits on a node</li>
+    <li data-min="5">Are many low-res nodes useful?</li>
+    <li data-min="3">What a node should send</li>
+    <li data-min="2">Proposed direction: gate and crop</li>
+    <li data-min="4">Plan and decisions I need</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">1</span>Framing</h2>
+  <p class="say"><b>Say</b>Smart camera nodes do not win on accuracy, bandwidth or energy. They can win on scaling: the central computer's camera load follows scene content instead of the number of cameras times megapixels.</p>
+  <ul>
+    <li>Started with the study question "can many cheap low-res nodes replace a conventional suite?". The measurements and the literature both say: not as a replacement of the central detector, but as the part that decides <em>where</em> the central computer looks.</li>
+    <li>Nodes that send only object lists keep about 29 % of the conventional tracked mAP <span class="lab M">M</span>; nodes that send ROIs fused with LiDAR points keep about 72 % <span class="lab M">M</span>.</li>
+    <li>The node MCU/MPU is not chosen yet. The STM32N6 is used below as the reference device because it has published benchmarks.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Done since the last meeting</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Date</th><th>Work</th><th>Output</th></tr></thead>
+    <tbody>
+      <tr><td>16 Nov</td><td>Fusion-level testbench on nuScenes mini: camera, LiDAR, radar, 38 architectures, Autoware fusion nodes reimplemented in Python</td><td><code>fusion/</code>, report section 9</td></tr>
+      <tr><td>16 Nov</td><td>Autoware-complete interface bundles (objects, obstacles, free space, traffic lights) and a central compute scaling model</td><td>report section 11, web report</td></tr>
+      <tr><td>16 Nov</td><td>Literature positioning: ROI cascades, split computing, edge vs central, MCU camera nodes, stixels</td><td><code>reports/Smart camera node research gaps.md</code></td></tr>
+      <tr><td>16 Nov</td><td>Device survey: what fits a 33.3 ms frame on MCU and MPU nodes</td><td><code>research_notes/Node device throughput</code></td></tr>
+      <tr><td>16 to 17 Nov</td><td>Go/no-go checks: node gating cascade (Check A) and central SoC input limits (Check B)</td><td><code>fusion/gating_check.py</code></td></tr>
+      <tr><td>17 Nov</td><td>Node setup options page (7 node types) and gate-and-crop proposal page</td><td><code>figures/*.html</code></td></tr>
+      <tr><td>17 Nov</td><td>CARLA + Autoware closed-loop baseline harness, handoff-ready; first demo run done, baseline matrix not started</td><td><code>CARLA_Autoware_Baseline/</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Literature: what exists and where the gap is</h2>
+  <p class="say"><b>Say</b>Each building block exists. What I did not find is a per-camera MCU detector that selects regions for a central full-resolution model, with central load measured against camera count.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Topic</th><th>What exists</th><th>What is missing</th></tr></thead>
+    <tbody>
+      <tr><td>Look cheap, then zoom</td><td>Dynamic Zoom-in Network: over 50 % fewer pixels at equal accuracy [1]; FOVEA magnifies likely regions [2]; SAHI slices everything</td><td>All run inside one computer on one image</td></tr>
+      <tr><td>ROI selection in driving</td><td>RT-BEV: ROIs from context and prior detections, 1.5x lower mean latency, 19.3x lower worst case [3]; Panopticus: 2.1x lower latency [4]</td><td>Selection happens centrally, after full frames arrive</td></tr>
+      <tr><td>Split computing</td><td>Head on device, tail on server, mainly for V2X and cloud [5]</td><td>Features can exceed raw size; poor fit for a tiny node</td></tr>
+      <tr><td>Column free space (stixels)</td><td>StixelNet, StixelNExT, StixelNExT++ (29 M parameters, GPU) [6]</td><td>No MCU version, no byte counts, no Autoware input</td></tr>
+      <tr><td>MCU camera nodes</td><td>Nano-drones, in-cabin monitoring; ST model zoo benchmarks [7]</td><td>No multi-node vehicle system, no automotive qualification found</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Arguments for smart nodes: what survives</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Argument</th><th>Status</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Raw link bandwidth</td><td class="pill bad">Drop</td><td>Orin takes 16 CSI lanes, 40 Gbps [8]; 6 cameras at 2 MP are about 4.3 Gbps <span class="lab D">D</span></td></tr>
+      <tr><td>Energy saving</td><td class="pill bad">Drop</td><td>No measured comparison found; a central chip on a newer node likely wins per operation</td></tr>
+      <tr><td>Nodes are more accurate</td><td class="pill bad">Drop</td><td>Object-list nodes: 29 % of tracked mAP <span class="lab M">M</span></td></tr>
+      <tr><td>Feature-level split inference</td><td class="pill bad">Drop</td><td>Ties the central model to the node backbone</td></tr>
+      <tr><td>Central ISP / input limits</td><td class="pill ok">Keep</td><td>Orin ISP 1.85 GPix/s [8] vs 14 cameras x 8 Mpx x 30 Hz = 3.36 GPix/s <span class="lab D">D</span> <span class="lab A">A</span>; saturates at about 7 such cameras <span class="lab D">D</span></td></tr>
+      <tr><td>Content-proportional central compute</td><td class="pill ok">Keep</td><td>Crops cover 20 % of the image on average, 51 % at p95 <span class="lab M">M</span></td></tr>
+      <tr><td>Failure isolation</td><td class="pill ok">Keep</td><td>No blind direction after one node failure with 2x overlap <span class="lab M">M</span> (geometry)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Search was partial (agent web search). RT-BEV figures come from an abstract-level summary; Thor figures are unverified.</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Which deep-learning preprocessing fits on a node?</h2>
+  <p class="say"><b>Say</b>At 30 fps an MCU node runs one network per frame at about 256 px. A 2D detector fits with margin. Segmentation fits alone. Depth, two networks, or tiles do not fit without dropping frame rate.</p>
+  <figure>
+    <svg id="figTime" viewBox="0 0 760 420" role="img" aria-label="STM32N6 network time per model compared with the 33.3 ms frame budget"></svg>
+    <figcaption>Figure 1. Network time on the STM32N6 (ST model zoo, STM32N6570-DK, int8, model only) <span class="lab S">S</span> [7]. Sums of two networks <span class="lab D">D</span>. Dashed lines: 28.3 ms network budget (5 ms kept for capture, resize, NMS <span class="lab A">A</span>) and 33.3 ms frame at 30 fps. These exclude ISP, copy and post-processing; one ST forum report shows a model 180x slower than its README [9], so all must be re-measured on a board.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Preprocessing on the node</th><th>Model at 256 px</th><th>Fits 30 fps?</th><th>Message</th><th>Evidence of usefulness</th></tr></thead>
+    <tbody>
+      <tr><td>2D detection, ROIs</td><td>YOLOv8n 23.8 ms, YOLO11n 26.4 ms, YOLOX-nano 9.4 ms <span class="lab S">S</span></td><td class="pill ok">Yes</td><td>about 12 B per box; 0.7 Mbit/s for all cameras <span class="lab M">M</span></td><td>ROIs + LiDAR points: 72 % of tracked mAP <span class="lab M">M</span></td></tr>
+      <tr><td>Gate + full-res crops</td><td>same detector + frame buffer in external PSRAM</td><td class="pill warn">Detector yes, crop path to verify</td><td>boxes + crops on request</td><td>Recall matches central detector with 5+ nodes per camera <span class="lab M">M</span></td></tr>
+      <tr><td>Semantic masks (paint LiDAR)</td><td>DeepLabv3-MobileNetV2 26.6 ms <span class="lab S">S</span></td><td class="pill ok">Alone</td><td>53 to 65 B per mask <span class="lab M">M</span></td><td>Best mAP 0.201, but nothing left if LiDAR fails <span class="lab M">M</span></td></tr>
+      <tr><td>Free-space columns</td><td>segmentation, first obstacle per column</td><td class="pill warn">Alone only</td><td>about 64 B</td><td>Wrongly clears 15 to 23 % of object area vs 5.6 % LiDAR <span class="lab M">M</span></td></tr>
+      <tr><td>Monocular depth</td><td>FastDepth 224: 24.5 ms; 256: 75.0 ms <span class="lab S">S</span></td><td class="pill bad">Only at 224</td><td>dense map, large</td><td>No driving-scale benefit shown</td></tr>
+      <tr><td>Detector + segmentation</td><td>YOLOX-nano 256 + DeepLabv3 256 = 36.0 ms <span class="lab D">D</span></td><td class="pill bad">No</td><td></td><td>Alternate frames (15 fps each) or 2 nodes</td></tr>
+      <tr><td>Stixels</td><td>no MCU model exists</td><td class="pill warn">Unknown</td><td>100 to 300 B <span class="lab A">A</span></td><td>Research option, model would need design and training</td></tr>
+      <tr><td>H.264 compression only</td><td>hardware encoder: 720p30, 1080p15 <span class="lab S">S</span></td><td class="pill warn">720p only</td><td>video</td><td>Saves link only, central DNN unchanged; control experiment</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Step up if needed: MPU class (TI AM62A, 2 TOPS: YOLOX-nano 416 in 8.7 ms <span class="lab S">S</span>; Hailo-8) runs about 3 inferences per frame, so one node could cover a whole camera.</li>
+    <li>Int8 costs almost nothing in emulation: pedestrian box height for 50 % of plateau recall 34.8 px (int8) vs 35.5 px (float32) <span class="lab M">M</span>. Not yet checked with the ST quantiser on the board.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Are multiple low-res nodes useful?</h2>
+  <p class="say"><b>Say</b>Yes, if each node is narrow. Detection follows pixels on target, not pixels per sensor. Five 256 px nodes per camera match the central 1280 px detector; one 256 px node per camera (equal to central gating on a downscaled stream) fails beyond about 15 m.</p>
+  <figure>
+    <svg id="figRec" viewBox="0 0 760 360" role="img" aria-label="Pedestrian recall by distance for node layouts versus the central detector"></svg>
+    <figcaption>Figure 2. Pedestrian 2D recall by distance after gate + crop, per node layout, against YOLO11n on the full image at 1280 px <span class="lab M">M</span> (<code>fusion/gating_check.py</code>, 2,424 nuScenes camera images, IoU 0.3, YOLO11n int8 gate, crops 2x the object and at least 192 px).</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Layout per camera</th><th class="num">Pixels / deg</th><th class="num">Recall ped.</th><th class="num">Recall veh.</th><th class="num">Central cost, mean / p95</th></tr></thead>
+    <tbody>
+      <tr><td>Central detector, full image 1280 px</td><td class="num">24.8</td><td class="num">0.35</td><td class="num">0.54</td><td class="num">1.00 / 1.00</td></tr>
+      <tr><td>1 node (= central gate on 256 px stream)</td><td class="num">4.0</td><td class="num">0.18</td><td class="num">0.43</td><td class="num">0.14 / 0.42</td></tr>
+      <tr><td>3 nodes, no overlap</td><td class="num">11.9</td><td class="num">0.33</td><td class="num">0.56</td><td class="num">0.28 / 0.90</td></tr>
+      <tr><td>5 nodes, 50 % overlap (proposed)</td><td class="num">11.9</td><td class="num">0.35</td><td class="num">0.58</td><td class="num">0.35 / 1.04</td></tr>
+      <tr><td>12 nodes</td><td class="num">24.8</td><td class="num">0.37</td><td class="num">0.58</td><td class="num">0.51 / 1.74</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">All rows <span class="lab M">M</span>. Central cost = YOLO11n on the crops relative to YOLO11n on the whole image. Absolute recall is low because YOLO11n is small and nuScenes labels include occluded objects; read the rows relative to each other.</p>
+  <ul>
+    <li>Overlap matters: without it 22 % of objects are cut by a seam and lose recall (0.84); 10 to 20 % overlap restores it (0.99 to 1.02) <span class="lab M">M</span>.</li>
+    <li>Narrow nodes miss near vehicles (relative recall 0.22 under 10 m); one wide node per camera fixes it (1.03) <span class="lab M">M</span>.</li>
+    <li>Node count grows with ODD speed: urban 30 km/h 8 nodes, 50 km/h 18 nodes (bare coverage, 50 % per-frame criterion, requirements <span class="lab A">A</span>); no lens reaches the 130 m needed on the highway.</li>
+  </ul>
+  <figure>
+    <img src="nuscenes_relative_recall.png" alt="Relative recall versus distance per node lens, nuScenes">
+    <figcaption>Figure 3. Recall relative to the 1280 px reference, by distance and node field of view <span class="lab M">M</span> (from the 11 Nov brief, backup if asked about lens choice).</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="n">6</span>What should a node send?</h2>
+  <p class="say"><b>Say</b>Object lists see as much but place it worse. Sending ROIs or masks and fusing them with central LiDAR doubles to triples mAP. That interface choice is the biggest lever I measured.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Design</th><th class="num">Link</th><th class="num">Tracked mAP</th><th class="num">Object area wrongly free</th></tr></thead>
+    <tbody>
+      <tr><td>B0 conventional: full images + LiDAR, central detector</td><td class="num">124 Mbit/s</td><td class="num">0.212</td><td class="num">5.7 %</td></tr>
+      <tr><td>B1 node ROIs + LiDAR points</td><td class="num">22 Mbit/s</td><td class="num">0.152</td><td class="num">16.1 %</td></tr>
+      <tr><td>B2 object lists everywhere</td><td class="num">1.6 Mbit/s</td><td class="num">0.061</td><td class="num">14.9 %</td></tr>
+      <tr><td>B3 camera nodes + radar, no LiDAR</td><td class="num">1.2 Mbit/s</td><td class="num">0.062</td><td class="num">22.6 %</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">All <span class="lab M">M</span> (<code>fusion/bundles.py</code>, 404 nuScenes mini keyframes, classical LiDAR clustering, so relative results only).</p>
+  <figure>
+    <img src="fusion_pareto.png" alt="Fusion architectures: mAP versus link bandwidth">
+    <figcaption>Figure 4. mAP against link load for the fusion architectures in the testbench <span class="lab M">M</span>.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Proposed direction: gate and crop</h2>
+  <p class="say"><b>Say</b>Each camera gets a few 256 px gate nodes. They report where objects are. The central computer runs its own detector only on full-resolution crops of those regions, under a fixed crop budget. Everything after the detector stays Autoware.</p>
+  <ol>
+    <li><b>Node:</b> one int8 detector per frame at 30 fps, a frame buffer of about 100 ms, crops on request (2x the object, at least 192 px), camera health checks.</li>
+    <li><b>Central region manager:</b> merge duplicates across nodes, rank by risk, request at most N crops per frame.</li>
+    <li><b>Claim to test:</b> same driving quality as the baseline in CARLA, while central camera load becomes a designed budget that does not grow with camera count.</li>
+    <li><b>Fallback if crops prove too slow on the node:</b> ROI node (B1), already measured at 72 % of tracked mAP.</li>
+    <li><b>Baselines needed:</b> raw central detection, central gating from a downscaled stream (the strongest competitor), node-gated system.</li>
+  </ol>
+  <details>
+    <summary>Backup: central SoC input limits (Check B)</summary>
+    <div class="tbl"><table>
+      <thead><tr><th>Central SoC</th><th>ISP</th><th>Camera input</th><th>8.3 MP x 30 Hz cameras before saturation</th></tr></thead>
+      <tbody>
+        <tr><td>Jetson AGX Orin</td><td>1.85 GPix/s [8]</td><td>16 CSI lanes, 40 Gbps [8]</td><td>about 7 (ISP), about 13 (CSI) <span class="lab D">D</span></td></tr>
+        <tr><td>TI TDA4VM</td><td>720 MP/s (theoretical)</td><td>20 Gbps CSI</td><td>about 3 (ISP), about 6 (CSI) <span class="lab D">D</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">TDA4VM values from datasheet snippets in <code>research_notes/Central SoC input limits</code>, to verify. Cameras with their own ISP remove the ISP limit without any AI, so the port limit is the robust argument.</p>
+  </details>
+</section>
+
+<section>
+  <h2><span class="n">8</span>Plan for the next weeks</h2>
+  <ol>
+    <li>Choose the node device (STM32N6 vs MPU class) based on the board measurements below.</li>
+    <li>On a board: end-to-end latency at 256 and 192 px (capture, ISP, inference, NMS, transmit) against 33.3 ms.</li>
+    <li>Accuracy of the vendor-quantised detector on the same nuScenes tiles (compare with the 34.8 px emulation curve).</li>
+    <li>Crop path: PSRAM frame buffer and time to cut and send one crop.</li>
+    <li>Add the central-gating baseline and a crop-budget sweep in the testbench.</li>
+    <li>Hand the gate-and-crop interface to the CARLA study once the baseline matrix runs.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">9</span>Decisions I need from you</h2>
+  <ul class="ask">
+    <li><b>May nodes send ROIs, masks or crops, or only object lists?</b><span class="small">This moves mAP by a factor 2 to 3 in my testbench.</span></li>
+    <li><b>Is reframing the thesis as a scaling study (gate and crop) acceptable,</b><span class="small">instead of "nodes replace the suite"?</span></li>
+    <li><b>Is LiDAR in the target sensor set?</b><span class="small">Without it node free space wrongly clears 23 % of object area.</span></li>
+    <li><b>Which ODD: urban up to 30 or 50 km/h, highway out of scope?</b><span class="small">8 vs 18 nodes at bare coverage.</span></li>
+    <li><b>Which board can I get to measure on, and is MPU class (AM62A, Hailo) allowed as the node?</b></li>
+    <li><b>Is 30 Hz a requirement or a target?</b><span class="small">At 256 px the STM32N6 keeps about 4 to 7 ms of margin on paper.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">10</span>Questions to expect</h2>
+  <details>
+    <summary>"A 256 px image cannot see far."</summary>
+    <p>Range depends on pixels per degree. An 11.6 deg node has the focal length of the 1600 px camera and reaches 1.07 relative recall at 20 to 30 m <span class="lab M">M</span>. The price is node count.</p>
+  </details>
+  <details>
+    <summary>"The central computer can just downscale and gate itself."</summary>
+    <p>Measured: that is the 1-node row, recall 0.07 vs 0.35 for pedestrians at 20 to 30 m <span class="lab M">M</span>. A cheap gate must keep pixels on target, so the per-pixel work stays, and the node puts it at the edge. Still to add as an explicit baseline.</p>
+  </details>
+  <details>
+    <summary>"Does the DNN work disappear?"</summary>
+    <p>No, it moves. Same pixels on target for 14 cameras of 8 Mpx would need about 1,700 nodes of 256x256 <span class="lab D">D</span>. The gain is that central load follows content and stays below input limits.</p>
+  </details>
+  <details>
+    <summary>"Are the board numbers real?"</summary>
+    <p>Not yet. Timings are vendor model-zoo values without capture and post-processing; int8 accuracy is an ONNX Runtime emulation.</p>
+  </details>
+</section>
+
+<section>
+  <h2><span class="n">Ref</span>References</h2>
+  <ol class="refs">
+    <li>M. Gao, R. Yu, A. Li, V. I. Morariu and L. S. Davis, "Dynamic zoom-in network for fast object detection in large images," in <i>Proc. IEEE/CVF CVPR</i>, 2018.</li>
+    <li>C. Thavamani, M. Li, N. Cebron and D. Ramanan, "FOVEA: Foveated image magnification for autonomous navigation," in <i>Proc. IEEE/CVF ICCV</i>, 2021.</li>
+    <li>S. Liu, H. Lee and K. G. Shin, "RT-BEV: Enhancing real-time BEV perception for autonomous vehicles," in <i>Proc. IEEE RTSS</i>, 2024.</li>
+    <li>Lee, Jung, Kim and Cha, "Panopticus," in <i>Proc. ACM MobiCom</i>, 2024, arXiv:2410.01270.</li>
+    <li>Y. Matsubara, M. Levorato and F. Restuccia, "Split computing and early exiting for deep learning applications: Survey and research challenges," <i>ACM Comput. Surv.</i>, vol. 55, no. 5, 2022.</li>
+    <li>M. Vosshans, O. Ait-Aider, Y. Mezouar and M. Enzweiler, "StixelNExT++: Lightweight monocular scene segmentation and representation for collective perception," arXiv:2507.06687, 2025.</li>
+    <li>STMicroelectronics, "stm32ai-modelzoo," GitHub (object_detection, semantic_segmentation, depth_estimation READMEs), accessed Nov. 2026.</li>
+    <li>NVIDIA, "Jetson AGX Orin series data sheet," DS-10662-001 v1.5.</li>
+    <li>ST Community, "Model inference on STM32N6570-DK much slower than reported (3.6 s vs 20 ms)," forum thread.</li>
+  </ol>
+  <p class="small">Full reference list with URLs: <code>reports/Smart camera node research gaps.md</code> and <code>research_notes/Node device throughput/node_device_throughput.md</code>.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+  const tx=(p,x,y,s,a)=>{const e=el("text",Object.assign({x,y},a||{}),p);e.textContent=s;return e};
+  const css=n=>"var("+n+")";
+
+  // Figure 1: STM32N6 times (ST model zoo, vendor), sums derived
+  const rows=[
+    ["ST YOLO-LC v1 256 (detection)",2.9,"s"],
+    ["YOLOX-nano 256 (detection)",9.42,"s"],
+    ["YOLO26n 256 (detection)",20.99,"s"],
+    ["YOLOv8n 256 (detection)",23.83,"s"],
+    ["YOLO11n 256 (detection)",26.39,"s"],
+    ["DeepLabv3-MNv2 256 (segmentation)",26.58,"s"],
+    ["FastDepth 224 (depth)",24.49,"s"],
+    ["YOLOv8n-seg 256 (instance seg.)",32.16,"s"],
+    ["YOLOX-nano 256 + DeepLabv3 256",36.0,"d"],
+    ["YOLOv8n 416 (detection)",54.67,"s"],
+    ["FastDepth 256 (depth)",75.01,"s"]
+  ];
+  const f1=document.getElementById("figTime");
+  const L=250,R=730,T=14,rh=32,max=80,sx=v=>L+(R-L)*v/max;
+  const B=T+rows.length*rh;
+  [0,20,40,60,80].forEach(v=>{el("line",{x1:sx(v),x2:sx(v),y1:T,y2:B,stroke:css("--line")},f1);tx(f1,sx(v),B+16,v+" ms",{"text-anchor":"middle",class:"mut"})});
+  rows.forEach((r,i)=>{
+    const y=T+i*rh+6, v=r[1];
+    const col=v<=28.3?"--ok":(v<=33.3?"--warn":"--bad");
+    el("rect",{x:L,y,width:Math.max(1,sx(v)-L),height:rh-12,fill:css(col),opacity:r[2]==="d"?0.55:0.85},f1);
+    tx(f1,L-8,y+14,r[0],{"text-anchor":"end"});
+    tx(f1,sx(v)+5,y+14,v.toFixed(1),{class:"mut"});
+  });
+  [[28.3,"28.3 net budget"],[33.3,"33.3 frame"]].forEach(([v,s],k)=>{
+    el("line",{x1:sx(v),x2:sx(v),y1:T-4,y2:B,stroke:css("--fg"),"stroke-dasharray":"4 3","stroke-width":1.2},f1);
+  });
+  tx(f1,sx(28.3)-4,B+34,"28.3 network budget",{"text-anchor":"end"});
+  tx(f1,sx(33.3)+4,B+34,"33.3 frame (30 fps)",{"text-anchor":"start"});
+  f1.setAttribute("viewBox","0 0 760 "+(B+46));
+
+  // Figure 2: pedestrian recall by distance (gating_check, measured)
+  const bins=["0-10","10-20","20-30","30-40","40-50","50+"];
+  const series=[
+    ["Central 1280 px",[0.716,0.512,0.351,0.192,0.091,0.027],"--fg",true],
+    ["1 node / camera",[0.643,0.300,0.070,0.032,0.015,0.016],"--bad"],
+    ["3 nodes",[0.718,0.509,0.291,0.160,0.112,0.045],"--d"],
+    ["5 nodes (proposed)",[0.725,0.517,0.310,0.167,0.117,0.056],"--accent"],
+    ["12 nodes",[0.672,0.519,0.352,0.226,0.168,0.088],"--s"]
+  ];
+  const f2=document.getElementById("figRec");
+  const l=56,r=560,t=16,b=300,px=i=>l+i*(r-l)/(bins.length-1),py=v=>b-v*(b-t)/0.8;
+  [0,0.2,0.4,0.6,0.8].forEach(v=>{el("line",{x1:l,x2:r,y1:py(v),y2:py(v),stroke:css("--line")},f2);tx(f2,l-8,py(v)+4,v.toFixed(1),{"text-anchor":"end",class:"mut"})});
+  bins.forEach((s,i)=>tx(f2,px(i),b+18,s+" m",{"text-anchor":"middle",class:"mut"}));
+  tx(f2,l-44,t+2,"recall",{class:"mut"});
+  series.forEach(([name,vals,col,ref],k)=>{
+    el("polyline",{points:vals.map((v,i)=>px(i)+","+py(v)).join(" "),fill:"none",stroke:css(col),"stroke-width":ref?2.5:2,"stroke-dasharray":ref?"6 4":"0"},f2);
+    vals.forEach((v,i)=>{const c=el("circle",{cx:px(i),cy:py(v),r:3.5,fill:css(col)},f2);const ti=el("title",{},c);ti.textContent=name+", "+bins[i]+" m: "+v.toFixed(2)});
+    const ly=t+10+k*24;
+    el("line",{x1:580,x2:604,y1:ly,y2:ly,stroke:css(col),"stroke-width":2.5,"stroke-dasharray":ref?"6 4":"0"},f2);
+    tx(f2,610,ly+4,name);
+  });
+})();
+</script>

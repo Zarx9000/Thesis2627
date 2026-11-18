@@ -5,6 +5,10 @@
 Fusion studies done (2026-11-16): the fusion-level testbench (`report.md` Section 9) and the Autoware-complete interface bundles with the computational scaling model (Section 11, web report). Code documented in `fusion/README.md`. Next: discuss with the supervisors (1) whether nodes may send ROIs or masks instead of only objects, (2) whether the node interface must support full Autoware planning. Optional fidelity upgrades: real Autoware perception nodes on the existing bags, a learned LiDAR detector, a modern-sensor dataset, CARLA closed loop (other study).
 Earlier: phases 0 to 3 and review round 1 finished (2026-11-10); `meeting_brief.md` and `report.md` written; quiz pending.
 
+## Copromotor meeting prep (2026-11-18)
+
+`reports/meeting_prep_copromotor.html` (web page https://claude.ai/artifact/4EAqpDufZAUujivp7hcF59, private): meeting order for the node track covering framing, literature gap, which DL preprocessing fits on a node (STM32N6 zoo timings vs 33.3 ms), whether many low-res nodes help (gating_check layouts), what a node should send (bundles), the gate-and-crop direction, plan and six decisions. No new measurements; all numbers taken from existing results.
+
 ## Go/no-go checks for node gating (2026-11-16)
 
 Check A (`fusion/gating_check.py`, MEASURED on 2,424 nuScenes keyframe images, 2D labels, IoU 0.3, 3.6 min GPU, 162 MiB): gate = cached int8 node ROIs, stage 2 = YOLO11n on full-resolution square crops (2x the ROI, at least 192 px, resized to 256 px; crop size chosen on 120 images, tight 1.2x crops cut objects). Recall of the cascade vs the central 1280 px detector:
