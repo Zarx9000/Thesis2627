@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Start bridge + Autoware inside the container, logs into <run_dir>.
-# Usage: tools/stack.sh <run_dir> <gt|full> <sensor_mapping> <max_real_delta_s> <scenario_json> [lockstep true|false]
+# Usage: tools/stack.sh <run_dir> <gt|full|emu> <sensor_mapping> <max_real_delta_s> <scenario_json> [lockstep true|false]
+#   emu (node-placement copy): camera ROIs from tools/node_roi_emulator.py for the layout in $NODE_LAYOUT
+#        (/home/aw/placement/layouts/<name>.yaml) with the model $NODE_MODEL; use sensor_mapping nuscenes_no_cameras
 #   sensor_mapping: nuscenes_800x450 | nuscenes_1600x900 | nuscenes_no_cameras
 # Stops everything on SIGTERM/SIGINT.
 # Optional env: BRIDGE_EXTRA (extra bridge launch args), AUTOWARE_EXTRA (extra e2e args, e.g. rviz:=true)
@@ -16,6 +18,12 @@ trap cleanup INT TERM
 
 GT=false; PERC=camera_lidar_radar_fusion; EMPTY=false
 if [ "$MODE" = gt ]; then GT=true; PERC=lidar; EMPTY=true; fi
+if [ "$MODE" = emu ]; then
+  NODE_MODEL=${NODE_MODEL:-/home/aw/carla_checks/perception_model.json}
+  NPODS=$(python3 -c "import yaml,sys; print(len(yaml.safe_load(open(sys.argv[1]))['pods']))" "$NODE_LAYOUT")
+  AUTOWARE_EXTRA="$AUTOWARE_EXTRA image_number:=$NPODS"
+  echo "emu: layout $NODE_LAYOUT, $NPODS pods, model $NODE_MODEL"
+fi
 
 ros2 launch nusc_carla_bridge nusc_carla_bridge.launch.xml map_path:=$MAP sensor_mapping:=$MAPPING \
   max_real_delta_seconds:=$DT scenario_file:=$SCEN publish_gt_objects:=$GT lockstep:=$LOCK $BRIDGE_EXTRA \
@@ -37,6 +45,11 @@ if [ "$MODE" = full ]; then
   ros2 launch nusc_carla_bridge camera_detector.launch.py > "$RUN/camera_detector.log" 2>&1 &
   pids+=($!)
   echo "camera detector launching"
+fi
+if [ "$MODE" = emu ]; then
+  python3 /home/aw/baseline/tools/node_roi_emulator.py --layout "$NODE_LAYOUT" --model "$NODE_MODEL" --seed "${NODE_SEED:-0}"     --ros-args -p use_sim_time:=true > "$RUN/node_roi_emulator.log" 2>&1 &
+  pids+=($!)
+  echo "node ROI emulator launching"
 fi
 if [ "$MODE" = gt ]; then
   # our bridge publishes ground-truth objects on the same topic; remove the empty publisher
