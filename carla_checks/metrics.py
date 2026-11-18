@@ -200,10 +200,15 @@ def main():
         for tname, o in obs.items():
             gate = gate_for(meta["scenario"], o[0][6] if o else None)
             t_c, rng_c, lon_c = confirm(o, rate, gate)
-            ego_v = (meta["params"].get("v_kmh", 0) or 0) / 3.6
+            v_kmh = (meta["params"].get("v_kmh", 0) or 0) / 3.6
+            # TTC: crossing / in-path scenarios -> ego closing on the target; S3 (ego waits) -> crossing car's time to the ego
+            if meta["scenario"] == "S3":
+                ttc = (rng_c / v_kmh) if (rng_c is not None and v_kmh > 0) else None
+            else:
+                ttc = (lon_c / v_kmh) if (lon_c is not None and v_kmh > 0) else None
             r[tname] = dict(first_confirm_t=t_c, range_at_confirm_m=rng_c,
                             margin_m=(rng_c - meta["requirement_m"]) if (rng_c is not None and meta["requirement_m"]) else None,
-                            ttc_s=(lon_c / ego_v) if (lon_c is not None and ego_v > 0) else None,
+                            ttc_s=ttc,
                             vis_latency_s=(t_c - t_vis) if (t_c is not None and t_vis is not None) else None,
                             images_visible=int(sum(x[2] for x in o)), images_detected=int(sum(x[3] for x in o)))
         r["fp_per_image"] = len(fp) / max(n_img, 1)

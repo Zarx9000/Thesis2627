@@ -51,6 +51,8 @@ def collect(run):
                 if box is None or box[3] - box[1] < 4:
                     continue
                 h = box[3] - box[1]
+                if kind == "conv":
+                    h *= 1280 / 1600                           # REF masks are in 1600 px sensor pixels; the detector sees 1280 px
                 hits = [b for b in dets if M.iou(b[:4], box[:4]) >= 0.3]
                 data[(kind, cls[name])].append((h, 1 if hits else 0))
                 if hits:
@@ -77,7 +79,10 @@ def main():
     out["box_sigma_frac"] = out["box_sigma_frac_node"] or 0.05
     json.dump(out, open(os.path.join(run, "curves.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
-    ok = all("a" in out[k].get(c, {}) for k in ("node", "conv") for c in ("person", "vehicle"))
+    # sanity gate: enough observations and a plausible slope (the parent nuScenes fits have b = 2 to 5); otherwise keep
+    # the previous model (the pilot's REF fit gave b = 1189 from 262 observations: a step, not a curve)
+    ok = all("a" in out[k].get(c, {}) and out[k][c]["n"] >= 500 and 0.5 <= out[k][c]["b"] <= 15
+             for k in ("node", "conv") for c in ("person", "vehicle"))
     target = os.path.join(cc.ROOT, "carla_checks", "perception_model.json")
     if ok:
         if not os.path.exists(target.replace(".json", "_nuscenes.json")):
