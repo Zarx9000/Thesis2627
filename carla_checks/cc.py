@@ -92,7 +92,10 @@ def spawn_ego(world, transform):
     return ego
 
 
-def camera_specs(layout_name, arm=None):
+REF_RATE_HZ = 12.0                                             # nuScenes camera rate (SOURCED [Caesar 2020]); REF30 = override
+
+
+def camera_specs(layout_name, arm=None, rate_override=None):
     """Render specs of every camera of a layout: name, CARLA transform tuple (actor frame), image size, fov,
     downscale factor, network size, rate."""
     lay = layout_io.load(os.path.join(LAYOUTS, f"{layout_name}.yaml"))
@@ -104,7 +107,7 @@ def camera_specs(layout_name, arm=None):
         sp = dict(name=c["name"], arm=arm or layout_name, tier=c["tier"], mode=mode, pod=c["pod"],
                   tf=(x, y, z, roll, pitch, yaw), render=(w, h), fov=float(c["hfov_deg"]), down=k,
                   net=(w, h) if mode == "conv1280" else tuple(c["crop"]["network_input_px"]),   # REF: the 1600x900 image (the detector rescales)
-                  rate=float(c["rate_hz"]), pose_ego=c["pose_xyz_rpy"],
+                  rate=float(rate_override or (REF_RATE_HZ if mode == "conv1280" else c["rate_hz"])), pose_ego=c["pose_xyz_rpy"],
                   render_fov=float(c["hfov_deg"]))
         if mode in REMAP:
             sp["render_fov"] = REMAP[mode]["src_fov"]

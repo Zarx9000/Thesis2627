@@ -60,6 +60,7 @@ def main():
     ap.add_argument("--quality", default="Epic", help="recorded in meta.json (set when CARLA is started)")
     ap.add_argument("--max-s", type=float, default=None, help="cap the episode length (development)")
     ap.add_argument("--no-restart", action="store_true", help="reuse the running CARLA (development only)")
+    ap.add_argument("--rate", type=float, default=None, help="camera rate override (REF30: --rate 30)")
     a = ap.parse_args()
     if not a.no_restart:
         cc.restart_carla(a.quality)                           # fresh server per episode (crash-safe, identical start state)
@@ -76,7 +77,8 @@ def main():
     cmap = world.get_map()
     sc = build(a.scenario, cmap, a.seed, params)
     tag = "_".join(f"{k}{v}" for k, v in sorted(params.items())) or "default"
-    out = os.path.join(cc.RUNS, a.run, f"{a.scenario}_{tag}_s{a.seed}", a.arm)
+    arm_dir = a.arm + (f"_r{int(a.rate)}" if a.rate else "")
+    out = os.path.join(cc.RUNS, a.run, f"{a.scenario}_{tag}_s{a.seed}", arm_dir)
     os.makedirs(out, exist_ok=True)
     lib = world.get_blueprint_library()
     spawned, scripted = [], []
@@ -103,7 +105,7 @@ def main():
                 x.set_simulate_physics(False)
                 x.set_transform(SC.offset(tf0, up=0.05))
             scripted.append((act, x))
-        specs = cc.camera_specs(a.arm)
+        specs = cc.camera_specs(a.arm, rate_override=a.rate)
         sensors = cc.attach_cameras(world, ego, specs)
         spawned += [q[2] for q in sensors]
         for sp in specs:
@@ -173,7 +175,7 @@ def main():
                 handle(sp, kind, q.get())
         fpos.close()
         fgt.close()
-        meta = dict(scenario=sc["id"], params=sc["params"], seed=a.seed, arm=a.arm, layout_sha256=cc.layout_hash(a.arm),
+        meta = dict(scenario=sc["id"], params=sc["params"], seed=a.seed, arm=a.arm, arm_variant=arm_dir, layout_sha256=cc.layout_hash(a.arm),
                     git_commit=git_commit(), carla_quality=a.quality, weather=a.weather, tick_s=cc.TICK, ticks=n_ticks,
                     duration_s=dur, requirement_m=sc["requirement_m"], targets=sc["targets"],
                     target_carla_ids={act["id"]: x.id for act, x in scripted}, first_frame=frame0,

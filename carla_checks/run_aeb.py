@@ -66,6 +66,7 @@ def main():
     ap.add_argument("--quality", default="Epic")
     ap.add_argument("--gt-perception", action="store_true", help="perfect perception (controller validation)")
     ap.add_argument("--no-restart", action="store_true", help="reuse the running CARLA (development only)")
+    ap.add_argument("--rate", type=float, default=None, help="camera rate override (REF30: --rate 30)")
     a = ap.parse_args()
     if not a.no_restart:
         cc.restart_carla(a.quality)                           # fresh server per episode (crash-safe, identical start state)
@@ -79,7 +80,7 @@ def main():
     world.tick()
     sc = build(a.scenario, world.get_map(), a.seed, params)
     tag = "_".join(f"{k}{v}" for k, v in sorted(params.items())) or "default"
-    arm_name = a.arm + ("_GT" if a.gt_perception else "")
+    arm_name = a.arm + ("_GT" if a.gt_perception else "") + (f"_r{int(a.rate)}" if a.rate else "")
     out = os.path.join(cc.RUNS, a.run, "aeb", f"{a.scenario}_{tag}_s{a.seed}", arm_name)
     os.makedirs(out, exist_ok=True)
     lib = world.get_blueprint_library()
@@ -99,7 +100,7 @@ def main():
                 x.set_simulate_physics(False)
                 x.set_transform(SC.offset(tf0, up=0.05))
             scripted.append((act, x))
-        specs = [] if a.gt_perception else cc.camera_specs(a.arm)
+        specs = [] if a.gt_perception else cc.camera_specs(a.arm, rate_override=a.rate)
         sensors = cc.attach_cameras(world, ego, specs, kinds=("rgb",))
         spawned += [q[2] for q in sensors]
         rate = max(sp["rate"] for sp in specs) if specs else 30.0
@@ -112,6 +113,7 @@ def main():
         ftr = open(os.path.join(out, "tracks.jsonl"), "w")
         target = next(x for act, x in scripted if act["id"] == "target")
         n_ticks = int(round(sc["duration_s"] * 1.6 / cc.TICK))
+        frame_prev = world.get_snapshot().frame
         for k in range(n_ticks):
             t = k * cc.TICK
             # actuation
@@ -130,6 +132,7 @@ def main():
                                                                                             speed=act["speed"] if on else 0.0)))
             client.apply_batch_sync(cmds, False)
             frame = world.tick()
+            frame_prev = frame - 1
             etf = ego.get_transform()
             ttf = target.get_transform()
             # ego frame of the target (x forward from the rear axle, y left)
@@ -142,7 +145,7 @@ def main():
             if a.gt_perception:                                # perfect perception: the target's near edge (as a camera's box bottom sees it)
                 half_len = target.bounding_box.extent.x
                 if abs(ty_e) < 6 and tx_e > 0:
-                    dets.append((tx_e - half_len, ty_e))
+                    dets.append((tx_e - half_len, ty_e, int(t / slot)))
             else:
                 for sp, kind, actor, q in sensors:
                     while not q.empty():
@@ -150,24 +153,40 @@ def main():
                         arr = cc.postprocess(sp, cc.to_array(img))
                         r = model.predict(arr[:, :, ::-1].copy(), imgsz=max(sp["net"]) if sp["net"][0] <= 320 else 1280, conf=0.25,
                                           iou=0.7, device="cpu", verbose=False)[0]
+                        raw_n = 0
                         for (x0, y0, x1, y1), c in zip(r.boxes.xyxy.tolist(), r.boxes.cls.tolist()):
                             if int(c) not in (0, 1, 2, 3, 5, 7):
                                 continue
+                            raw_n += 1
                             g = cc.pixel_ground_point(sp, (x0 + x1) / 2, y1)
-                            if g is not None and 0 < g[0] < 150 and abs(g[1]) < 40:
-                                dets.append(g)
+                            inside_ego = g is not None and -0.9 < g[0] < EGO_FRONT_X + 0.2 and abs(g[1]) < 1.1   # own bonnet / body
+                            if g is not None and 0 < g[0] < 150 and abs(g[1]) < 40 and not inside_ego:
+                                t_img = t - (frame_prev + 1 - img.frame) * cc.TICK          # capture time of this image
+                                dets.append((g[0], g[1], int(t_img / slot)))
+                        if raw_n:
+                            ftr.write(json.dumps(dict(t=round(t, 4), event="image", camera=sp["name"], img_frame=img.frame, shape=list(arr.shape),
+                                                      raw=raw_n)) + chr(10))
             ks = int(t / slot)
-            for gx, gy in dets:
+            for gx, gy, kc in dets:                            # kc = slot of the image's capture time
                 best = min(tracks, key=lambda tr: math.hypot(tr["x"] - gx, tr["y"] - gy), default=None)
                 if best is not None and math.hypot(best["x"] - gx, best["y"] - gy) <= ASSOC_M:
-                    best.update(x=gx, y=gy, last=ks)
-                    best["slots"].add(ks)
+                    best.update(x=gx, y=gy, last=max(best["last"], kc))
+                    best["slots"].add(kc)
                 else:
-                    tracks.append(dict(x=gx, y=gy, slots={ks}, last=ks))
+                    tracks.append(dict(x=gx, y=gy, slots={kc}, last=kc))
             tracks = [tr for tr in tracks if ks - tr["last"] <= 3]
             stop_d = stopping(v)
+            if k % 6 == 0:
+                ftr.write(json.dumps(dict(t=round(t, 4), event="tracks", ks=ks, true_target=[round(tx_e, 2), round(ty_e, 2)],
+                                          v=round(v, 2), stop_d=round(stop_d, 2),
+                                          tracks=[[round(tr["x"], 1), round(tr["y"], 1), len(tr["slots"]), tr["last"],
+                                                   all((max(tr["slots"]) - j) in tr["slots"] for j in range(3)),
+                                                   round(tr["x"] - EGO_FRONT_X, 2)] for tr in tracks][:8])) + chr(10))
             for tr in tracks:
-                conf = all((ks - j) in tr["slots"] for j in range(3)) or all((ks - 1 - j) in tr["slots"] for j in range(3))
+                # confirmed on RECEIVED data: the track's newest three slots are consecutive and the newest is recent
+                # (images arrive 1 to 2 ticks after capture; checking the current slot penalised 30 Hz arms)
+                L = max(tr["slots"])
+                conf = all((L - j) in tr["slots"] for j in range(3)) and ks - L <= 3
                 if conf and abs(tr["y"]) <= CORRIDOR and 0 < tr["x"] - EGO_FRONT_X <= stop_d and brake_cmd_t is None and v > 0:
                     brake_cmd_t = t
                     ftr.write(json.dumps(dict(t=round(t, 4), event="brake_command", track=[round(tr["x"], 2), round(tr["y"], 2)],
