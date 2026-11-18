@@ -92,7 +92,7 @@ def spawn_ego(world, transform):
     return ego
 
 
-REF_RATE_HZ = 12.0                                             # nuScenes camera rate (SOURCED [Caesar 2020]); REF30 = override
+REF_RATE_HZ = 30.0                                             # user decision 2026-11-18: REF at 30 Hz like the nodes (nuScenes recorded 12 Hz)
 
 
 def camera_specs(layout_name, arm=None, rate_override=None):

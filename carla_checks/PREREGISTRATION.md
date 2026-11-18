@@ -55,3 +55,13 @@ Tier 3 (Autoware): route completion, infraction score, driving score (CARLA Lead
 
 ## Validity checks that must pass before the matrix
 GT-as-detection gives recall 1.0 and confirmation at first visibility; projected-box vs instance-mask IoU median >= 0.9 per arm; known-size target gives the expected pixel height within +-1 px; actor poses identical across rendering passes (max difference 0); Tier 2 with GT perception never collides in S10 at 50 km/h; spurious radar and vegetation false-positive rates measured on empty-map runs and, if needed, mitigated with thresholds fixed on those runs only.
+
+## Amendments (before any matrix result)
+- A0 (2026-11-18, user decision): the baseline cameras run at 30 Hz, the same rate as the node arms (REF30 is the primary baseline row; the nuScenes recording rate of 12 Hz is no longer a separate row).
+- A1: GT box = instance-mask box (the visible part); calibration checked by box height and centre (a walker's cuboid projection vs silhouette gives IoU 0.72 with correct calibration).
+- A2: visible = mask box height >= 4 px and >= 25 % of the target's full height through the lens model.
+- A3: crossing scenarios (S1, S2): confirmation and first physical visibility count only after the VRU has stepped out (lateral offset reduced by >= 0.3 m).
+- A4: segmentation twins of cameras behind window glass sit 5 cm in front of the glass (segmentation renders the glass as opaque).
+- A5: every episode on a fresh CARLA process (reload_world crashed the server).
+- A6: Tier 2 confirmation uses each image's capture time; detections inside the ego footprint (own bonnet) are dropped.
+- A7: the radars in the copied stack fire every world tick (20 Hz) with velocity sign +1 and rigid-body compensation (MEASURED root cause of the spurious radar points).
