@@ -7,7 +7,7 @@ Earlier: phases 0 to 3 and review round 1 finished (2026-11-10); `meeting_brief.
 
 ## Copromotor meeting prep (2026-11-18)
 
-`reports/meeting_prep_copromotor.html` (web page https://claude.ai/artifact/4EAqpDufZAUujivp7hcF59, private): meeting order for the node track covering framing, literature gap, which DL preprocessing fits on a node (STM32N6 zoo timings vs 33.3 ms), whether many low-res nodes help (gating_check layouts), what a node should send (bundles), the gate-and-crop direction, plan and six decisions. No new measurements; all numbers taken from existing results.
+`reports/meeting_prep_copromotor.html` (web page https://claude.ai/artifact/4EAqpDufZAUujivp7hcF59, private): meeting order for the node track covering framing, literature gap, which DL preprocessing fits on a node (STM32N6 zoo timings vs 33.3 ms), whether many low-res nodes help (gating_check layouts), what a node should send (bundles), the gate-and-crop direction, plan and six decisions. No new measurements; all numbers taken from existing results. Word version for presenting: `reports/meeting_prep_copromotor.docx` (9 pages, built by `reports/make_meeting_docx.py`, which also writes `figures/meeting_n6_model_times.png` and `figures/meeting_layout_recall.png`; python-docx and pymupdf added to the venv).
 
 ## Go/no-go checks for node gating (2026-11-16)
 
