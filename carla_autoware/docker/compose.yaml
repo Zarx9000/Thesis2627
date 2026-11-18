@@ -41,6 +41,8 @@ services:
       - ../data/ml_models:/home/aw/autoware_data/ml_models
       - ../../placement:/home/aw/placement:ro        # node layouts (layouts/*.yaml), read-only
       - ../../carla_checks:/home/aw/carla_checks     # test tiers, emulator and run outputs
+      # speed cap 8.33 m/s (Town01 limit) instead of the stock 4.17; the velocity-limit topic can only lower it
+      - ./overlay/common.param.yaml:/opt/autoware/autoware_launch/share/autoware_launch/config/planning/scenario_planning/common/common.param.yaml:ro
       - ${CARLA_ROOT_WSL:?set CARLA_ROOT_WSL in .env}/PythonAPI/carla:/home/aw/carla_pythonapi:ro
     working_dir: /home/aw/baseline
     deploy:

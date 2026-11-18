@@ -260,7 +260,7 @@ class Runner(Node):
         sim = self.sim_t - t_start
         vram = [float(l.split(",")[1]) for l in open(gpu_log) if l.count(",") >= 2]
         odo = sum(math.dist(p[1:3], q[1:3]) for p, q in zip(self.track, self.track[1:]))
-        res.update(outcome=outcome, route_completion=round(rc, 4), infraction_score=round(is_, 4),
+        res.update(outcome=outcome, route_completion=round(rc, 4), route_completion_ref_measured=round(self.completion(), 4), infraction_score=round(is_, 4),
                    driving_score=round(rc * is_, 4), infractions=counts,
                    km_driven=round(odo / 1000, 3),  # odometer from the 1 Hz pose track
                    sim_duration_s=round(sim, 1), wall_duration_s=round(wall, 1),
