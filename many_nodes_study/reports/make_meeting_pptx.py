@@ -482,7 +482,7 @@ textbox(s, 0.6, 1.68 + dh + lh, 12.15, 0.3, "camera_lidar_detector.launch.xml, l
                                            "is off by default [5]", size=11, color=MUTED, space=0)
 textbox(s, 7.35, 1.6, 5.4, 3.6, [
     "Camera-LiDAR fusion only needs ROIs per camera on roisN; who computes them is free.",
-    "The launch file declares ROI inputs for camera0 to camera8 [5].",
+    "The fusion node takes any number of ROI inputs (warns above 8); the stock launch files wire rois0 to rois8 [5].",
     "Per-camera timestamp offsets (rois_timestamp_offsets) are already a parameter: node latency can be "
     "set there.",
 ], size=14, bullets=True)
@@ -896,8 +896,8 @@ rows = [
                        "timestamp offsets [5]"],
     ["Different poses", "parallax at tile seams; duplicates already 0.13 to 0.23 per object when co-located [M]"],
     ["Cheap modules", "noise, exposure, low light: not tested"],
-    ["Autoware ROI inputs", "launch declares camera0 to camera8 [5]: 30 nodes need grouping per sector or a "
-                            "fusion change"],
+    ["Autoware ROI inputs", "fusion node takes any rois_number, warns above 8 [5]; stock launch files wire only "
+                            "rois0 to rois8: own launch file, or group nodes per camera"],
 ]
 table(s, 6.6, 1.55, [2.1, 4.05], rows, size=12, row_h=0.72)
 notes(s, "The emulation equals ideal co-located narrow cameras. The detection results depend on pixels per degree, "
