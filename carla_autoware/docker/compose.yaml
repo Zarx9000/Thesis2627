@@ -3,10 +3,13 @@
 # Do not call this file directly: use scripts/container.sh (it loads ../.env).
 #
 # Mounts:
-#   ..                         -> /home/aw/baseline                 this project (read-write)
+#   ..                         -> /home/aw/baseline                 this stack (read-write; copy, see ../../COPIED_FROM.md)
+#   ../../placement            -> /home/aw/placement                layouts, read-only
+#   ../../carla_checks         -> /home/aw/carla_checks             test tiers
 #   ../maps                    -> /home/aw/autoware_data/maps       Town01 Lanelet2 + point cloud
 #   ../data/ml_models          -> /home/aw/autoware_data/ml_models  Autoware's default model dir
 #   $CARLA_ROOT_WSL/PythonAPI/carla -> /home/aw/carla_pythonapi     CARLA 'agents' (route planner), read-only
+name: nodeplace           # compose project of this copy (the original baseline uses its own)
 services:
   autoware:
     build: .
@@ -36,6 +39,8 @@ services:
       - ..:/home/aw/baseline
       - ../maps:/home/aw/autoware_data/maps
       - ../data/ml_models:/home/aw/autoware_data/ml_models
+      - ../../placement:/home/aw/placement:ro        # node layouts (layouts/*.yaml), read-only
+      - ../../carla_checks:/home/aw/carla_checks     # test tiers, emulator and run outputs
       - ${CARLA_ROOT_WSL:?set CARLA_ROOT_WSL in .env}/PythonAPI/carla:/home/aw/carla_pythonapi:ro
     working_dir: /home/aw/baseline
     deploy:
