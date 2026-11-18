@@ -1,0 +1,48 @@
+# One container runs Autoware, the CARLA bridge and the scenario tools. CARLA itself runs
+# natively on Windows and is reached via host.docker.internal:2000.
+# Do not call this file directly: use scripts/container.sh (it loads ../.env).
+#
+# Mounts:
+#   ..                         -> /home/aw/baseline                 this project (read-write)
+#   ../maps                    -> /home/aw/autoware_data/maps       Town01 Lanelet2 + point cloud
+#   ../data/ml_models          -> /home/aw/autoware_data/ml_models  Autoware's default model dir
+#   $CARLA_ROOT_WSL/PythonAPI/carla -> /home/aw/carla_pythonapi     CARLA 'agents' (route planner), read-only
+services:
+  autoware:
+    build: .
+    image: carla-autoware-baseline:jazzy-cuda
+    privileged: true            # lets the base image entrypoint tune network buffers for DDS
+    stdin_open: true
+    tty: true
+    shm_size: 4gb
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0}
+      - XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - NVIDIA_VISIBLE_DEVICES=all
+      - HOST_UID=${HOST_UID:-1000}
+      - HOST_GID=${HOST_GID:-1000}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-43}
+      - CYCLONEDDS_URI=file:///home/aw/baseline/docker/cyclonedds.xml
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+      - CARLA_HOST=host.docker.internal
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /mnt/wslg:/mnt/wslg
+      - ..:/home/aw/baseline
+      - ../maps:/home/aw/autoware_data/maps
+      - ../data/ml_models:/home/aw/autoware_data/ml_models
+      - ${CARLA_ROOT_WSL:?set CARLA_ROOT_WSL in .env}/PythonAPI/carla:/home/aw/carla_pythonapi:ro
+    working_dir: /home/aw/baseline
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: bash

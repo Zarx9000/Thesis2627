@@ -1,0 +1,663 @@
+#!/usr/bin/env python3
+"""nuScenes CARLA bridge: the upstream autoware_carla_interface (Autoware 0.52) plus patches.
+
+Nothing upstream is edited; this module patches it at import time and then runs the
+upstream main loop. What the patches add:
+
+1. Calibration in ROS convention. Our sensor kit stores base_link poses with y LEFT (the
+   same file feeds the URDF/TF). Upstream assumes CARLA coordinates (y right) in that file.
+2. Generic blueprint attributes. Every key in a sensor's `parameters` that the CARLA
+   blueprint knows is applied (sensor_tick, radar FOV/range, ...).
+3. Radar. CARLA radar returns of all radars are ego-motion compensated, clustered and
+   published as autoware_perception_msgs/DetectedObjects on /sensing/radar/detected_objects.
+4. Ground truth. Optional PredictedObjects of all CARLA vehicles/walkers (GT perception mode)
+   and, always, TrafficLightGroupArray from CARLA light states (ids from
+   maps/<town>/traffic_light_id_map.json).
+5. Scenario world setup inside this process (the only CARLA client): weather, seeded
+   background vehicles (Traffic Manager, sync mode) and walkers, ego spawn point.
+6. Event sensors: collisions, lane invasions, red-light crossings, published as JSON on
+   /baseline/events, plus per-tick timing on /baseline/tick_stats.
+7. Lockstep (optional): before each tick, wait (wall clock, bounded) until the listed
+   Autoware outputs are no older than a max lag in SIM time. This emulates "Autoware on a
+   computer fast enough to keep that latency", independent of laptop load.
+"""
+import json
+import math
+import os
+import random
+import threading
+import time
+import uuid
+
+import carla
+import numpy as np
+import rclpy
+from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy, DurabilityPolicy
+
+from autoware_carla_interface import carla_autoware as ca
+from autoware_carla_interface import carla_ros as cr
+from autoware_carla_interface.modules import carla_wrapper as cw
+from autoware_carla_interface.modules import sensor_kit_loader as skl
+from autoware_carla_interface.modules.carla_data_provider import CarlaDataProvider
+from autoware_carla_interface.modules.carla_data_provider import GameTime
+
+from autoware_perception_msgs.msg import (
+    DetectedObject, DetectedObjects, ObjectClassification, PredictedObject,
+    PredictedObjects, PredictedPath, Shape, TrafficLightElement, TrafficLightGroup,
+    TrafficLightGroupArray)
+from autoware_planning_msgs.msg import Trajectory
+from autoware_control_msgs.msg import Control
+from builtin_interfaces.msg import Duration, Time
+from geometry_msgs.msg import Pose
+from std_msgs.msg import String
+from transforms3d.euler import euler2quat
+
+EXT = None  # the single BridgeExtension instance
+
+
+def _stamp(t):
+    s = int(t)
+    return Time(sec=s, nanosec=int((t - s) * 1e9))
+
+
+def _quat_yaw(yaw):
+    w, x, y, z = euler2quat(0.0, 0.0, yaw)
+    from geometry_msgs.msg import Quaternion
+    return Quaternion(w=w, x=x, y=y, z=z)
+
+
+def compensated_radial_speed(carla_velocity, ray_dirs, v_ego, sign=-1.0):
+    """Radial speed of the reflecting object over ground, per radar detection [m/s].
+
+    carla_velocity: CARLA RadarDetection.velocity, which points TOWARDS the sensor, i.e. it is
+                    minus the range rate (hence sign=-1).
+    ray_dirs:       (N, 3) unit vectors sensor -> detection, world frame.
+    v_ego:          (3,) ego velocity, world frame (sensor velocity, ego rotation ignored).
+    range_rate = (v_obj - v_ego) . u   =>   v_obj . u = range_rate + v_ego . u
+    A static object therefore gives ~0, whatever the ego speed.
+    """
+    return sign * np.asarray(carla_velocity) + np.asarray(ray_dirs) @ np.asarray(v_ego)
+
+
+# --------------------------------------------------------------------------- patch 1
+def _ros_baselink_to_carla_center(self, t):
+    """ROS base_link (y left, rad) -> CARLA vehicle centre (y right, deg)."""
+    return {
+        "x": t["x"] - self.wheelbase / 2.0,
+        "y": -t["y"],
+        "z": t["z"],
+        "roll": math.degrees(t["roll"]),
+        "pitch": -math.degrees(t["pitch"]),
+        "yaw": -math.degrees(t["yaw"]),
+    }
+
+
+skl.SensorKitLoader._carla_baselink_to_vehicle_center_transform = _ros_baselink_to_carla_center
+
+# --------------------------------------------------------------------------- patch 2
+_orig_configure = cw.SensorWrapper._configure_sensor_blueprint
+
+
+def _configure(self, bp, sensor_type, spec):
+    ok = _orig_configure(self, bp, sensor_type, spec)
+    for k, v in spec.items():
+        if k in ("type", "id", "spawn_point"):
+            continue
+        if bp.has_attribute(k):
+            bp.set_attribute(k, str(v))
+    return ok
+
+
+cw.SensorWrapper._configure_sensor_blueprint = _configure
+
+_orig_callback = cw.CallBack.__call__
+
+
+def _callback(self, data):
+    if isinstance(data, carla.RadarMeasurement):
+        self._data_provider.update_sensor(self._tag, data, data.frame)
+    else:
+        _orig_callback(self, data)
+
+
+cw.CallBack.__call__ = _callback
+
+# --------------------------------------------------------------------------- patch 3-6
+_CLASS = {
+    "car": ObjectClassification.CAR, "van": ObjectClassification.CAR,
+    "truck": ObjectClassification.TRUCK, "bus": ObjectClassification.BUS,
+    "motorcycle": ObjectClassification.MOTORCYCLE, "bicycle": ObjectClassification.BICYCLE,
+}
+
+
+class BridgeExtension:
+    def __init__(self, iface):
+        self.iface = iface
+        node = iface.ros2_node
+        self.node = node
+        p = lambda name, default: node.declare_parameter(name, default).value
+        self.publish_gt_objects = p("publish_gt_objects", False)
+        self.gt_range = p("gt_range", 120.0)
+        self.tl_map_file = p("traffic_light_id_map", "")
+        self.scenario_file = p("scenario_file", "")
+        self.lockstep = p("lockstep", False)
+        self.lockstep_max_lag = {
+            "/perception/object_recognition/objects": p("lockstep_lag_objects", 0.30),
+            "/planning/trajectory": p("lockstep_lag_trajectory", 0.30),
+            "/control/command/control_cmd": p("lockstep_lag_control", 0.10),
+        }
+        self.lockstep_timeout = p("lockstep_timeout", 5.0)
+        self.radar_min_speed = p("radar_min_speed", 1.0)
+        self.radar_cluster_radius = p("radar_cluster_radius", 2.5)
+        # CARLA radar 'velocity' is towards the sensor (= minus the range rate). Measured
+        # 2026-11-17 with +1: static clutter showed up as ~29 moving objects per scan while
+        # the ego drove, 0.3 while it stood still -> -1 is correct.
+        self.radar_velocity_sign = p("radar_velocity_sign", -1.0)
+        # demo / visualisation (not used in baseline runs)
+        self.demo_dir = p("demo_dir", "")          # save passenger + chase camera JPEGs here
+        self.spectator = p("spectator", "off")     # off | chase: CARLA window follows the ego
+        self.time_offset = None                    # CARLA episode time - bridge game time
+        self.demo_queue = None
+
+        rel = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                         history=HistoryPolicy.KEEP_LAST)
+        latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+                             history=HistoryPolicy.KEEP_LAST,
+                             durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.pub_radar = node.create_publisher(DetectedObjects, "/sensing/radar/detected_objects", rel)
+        self.pub_gt = node.create_publisher(PredictedObjects, "/perception/object_recognition/objects", rel) \
+            if self.publish_gt_objects else None
+        self.pub_tl = node.create_publisher(
+            TrafficLightGroupArray, "/perception/traffic_light_recognition/traffic_signals", rel)
+        self.pub_events = node.create_publisher(String, "/baseline/events", QoSProfile(depth=100))
+        self.pub_stats = node.create_publisher(String, "/baseline/tick_stats", QoSProfile(depth=10))
+        self.pub_scenario = node.create_publisher(String, "/baseline/scenario", latched)
+
+        self.tl_map = json.load(open(self.tl_map_file)) if self.tl_map_file else {}
+        self.scenario = json.load(open(self.scenario_file)) if self.scenario_file else {}
+        self.latest = {}  # lockstep topic -> latest stamp (sim s)
+        if self.lockstep:
+            node.create_subscription(PredictedObjects, "/perception/object_recognition/objects",
+                                     lambda m: self._seen("/perception/object_recognition/objects", m.header.stamp), 1)
+            node.create_subscription(Trajectory, "/planning/trajectory",
+                                     lambda m: self._seen("/planning/trajectory", m.header.stamp), 1)
+            node.create_subscription(Control, "/control/command/control_cmd",
+                                     lambda m: self._seen("/control/command/control_cmd", m.stamp), 1)
+        self.world = None
+        self.ego = None
+        self.event_sensors = []
+        self.npcs = []
+        self.walker_ctrls = []
+        self.lights = []
+        self.light_stop = []  # (light, [(location, forward vec, road_id, lane_id)])
+        self.prev_red_side = {}
+        self.last_tick_wall = None
+        self.tick_count = 0
+        self.wall_in_lockstep = 0.0
+        self._last_stats_pub = 0.0
+
+    def _seen(self, topic, stamp):
+        self.latest[topic] = stamp.sec + stamp.nanosec * 1e-9
+
+    def event(self, kind, sim_t=None, **kw):
+        # all times are bridge game time (= ROS /clock), not CARLA episode time
+        if sim_t is None:
+            sim_t = GameTime.get_time()
+        kw.update(type=kind, sim_time=round(sim_t, 3))
+        self.pub_events.publish(String(data=json.dumps(kw)))
+
+    # ---------------------------------------------------------------- world setup
+    def setup_world(self, client, world, ego):
+        self.world, self.ego = world, ego
+        sc = self.scenario
+        w = sc.get("weather", "ClearNoon")
+        if hasattr(carla.WeatherParameters, w):
+            world.set_weather(getattr(carla.WeatherParameters, w))
+        seed = int(sc.get("seed", 0))
+        random.seed(seed)
+        n_veh, n_walk = int(sc.get("vehicles", 0)), int(sc.get("walkers", 0))
+        bpl = world.get_blueprint_library()
+        if n_veh:
+            tm = client.get_trafficmanager(8000)
+            tm.set_synchronous_mode(True)
+            tm.set_random_device_seed(seed)
+            tm.set_global_distance_to_leading_vehicle(2.5)
+            tm.set_hybrid_physics_mode(False)
+            bps = [b for b in bpl.filter("vehicle.*")
+                   if b.has_attribute("base_type") and b.get_attribute("base_type").as_str() in _CLASS]
+            spawns = world.get_map().get_spawn_points()
+            ego_loc = ego.get_location()
+            spawns = [s for s in spawns if s.location.distance(ego_loc) > 15.0]
+            random.shuffle(spawns)
+            for s in spawns[:n_veh]:
+                bp = random.choice(bps)
+                bp.set_attribute("role_name", "npc")
+                a = world.try_spawn_actor(bp, s)
+                if a:
+                    a.set_autopilot(True, 8000)
+                    self.npcs.append(a)
+        if n_walk:
+            wbps = list(bpl.filter("walker.pedestrian.*"))
+            ctrl_bp = bpl.find("controller.ai.walker")
+            world.set_pedestrians_seed(seed)
+            world.set_pedestrians_cross_factor(float(sc.get("walker_cross_factor", 0.1)))
+            for _ in range(n_walk * 3):
+                if len(self.walker_ctrls) >= n_walk:
+                    break
+                loc = world.get_random_location_from_navigation()
+                if loc is None:
+                    continue
+                bp = random.choice(wbps)
+                if bp.has_attribute("is_invincible"):
+                    bp.set_attribute("is_invincible", "false")
+                wk = world.try_spawn_actor(bp, carla.Transform(loc + carla.Location(z=1.0)))
+                if not wk:
+                    continue
+                c = world.spawn_actor(ctrl_bp, carla.Transform(), attach_to=wk)
+                self.npcs.append(wk)
+                self.walker_ctrls.append(c)
+            world.tick()
+            for c in self.walker_ctrls:
+                c.start()
+                c.go_to_location(world.get_random_location_from_navigation())
+                c.set_max_speed(1.2 + random.random() * 0.4)  # m/s (ASSUMED walking speeds)
+        # event sensors on the ego
+        bp = bpl.find("sensor.other.collision")
+        col = world.spawn_actor(bp, carla.Transform(), attach_to=ego)
+        col.listen(self._on_collision)
+        bp = bpl.find("sensor.other.lane_invasion")
+        lane = world.spawn_actor(bp, carla.Transform(), attach_to=ego)
+        lane.listen(self._on_lane_invasion)
+        self.event_sensors = [col, lane]
+        if self.demo_dir:
+            self._setup_demo_cameras(world, ego, bpl)
+        # traffic lights and their stop waypoints (red-light infraction check)
+        self.lights = list(world.get_actors().filter("traffic.traffic_light"))
+        for tl in self.lights:
+            stops = []
+            for wp in tl.get_stop_waypoints():
+                stops.append((wp.transform.location, wp.transform.get_forward_vector(),
+                              wp.road_id, wp.lane_id))
+            self.light_stop.append((tl, stops))
+        info = dict(seed=seed, vehicles_spawned=sum(1 for a in self.npcs if a.type_id.startswith("vehicle")),
+                    walkers_spawned=len(self.walker_ctrls), weather=w,
+                    ego_type=ego.type_id, map=world.get_map().name)
+        self.pub_scenario.publish(String(data=json.dumps(info)))
+        self.iface.logger.info(f"[nusc_bridge] scenario ready: {info}")
+
+    def _setup_demo_cameras(self, world, ego, bpl):
+        """Two extra RGB cameras for the demo video, 10 Hz sim, saved as JPEG named by game time.
+        Passenger: driver's eye position of the Prius (ASSUMED x 0.0, y -0.36 (left), z 1.2 m
+        from the vehicle centre). Chase: 7 m behind, 3 m up."""
+        import queue
+        import cv2
+        self.demo_queue = queue.Queue(maxsize=200)
+        views = {"passenger": carla.Transform(carla.Location(x=0.0, y=-0.36, z=1.2), carla.Rotation(pitch=-3)),
+                 "chase": carla.Transform(carla.Location(x=-7.0, z=3.0), carla.Rotation(pitch=-15))}
+        for name, tf in views.items():
+            os.makedirs(os.path.join(self.demo_dir, name), exist_ok=True)
+            bp = bpl.find("sensor.camera.rgb")
+            bp.set_attribute("image_size_x", "960")
+            bp.set_attribute("image_size_y", "540")
+            bp.set_attribute("fov", "90")
+            bp.set_attribute("sensor_tick", "0.1")
+            cam = world.spawn_actor(bp, tf, attach_to=ego)
+            cam.listen(lambda img, n=name: self._demo_frame(n, img))
+            self.event_sensors.append(cam)
+
+        def writer():
+            while True:
+                item = self.demo_queue.get()
+                if item is None:
+                    return
+                path, arr = item
+                cv2.imwrite(path, arr, [cv2.IMWRITE_JPEG_QUALITY, 85])
+        threading.Thread(target=writer, daemon=True).start()
+
+    def _demo_frame(self, name, img):
+        if self.time_offset is None or self.demo_queue is None:
+            return
+        t = img.timestamp - self.time_offset
+        arr = np.frombuffer(img.raw_data, dtype=np.uint8).reshape(img.height, img.width, 4)[:, :, :3].copy()
+        try:
+            self.demo_queue.put_nowait((os.path.join(self.demo_dir, name, f"{t:010.3f}.jpg"), arr))
+        except Exception:
+            pass  # writer behind: drop a demo frame rather than stall the simulation
+
+    def update_spectator(self):
+        if self.spectator != "chase" or self.world is None:
+            return
+        tf = self.ego.get_transform()
+        back = tf.transform(carla.Location(x=-9.0, z=4.0))
+        self.world.get_spectator().set_transform(
+            carla.Transform(back, carla.Rotation(pitch=-15, yaw=tf.rotation.yaw)))
+
+    def _on_collision(self, e):
+        other = e.other_actor
+        imp = e.normal_impulse
+        self.event("collision", None,other_type=other.type_id if other else "static",
+                   other_id=other.id if other else -1,
+                   impulse=round(math.sqrt(imp.x ** 2 + imp.y ** 2 + imp.z ** 2), 1))
+
+    def _on_lane_invasion(self, e):
+        kinds = sorted({str(m.type) for m in e.crossed_lane_markings})
+        self.event("lane_invasion", None,markings=kinds)
+
+    def cleanup(self):
+        if self.demo_queue is not None:
+            self.demo_queue.put(None)
+        for s in self.event_sensors:
+            try:
+                s.stop()
+                s.destroy()
+            except Exception:
+                pass
+        for c in self.walker_ctrls:
+            try:
+                c.stop()
+                c.destroy()
+            except Exception:
+                pass
+        for a in self.npcs:
+            try:
+                a.destroy()
+            except Exception:
+                pass
+
+    # ---------------------------------------------------------------- per tick
+    def on_tick(self, radar_data, sim_t):
+        if self.world is None:
+            return
+        if radar_data:
+            self.publish_radar(radar_data, sim_t)
+        if self.pub_gt is not None:
+            self.publish_gt(sim_t)
+        if self.tl_map and self.tick_count % 2 == 0:  # 10 Hz in sim time
+            self.publish_lights(sim_t)
+        self.check_red_lights(sim_t)
+        self.tick_count += 1
+
+    def publish_radar(self, radar_data, sim_t):
+        ego_tf = self.ego.get_transform()
+        ego_inv = np.array(ego_tf.get_inverse_matrix())
+        v = self.ego.get_velocity()
+        v_ego = np.array([v.x, v.y, v.z])
+        pts, vrad, dirs = [], [], []
+        for _, (_, meas) in radar_data.items():
+            raw = np.frombuffer(meas.raw_data, dtype=np.float32).reshape(-1, 4)
+            if raw.size == 0:
+                continue
+            vel, az, alt, depth = raw[:, 0], raw[:, 1], raw[:, 2], raw[:, 3]
+            local = np.c_[depth * np.cos(alt) * np.cos(az), depth * np.cos(alt) * np.sin(az),
+                          depth * np.sin(alt), np.ones(len(raw))]
+            M = np.array(meas.transform.get_matrix())
+            world_pts = (M @ local.T).T[:, :3]
+            sensor_pos = np.array([meas.transform.location.x, meas.transform.location.y,
+                                   meas.transform.location.z])
+            u = world_pts - sensor_pos
+            u /= np.linalg.norm(u, axis=1, keepdims=True) + 1e-9
+            v_obj_r = compensated_radial_speed(vel, u, v_ego, self.radar_velocity_sign)
+            pts.append(world_pts)
+            vrad.append(v_obj_r)
+            dirs.append(u)
+        if not pts:
+            return
+        P, VR, U = np.vstack(pts), np.concatenate(vrad), np.vstack(dirs)
+        moving = np.abs(VR) > self.radar_min_speed
+        out = DetectedObjects()
+        out.header.stamp = _stamp(sim_t)
+        out.header.frame_id = "base_link"
+        if moving.any():
+            P, VR, U = P[moving], VR[moving], U[moving]
+            # world (CARLA) -> CARLA vehicle centre -> ROS base_link
+            loc = (ego_inv @ np.c_[P, np.ones(len(P))].T).T[:, :3]
+            R = ego_inv[:3, :3]
+            vvec = (R @ (U * VR[:, None]).T).T
+            wb = self.iface.sensor_loader.wheelbase
+            xy = np.c_[loc[:, 0] + wb / 2.0, -loc[:, 1]]
+            vxy = np.c_[vvec[:, 0], -vvec[:, 1]]
+            z = loc[:, 2]
+            unassigned = list(range(len(xy)))
+            while unassigned:
+                seed = unassigned.pop(0)
+                members, frontier = [seed], [seed]
+                while frontier:
+                    i = frontier.pop()
+                    near = [j for j in unassigned if np.linalg.norm(xy[j] - xy[i]) < self.radar_cluster_radius]
+                    for j in near:
+                        unassigned.remove(j)
+                    members += near
+                    frontier += near
+                c = xy[members].mean(axis=0)
+                vel = vxy[members].mean(axis=0)
+                speed = float(np.linalg.norm(vel))
+                o = DetectedObject()
+                o.existence_probability = min(0.9, 0.3 + 0.1 * len(members))
+                o.classification = [ObjectClassification(label=ObjectClassification.CAR, probability=0.5)]
+                k = o.kinematics
+                k.pose_with_covariance.pose.position.x = float(c[0])
+                k.pose_with_covariance.pose.position.y = float(c[1])
+                k.pose_with_covariance.pose.position.z = float(z[members].mean())
+                k.pose_with_covariance.pose.orientation = _quat_yaw(math.atan2(vel[1], vel[0]))
+                k.orientation_availability = 0  # UNAVAILABLE: radar gives no heading
+                k.has_twist = True
+                k.twist_with_covariance.twist.linear.x = speed
+                o.shape.type = Shape.BOUNDING_BOX
+                o.shape.dimensions.x, o.shape.dimensions.y, o.shape.dimensions.z = 4.5, 1.8, 1.6
+                out.objects.append(o)
+        self.pub_radar.publish(out)
+
+    def publish_gt(self, sim_t):
+        ego_loc = self.ego.get_location()
+        out = PredictedObjects()
+        out.header.stamp = _stamp(sim_t)
+        out.header.frame_id = "map"
+        for a in self.world.get_actors():
+            tid = a.type_id
+            if a.id == self.ego.id or not (tid.startswith("vehicle.") or tid.startswith("walker.pedestrian")):
+                continue
+            tf = a.get_transform()
+            if tf.location.distance(ego_loc) > self.gt_range:
+                continue
+            bb = a.bounding_box
+            centre = tf.transform(bb.location)
+            yaw = -math.radians(tf.rotation.yaw)
+            v = a.get_velocity()
+            vx, vy = v.x, -v.y
+            speed_fwd = vx * math.cos(yaw) + vy * math.sin(yaw)
+            speed_lat = -vx * math.sin(yaw) + vy * math.cos(yaw)
+            o = PredictedObject()
+            o.object_id.uuid = list(uuid.uuid5(uuid.NAMESPACE_OID, str(a.id)).bytes)
+            o.existence_probability = 1.0
+            if tid.startswith("walker"):
+                label = ObjectClassification.PEDESTRIAN
+            else:
+                bt = a.attributes.get("base_type", "car")
+                label = _CLASS.get(bt, ObjectClassification.CAR)
+            o.classification = [ObjectClassification(label=label, probability=1.0)]
+            k = o.kinematics
+            pose = k.initial_pose_with_covariance.pose
+            pose.position.x, pose.position.y, pose.position.z = centre.x, -centre.y, centre.z
+            pose.orientation = _quat_yaw(yaw)
+            k.initial_twist_with_covariance.twist.linear.x = speed_fwd
+            k.initial_twist_with_covariance.twist.linear.y = speed_lat
+            # constant-velocity prediction, 5 s at 0.5 s
+            path = PredictedPath()
+            path.time_step = Duration(sec=0, nanosec=500_000_000)
+            path.confidence = 1.0
+            for i in range(11):
+                t = 0.5 * i
+                q = Pose()
+                q.position.x = centre.x + vx * t
+                q.position.y = -centre.y + vy * t
+                q.position.z = centre.z
+                q.orientation = pose.orientation
+                path.path.append(q)
+            k.predicted_paths = [path]
+            o.shape.type = Shape.BOUNDING_BOX
+            o.shape.dimensions.x = 2 * bb.extent.x
+            o.shape.dimensions.y = 2 * bb.extent.y
+            o.shape.dimensions.z = 2 * bb.extent.z
+            out.objects.append(o)
+        self.pub_gt.publish(out)
+
+    def publish_lights(self, sim_t):
+        out = TrafficLightGroupArray()
+        out.stamp = _stamp(sim_t)
+        colour = {carla.TrafficLightState.Red: TrafficLightElement.RED,
+                  carla.TrafficLightState.Yellow: TrafficLightElement.AMBER,
+                  carla.TrafficLightState.Green: TrafficLightElement.GREEN}
+        for tl in self.lights:
+            m = self.tl_map.get(str(tl.get_opendrive_id()))
+            if not m:
+                continue
+            g = TrafficLightGroup(traffic_light_group_id=m["reg_elem_id"])
+            c = colour.get(tl.get_state(), TrafficLightElement.UNKNOWN)
+            g.elements = [TrafficLightElement(color=c, shape=TrafficLightElement.CIRCLE,
+                                              status=TrafficLightElement.SOLID_ON, confidence=1.0)]
+            out.traffic_light_groups.append(g)
+        self.pub_tl.publish(out)
+
+    def check_red_lights(self, sim_t):
+        """Red-light infraction: the ego front crosses a stop waypoint of its own lane
+        while that light is red (simplified CARLA Leaderboard rule)."""
+        tf = self.ego.get_transform()
+        front = tf.transform(carla.Location(x=self.ego.bounding_box.extent.x))
+        wp = self.world.get_map().get_waypoint(tf.location)
+        for tl, stops in self.light_stop:
+            for i, (loc, fwd, road, lane) in enumerate(stops):
+                key = (tl.id, i)
+                if front.distance(loc) > 8.0:
+                    self.prev_red_side.pop(key, None)
+                    continue
+                if wp is None or (wp.road_id, wp.lane_id) != (road, lane):
+                    if front.distance(loc) > 3.0:
+                        continue
+                d = (front.x - loc.x) * fwd.x + (front.y - loc.y) * fwd.y
+                prev = self.prev_red_side.get(key)
+                self.prev_red_side[key] = d
+                if prev is not None and prev < 0.0 <= d and tl.get_state() == carla.TrafficLightState.Red:
+                    self.event("red_light", sim_t, light_opendrive_id=tl.get_opendrive_id())
+
+    # ---------------------------------------------------------------- lockstep
+    def wait_for_autoware(self, sim_t):
+        if not self.lockstep:
+            return
+        t0 = time.time()
+        while time.time() - t0 < self.lockstep_timeout:
+            lagging = [tp for tp, lag in self.lockstep_max_lag.items()
+                       if tp in self.latest and self.latest[tp] < sim_t - lag]
+            if not lagging:
+                break
+            time.sleep(0.002)
+        self.wall_in_lockstep += time.time() - t0
+
+    def stats(self, sim_t, wall_dt):
+        now = time.time()
+        if now - self._last_stats_pub < 1.0:
+            return
+        self._last_stats_pub = now
+        lags = {tp: round(sim_t - s, 3) for tp, s in self.latest.items()}
+        self.pub_stats.publish(String(data=json.dumps(dict(
+            sim_time=round(sim_t, 3), wall_ms_per_tick=round(1000 * wall_dt, 1),
+            rtf=round(0.05 / wall_dt, 3) if wall_dt > 0 else None, lockstep_lags=lags,
+            lockstep_wait_s=round(self.wall_in_lockstep, 1)))))
+
+
+_orig_init = cr.carla_ros2_interface.__init__
+
+
+def _iface_init(self):
+    global EXT
+    _orig_init(self)
+    EXT = BridgeExtension(self)
+
+
+cr.carla_ros2_interface.__init__ = _iface_init
+
+_orig_run_step = cr.carla_ros2_interface.run_step
+
+
+def _run_step(self, input_data, timestamp):
+    radar = {k: v for k, v in input_data.items()
+             if self.id_to_sensor_type_map.get(k) == "sensor.other.radar"}
+    for k in radar:
+        input_data.pop(k)
+    control = _orig_run_step(self, input_data, timestamp)
+    if EXT is not None:
+        EXT.on_tick(radar, timestamp)
+    return control
+
+
+cr.carla_ros2_interface.run_step = _run_step
+
+# ego spawn from the scenario file (CARLA coordinates) and world setup after load
+_orig_load_world = ca.InitializeInterface.load_world
+
+
+def _load_world(self):
+    sc = EXT.scenario if EXT else {}
+    if "ego_spawn_carla" in sc:
+        self.spawn_point = ",".join(str(v) for v in sc["ego_spawn_carla"])
+    # CARLA is restarted before every run (scripts/run_matrix.ps1): reloading a world in a
+    # running server with sensors of an earlier client still registered crashed CARLA
+    # (EXCEPTION_ACCESS_VIOLATION, 2026-11-17). Here we only wait until the fresh server answers.
+    client = carla.Client(self.local_host, self.port)
+    client.set_timeout(10.0)
+    t0 = time.time()
+    while True:
+        try:
+            world = client.get_world()
+            break
+        except RuntimeError:
+            if time.time() - t0 > 300:
+                raise
+            time.sleep(5)
+    s = world.get_settings()
+    if s.synchronous_mode:  # a crashed earlier client may have left sync mode on
+        s.synchronous_mode, s.fixed_delta_seconds = False, None
+        world.apply_settings(s)
+    _orig_load_world(self)
+    world = CarlaDataProvider.get_world()
+    EXT.setup_world(CarlaDataProvider.get_client(), world, self.ego_actor)
+
+
+ca.InitializeInterface.load_world = _load_world
+
+_orig_tick_sensor = ca.SensorLoop._tick_sensor
+
+
+def _tick_sensor(self, timestamp):
+    if EXT is not None and self.running:
+        EXT.wait_for_autoware(GameTime.get_time())
+    _orig_tick_sensor(self, timestamp)
+    if EXT is not None:
+        if EXT.time_offset is None and GameTime.get_time() > 0:
+            EXT.time_offset = timestamp.elapsed_seconds - GameTime.get_time()
+        EXT.update_spectator()
+        now = time.time()
+        if EXT.last_tick_wall is not None:
+            EXT.stats(GameTime.get_time(), now - EXT.last_tick_wall)
+        EXT.last_tick_wall = now
+
+
+ca.SensorLoop._tick_sensor = _tick_sensor
+
+_orig_cleanup = ca.InitializeInterface._cleanup
+
+
+def _cleanup(self):
+    if EXT is not None:
+        EXT.cleanup()
+    _orig_cleanup(self)
+
+
+ca.InitializeInterface._cleanup = _cleanup
+
+
+def main():
+    ca.main()
+
+
+if __name__ == "__main__":
+    main()
