@@ -16,7 +16,7 @@ Scenarios (parameters SOURCED or ASSUMED in the YAML):
     vru_crossing         pedestrian (5 km/h) or cyclist (15 km/h) crossing: lateral v_vru * d / v + half width
     junction_departure   crossing traffic gap * v_other away along the crossroad, both sides
     turn_across_path     oncoming traffic gap * v_other ahead in the oncoming lane
-    rear_adjacent_lane   PLACEHOLDER (ISO 17387 values pending)
+    rear_adjacent_lane   ISO 17387 closing vehicle: closing speed * time to collision behind the rear bumper
     near_field           full standing person in view at 2 m from the body outline
 
 Outputs: results/requirement_points.csv, results/requirement_envelope.csv, figures/requirement_envelope.png
@@ -84,10 +84,12 @@ def main():
     Lt = val(sc["turn_across_path"]["gap_s"]) * v_oth
     yo = val(sc["turn_across_path"]["oncoming_lateral_offset_m"])
     add(line((xf, yo), (xf + Lt, yo)), "turn_across_path", "vehicle")
-    Lr = val(sc["rear_adjacent_lane"]["placeholder_range_m"])
+    rq = sc["rear_adjacent_lane"]
+    iso = {k: c["closing_speed_ms"] * c["ttc_s"] for k, c in rq["iso_classes"].items()}
+    Lr = iso[val(rq["used_class"])]
     yl = val(sc["rear_adjacent_lane"]["lateral_offset_m"])
     for side in (1, -1):
-        add(line((xr, side * yl), (xr - Lr, side * yl)), "rear_adjacent_lane", "vehicle", "PLACEHOLDER")
+        add(line((xr, side * yl), (xr - Lr, side * yl)), "rear_adjacent_lane", "vehicle", f"ISO 17387 {val(rq['used_class'])}")
     r0 = val(sc["near_field"]["full_body_from_m"])
     for a in np.arange(-180, 180, 2.0):                       # 2 m outside the body rectangle
         dx, dy = math.cos(math.radians(a)), math.sin(math.radians(a))
@@ -114,7 +116,8 @@ def main():
 
     print(f"body: front bumper x {xf:.3f}, rear {xr:.3f}, half width {hw:.3f}, centre x {xc:.3f} (MEASURED)")
     print(f"stopping distance at {v_max * 3.6:.0f} km/h incl. confirmation: {stopping(v_max, stp):.1f} m (DERIVED from ASSUMED latency/decel)")
-    print(f"junction: gap {gap} s x {v_oth * 3.6:.0f} km/h = {L:.1f} m along the crossroad; turn across path {Lt:.1f} m; rear {Lr} m PLACEHOLDER")
+    print(f"junction: gap {gap} s x {v_oth * 3.6:.0f} km/h = {L:.1f} m along the crossroad; turn across path {Lt:.1f} m; rear {Lr:.1f} m "
+          f"(ISO 17387 {val(rq['used_class'])}; MAV {iso['MAV']:.0f} m, FAV {iso['FAV']:.0f} m as sensitivity)")
     summ = P.dropna(subset=["px_per_deg_h50"]).groupby(["scenario", "cls"]).agg(
         points=("x_m", "size"), max_range_m=("range_from_centre_m", "max"),
         az_min=("azimuth_from_centre_deg", "min"), az_max=("azimuth_from_centre_deg", "max"),

@@ -1,5 +1,5 @@
 az_bin,cls,range_m,px_per_deg_h50,px_per_deg_h90,scenario
--172.5,vehicle,32.45,3.46,6.78,rear_adjacent_lane
+-172.5,vehicle,27.48,2.93,5.74,rear_adjacent_lane
 -167.5,vehicle,19.57,2.09,4.09,rear_adjacent_lane
 -162.5,vehicle,12.75,1.36,2.66,rear_adjacent_lane
 -157.5,vehicle,9.9,1.06,2.07,rear_adjacent_lane
@@ -65,4 +65,4 @@ az_bin,cls,range_m,px_per_deg_h50,px_per_deg_h90,scenario
 157.5,vehicle,9.9,1.06,2.07,rear_adjacent_lane
 162.5,vehicle,12.75,1.36,2.66,rear_adjacent_lane
 167.5,vehicle,19.57,2.09,4.09,rear_adjacent_lane
-172.5,vehicle,32.45,3.46,6.78,rear_adjacent_lane
+172.5,vehicle,27.48,2.93,5.74,rear_adjacent_lane

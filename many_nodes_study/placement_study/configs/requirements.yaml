@@ -42,9 +42,14 @@ scenarios:
     text: "ego turning left across oncoming traffic: oncoming vehicle seen gap * v_other ahead"
   rear_adjacent_lane:
     classes: [vehicle]
-    status: PENDING_ISO_17387
-    placeholder_range_m: {value: 30, label: ASSUMED, note: "placeholder until the ISO 17387 coverage zone and closing-speed values are entered"}
-    lateral_offset_m: {value: 3.5, label: ASSUMED}
+    text: "vehicle approaching from behind in the adjacent lane: closing-vehicle warning at time to collision <= TTC, so detection at closing speed * TTC behind the ego"
+    iso_classes:          # ISO 17387:2026 Table 2 (4.2) and Table 4 (5.2.4.1.2): max closing speed (m/s), time to collision (s)
+      SAV: {closing_speed_ms: 10, ttc_s: 2.5, label: SOURCED, ref: R4}
+      MAV: {closing_speed_ms: 15, ttc_s: 3.0, label: SOURCED, ref: R4}
+      FAV: {closing_speed_ms: 20, ttc_s: 3.5, label: SOURCED, ref: R4}
+    used_class: {value: SAV, label: ASSUMED, note: "worst closing speed in the ODD = 50 km/h other traffic - 20 km/h ego = 8.3 m/s <= 10 m/s (SAV); MAV and FAV reported as sensitivity"}
+    measured_from: {value: rear_bumper, label: ASSUMED, note: "reference line A of ISO 17387 Figure 11 not yet read"}
+    lateral_offset_m: {value: 3.5, label: ASSUMED, note: "adjacent lane centre; zone width of ISO 17387 Figure 11 not yet read"}
   near_field:
     classes: [person]
     full_body_from_m: {value: 2.0, label: ASSUMED, note: "parent study near_min: a standing person fully in view from 2 m around the body"}
@@ -53,4 +58,4 @@ references:
   R1: 'Texas Department of Transportation, "Roadway Design Manual, 13.5.2 Case B: Intersections with stop control on the minor road," citing AASHTO, A Policy on Geometric Design of Highways and Streets. [Online]. Available: https://www.txdot.gov/manuals/des/rdw/chapter-13--intersections/13-5-intersection-sight-distance/13-5-2-case-b-intersections-with-stop-control-on-t.html (accessed Nov. 18, 2026).'
   R2: 'Texas Department of Transportation, "Roadway Design Manual, 13.5.6 Case F: Left turns from the major road." [Online]. Available: https://www.txdot.gov/manuals/des/rdw/chapter-13--intersections/13-5-intersection-sight-distance/13-5-6-case-f-left-turns-from-the-major-road.html (accessed Nov. 18, 2026).'
   R3: 'J. Gamerdinger, S. Teufel, S. Roller, and O. Bringmann, "CarlaNCAP: A framework for quantifying the safety of vulnerable road users in infrastructure-assisted collective perception using EuroNCAP scenarios," arXiv:2512.11551, 2025 (Table of Euro NCAP VRU scenario speeds; secondary source for the Euro NCAP AEB VRU protocol).'
-  R4: 'Intelligent transport systems: Lane change decision aid systems (LCDAS): Performance requirements and test procedures, ISO 17387:2026 (values pending).'
+  R4: 'Intelligent transport systems: Lane change decision aid systems (LCDAS): Performance requirements and test procedures, ISO 17387:2026. Values read by the author from the standard (clauses 4.1, 4.2, 5.2.3, 5.2.4), Nov. 18, 2026.'

@@ -939,68 +939,58 @@ x_m,y_m,scenario,cls,note,range_from_centre_m,azimuth_from_centre_deg,px_per_deg
 78.063,3.5,turn_across_path,vehicle,,76.741,2.614,8.189,16.039
 79.055,3.5,turn_across_path,vehicle,,77.732,2.581,8.294,16.246
 80.047,3.5,turn_across_path,vehicle,,78.723,2.548,8.4,16.453
--0.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,4.164,122.813,0.444,0.87
--1.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,4.781,132.938,0.51,0.999
--2.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,5.511,140.572,0.588,1.152
--3.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,6.315,146.344,0.674,1.32
--4.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,7.169,150.778,0.765,1.498
--5.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,8.057,154.252,0.86,1.684
--6.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,8.968,157.028,0.957,1.874
--7.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,9.896,159.288,1.056,2.068
--8.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,10.837,161.158,1.156,2.265
--9.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,11.788,162.728,1.258,2.464
--10.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,12.747,164.063,1.36,2.664
--11.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,13.711,165.21,1.463,2.866
--12.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,14.68,166.207,1.566,3.068
--13.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,15.653,167.08,1.67,3.271
--14.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,16.629,167.85,1.774,3.475
--15.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,17.608,168.535,1.879,3.68
--16.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,18.589,169.148,1.984,3.885
--17.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,19.572,169.699,2.088,4.091
--18.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,20.557,170.197,2.194,4.296
--19.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,21.543,170.65,2.299,4.502
--20.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,22.53,171.063,2.404,4.709
--21.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,23.519,171.442,2.51,4.915
--22.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,24.508,171.789,2.615,5.122
--23.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,25.498,172.11,2.721,5.329
--24.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,26.489,172.407,2.827,5.536
--25.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,27.481,172.683,2.932,5.743
--26.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,28.473,172.939,3.038,5.951
--27.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,29.465,173.178,3.144,6.158
--28.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,30.459,173.402,3.25,6.366
--29.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,31.452,173.611,3.356,6.573
--30.856,3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,32.446,173.807,3.462,6.781
--0.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,4.164,-122.813,0.444,0.87
--1.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,4.781,-132.938,0.51,0.999
--2.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,5.511,-140.572,0.588,1.152
--3.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,6.315,-146.344,0.674,1.32
--4.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,7.169,-150.778,0.765,1.498
--5.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,8.057,-154.252,0.86,1.684
--6.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,8.968,-157.028,0.957,1.874
--7.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,9.896,-159.288,1.056,2.068
--8.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,10.837,-161.158,1.156,2.265
--9.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,11.788,-162.728,1.258,2.464
--10.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,12.747,-164.063,1.36,2.664
--11.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,13.711,-165.21,1.463,2.866
--12.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,14.68,-166.207,1.566,3.068
--13.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,15.653,-167.08,1.67,3.271
--14.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,16.629,-167.85,1.774,3.475
--15.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,17.608,-168.535,1.879,3.68
--16.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,18.589,-169.148,1.984,3.885
--17.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,19.572,-169.699,2.088,4.091
--18.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,20.557,-170.197,2.194,4.296
--19.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,21.543,-170.65,2.299,4.502
--20.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,22.53,-171.063,2.404,4.709
--21.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,23.519,-171.442,2.51,4.915
--22.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,24.508,-171.789,2.615,5.122
--23.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,25.498,-172.11,2.721,5.329
--24.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,26.489,-172.407,2.827,5.536
--25.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,27.481,-172.683,2.932,5.743
--26.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,28.473,-172.939,3.038,5.951
--27.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,29.465,-173.178,3.144,6.158
--28.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,30.459,-173.402,3.25,6.366
--29.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,31.452,-173.611,3.356,6.573
--30.856,-3.5,rear_adjacent_lane,vehicle,PLACEHOLDER,32.446,-173.807,3.462,6.781
+-0.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,4.164,122.813,0.444,0.87
+-1.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,4.781,132.938,0.51,0.999
+-2.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,5.511,140.572,0.588,1.152
+-3.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,6.315,146.344,0.674,1.32
+-4.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,7.169,150.778,0.765,1.498
+-5.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,8.057,154.252,0.86,1.684
+-6.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,8.968,157.028,0.957,1.874
+-7.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,9.896,159.288,1.056,2.068
+-8.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,10.837,161.158,1.156,2.265
+-9.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,11.788,162.728,1.258,2.464
+-10.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,12.747,164.063,1.36,2.664
+-11.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,13.711,165.21,1.463,2.866
+-12.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,14.68,166.207,1.566,3.068
+-13.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,15.653,167.08,1.67,3.271
+-14.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,16.629,167.85,1.774,3.475
+-15.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,17.608,168.535,1.879,3.68
+-16.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,18.589,169.148,1.984,3.885
+-17.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,19.572,169.699,2.088,4.091
+-18.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,20.557,170.197,2.194,4.296
+-19.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,21.543,170.65,2.299,4.502
+-20.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,22.53,171.063,2.404,4.709
+-21.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,23.519,171.442,2.51,4.915
+-22.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,24.508,171.789,2.615,5.122
+-23.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,25.498,172.11,2.721,5.329
+-24.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,26.489,172.407,2.827,5.536
+-25.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,27.481,172.683,2.932,5.743
+-0.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,4.164,-122.813,0.444,0.87
+-1.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,4.781,-132.938,0.51,0.999
+-2.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,5.511,-140.572,0.588,1.152
+-3.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,6.315,-146.344,0.674,1.32
+-4.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,7.169,-150.778,0.765,1.498
+-5.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,8.057,-154.252,0.86,1.684
+-6.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,8.968,-157.028,0.957,1.874
+-7.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,9.896,-159.288,1.056,2.068
+-8.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,10.837,-161.158,1.156,2.265
+-9.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,11.788,-162.728,1.258,2.464
+-10.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,12.747,-164.063,1.36,2.664
+-11.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,13.711,-165.21,1.463,2.866
+-12.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,14.68,-166.207,1.566,3.068
+-13.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,15.653,-167.08,1.67,3.271
+-14.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,16.629,-167.85,1.774,3.475
+-15.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,17.608,-168.535,1.879,3.68
+-16.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,18.589,-169.148,1.984,3.885
+-17.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,19.572,-169.699,2.088,4.091
+-18.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,20.557,-170.197,2.194,4.296
+-19.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,21.543,-170.65,2.299,4.502
+-20.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,22.53,-171.063,2.404,4.709
+-21.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,23.519,-171.442,2.51,4.915
+-22.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,24.508,-171.789,2.615,5.122
+-23.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,25.498,-172.11,2.721,5.329
+-24.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,26.489,-172.407,2.827,5.536
+-25.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,27.481,-172.683,2.932,5.743
 -2.856,-0.0,near_field,person,full body,4.257,-180.0,,
 -2.854,-0.149,near_field,person,full body,4.258,-178.0,,
 -2.851,-0.297,near_field,person,full body,4.262,-176.0,,
