@@ -480,12 +480,22 @@ _, _, lh = pic(s, SRC / "autoware_launch_2d_detection.png", 0.6, 1.65 + dh, w=12
                crop=(0.29, 0.43, 0.0, 0.49))
 textbox(s, 0.6, 1.68 + dh + lh, 12.15, 0.3, "camera_lidar_detector.launch.xml, line 95: the built-in 2D detector "
                                            "is off by default [5]", size=11, color=MUTED, space=0)
-textbox(s, 7.35, 1.6, 5.4, 3.6, [
+textbox(s, 7.35, 1.55, 5.4, 1.9, [
     "Camera-LiDAR fusion only needs ROIs per camera on roisN; who computes them is free.",
-    "The fusion node takes any number of ROI inputs (warns above 8); the stock launch files wire rois0 to rois8 [5].",
     "Per-camera timestamp offsets (rois_timestamp_offsets) are already a parameter: node latency can be "
     "set there.",
 ], size=14, bullets=True)
+lim = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(7.35), Inches(3.4), Inches(5.4), Inches(1.85))
+lim.adjustments[0] = 0.06
+lim.fill.solid()
+lim.fill.fore_color.rgb = AMBER_SOFT
+lim.line.fill.background()
+textbox(s, 7.5, 3.47, 5.1, 1.75, [
+    "**How many cameras can Autoware fuse?**",
+    "**Fusion node:** any number (rois_number); above 8 only a performance warning [5].",
+    "**Stock launch files:** wired for rois0 to rois8 only. That is where \"9 cameras\" comes from.",
+    "**For 30 nodes:** own launch file, or group the nodes into 6 virtual cameras.",
+], size=13, space=3)
 textbox(s, 0.6, 6.72, 12, 0.3, "Screenshots: Autoware documentation, \"Tuning perception\", and autoware_launch on "
                                "GitHub, main branch, accessed 18 Nov 2026. Highlights added.", size=11,
         color=MUTED, space=0)
