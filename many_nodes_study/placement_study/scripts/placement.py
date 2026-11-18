@@ -14,8 +14,8 @@ Labelled items introduced here (ASSUMED unless stated):
     GAP_MM = 2         clearance between neighbouring modules in a pod
     WALL_MM = 3        housing wall / window thickness
     STANDOFF_M = 0.005 gap between housing and body surface (outside) or glass (inside)
-    the node processor replaces the GMSL serializer inside the module body, so the module envelope stays
-    the SOURCED one; a pod-level power / network board is not modelled (flagged in the report)
+    NODE_BOARD_MM = 10 extra module depth for the node board in place of the GMSL serializer (the module face and
+    lens stay the SOURCED Leopard envelope); a pod-level power / network board is not modelled
 """
 import math
 import os
@@ -29,6 +29,8 @@ import yaml
 import ps_paths as pp
 
 GAP_MM = 2.0
+NODE_BOARD_MM = 10.0   # ASSUMED extra module depth for the node board (STM32N6-class MCU, power, network PHY) that replaces the
+                       # GMSL serializer; the 30 mm face matches ST's 30 mm wide STM32N6 MIPI camera board (UM3354 Fig. 9, SOURCED)
 WALL_MM = 3.0
 STANDOFF_M = 0.005
 WINDOW_GLASS = "GlassInstance"
@@ -44,6 +46,8 @@ class Car:
         from trimesh.ray.ray_triangle import RayMeshIntersector
         self.ri = RayMeshIntersector(self.mesh)
         self.dims = pd.read_csv(pp.out("car_dimensions.csv")).set_index("quantity")["value"]
+        import gpu_ray
+        self.gpu = gpu_ray.GpuRays(self.mesh.vertices, self.mesh.faces, self.face_mat == WINDOW_GLASS) if gpu_ray.available() else None
         self.surf, fi = trimesh.sample.sample_surface(self.mesh, 400000, seed=0)
         self.surf_mat = self.face_mat[fi]
 
@@ -65,6 +69,8 @@ class Car:
         if len(dirs) == 1 and len(origins) > 1:
             dirs = np.repeat(dirs, len(origins), 0)
         dirs = dirs / np.linalg.norm(dirs, axis=1, keepdims=True)
+        if self.gpu is not None and len(origins) >= 256:      # GPU only pays off for large batches (MEASURED: small calls slower)
+            return self.gpu.cast(origins, dirs, skip_glass, max_dist)
         loc, ray, tri = self.ri.intersects_location(origins, dirs, multiple_hits=True)
         dist = np.full(len(origins), np.nan)
         tidx = np.full(len(origins), -1)
@@ -227,11 +233,12 @@ def _overlap(a, b):
 def module_dims(t):
     h = t.housing
     lens = h["total_length_ref"] - h["body_depth"] - h["connector_depth"]
-    return dict(face=h["face"][0] / 1000, body=(h["body_depth"] + h["connector_depth"]) / 1000, lens=lens / 1000,
-                lens_d=h["lens_base_diameter"] / 1000, length=h["total_length_ref"] / 1000)
+    board = 0.0 if t.mode == "conv1280" else NODE_BOARD_MM
+    return dict(face=h["face"][0] / 1000, body=(h["body_depth"] + h["connector_depth"] + board) / 1000, lens=lens / 1000,
+                lens_d=h["lens_base_diameter"] / 1000, length=(h["total_length_ref"] + board) / 1000)
 
 
-def build_pod(car, name, zone, yaw, node_specs, multi_crop=False, pitch_default=0.0, ring=False):
+def build_pod(car, name, zone, yaw, node_specs, multi_crop=False, pitch_default=0.0, ring=False, per_row=4):
     """node_specs: list of (tier, yaw_offset_deg, pitch_deg). multi_crop=True: consecutive specs with the same
     tier and a 'group' share one physical module (variant b); here every spec is its own module unless multi_crop.
 
@@ -273,7 +280,7 @@ def build_pod(car, name, zone, yaw, node_specs, multi_crop=False, pitch_default=
             zlev += md["face"] + GAP_MM / 1000
         rows = []
     else:
-        rows = [mods[i:i + 4] for i in range(0, len(mods), 4)]
+        rows = [mods[i:i + per_row] for i in range(0, len(mods), per_row)]   # per_row=1 stacks modules vertically
     row_h = max(module_dims(g[0][0])["face"] for _, g in mods) + GAP_MM / 1000
     for r_i, row in enumerate(rows):
         y_cursor, prev = 0.0, None

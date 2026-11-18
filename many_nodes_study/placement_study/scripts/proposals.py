@@ -16,7 +16,8 @@ Proposals (each returns a list of pods; at most 8 pods by the user's Autoware co
     A         nuScenes-position pods: one pod per nuScenes camera position, tele fan over that camera's FOV + 1 wide
     B         body-shell pods (z < 1.1 m): bumpers, bumper corners, mirrors
     C         mixed, requirement-driven: windscreen tele pod, front-corner side pods, mirror pods (near field + a
-              rearward mid node for the rear-side diagonal, Tesla fender role), tailgate pod
+              rearward mid node for the rear-side diagonal, Tesla fender role), front bumper wide node (the bonnet hides the
+              ground 2 m ahead from the windscreen), tailgate pod
     C90       as C, with native crops (tele2) where the 90 % criterion needs more than 17 px/deg (sides, rear)
     Cb        as C, variant (b): one 60 deg module runs all tele crops of a fan in turn (fewer modules, lower rate)
     L_AV2     Argoverse 2 style: one roof-centre pod with a full tele ring + wide nodes
@@ -82,8 +83,9 @@ def prop_C(car, T, side="tele", rear="tele", multi_crop=False, tag="C"):
                     multi_crop=multi_crop),
         P.build_pod(car, f"{tag}_fcl", "front_corner_l", 80.0, P.fan(ts, 0.0, 36.0, OVERLAP) + [(T["wide_full"], -30.0, None)], multi_crop=multi_crop),
         P.build_pod(car, f"{tag}_fcr", "front_corner_r", -80.0, P.fan(ts, 0.0, 36.0, OVERLAP) + [(T["wide_full"], 30.0, None)], multi_crop=multi_crop),
-        P.build_pod(car, f"{tag}_mirl", "mirror_l", 120.0, [(T["wide_full"], 0.0, None), (T["mid"], 35.0, -3.0)], multi_crop=multi_crop),
-        P.build_pod(car, f"{tag}_mirr", "mirror_r", -120.0, [(T["wide_full"], 0.0, None), (T["mid"], -35.0, -3.0)], multi_crop=multi_crop),
+        P.build_pod(car, f"{tag}_mirl", "mirror_l", 120.0, [(T["wide_full"], 0.0, None), (T["mid"], 35.0, -3.0)], multi_crop=multi_crop, per_row=1),
+        P.build_pod(car, f"{tag}_mirr", "mirror_r", -120.0, [(T["wide_full"], 0.0, None), (T["mid"], -35.0, -3.0)], multi_crop=multi_crop, per_row=1),
+        P.build_pod(car, f"{tag}_front", "front_bumper", 0.0, [(T["wide_full"], 0.0, None)], multi_crop=multi_crop),
         P.build_pod(car, f"{tag}_rear", "rear_top", 180.0, P.fan(tr, 0.0, 44.0, OVERLAP) + [(T["wide_full"], 0.0, None)], multi_crop=multi_crop),
     ]
 
