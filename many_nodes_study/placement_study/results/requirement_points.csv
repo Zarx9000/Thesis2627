@@ -939,58 +939,264 @@ x_m,y_m,scenario,cls,note,range_from_centre_m,azimuth_from_centre_deg,px_per_deg
 78.063,3.5,turn_across_path,vehicle,,76.741,2.614,8.189,16.039
 79.055,3.5,turn_across_path,vehicle,,77.732,2.581,8.294,16.246
 80.047,3.5,turn_across_path,vehicle,,78.723,2.548,8.4,16.453
--0.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,4.164,122.813,0.444,0.87
--1.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,4.781,132.938,0.51,0.999
--2.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,5.511,140.572,0.588,1.152
--3.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,6.315,146.344,0.674,1.32
--4.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,7.169,150.778,0.765,1.498
--5.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,8.057,154.252,0.86,1.684
--6.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,8.968,157.028,0.957,1.874
--7.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,9.896,159.288,1.056,2.068
--8.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,10.837,161.158,1.156,2.265
--9.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,11.788,162.728,1.258,2.464
--10.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,12.747,164.063,1.36,2.664
--11.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,13.711,165.21,1.463,2.866
--12.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,14.68,166.207,1.566,3.068
--13.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,15.653,167.08,1.67,3.271
--14.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,16.629,167.85,1.774,3.475
--15.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,17.608,168.535,1.879,3.68
--16.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,18.589,169.148,1.984,3.885
--17.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,19.572,169.699,2.088,4.091
--18.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,20.557,170.197,2.194,4.296
--19.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,21.543,170.65,2.299,4.502
--20.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,22.53,171.063,2.404,4.709
--21.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,23.519,171.442,2.51,4.915
--22.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,24.508,171.789,2.615,5.122
--23.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,25.498,172.11,2.721,5.329
--24.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,26.489,172.407,2.827,5.536
--25.856,3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,27.481,172.683,2.932,5.743
--0.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,4.164,-122.813,0.444,0.87
--1.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,4.781,-132.938,0.51,0.999
--2.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,5.511,-140.572,0.588,1.152
--3.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,6.315,-146.344,0.674,1.32
--4.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,7.169,-150.778,0.765,1.498
--5.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,8.057,-154.252,0.86,1.684
--6.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,8.968,-157.028,0.957,1.874
--7.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,9.896,-159.288,1.056,2.068
--8.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,10.837,-161.158,1.156,2.265
--9.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,11.788,-162.728,1.258,2.464
--10.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,12.747,-164.063,1.36,2.664
--11.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,13.711,-165.21,1.463,2.866
--12.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,14.68,-166.207,1.566,3.068
--13.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,15.653,-167.08,1.67,3.271
--14.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,16.629,-167.85,1.774,3.475
--15.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,17.608,-168.535,1.879,3.68
--16.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,18.589,-169.148,1.984,3.885
--17.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,19.572,-169.699,2.088,4.091
--18.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,20.557,-170.197,2.194,4.296
--19.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,21.543,-170.65,2.299,4.502
--20.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,22.53,-171.063,2.404,4.709
--21.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,23.519,-171.442,2.51,4.915
--22.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,24.508,-171.789,2.615,5.122
--23.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,25.498,-172.11,2.721,5.329
--24.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,26.489,-172.407,2.827,5.536
--25.856,-3.5,rear_adjacent_lane,vehicle,ISO 17387 SAV,27.481,-172.683,2.932,5.743
+-3.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,5.452,164.63,2.365,4.019
+-4.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,6.421,166.996,2.785,4.734
+-5.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,7.399,168.738,3.209,5.455
+-6.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,8.382,170.073,3.636,6.179
+-7.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,9.369,171.128,4.064,6.907
+-8.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,10.358,171.981,4.493,7.636
+-9.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,11.349,172.685,4.922,8.366
+-10.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,12.342,173.276,5.353,9.098
+-11.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,13.335,173.779,5.784,9.831
+-12.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,14.33,174.213,6.215,10.564
+-13.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,15.325,174.59,6.647,11.297
+-14.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,16.321,174.921,7.079,12.032
+-15.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,17.317,175.213,7.511,12.766
+-16.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,18.314,175.475,7.943,13.501
+-17.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,19.311,175.709,8.376,14.236
+-18.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,20.308,175.92,8.808,14.971
+-19.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,21.306,176.111,9.241,15.706
+-20.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,22.304,176.285,9.674,16.442
+-21.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,23.302,176.445,10.107,17.178
+-22.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,24.3,176.591,10.539,17.913
+-23.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,25.298,176.726,10.972,18.649
+-24.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,26.296,176.85,11.406,19.385
+-25.856,1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,27.295,176.965,11.839,20.122
+-3.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,5.907,152.857,2.562,4.355
+-4.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,6.812,156.697,2.955,5.022
+-5.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,7.741,159.626,3.358,5.707
+-6.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,8.685,161.923,3.767,6.403
+-7.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,9.641,163.768,4.182,7.107
+-8.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,10.605,165.278,4.6,7.818
+-9.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,11.575,166.536,5.02,8.533
+-10.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,12.55,167.599,5.443,9.251
+-11.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,13.528,168.509,5.867,9.973
+-12.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,14.509,169.296,6.293,10.696
+-13.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,15.493,169.982,6.72,11.421
+-14.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,16.479,170.587,7.147,12.148
+-15.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,17.466,171.124,7.575,12.876
+-16.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,18.455,171.603,8.004,13.604
+-17.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,19.444,172.033,8.434,14.334
+-18.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,20.435,172.422,8.863,15.065
+-19.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,21.427,172.774,9.293,15.796
+-20.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,22.419,173.096,9.724,16.527
+-21.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,23.412,173.39,10.155,17.259
+-22.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,24.406,173.66,10.586,17.992
+-23.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,25.4,173.909,11.017,18.725
+-24.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,26.395,174.14,11.448,19.458
+-25.856,2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,27.39,174.353,11.88,20.191
+-3.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,6.572,143.113,2.851,4.845
+-4.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,7.397,147.768,3.208,5.453
+-5.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,8.26,151.47,3.582,6.089
+-6.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,9.151,154.462,3.969,6.746
+-7.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,10.062,156.917,4.364,7.418
+-8.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,10.989,158.962,4.766,8.101
+-9.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,11.928,160.687,5.174,8.793
+-10.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,12.876,162.159,5.585,9.492
+-11.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,13.831,163.428,5.999,10.196
+-12.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,14.792,164.533,6.416,10.905
+-13.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,15.759,165.502,6.835,11.617
+-14.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,16.729,166.36,7.256,12.332
+-15.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,17.702,167.123,7.678,13.05
+-16.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,18.678,167.807,8.101,13.769
+-17.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,19.657,168.422,8.526,14.491
+-18.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,20.637,168.98,8.951,15.214
+-19.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,21.62,169.486,9.377,15.938
+-20.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,22.604,169.949,9.804,16.663
+-21.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,23.589,170.373,10.231,17.389
+-22.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,24.575,170.763,10.659,18.117
+-23.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,25.563,171.122,11.087,18.845
+-24.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,26.551,171.455,11.516,19.573
+-25.856,3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,27.541,171.764,11.945,20.303
+-3.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,5.452,-164.63,2.365,4.019
+-4.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,6.421,-166.996,2.785,4.734
+-5.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,7.399,-168.738,3.209,5.455
+-6.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,8.382,-170.073,3.636,6.179
+-7.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,9.369,-171.128,4.064,6.907
+-8.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,10.358,-171.981,4.493,7.636
+-9.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,11.349,-172.685,4.922,8.366
+-10.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,12.342,-173.276,5.353,9.098
+-11.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,13.335,-173.779,5.784,9.831
+-12.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,14.33,-174.213,6.215,10.564
+-13.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,15.325,-174.59,6.647,11.297
+-14.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,16.321,-174.921,7.079,12.032
+-15.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,17.317,-175.213,7.511,12.766
+-16.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,18.314,-175.475,7.943,13.501
+-17.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,19.311,-175.709,8.376,14.236
+-18.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,20.308,-175.92,8.808,14.971
+-19.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,21.306,-176.111,9.241,15.706
+-20.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,22.304,-176.285,9.674,16.442
+-21.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,23.302,-176.445,10.107,17.178
+-22.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,24.3,-176.591,10.539,17.913
+-23.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,25.298,-176.726,10.972,18.649
+-24.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,26.296,-176.85,11.406,19.385
+-25.856,-1.445,rear_adjacent_lane,motorcycle,ISO 17387 SAV,27.295,-176.965,11.839,20.122
+-3.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,5.907,-152.857,2.562,4.355
+-4.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,6.812,-156.697,2.955,5.022
+-5.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,7.741,-159.626,3.358,5.707
+-6.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,8.685,-161.923,3.767,6.403
+-7.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,9.641,-163.768,4.182,7.107
+-8.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,10.605,-165.278,4.6,7.818
+-9.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,11.575,-166.536,5.02,8.533
+-10.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,12.55,-167.599,5.443,9.251
+-11.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,13.528,-168.509,5.867,9.973
+-12.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,14.509,-169.296,6.293,10.696
+-13.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,15.493,-169.982,6.72,11.421
+-14.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,16.479,-170.587,7.147,12.148
+-15.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,17.466,-171.124,7.575,12.876
+-16.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,18.455,-171.603,8.004,13.604
+-17.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,19.444,-172.033,8.434,14.334
+-18.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,20.435,-172.422,8.863,15.065
+-19.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,21.427,-172.774,9.293,15.796
+-20.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,22.419,-173.096,9.724,16.527
+-21.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,23.412,-173.39,10.155,17.259
+-22.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,24.406,-173.66,10.586,17.992
+-23.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,25.4,-173.909,11.017,18.725
+-24.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,26.395,-174.14,11.448,19.458
+-25.856,-2.695,rear_adjacent_lane,motorcycle,ISO 17387 SAV,27.39,-174.353,11.88,20.191
+-3.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,6.572,-143.113,2.851,4.845
+-4.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,7.397,-147.768,3.208,5.453
+-5.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,8.26,-151.47,3.582,6.089
+-6.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,9.151,-154.462,3.969,6.746
+-7.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,10.062,-156.917,4.364,7.418
+-8.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,10.989,-158.962,4.766,8.101
+-9.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,11.928,-160.687,5.174,8.793
+-10.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,12.876,-162.159,5.585,9.492
+-11.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,13.831,-163.428,5.999,10.196
+-12.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,14.792,-164.533,6.416,10.905
+-13.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,15.759,-165.502,6.835,11.617
+-14.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,16.729,-166.36,7.256,12.332
+-15.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,17.702,-167.123,7.678,13.05
+-16.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,18.678,-167.807,8.101,13.769
+-17.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,19.657,-168.422,8.526,14.491
+-18.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,20.637,-168.98,8.951,15.214
+-19.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,21.62,-169.486,9.377,15.938
+-20.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,22.604,-169.949,9.804,16.663
+-21.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,23.589,-170.373,10.231,17.389
+-22.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,24.575,-170.763,10.659,18.117
+-23.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,25.563,-171.122,11.087,18.845
+-24.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,26.551,-171.455,11.516,19.573
+-25.856,-3.945,rear_adjacent_lane,motorcycle,ISO 17387 SAV,27.541,-171.764,11.945,20.303
+0.35,1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,1.787,126.036,,
+-0.117,1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,2.096,136.421,,
+-0.585,1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,2.456,143.958,,
+-1.052,1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,2.847,149.5,,
+-1.519,1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.258,153.674,,
+-1.986,1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.683,156.899,,
+-2.454,1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.117,159.452,,
+-2.921,1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.557,161.514,,
+-3.388,1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.003,163.211,,
+-3.855,1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.452,164.63,,
+0.35,1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,2.211,118.391,,
+-0.117,1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,2.468,127.98,,
+-0.585,1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,2.78,135.595,,
+-1.052,1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.131,141.59,,
+-1.519,1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.509,146.336,,
+-1.986,1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.906,150.138,,
+-2.454,1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.318,153.227,,
+-2.921,1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.74,155.772,,
+-3.388,1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.169,157.898,,
+-3.855,1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.605,159.696,,
+0.35,2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,2.661,113.266,,
+-0.117,2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,2.878,121.843,,
+-0.585,2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.15,129.083,,
+-1.052,2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.463,135.095,,
+-1.519,2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.809,140.063,,
+-1.986,2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.178,144.18,,
+-2.454,2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.565,147.615,,
+-2.921,2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.966,150.504,,
+-3.388,2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.377,152.956,,
+-3.855,2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.798,155.056,,
+0.35,2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.127,109.645,,
+-0.117,2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.313,117.277,,
+-0.585,2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.552,123.992,,
+-1.052,2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.833,129.793,,
+-1.519,2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.147,134.759,,
+-1.986,2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.489,138.998,,
+-2.454,2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.851,142.622,,
+-2.921,2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.23,145.731,,
+-3.388,2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.622,148.413,,
+-3.855,2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,6.025,150.741,,
+0.35,3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.602,106.97,,
+-0.117,3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.765,113.787,,
+-0.585,3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.976,119.96,,
+-1.052,3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.229,125.454,,
+-1.519,3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.516,130.288,,
+-1.986,3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.832,134.519,,
+-2.454,3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.17,138.214,,
+-2.921,3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.527,141.443,,
+-3.388,3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.9,144.273,,
+-3.855,3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,6.285,146.761,,
+0.35,3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.083,104.921,,
+-0.117,3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.227,111.053,,
+-0.585,3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.417,116.719,,
+-1.052,3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.645,121.874,,
+-1.519,3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.908,126.511,,
+-1.986,3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.2,130.653,,
+-2.454,3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.516,134.338,,
+-2.921,3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.852,137.612,,
+-3.388,3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,6.205,140.522,,
+-3.855,3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,6.572,143.113,,
+0.35,-1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,1.787,-126.036,,
+-0.117,-1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,2.096,-136.421,,
+-0.585,-1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,2.456,-143.958,,
+-1.052,-1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,2.847,-149.5,,
+-1.519,-1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.258,-153.674,,
+-1.986,-1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.683,-156.899,,
+-2.454,-1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.117,-159.452,,
+-2.921,-1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.557,-161.514,,
+-3.388,-1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.003,-163.211,,
+-3.855,-1.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.452,-164.63,,
+0.35,-1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,2.211,-118.391,,
+-0.117,-1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,2.468,-127.98,,
+-0.585,-1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,2.78,-135.595,,
+-1.052,-1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.131,-141.59,,
+-1.519,-1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.509,-146.336,,
+-1.986,-1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.906,-150.138,,
+-2.454,-1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.318,-153.227,,
+-2.921,-1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.74,-155.772,,
+-3.388,-1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.169,-157.898,,
+-3.855,-1.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.605,-159.696,,
+0.35,-2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,2.661,-113.266,,
+-0.117,-2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,2.878,-121.843,,
+-0.585,-2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.15,-129.083,,
+-1.052,-2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.463,-135.095,,
+-1.519,-2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.809,-140.063,,
+-1.986,-2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.178,-144.18,,
+-2.454,-2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.565,-147.615,,
+-2.921,-2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.966,-150.504,,
+-3.388,-2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.377,-152.956,,
+-3.855,-2.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.798,-155.056,,
+0.35,-2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.127,-109.645,,
+-0.117,-2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.313,-117.277,,
+-0.585,-2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.552,-123.992,,
+-1.052,-2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,3.833,-129.793,,
+-1.519,-2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.147,-134.759,,
+-1.986,-2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.489,-138.998,,
+-2.454,-2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.851,-142.622,,
+-2.921,-2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.23,-145.731,,
+-3.388,-2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.622,-148.413,,
+-3.855,-2.945,blind_spot,motorcycle,ISO 17387 adjacent zone,6.025,-150.741,,
+0.35,-3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.602,-106.97,,
+-0.117,-3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.765,-113.787,,
+-0.585,-3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,3.976,-119.96,,
+-1.052,-3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.229,-125.454,,
+-1.519,-3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.516,-130.288,,
+-1.986,-3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,4.832,-134.519,,
+-2.454,-3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.17,-138.214,,
+-2.921,-3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.527,-141.443,,
+-3.388,-3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,5.9,-144.273,,
+-3.855,-3.445,blind_spot,motorcycle,ISO 17387 adjacent zone,6.285,-146.761,,
+0.35,-3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.083,-104.921,,
+-0.117,-3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.227,-111.053,,
+-0.585,-3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.417,-116.719,,
+-1.052,-3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.645,-121.874,,
+-1.519,-3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,4.908,-126.511,,
+-1.986,-3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.2,-130.653,,
+-2.454,-3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.516,-134.338,,
+-2.921,-3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,5.852,-137.612,,
+-3.388,-3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,6.205,-140.522,,
+-3.855,-3.945,blind_spot,motorcycle,ISO 17387 adjacent zone,6.572,-143.113,,
 -2.856,-0.0,near_field,person,full body,4.257,-180.0,,
 -2.854,-0.149,near_field,person,full body,4.258,-178.0,,
 -2.851,-0.297,near_field,person,full body,4.262,-176.0,,

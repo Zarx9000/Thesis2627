@@ -19,6 +19,10 @@ classes:
     note: "pedestrians and cyclists (a rider is detected as a person by the YOLO classes)"
   vehicle:
     height_m: {value: 1.75, label: MEASURED, note: "parent study car_height_m (size prior)"}
+  motorcycle:
+    height_m: {value: 1.4, label: ASSUMED, note: "ISO 17387 5.2.2 minimum target = highway-legal motorcycle with rider; size not given in the standard"}
+    detect_as: person
+    note: "rider silhouette scored with the MEASURED person recall curve (motorcycle class not measured)"
 
 scenarios:
   forward_stopping:
@@ -41,15 +45,21 @@ scenarios:
     oncoming_lateral_offset_m: {value: 3.5, label: ASSUMED, note: "oncoming lane centre one lane width to the left"}
     text: "ego turning left across oncoming traffic: oncoming vehicle seen gap * v_other ahead"
   rear_adjacent_lane:
-    classes: [vehicle]
-    text: "vehicle approaching from behind in the adjacent lane: closing-vehicle warning at time to collision <= TTC, so detection at closing speed * TTC behind the ego"
+    classes: [motorcycle]
+    text: "closing vehicle in the adjacent lane (ISO 17387 5.2.4): behind line B, between lines F and G; warning at time to collision <= TTC, so detection at closing speed * TTC behind the trailing edge"
     iso_classes:          # ISO 17387:2026 Table 2 (4.2) and Table 4 (5.2.4.1.2): max closing speed (m/s), time to collision (s)
       SAV: {closing_speed_ms: 10, ttc_s: 2.5, label: SOURCED, ref: R4}
       MAV: {closing_speed_ms: 15, ttc_s: 3.0, label: SOURCED, ref: R4}
       FAV: {closing_speed_ms: 20, ttc_s: 3.5, label: SOURCED, ref: R4}
     used_class: {value: SAV, label: ASSUMED, note: "worst closing speed in the ODD = 50 km/h other traffic - 20 km/h ego = 8.3 m/s <= 10 m/s (SAV); MAV and FAV reported as sensitivity"}
-    measured_from: {value: rear_bumper, label: ASSUMED, note: "reference line A of ISO 17387 Figure 11 not yet read"}
-    lateral_offset_m: {value: 3.5, label: ASSUMED, note: "adjacent lane centre; zone width of ISO 17387 Figure 11 not yet read"}
+    line_B_behind_trailing_edge_m: {value: 3.0, label: SOURCED, ref: R4, note: "5.2.1"}
+    line_A_behind_trailing_edge_m: {value: 30.0, label: SOURCED, ref: R4, note: "5.2.1; zone limit used in the warning conditions"}
+    lines_F_G_outside_body_m: {values: [0.5, 3.0], label: SOURCED, ref: R4, note: "5.2.1; outermost body edge excluding mirrors"}
+  blind_spot:
+    classes: [motorcycle]
+    text: "ISO 17387 5.2.3: target in the adjacent zone between line C and line B, lines F to G"
+    line_C_behind_eye_point_m: {value: 0.85, label: SOURCED, ref: R4, note: "5.2.1"}
+    driver_eye_x_ego_m: {value: 1.2, label: ASSUMED, note: "driver eye point of the CARLA Prius not measured; about mid-door"}
   near_field:
     classes: [person]
     full_body_from_m: {value: 2.0, label: ASSUMED, note: "parent study near_min: a standing person fully in view from 2 m around the body"}
