@@ -256,36 +256,6 @@ textbox(s, 0.8, 6.4, 11, 0.4, "Labels on every number: M measured · S sourced �
 notes(s, "Goal of my part: agree where the node plugs into the Autoware pipeline, what it runs, and get "
          "decisions on the interface and the target device.")
 
-# ---------------- 2. answer first ----------------
-s = slide("The answer in three lines", "summary")
-cards = [
-    ("Where it plugs in", "The 2D camera detector stage. Autoware's camera-LiDAR fusion consumes "
-                          "**rois{i}** per camera. The node produces those ROIs; fusion, tracking, "
-                          "prediction and planning stay unchanged."),
-    ("What runs on the node", "ISP, one int8 2D detector at 256 px per frame, NMS, mapping boxes to "
-                              "full-image coordinates, a timestamped packet of about 12 B per box [M]."),
-    ("Can it run there", "Yes on an STM32N6-class MCU: YOLOv8n 256 px in 23.8 ms of a 33.3 ms frame [S]. "
-                         "Needs several narrow nodes per camera for range; board numbers still to measure."),
-]
-for i, (h, b) in enumerate(cards):
-    x = 0.6 + i * 4.1
-    box = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(1.9), Inches(3.8), Inches(4.3))
-    box.adjustments[0] = 0.05
-    box.fill.solid()
-    box.fill.fore_color.rgb = AMBER_SOFT if i == 0 else TEAL_SOFT
-    box.line.fill.background()
-    circ = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x + 0.3), Inches(2.2), Inches(0.6), Inches(0.6))
-    circ.fill.solid()
-    circ.fill.fore_color.rgb = AMBER if i == 0 else TEAL
-    circ.line.fill.background()
-    ct = circ.text_frame
-    ct.paragraphs[0].alignment = PP_ALIGN.CENTER
-    rich(ct.paragraphs[0], str(i + 1), size=18, color=WHITE, bold=True)
-    textbox(s, x + 0.3, 3.0, 3.3, 0.5, h, size=20, font=HEAD, bold=True)
-    textbox(s, x + 0.3, 3.6, 3.3, 2.5, b, size=15)
-legend_labels(s)
-notes(s, "Main message first. Amber is used throughout the deck for what changes relative to the baseline.")
-
 # ---------------- 2b. what I ran ----------------
 s = slide("What I ran: six experiments, from geometry to closed loop", "overview of my simulations")
 exps = [
@@ -342,6 +312,69 @@ textbox(s, 0.6, 6.6, 12.2, 0.35, "The coloured tag in the top right of each resu
 notes(s, "E1 to E5 are offline Python studies in many_nodes_study/ (scripts in emulation/, analytic/, sim/, fusion/). "
          "E6 is the CARLA + Autoware closed-loop harness in CARLA_Autoware_Baseline/: built and one demo run, the "
          "baseline matrix (60 runs, about 37 h assumed) waits for a go.")
+
+# ---------------- 2a. results at a glance ----------------
+s = slide("Results at a glance", "overview of my simulations")
+glance = [
+    ("E1", "Detection follows pixels on target: a pedestrian needs 35 px. One 256 px node per camera loses "
+           "pedestrians beyond about 15 m; narrow 256 px nodes match the full camera [M].", "holds"),
+    ("E2", "Urban 50 km/h needs 18 nodes (34 with every direction seen twice). Highway range needs radar. Random "
+           "node failures leave no blind spot; dirt or a lost bus segment can [D][A].", "depends on ODD"),
+    ("E3", "What the node sends matters most: node ROIs + LiDAR reach 0.148 mAP, object lists 0.067; node ROIs "
+           "equal central ROIs in class-aware recall [M].", "ROIs, not objects"),
+    ("E4", "Tracked over time: node ROIs keep 72 % of the baseline, object lists 29 %; camera link 0.7 instead of "
+           "103 Mbit/s [M].", "holds"),
+    ("E5", "5 nodes per camera match the central detector. Central crops cost 0.35x a full-image pass on average "
+           "but 1.04x in busy frames [M].", "no crop gain at nuScenes res."),
+    ("E6", "CARLA + stock Autoware 0.52 with the nuScenes sensor kit drives closed loop (1 demo run). Baseline "
+           "matrix not started.", "next"),
+]
+for i, (code, text, verdict) in enumerate(glance):
+    y = 1.5 + i * 0.86
+    b = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.6), Inches(y + 0.12), Inches(0.7), Inches(0.5))
+    b.adjustments[0] = 0.3
+    b.fill.solid()
+    b.fill.fore_color.rgb = EXP_COL[code]
+    b.line.fill.background()
+    b.text_frame.margin_left = b.text_frame.margin_right = 0
+    b.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+    b.text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
+    rich(b.text_frame.paragraphs[0], code, size=15, color=WHITE, bold=True)
+    textbox(s, 1.5, y, 8.9, 0.8, text, size=14, anchor=MSO_ANCHOR.MIDDLE, space=0)
+    textbox(s, 10.6, y, 2.15, 0.8, verdict, size=13, color=EXP_COL[code], bold=True, anchor=MSO_ANCHOR.MIDDLE,
+            space=0)
+legend_labels(s)
+notes(s, "Go over this quickly; every later result slide carries the tag of the experiment it comes from.")
+
+# ---------------- 2. answer first ----------------
+s = slide("The answer in three lines", "summary")
+cards = [
+    ("Where it plugs in", "The 2D camera detector stage. Autoware's camera-LiDAR fusion consumes "
+                          "**rois{i}** per camera. The node produces those ROIs; fusion, tracking, "
+                          "prediction and planning stay unchanged."),
+    ("What runs on the node", "ISP, one int8 2D detector at 256 px per frame, NMS, mapping boxes to "
+                              "full-image coordinates, a timestamped packet of about 12 B per box [M]."),
+    ("Can it run there", "Yes on an STM32N6-class MCU: YOLOv8n 256 px in 23.8 ms of a 33.3 ms frame [S]. "
+                         "Needs several narrow nodes per camera for range; board numbers still to measure."),
+]
+for i, (h, b) in enumerate(cards):
+    x = 0.6 + i * 4.1
+    box = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(1.9), Inches(3.8), Inches(4.3))
+    box.adjustments[0] = 0.05
+    box.fill.solid()
+    box.fill.fore_color.rgb = AMBER_SOFT if i == 0 else TEAL_SOFT
+    box.line.fill.background()
+    circ = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x + 0.3), Inches(2.2), Inches(0.6), Inches(0.6))
+    circ.fill.solid()
+    circ.fill.fore_color.rgb = AMBER if i == 0 else TEAL
+    circ.line.fill.background()
+    ct = circ.text_frame
+    ct.paragraphs[0].alignment = PP_ALIGN.CENTER
+    rich(ct.paragraphs[0], str(i + 1), size=18, color=WHITE, bold=True)
+    textbox(s, x + 0.3, 3.0, 3.3, 0.5, h, size=20, font=HEAD, bold=True)
+    textbox(s, x + 0.3, 3.6, 3.3, 2.5, b, size=15)
+legend_labels(s)
+notes(s, "Main message first. Amber is used throughout the deck for what changes relative to the baseline.")
 
 # ---------------- 2c. one frame through the testbench ----------------
 s = slide("One nuScenes keyframe through the testbench", "what the simulations look like")
@@ -426,14 +459,15 @@ call.adjustments[0] = 0.05
 call.fill.solid()
 call.fill.fore_color.rgb = AMBER_SOFT
 call.line.fill.background()
-textbox(s, 8.8, 1.9, 3.8, 3.1, [
-    "**The hook already exists**",
-    "\"By default, Autoware expects that YOLOX runs on another computer, and it reads the ROIs from "
-    "/perception/object_recognition/detection/roisN\" [5]. enable_2d_detection defaults to false [5].",
-    "Our CARLA baseline starts 6 YOLOX nodes itself to publish rois0..5.",
-], size=14, space=8)
-textbox(s, 0.6, 6.6, 12.2, 0.4, "Mode camera_lidar_radar_fusion, as in our CARLA baseline. Traffic lights come from "
-                                "CARLA ground truth there; the LiDAR occupancy grid feeds planning directly.",
+textbox(s, 8.75, 1.85, 3.9, 3.2, [
+    "**What the camera ROIs do in Autoware** [5]",
+    "**roi_cluster_fusion:** gives LiDAR clusters a class.",
+    "**roi_detected_object_fusion:** updates the class of LiDAR (CenterPoint) objects.",
+    "**roi_pointcloud_fusion:** makes unknown objects from LiDAR points inside ROIs.",
+    "ROIs never make a 3D object on their own. The occupancy grid is LiDAR only.",
+], size=13, space=6)
+textbox(s, 0.6, 6.6, 12.2, 0.4, "Mode camera_lidar_radar_fusion, as in our CARLA baseline. The detector is off by "
+                                "default: Autoware expects the ROIs from another computer [5] (next slide).",
         size=11, color=MUTED)
 notes(s, "This is exactly what our CARLA + Autoware baseline runs (CARLA_Autoware_Baseline/docs/ARCHITECTURE.md). "
          "Amber = the camera branch, the only part a camera node replaces. Teal = prediction, where the "
@@ -469,7 +503,7 @@ rows = [
                                                          "-0.002 [-0.031, +0.025] [M]", "Yes, main"],
     ["Same, plus crops for a central detector", "boxes + full-res crops on request",
      "region manager + YOLOX on crops, still publishes rois{i}", "crop recall 0.35 vs 0.35 ped. (5 nodes/cam) [M]",
-     "Next step"],
+     "Option, hi-res only"],
     ["Mask into point-cloud fusion (paint)", "3-class mask, 53-65 B", "mask{i} into segmentation fusion",
      "best mAP 0.201, nothing left if LiDAR fails [M]", "Option"],
     ["3D objects into merger / tracker", "3D object list, about 16 B/object", "extra tracker input channel",
@@ -840,6 +874,36 @@ notes(s, "The 5-node result re-tiles each existing nuScenes camera image (gating
          "driven layout (r1_requirement_layout.py, requirements assumed) and the Monte Carlo simulator cover "
          "positions and failures at geometry level only.")
 
+# ---------------- 9c. separate camera modules ----------------
+s = slide("Our setup: separate small cameras, so far emulated as tiles", "7 · caveat")
+badge(s, "E1", "E2", "E3")
+textbox(s, 0.6, 1.5, 5.6, 0.35, "EMULATED IN THE STUDY", size=12, color=MUTED, bold=True, space=0)
+chip(s, 0.6, 1.9, 2.3, 1.0, "1 nuScenes camera\n1600x900, 65 deg")
+for k in range(5):
+    chip(s, 3.35 + k * 0.6, 2.0, 0.52, 0.8, "256", fill=AMBER_SOFT, outline=AMBER, size=11)
+arrow(s, 2.9, 2.4, 3.35, 2.4)
+textbox(s, 0.6, 3.0, 5.6, 0.6, "5 tiles cut from one image, resized to 256 px: same viewpoint, same instant, same "
+                               "calibration, same image quality.", size=13, color=MUTED)
+textbox(s, 0.6, 3.85, 5.6, 0.35, "PLANNED SETUP", size=12, color=AMBER, bold=True, space=0)
+for k in range(5):
+    chip(s, 0.6 + k * 1.1, 4.25, 0.95, 1.0, f"node {k + 1}\nown lens", fill=AMBER_SOFT, outline=AMBER, size=11)
+textbox(s, 0.6, 5.35, 5.6, 0.9, "5 modules, each its own lens, sensor, clock and pose. The pixels per degree per "
+                                "node are the same, so the recall results carry over [D].", size=13, color=MUTED)
+rows = [
+    ["New with separate modules", "What we know so far"],
+    ["Calibration per node", "1 deg yaw error costs 0.036 mAP in ROI fusion [M]"],
+    ["Clock per node", "free-running 30 Hz: up to 0.46 m error at 50 km/h [D]; Autoware has per-camera "
+                       "timestamp offsets [5]"],
+    ["Different poses", "parallax at tile seams; duplicates already 0.13 to 0.23 per object when co-located [M]"],
+    ["Cheap modules", "noise, exposure, low light: not tested"],
+    ["Autoware ROI inputs", "launch declares camera0 to camera8 [5]: 30 nodes need grouping per sector or a "
+                            "fusion change"],
+]
+table(s, 6.6, 1.55, [2.1, 4.05], rows, size=12, row_h=0.72)
+notes(s, "The emulation equals ideal co-located narrow cameras. The detection results depend on pixels per degree, "
+         "which the planned modules keep, so recall should carry over; what is new are the system effects listed "
+         "here. The yaw sensitivity is from the fusion testbench (E3), the sync error from the analytic study (E2).")
+
 # ---------------- 10. expected effect ----------------
 s = slide("Expected effect: node ROIs keep most of the baseline", "8 · measured in the testbench")
 badge(s, "E4")
@@ -850,20 +914,22 @@ for i, (num, lab, col) in enumerate([("72 %", "of baseline tracked mAP with\nnod
     textbox(s, x, 1.6, 3.9, 1.0, num, size=54, color=col, font=HEAD, bold=True, space=0)
     textbox(s, x, 2.65, 3.9, 0.9, lab, size=15, color=MUTED)
 rows = [
-    ["Design", "Link", "Tracked mAP", "Object area wrongly free"],
-    ["B0 baseline: images to central YOLOX + LiDAR", "124 Mbit/s", "0.212", "5.7 %"],
+    ["Design", "Link", "Tracked mAP", "Free space from", "Wrongly free"],
+    ["B0 baseline: images to central YOLOX + LiDAR", "124 Mbit/s", "0.212", "LiDAR only", "5.7 %"],
     [("B1 node ROIs + LiDAR points (this proposal)", AMBER_SOFT), ("22 Mbit/s", AMBER_SOFT),
-     ("0.152", AMBER_SOFT), ("16.1 %", AMBER_SOFT)],
-    ["B2 object lists everywhere", "1.6 Mbit/s", "0.061", "14.9 %"],
-    ["B3 camera nodes + radar, no LiDAR", "1.2 Mbit/s", "0.062", "22.6 %"],
+     ("0.152", AMBER_SOFT), ("LiDAR + node columns", AMBER_SOFT), ("16.1 %", AMBER_SOFT)],
+    ["B2 object lists everywhere", "1.6 Mbit/s", "0.061", "LiDAR + node columns", "14.9 %"],
+    ["B3 camera nodes + radar, no LiDAR", "1.2 Mbit/s", "0.062", "node columns only", "22.6 %"],
 ]
-table(s, 0.6, 3.75, [5.6, 2.0, 2.0, 2.6], rows, size=14, row_h=0.46)
-textbox(s, 0.6, 6.15, 12.2, 0.45, "Testbench: Autoware fusion reimplemented in Python, 404 nuScenes mini keyframes, "
-                                  "classical LiDAR clustering. Read as relative results; CARLA closed loop will give "
-                                  "the end-to-end answer.", size=12, color=MUTED)
+table(s, 0.6, 3.75, [4.9, 1.6, 1.6, 2.6, 1.45], rows, size=14, row_h=0.46)
+textbox(s, 0.6, 6.1, 12.2, 0.55, "Wrongly free = share of object footprints the free-space map declares free. The "
+                                 "extra error in B1 and B2 comes from the nodes' own free-space columns added in these "
+                                 "bundles. With ROIs only, as proposed, free space stays the LiDAR grid of B0.",
+        size=12, color=MUTED)
 legend_labels(s)
-notes(s, "B1 keeps LiDAR points for range; the gap to B0 is mostly far objects and the 256 px detector. "
-         "Wrongly free area matters for planning: without LiDAR (B3) node free space clears 23 % of object footprints.")
+notes(s, "Testbench: Autoware fusion reimplemented in Python, 404 nuScenes mini keyframes, classical LiDAR clustering; "
+         "relative results. The objects in B0 and B1 use the same fusion; only the ROI source differs (central 1280 px "
+         "detector vs 12 nodes per camera). Autoware's occupancy grid uses LiDAR only, so camera ROIs cannot change it.")
 
 # ---------------- 10b. what the central computer ends up with ----------------
 s = slide("What the central computer ends up with, per interface", "same keyframe, top view")
@@ -878,8 +944,64 @@ textbox(s, 8.25, 1.6, 4.5, 4.9, [
 ], size=14, bullets=True, space=10)
 notes(s, "Single frame only, to make the interfaces visible; the scored numbers are on the previous slide.")
 
+# ---------------- 10c. computational scaling ----------------
+GF_256, GF_1280 = 1.04, 14.96          # GFLOPs per YOLO11n inference (MEASURED)
+GF_PER_MPX = GF_1280 / (1280 * 720 / 1e6)
+ORIN_BUDGET = 275e3 * 0.30             # GFLOPs/s: Orin 64GB INT8 TOPS [18 in report] x 30 % utilisation (ASSUMED)
+s = slide("Computational scaling: the central camera load stops growing", "9 · scaling")
+badge(s, "E4")
+cams = list(range(1, 15))
+cd = CategoryChartData()
+cd.categories = [str(n) for n in cams]
+cd.add_series("central, 8 Mpx cameras at 30 Hz [D][A]", [round(n * 8 * GF_PER_MPX * 30) for n in cams])
+cd.add_series("central, nuScenes cameras (1280 px, 12 Hz) [D]", [round(n * GF_1280 * 12) for n in cams])
+cd.add_series("node ROIs: central camera DNN = 0", [0] * len(cams))
+cd.add_series("one Orin at 30 % utilisation [S][A]", [round(ORIN_BUDGET)] * len(cams))
+gf = s.shapes.add_chart(XL_CHART_TYPE.LINE, Inches(0.5), Inches(1.5), Inches(7.0), Inches(5.0), cd)
+ch = gf.chart
+ch.has_title = True
+ch.chart_title.text_frame.text = "Central camera DNN load (GFLOPs/s) vs number of cameras"
+ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(13)
+ch.has_legend = True
+ch.legend.position = XL_LEGEND_POSITION.BOTTOM
+ch.legend.include_in_layout = False
+ch.legend.font.size = Pt(11)
+for ser, (col, wd, dash) in zip(ch.plots[0].series, [(RED, 3, None), (INK, 3, None), (AMBER, 3.5, None),
+                                                     (GREY_D, 2, 4)]):
+    ser.format.line.color.rgb = col
+    ser.format.line.width = Pt(wd)
+    if dash:
+        ser.format.line.dash_style = dash
+    ser.smooth = False
+va = ch.value_axis
+va.minimum_scale, va.maximum_scale = 0, 90000
+va.major_gridlines.format.line.color.rgb = GREY
+va.tick_labels.font.size = Pt(11)
+va.tick_labels.font.color.rgb = MUTED
+va.tick_labels.number_format = '#,##0'
+va.tick_labels.number_format_is_linked = False
+ch.category_axis.tick_labels.font.size = Pt(11)
+ch.category_axis.tick_labels.font.color.rgb = MUTED
+rows = [
+    ["nuScenes rig", "Central cam. DNN", "On nodes", "Camera link"],
+    ["Baseline, 6 cameras", "1,077 GFLOPs/s [D]", "0", "103 Mbit/s [M]"],
+    [("30 ROI nodes", AMBER_SOFT), ("0", AMBER_SOFT), ("936 GFLOPs/s [D]", AMBER_SOFT), ("0.7 Mbit/s [M]", AMBER_SOFT)],
+]
+table(s, 7.75, 1.55, [1.55, 1.35, 1.15, 0.95], rows, size=11, row_h=0.5)
+textbox(s, 7.75, 3.25, 5.0, 3.3, [
+    "With ROI nodes the central computer runs **no camera DNN**, whatever the number of cameras. Central work "
+    "follows the number of objects, not cameras x megapixels.",
+    "14 cameras of 8 Mpx would need about 66 % of an Orin centrally [S][A].",
+    "**Caveat:** the DNN work moves to the nodes, it does not disappear (936 vs 1,077 GFLOPs/s).",
+], size=13, bullets=True, space=7)
+textbox(s, 0.6, 6.55, 12.2, 0.4, "YOLO11n 1.04 GFLOPs at 256 px and 14.96 at 1280 px [M]; nodes at 30 Hz [A]; central "
+                                 "cost linear in pixels [A]. Model: fusion/scaling.py.", size=11, color=MUTED, space=0)
+notes(s, "Derived from measured per-inference GFLOPs. 30 nodes x 1.04 GFLOPs x 30 Hz = 936 GFLOPs/s on the nodes; "
+         "6 x 14.96 x 12 Hz = 1,077 GFLOPs/s centrally today. Central fusion still projects LiDAR clusters into "
+         "every camera input, which grows a little with the number of ROI inputs; not modelled here.")
+
 # ---------------- 11. gate and crop ----------------
-s = slide("Next step that keeps the same edit point: gate and crop", "9 · option")
+s = slide("Gate and crop: only worth it with high-resolution sensors", "10 · option")
 badge(s, "E5")
 chip(s, 0.6, 1.8, 2.6, 1.1, "gate nodes\n256 px detector", fill=AMBER_SOFT, outline=AMBER)
 chip(s, 3.8, 1.8, 2.8, 1.1, "region manager\nmerge, rank, budget N", fill=AMBER_SOFT, outline=AMBER)
@@ -888,24 +1010,27 @@ chip(s, 10.4, 1.8, 2.35, 1.1, "fusion onward\nunchanged", fill=TEAL_SOFT)
 arrow(s, 3.2, 2.35, 3.8, 2.35, color=AMBER, label="regions")
 arrow(s, 6.6, 2.35, 7.2, 2.35, color=AMBER, label="crops")
 arrow(s, 9.8, 2.35, 10.4, 2.35, label="rois{i}")
-textbox(s, 0.6, 3.3, 6.0, 3.2, [
-    "Node also keeps about 100 ms of full-resolution frames and cuts crops on request (2x the object, "
-    "at least 192 px).",
-    "Central detector runs only on crops: 0.35x the full-image cost on average, 1.04x at p95 with 5 nodes per "
-    "camera [M].",
-    "Same rois{i} output, so Autoware after the detector stays unchanged.",
-], size=15, bullets=True)
+textbox(s, 0.6, 3.3, 6.1, 3.2, [
+    "Node keeps its full sensor frame and sends a crop on request; the central detector runs on crops only.",
+    "Measured on nuScenes (crops of the 1600x900 image): 0.35x the cost of one full-image pass on average, "
+    "**1.04x at p95** (about 15 crops in busy frames) [M]. At this resolution: no saving when it matters.",
+    "**In our setup** each node is its own small-FOV camera: there is no larger image to crop. Crops only add "
+    "something if the node sensor has more pixels than its 256 px network uses.",
+], size=14, bullets=True, space=8)
 textbox(s, 7.0, 3.3, 5.8, 2.2, [
-    "**Why it matters:** central camera load becomes a designed budget instead of cameras x megapixels. "
-    "Orin ISP 1.85 GPix/s [8] saturates at about 7 cameras of 8.3 MP at 30 Hz [D].",
-    "**Risk on the MCU:** a full frame does not fit in 4.2 MB SRAM; crops need external PSRAM.",
+    "**Where it could pay:** high-resolution sensors (crop cost stays fixed, full image grows with Mpx) and a "
+    "crop cap; Orin ISP 1.85 GPix/s [8] saturates at about 7 cameras of 8.3 MP at 30 Hz [D].",
+    "Not measured: recall loss under a crop cap.",
 ], size=14, bullets=True)
 pic(s, SRC / "orin_datasheet_isp.png", 7.0, 5.55, w=5.75, crop=(0.13, 0.43, 0.1, 0.38))
 textbox(s, 7.0, 6.35, 5.75, 0.3, "NVIDIA Jetson AGX Orin data sheet, p. 12 [8], highlight added", size=10,
         color=MUTED, space=0)
 legend_labels(s)
-notes(s, "This is the scaling argument from the literature study: no published system lets a per-camera MCU detector "
-         "select regions for a central full-resolution model (closest: RT-BEV and Panopticus, which select centrally).")
+notes(s, "Cost = crops x 1.04 GFLOPs (YOLO11n at 256 px) / 14.96 GFLOPs (YOLO11n on the whole image at 1280 px), per "
+         "image (gating_check.py). Mean 5.06 crops per image with 5 nodes per camera, about 15 at p95. Each detected "
+         "object gets its own crop; overlapping crops are not merged and there is no cap in this measurement. More or "
+         "better nodes find more objects, so they request more crops. Literature: no published system lets a "
+         "per-camera MCU detector select regions for a central model (closest: RT-BEV, Panopticus).")
 
 # ---------------- 12. literature in one slide ----------------
 s = slide("Literature: why the node's job is to decide where to look", "10 · positioning")
