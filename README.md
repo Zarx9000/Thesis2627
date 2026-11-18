@@ -3,7 +3,7 @@
 Master's thesis 2026-2027, KU Leuven (EAVISE):
 **Integration of Smart Sensor Nodes in Software-Defined Vehicles**, node track.
 
-Smart sensor nodes on ultra-low-power MCUs (GAP9) pre-process camera data and send compact
+Smart sensor nodes on low-power MCUs or MPUs (target device not yet chosen, see [`MCU_Selection/`](MCU_Selection/)) pre-process camera data and send compact
 outputs (depth, segmentation, obstacle lists) to a central computer instead of raw pixels.
 
 ## Contents
