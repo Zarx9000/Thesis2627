@@ -47,6 +47,14 @@ Cb_mixed_multicrop,near_field,person,180,1.0,1.0,0.628
 Cb_mixed_multicrop,rear_adjacent_lane,motorcycle,138,1.0,0.855,1.0
 Cb_mixed_multicrop,turn_across_path,vehicle,78,1.0,1.0,1.0
 Cb_mixed_multicrop,vru_crossing,person,312,1.0,1.0,1.0
+C320_mixed_320px,blind_spot,motorcycle,120,1.0,1.0,0.833
+C320_mixed_320px,forward_stopping,person,63,1.0,1.0,1.0
+C320_mixed_320px,forward_stopping,vehicle,63,1.0,1.0,1.0
+C320_mixed_320px,junction_departure,vehicle,424,1.0,0.783,1.0
+C320_mixed_320px,near_field,person,180,1.0,1.0,0.628
+C320_mixed_320px,rear_adjacent_lane,motorcycle,138,1.0,0.841,1.0
+C320_mixed_320px,turn_across_path,vehicle,78,1.0,1.0,1.0
+C320_mixed_320px,vru_crossing,person,312,1.0,1.0,1.0
 L_AV2_roof_ring,blind_spot,motorcycle,120,0.917,0.917,0.5
 L_AV2_roof_ring,forward_stopping,person,63,1.0,1.0,1.0
 L_AV2_roof_ring,forward_stopping,vehicle,63,1.0,1.0,1.0

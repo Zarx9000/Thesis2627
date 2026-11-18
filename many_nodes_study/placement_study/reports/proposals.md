@@ -78,3 +78,47 @@ The proposals already span distinct profiles:
 ## What the models contain
 
 Each `.glb` holds the CARLA Prius mesh (window glass translucent), the pod housings, every module at true size (body plus lens barrel), one FOV frustum per node coloured by tier and drawn 2.5 m long, and the LiDAR and five radars at the nuScenes poses. The models open in any glTF viewer (Windows 3D Viewer, Blender, https://gltf-viewer.donmccurdy.com).
+
+## Update 2026-11-18 (second pass): design fixes, density sweep, 320 px variant
+
+All numbers below are geometric checks (fraction of requirement points met), measured in the same run against the baseline `REF_nuscenes`. "pts" = percentage points vs REF.
+
+### Design fixes
+- **Front near field:** the bonnet hides the ground 2 m ahead from the windscreen node; C missed those 7 points. Turning the corner wide nodes inward made it worse (0.94); a single wide node at the front bumper centre (7th pod) gives 1.00 for C, C90, Cb and C320.
+- **Node board:** each module is now 10 mm deeper (ASSUMED) for the node processor, power and network PHY in place of the GMSL serializer. All housings still clear the body (0 conflicts).
+- **Mirror pods:** stacking the two modules vertically does not remove the protrusion (now 52 mm beyond the mirror width with the node board). The mirror underside only exists beyond y = 0.95 m (MEASURED), and a horizontal 120 deg module is 68 mm long. A production surround-view camera avoids this with a downward 190 deg fisheye; with the 120 deg catalogue modules, a standing person's head at 2 m is out of view when pointing down. Kept, and flagged.
+- **GPU ray casting:** `scripts/gpu_ray.py` gives identical results to the CPU path (max difference 0.0 on all proposals).
+
+### Main candidates vs the baseline
+
+| | REF nuScenes | C | C90 | Cb (multi-crop) | C320 (320 px crops) |
+|---|---|---|---|---|---|
+| Pods / nodes / modules | 6 / 6 cameras | 7 / 25 / 25 | 7 / 35 / 35 | 7 / 25 / 15 | 7 / 23 / 23 |
+| Slowest node | central | 30 Hz | 30 Hz | 10 Hz | 26.8 Hz |
+| Junction 104 m, 90 % | 0.57 | 0.78 (+21 pts) | 0.99 (+42) | 0.78 (+21) | 0.78 (+21) |
+| Rear lane (motorcycle), 90 % | 0.26 | 0.85 (+59) | 0.94 (+68) | 0.86 (+60) | 0.84 (+58) |
+| Crossing pedestrian / cyclist, 90 % | 0.65 | 1.00 (+35) | 1.00 (+35) | 1.00 (+35) | 1.00 (+35) |
+| Turn across path, 90 % | 0.74 | 1.00 (+26) | 1.00 (+26) | 1.00 (+26) | 1.00 (+26) |
+| Person fully seen at 2 m | 0.13 | 1.00 (+87) | 1.00 (+87) | 1.00 (+87) | 1.00 (+87) |
+| Blind spot | 0.73 | 1.00 (+27) | 1.00 (+27) | 1.00 (+27) | 1.00 (+27) |
+
+The 320 px variant saves 2 nodes (one each in the forward and rear fans) for the same coverage at 26.8 Hz; the pixel thresholds it uses were measured on 256 px tiles.
+
+### Pixel-density sweep at equal budget (`scripts/density_profiles.py`, `results/density_summary.csv`)
+
+Same 7 pod positions and near-field nodes as C; range nodes spread over 8 sectors of 45 deg by profile; equal node count (= equal inferences per second, all at 30 Hz). Mean over the six range requirements:
+
+| Profile | 18 range nodes: 50 % / 90 % (vs REF) | 28 range nodes: 50 % / 90 % (vs REF) |
+|---|---|---|
+| REF nuScenes rig | 0.94 / 0.66 | |
+| uniform | 0.90 / 0.78 (+12) | 0.93 / 0.64 (-2) |
+| front-weighted | 0.90 / 0.78 (+12) | 0.92 / 0.81 (+16) |
+| side-weighted | 0.88 / 0.56 (-10) | 0.95 / 0.87 (+21) |
+| rear-weighted | 0.89 / 0.57 (-8) | 0.94 / 0.87 (+21) |
+| nuScenes-like | 0.90 / 0.78 (+12) | 0.94 / 0.85 (+19) |
+| requirement-driven | 0.92 / 0.63 (-2) | **0.99 / 0.93 (+27)** |
+| C (hand-shaped sectors, 18 range nodes) | **1.00 / 0.94 (+28)** | |
+
+Findings:
+1. At the larger budget the requirement-driven distribution wins clearly; the uniform one is the worst and does not even beat the nuScenes rig at the 90 % criterion.
+2. At the small budget no fixed 45 deg grid works: a tele fan over a whole 45 deg sector costs 4 nodes, so the budget runs out before the side and rear sectors get one. C reaches the best result with the same 18 range nodes because its sectors follow the requirement geometry (72 deg forward, 36 deg per side where crossing traffic appears, 44 deg rear) and the diagonals get only wide nodes. **Sector shape matters as much as the density split.**

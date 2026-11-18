@@ -185,6 +185,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const TIER = {
   tele: { c: "#dc3c28", label: "tele 15 deg, 17 px/deg" },
   tele2: { c: "#96147a", label: "tele2 7.5 deg, 34 px/deg" },
+  tele320: { c: "#e0607a", label: "tele 320 px, 18.7 deg" },
   mid: { c: "#f0961e", label: "mid 31 deg, 8 px/deg" },
   wide_sq: { c: "#3c8cdc", label: "wide square 58 deg" },
   wide_full: { c: "#28aa5a", label: "wide 120 deg" },
@@ -458,8 +459,21 @@ function renderPanel() {
   const order = ["forward_stopping", "vru_crossing", "turn_across_path", "junction_departure", "rear_adjacent_lane", "blind_spot", "near_field"];
   const rows = [...P.coverage].sort((a, b) => order.indexOf(a.scenario) - order.indexOf(b.scenario) || a.cls.localeCompare(b.cls));
   const cover = new Set(["blind_spot", "near_field"]);
-  $("covTable").innerHTML = `<tr><th>Scenario</th><th>Target</th><th style="text-align:right">50 %</th><th style="text-align:right">90 %</th></tr>` +
-    rows.map((c) => `<tr><td>${D.scenarios[c.scenario]}</td><td>${c.cls}</td><td class="num">${pill(c.h50)}</td><td class="num">${cover.has(c.scenario) ? "<span class=\"note\">coverage</span>" : pill(c.h90)}</td></tr>`).join("");
+  const refP = D.proposals.find((p) => p.name === "REF_nuscenes");
+  const refOf = (c) => refP.coverage.find((r) => r.scenario === c.scenario && r.cls === c.cls);
+  const delta = (v, r) => {
+    if (isRef) return "";
+    const d = v - r;
+    const cls = d > 0.005 ? "good" : d < -0.005 ? "bad" : "muted";
+    return `<span style="color:var(--${cls})">${d >= 0 ? "+" : "-"}${Math.abs(d * 100).toFixed(0)}</span>`;
+  };
+  $("covTable").innerHTML = `<tr><th>Scenario</th><th>Target</th><th style="text-align:right">50 %</th><th style="text-align:right">90 %</th><th style="text-align:right">vs nuScenes, pts (50 / 90)</th></tr>` +
+    rows.map((c) => {
+      const r = refOf(c);
+      const h90 = cover.has(c.scenario) ? "<span class=\"note\">coverage</span>" : pill(c.h90);
+      const d = isRef ? "<span class=\"note\">baseline</span>" : `${delta(c.h50, r.h50)}${cover.has(c.scenario) ? "" : " / " + delta(c.h90, r.h90)}`;
+      return `<tr><td>${D.scenarios[c.scenario]}</td><td>${c.cls}</td><td class="num">${pill(c.h50)}</td><td class="num">${h90}</td><td class="num">${d}</td></tr>`;
+    }).join("");
   $("podTable").innerHTML = `<tr><th>Pod</th><th>Mount</th><th style="text-align:right">Centre x, y, z</th><th style="text-align:right">Size</th><th style="text-align:right">Nodes</th></tr>` +
     P.pods.map((p) => `<tr data-pod="${p.name}"><td>${p.name}</td><td>${p.zone_desc}${p.beyond_mirror_mm > 0.5 ? ` <span class="note">(${p.beyond_mirror_mm.toFixed(0)} mm beyond mirror width)</span>` : ""}${p.above_roof_mm > 0.5 ? ` <span class="note">(${p.above_roof_mm.toFixed(0)} mm above roof)</span>` : ""}</td>` +
       `<td class="num">${p.centre.map((v) => (v * 1000).toFixed(0)).join(", ")}</td><td class="num">${[p.size[1], p.size[2], p.size[0]].map((v) => (v * 1000).toFixed(0)).join(" x ")}</td><td class="num">${p.nodes.length}</td></tr>`).join("");
@@ -550,10 +564,15 @@ function loop() { controls.update(); renderer.render(scene, camera); requestAnim
 // ---------- load
 fetch("viewer_data.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((data) => {
   D = data;
+  const group = (n) => (n === "REF_nuscenes" ? "Baseline" : n.startsWith("D") ? "Density sweep (equal budget)" : n.startsWith("L_") ? "Literature layouts" : "Proposals");
+  let lastGroup = "";
   $("propList").innerHTML = D.proposals.map((p, i) => {
     const s = p.summary;
     const isRef = p.name === "REF_nuscenes";
-    return `<button class="prop" data-i="${i}"><span>${p.name.replace(/_/g, " ")}</span><small>${isRef ? "6 cameras" : `${s.nodes} nodes`}, ${s.pods} pods</small></button>`;
+    const g = group(p.name);
+    const head = g !== lastGroup ? `<div class="note" style="margin-top:6px;text-transform:uppercase;letter-spacing:0.06em">${g}</div>` : "";
+    lastGroup = g;
+    return `${head}<button class="prop" data-i="${i}"><span>${p.name.replace(/_/g, " ")}</span><small>${isRef ? "6 cameras" : `${s.nodes} nodes`}, ${s.pods} pods</small></button>`;
   }).join("");
   document.querySelectorAll(".prop").forEach((b) => b.addEventListener("click", () => select(+b.dataset.i)));
   scene.background = new THREE.Color(css("--viewport"));

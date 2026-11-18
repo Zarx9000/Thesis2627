@@ -20,6 +20,7 @@ Proposals (each returns a list of pods; at most 8 pods by the user's Autoware co
               ground 2 m ahead from the windscreen), tailgate pod
     C90       as C, with native crops (tele2) where the 90 % criterion needs more than 17 px/deg (sides, rear)
     Cb        as C, variant (b): one 60 deg module runs all tele crops of a fan in turn (fewer modules, lower rate)
+    C320      as C with 320 px tele crops (18.7 deg each at the same 17.0 px/deg) at the 320 px rate (26.8 Hz DERIVED)
     L_AV2     Argoverse 2 style: one roof-centre pod with a full tele ring + wide nodes
     L_WS      WoodScape style: near-field wide nodes at front, rear and both mirrors + forward tele fan
     L_TSL     Tesla style: windscreen cluster (tele / mid / wide), B-pillar and fender side pods, rear pod
@@ -76,10 +77,10 @@ def prop_B(car, T):
     ]
 
 
-def prop_C(car, T, side="tele", rear="tele", multi_crop=False, tag="C"):
-    ts, tr = T[side], T[rear]
+def prop_C(car, T, side="tele", rear="tele", multi_crop=False, tag="C", front="tele"):
+    ts, tr, tf = T[side], T[rear], T[front]
     return [
-        P.build_pod(car, f"{tag}_ws", "windscreen_top_in", 0.0, P.fan(T["tele"], 0.0, 72.0, OVERLAP) + [(T["wide_full"], 0.0, -15.0)],
+        P.build_pod(car, f"{tag}_ws", "windscreen_top_in", 0.0, P.fan(tf, 0.0, 72.0, OVERLAP) + [(T["wide_full"], 0.0, -15.0)],
                     multi_crop=multi_crop),
         P.build_pod(car, f"{tag}_fcl", "front_corner_l", 80.0, P.fan(ts, 0.0, 36.0, OVERLAP) + [(T["wide_full"], -30.0, None)], multi_crop=multi_crop),
         P.build_pod(car, f"{tag}_fcr", "front_corner_r", -80.0, P.fan(ts, 0.0, 36.0, OVERLAP) + [(T["wide_full"], 30.0, None)], multi_crop=multi_crop),
@@ -126,6 +127,7 @@ def all_proposals(car):
         "C_mixed": prop_C(car, T),
         "C90_mixed_native_sides": prop_C(car, T, side="tele2", rear="tele2", tag="C90"),
         "Cb_mixed_multicrop": prop_C(car, T, multi_crop=True, tag="Cb"),
+        "C320_mixed_320px": prop_C(car, T, side="tele320", rear="tele320", front="tele320", tag="C320"),
         "L_AV2_roof_ring": prop_L_AV2(car, T),
         "L_WS_nearfield": prop_L_WS(car, T),
         "L_TSL_tesla_like": prop_L_TSL(car, T),

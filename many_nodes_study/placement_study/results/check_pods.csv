@@ -40,6 +40,13 @@ Cb_mirl,mirror_l,False,plastiCbLACK,2,2,72.3134,68.0,78.9424,2.3904,1.0028,0.957
 Cb_mirr,mirror_r,False,plastiCbLACK,2,2,72.3134,68.0,78.9424,2.3904,-1.0028,0.9579,0,False,0.0,110.0769,51.6769,0.0,Cb_mixed_multicrop,0.0
 Cb_front,front_bumper,False,PolishedAluminiumBlack_Inst,1,1,36.0,36.0,70.04,3.6873,-0.0025,0.557,0,False,24.0,0.0,0.0,0.0,Cb_mixed_multicrop,0.0
 Cb_rear,rear_top,False,MI_BodyWStaticMesh2,5,3,127.3436,36.0,78.7924,-0.7958,-0.0006,1.2291,0,False,0.0,0.0,0.0,0.0,Cb_mixed_multicrop,0.0
+C320_ws,windscreen_top_in,True,GlassInstance,6,6,167.0005,68.0,83.0884,1.9572,0.0,1.3249,0,False,0.0,0.0,0.0,0.0,C320_mixed_320px,0.4558
+C320_fcl,front_corner_l,False,MI_BodyWStaticMesh2,4,4,183.4819,36.0,83.106,3.5535,0.8379,0.5776,0,False,18.0,0.0,0.0,0.0,C320_mixed_320px,0.0
+C320_fcr,front_corner_r,False,MI_BodyWStaticMesh2,4,4,183.4819,36.0,83.106,3.5531,-0.8376,0.5776,0,False,18.0,0.0,0.0,0.0,C320_mixed_320px,0.0
+C320_mirl,mirror_l,False,plastiCbLACK,2,2,72.3134,68.0,78.9424,2.3904,1.0028,0.9576,0,False,0.0,110.0774,51.6774,0.0,C320_mixed_320px,0.0
+C320_mirr,mirror_r,False,plastiCbLACK,2,2,72.3134,68.0,78.9424,2.3904,-1.0028,0.9579,0,False,0.0,110.0769,51.6769,0.0,C320_mixed_320px,0.0
+C320_front,front_bumper,False,PolishedAluminiumBlack_Inst,1,1,36.0,36.0,70.04,3.6873,-0.0025,0.557,0,False,24.0,0.0,0.0,0.0,C320_mixed_320px,0.0
+C320_rear,rear_top,False,MI_BodyWStaticMesh2,4,4,166.983,36.0,79.4784,-0.7962,-0.0006,1.2294,0,False,0.0,0.0,0.0,0.0,C320_mixed_320px,0.0
 AV2_roof,roof_centre,False,MI_BodyWStaticMesh2,33,33,448.7624,68.0,446.3774,1.0989,-0.0005,1.5715,0,False,0.0,0.0,0.0,80.6808,L_AV2_roof_ring,0.5941
 WS_front,front_bumper,False,PolishedAluminiumBlack_Inst,7,7,168.988,68.0,82.8479,3.6939,-0.0028,0.5577,0,False,20.0,0.0,0.0,0.0,L_WS_nearfield,0.0
 WS_mirl,mirror_l,False,plastiCbLACK,1,1,36.0,36.0,70.04,2.3903,0.9942,0.9773,0,False,0.0,84.2465,25.8465,0.0,L_WS_nearfield,0.0

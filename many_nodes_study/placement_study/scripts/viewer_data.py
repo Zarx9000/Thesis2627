@@ -39,7 +39,11 @@ DESCRIPTIONS = {
     "L_AV2_roof_ring": "Argoverse 2 style: one roof-centre housing with a full ring of tele nodes and four wide nodes.",
     "L_WS_nearfield": "WoodScape style: wide nodes at the front, the rear and under both mirrors, plus a forward tele fan (120 deg modules instead of 190 deg fisheyes).",
     "L_TSL_tesla_like": "Tesla style: windscreen cluster (tele, mid, wide), B-pillar side pods, rear-looking fender nodes, rear node.",
+    "C320_mixed_320px": "As C with 320 px tele crops (18.7 deg at 17.0 px/deg) at 26.8 Hz (SOURCED 32.26 ms + 5 ms ASSUMED). Pixel thresholds measured at 256 px are reused.",
 }
+PROFILE_TEXT = {"uniform": "same px/deg in every sector", "front_weighted": "more pixels forward", "side_weighted": "more pixels to the sides",
+                "rear_weighted": "more pixels to the rear", "requirement_driven": "px/deg shaped by the requirement envelope (90 %)",
+                "nuscenes_like": "px/deg shaped like the nuScenes rig"}
 
 SCEN_LABEL = {"forward_stopping": "Object in path", "vru_crossing": "Crossing pedestrian / cyclist", "junction_departure": "Junction, crossing traffic",
               "turn_across_path": "Turn across oncoming", "rear_adjacent_lane": "Rear adjacent lane", "blind_spot": "Blind spot",
@@ -68,6 +72,13 @@ def main():
         models[(cls, False)] = cm.detect_model(base)
         models[(cls, True)] = cm.detect_model(base, node=False)
     props = Q.all_proposals(car)
+    import density_profiles as DP
+    dprops, _ = DP.density_proposals(car)
+    for k, v in dprops.items():
+        b, prof = k[1:].split("_", 1)
+        DESCRIPTIONS[k] = (f"Density sweep, {b} range nodes on the 7 pod positions of C, 8 sectors of 45 deg: {PROFILE_TEXT[prof]}. "
+                           "Near-field wide nodes as in C.")
+        props[k] = v
     out = dict(meta=dict(frame="ego frame: x forward, y left, z up, origin rear-axle centre on the ground; metres, degrees",
                          source="placement_study scripts, 18 Nov 2026",
                          ped_h50_px=round(models[("person", False)]["h50"], 2), ped_h90_px=round(models[("person", False)]["h90"], 2),

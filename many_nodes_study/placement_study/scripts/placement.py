@@ -151,6 +151,7 @@ class Tier:
     net_h: int
     housing: dict
     module_hfov_rect: float = float("nan")   # rectilinear HFOV of the whole module from EFL (DERIVED), for crop grouping
+    fps: float = 30.0                        # node rate with one crop per frame (256 px: 30 Hz target; 320 px: DERIVED)
 
     @property
     def mean_px_per_deg(self):  # used for coverage in 'full' mode (stated HFOV, includes barrel distortion)
@@ -167,6 +168,15 @@ def tiers():
         r = md.loc[(mod, mode)]
         out[k] = Tier(k, mod, mode, float(r.hfov_deg), float(r.vfov_deg), float(r.px_per_deg), float(r.f_net_px),
                       int(r.net_w), int(r.net_h), cat["modules"][mod]["housing_mm"], float(r.hfov_rectilinear_from_efl_deg))
+    # 320 px variant of the tele tier: 2x2 binning + 320 px crop of the 060H module (DERIVED). Rate from the SOURCED
+    # 320x320 STM32N6 time (node_infer_ms_320) + node_pre_post_ms (ASSUMED). The pixel thresholds were measured at
+    # 256 px tiles; they are reused here (flagged in the report).
+    import common as cm
+    t = out["tele"]
+    f_px = float(cat["modules"][t.module]["lens"]["efl_mm"]) / (cat["sensors"]["AR0233AT"]["pixel_um"] / 1000) / 2
+    a = math.degrees(2 * math.atan(160 / f_px))
+    fps = 1000.0 / (cm.C("node_infer_ms_320") + cm.C("node_pre_post_ms"))
+    out["tele320"] = Tier("tele320", t.module, "bin2_320", a, a, f_px * math.pi / 180, f_px, 320, 320, t.housing, t.module_hfov_rect, fps)
     return out
 
 
@@ -358,7 +368,7 @@ def build_pod(car, name, zone, yaw, node_specs, multi_crop=False, pitch_default=
             t, yo, pit = s[0], s[1], s[2]
             if pit is None:
                 pit = nearfield_pitch(front[2])
-            fps = 30.0 / len(g)                                # variant b: crops share the module's inference budget
+            fps = t.fps / len(g)                               # variant b: crops share the module's inference budget
             pod.nodes.append(Node(f"{mid}_c{k}", t, front.copy(), yaw + yo, pit, name, mid, fps))
     return pod
 
