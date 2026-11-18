@@ -82,7 +82,8 @@ def main():
     try:
         # ego
         ego_tf0 = sc["ego"]["tf"] if "tf" in sc["ego"] else sc["ego"]["path"][0]
-        ego = cc.spawn_ego(world, SC.offset(ego_tf0, up=0.04))
+        ego = cc.spawn_ego(world, SC.offset(ego_tf0, up=2.0))   # spawn clear of the road, then place exactly
+        ego.set_transform(SC.offset(ego_tf0, up=0.04))
         spawned.append(ego)
         # scenario actors
         for act in sc["actors"]:
@@ -90,12 +91,13 @@ def main():
             if bp.has_attribute("is_invincible"):
                 bp.set_attribute("is_invincible", "false")
             tf0 = act["tf"] if "tf" in act else act["path"][0]
-            x = world.try_spawn_actor(bp, SC.offset(tf0, up=0.05 if act["kind"] != "walker" else 0.0))
+            x = world.try_spawn_actor(bp, SC.offset(tf0, up=2.0 if act["kind"] != "walker" else 0.0))
             if x is None:
                 raise RuntimeError(f"could not spawn {act['id']} ({act['bp']})")
             spawned.append(x)
             if act["kind"] in ("vehicle", "static"):
                 x.set_simulate_physics(False)
+                x.set_transform(SC.offset(tf0, up=0.05))
             scripted.append((act, x))
         specs = cc.camera_specs(a.arm)
         sensors = cc.attach_cameras(world, ego, specs)
@@ -130,18 +132,24 @@ def main():
 
         for k in range(n_ticks):
             t = k * cc.TICK
+            cmds = []                                          # applied synchronously BEFORE the tick (no race)
             if "path" in sc["ego"]:
                 sdist = max(0.0, sc["ego"]["v"] * (t - sc["ego"]["t0"]))
-                ego.set_transform(SC.offset(SC.interp(sc["ego"]["path"], sdist), up=0.04))
+                cmds.append(carla.command.ApplyTransform(ego.id, SC.offset(SC.interp(sc["ego"]["path"], sdist), up=0.04)))
             for act, x in scripted:
                 if act["kind"] == "vehicle":
                     sdist = max(0.0, act["speed"] * (t - act["t0"]))
-                    x.set_transform(SC.offset(SC.interp(act["path"], sdist), up=0.05))
+                    cmds.append(carla.command.ApplyTransform(x.id, SC.offset(SC.interp(act["path"], sdist), up=0.05)))
                 elif act["kind"] == "walker":
                     walked = act["speed"] * max(0.0, t - act["t0"])
                     on = act["t0"] <= t and walked <= act["walk_s"]
                     dx, dy = act["direction"]
-                    x.apply_control(carla.WalkerControl(direction=carla.Vector3D(dx, dy, 0.0), speed=act["speed"] if on else 0.0))
+                    cmds.append(carla.command.ApplyWalkerControl(x.id, carla.WalkerControl(direction=carla.Vector3D(dx, dy, 0.0),
+                                                                                            speed=act["speed"] if on else 0.0)))
+            if cmds:
+                errs = [r.error for r in client.apply_batch_sync(cmds, False) if r.error]
+                if errs:
+                    raise RuntimeError(errs[0])
             frame = world.tick()
             frame0 = frame if frame0 is None else frame0
             rec = dict(frame=frame, t=round(t, 5), ego=tf_list(ego.get_transform()),

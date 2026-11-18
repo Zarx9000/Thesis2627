@@ -8,7 +8,7 @@ Every scenario returns a dict:
     duration_s, requirement_m (distance the target must be confirmed at), target ids (actors scored)
 Vehicles and the ego move kinematically (set_transform on a precomputed path); walkers walk with
 carla.WalkerControl at the scripted speed (animated legs). Seed effects follow PREREGISTRATION.md:
-start time +-0.3 s, start offset +-1 m, blueprint from a fixed list.
+start time +-0.3 s, start offset +-1 m (S1: +-0.3 m, to stay inside the gap between parked vehicles), blueprint from a fixed list.
 
 Parameters SOURCED in placement/configs/requirements.yaml: pedestrian 5 km/h, cyclist 15 km/h (Euro NCAP),
 AASHTO B1 gap 7.5 s, stopping distance from the ASSUMED latency 0.5 s and deceleration 6 m/s^2 with 3
@@ -23,7 +23,8 @@ WALKERS_CHILD = ["walker.pedestrian.0009", "walker.pedestrian.0010", "walker.ped
 VANS = ["vehicle.ford.ambulance", "vehicle.mercedes.sprinter", "vehicle.volkswagen.t2"]
 CARS = ["vehicle.audi.a2", "vehicle.toyota.prius", "vehicle.citroen.c3", "vehicle.nissan.micra"]
 EGO_FRONT_FROM_ORIGIN = 2.257          # MEASURED: front bumper x 3.658 in the ego frame, ego origin 1.399 m ahead of the rear axle
-LANE_HALF = 1.75                       # ASSUMED lane half width (Town01 lanes are 3.5 m class)
+PARK_OUT = 0.5                         # ASSUMED: parked vehicles centred 0.5 m outside the lane edge (two wheels on the kerb;
+                                       # Town01 has 4.0 m lanes and a 0.3 m shoulder, MEASURED, and no parking lane)
 
 
 def stopping(v, latency=0.5, decel=6.0, confirm=3, fps=30.0):
@@ -96,17 +97,20 @@ def s1_occluded_pedestrian(cmap, seed=0, v_kmh=50.0, child=False, step_out_m=Non
     rng = np.random.default_rng(seed)
     v = v_kmh / 3.6
     v_ped = 5.0 / 3.6                                         # SOURCED, Euro NCAP
-    lateral = LANE_HALF + 2.2 + 0.6                           # van width ~2.2 m plus a gap (ASSUMED)
-    t_walk = lateral / v_ped
-    lead = 40.0 + v * (t_walk + 3.0)                          # ego start distance before the conflict point
+    t_walk_guess = 5.0 / v_ped
+    lead = 40.0 + v * (t_walk_guess + 3.0)                    # ego start distance before the conflict point
     start = straight_start(cmap, lead + 40.0)
+    half = start.lane_width / 2
+    park = half + PARK_OUT
+    lateral = park                                             # in the gap between two parked vehicles, in line with them
+    t_walk = lateral / v_ped                                   # (Euro NCAP CPNC: VRU emerging from between parked cars)
     path = lane_path(start, lead + 40.0)
     s_conf = lead + EGO_FRONT_FROM_ORIGIN
     conf = interp(path, s_conf)
     t_start = lead / v - t_walk + rng.uniform(-0.3, 0.3)     # ego front reaches the conflict point at t = lead / v
-    ped_start = offset(conf, right=lateral + rng.uniform(-0.2, 0.2), fwd=rng.uniform(-1, 1), up=1.0, yaw=-90.0)
-    van = offset(conf, right=LANE_HALF + 1.3, fwd=-3.5, up=0.3)
-    parked = [offset(conf, right=LANE_HALF + 1.2, fwd=dx, up=0.3) for dx in (-12.0, 9.0, 16.0)]
+    ped_start = offset(conf, right=lateral, fwd=rng.uniform(-0.3, 0.3), up=1.0, yaw=-90.0)
+    van = offset(conf, right=park, fwd=-4.25, up=0.3)          # van spans about -7 .. -1.5 m (hides the VRU from the approaching ego)
+    parked = [offset(conf, right=park, fwd=dx, up=0.3) for dx in (-13.5, 3.6, 9.5)]   # gap -1.5 .. +1.35 m for the VRU
     bp = rng.choice(WALKERS_CHILD if child else WALKERS_ADULT)
     actors = [dict(id="target", kind="walker", bp=str(bp), tf=ped_start, speed=v_ped, t0=float(t_start),
                    direction=(-conf.get_right_vector().x, -conf.get_right_vector().y), walk_s=lateral + 3.0),
@@ -178,6 +182,6 @@ def s3_junction(cmap, seed=0, from_left=True, corner_van=True, v_kmh=50.0, gap_s
     if corner_van:
         # parked van on the through road's kerb, 12 m from the junction on the approach side
         corner = interp(approach, max(0.0, len(approach) * 0.5 - 12.0))
-        actors.append(dict(id="van", kind="static", bp=str(rng.choice(VANS)), tf=offset(corner, right=LANE_HALF + 1.3, up=0.3)))
+        actors.append(dict(id="van", kind="static", bp=str(rng.choice(VANS)), tf=offset(corner, right=entry.lane_width / 2 + PARK_OUT, up=0.3)))
     return dict(id="S3", params=dict(from_left=from_left, corner_van=corner_van, v_kmh=v_kmh, seed=seed, junction=jid),
                 ego=dict(tf=ego_tf), actors=actors, duration_s=(back + 30.0) / v, requirement_m=req, targets=["target"])
