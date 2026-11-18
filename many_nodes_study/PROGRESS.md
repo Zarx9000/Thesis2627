@@ -7,9 +7,7 @@ Earlier: phases 0 to 3 and review round 1 finished (2026-11-10); `meeting_brief.
 
 ## Node placement study (started 2026-11-18)
 
-Plan: physical placement proposals for many low-res nodes on the CARLA Prius (vehicle.toyota.prius), real camera modules only, at most 8 pods, pixel-density profiles, shown as dimensioned 3D models before any test. Kept separate from `CARLA_Autoware_Baseline/` (only the car choice is shared). Phases: 0 literature, 1 catalogue / car mesh / requirements, 2 proposals, 3 geometric checks on the mesh, 4 3D models and review gate.
-
-- Phase 0 done: `configs/literature_rigs.yaml` (SOURCED values only, refs L1 to L17), `layout/literature_rigs.py` (DERIVED HFOV, yaw, px/deg; `results/layout/literature_*.csv`, `figures/layout_literature_pxdeg.png`), write-up `reports/camera_layouts_literature.md`. Key points: nuScenes horizontal pixels = 37.5 nodes of 256 px, Argoverse 2 = 54.1 (one roof housing, 0.55 m spread); production rigs put more pixels forward (Tesla trifocal 35/50/150 deg, press source); DISeR learned rigs use max height and -20 deg pitch; UniDrive: learned BEV models do not transfer between rigs. Downloaded PDFs in `research_notes/camera_layouts/src_pdf/` (git-ignored).
+Own folder `placement_study/` with its own `README.md` and `PROGRESS.md`: physical layouts of many low-res nodes on the CARLA Prius from real camera modules, literature rigs and pixel-density profiles, shown as dimensioned 3D models before any test. Phase 0 (literature) done.
 
 ## Copromotor meeting prep (2026-11-18)
 

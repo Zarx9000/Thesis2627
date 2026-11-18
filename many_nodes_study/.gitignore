@@ -1,4 +1,5 @@
 .pip_cache/
 data/
 results/fusion/gt_records*.csv.gz
-research_notes/camera_layouts/src_pdf/
+placement_study/research_notes/*/src*/
+placement_study/data/

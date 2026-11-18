@@ -10,10 +10,10 @@ Reads configs/literature_rigs.yaml (SOURCED values only) and derives, per camera
 and per rig the horizontal pixel density around the car (max over the cameras that see an azimuth),
 plus the number of 256 px nodes that would carry the same horizontal pixels (sum of W / 256).
 
-Outputs: results/layout/literature_rigs.csv, results/layout/literature_profiles.csv,
+Outputs (inside placement_study/): results/literature_rigs.csv, results/literature_profiles.csv,
 figures/layout_literature_pxdeg.png.
 
-    python many_nodes_study/layout/literature_rigs.py
+    python many_nodes_study/placement_study/scripts/literature_rigs.py
 """
 import math
 import os
@@ -23,10 +23,10 @@ import numpy as np
 import pandas as pd
 import yaml
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import common as cm                                           # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ps_paths as pp                                         # noqa: E402
 
-RIGS = os.path.join(cm.ROOT, "configs", "literature_rigs.yaml")
+RIGS = os.path.join(pp.CONFIGS, "literature_rigs.yaml")
 NODE_PX = 256
 
 
@@ -108,11 +108,10 @@ def main():
                 xy = df[["x_m", "y_m"]].to_numpy()
                 spread = max(np.hypot(*(a - b)) for a in xy for b in xy)
                 print(f"  largest distance between camera centres: {spread:.2f} m (DERIVED)")
-    out = cm.out_dir("layout")
     cams = pd.concat(allcams, ignore_index=True)
-    cams.round(4).to_csv(os.path.join(out, "literature_rigs.csv"), index=False)
+    cams.round(4).to_csv(pp.out("literature_rigs.csv"), index=False)
     pro = pd.concat(prof, ignore_index=True)
-    pro.to_csv(os.path.join(out, "literature_profiles.csv"), index=False)
+    pro.to_csv(pp.out("literature_profiles.csv"), index=False)
 
     import matplotlib
     matplotlib.use("Agg")
@@ -124,7 +123,7 @@ def main():
         ax.plot(np.radians(g.azimuth_deg), g.px_per_deg, label=rig)
     ax.set_title("Published rigs: horizontal px/deg around the car (DERIVED)\nforward up, left to the left", fontsize=10)
     ax.legend(loc="lower left", bbox_to_anchor=(-0.1, -0.12), fontsize=8)
-    print("\nfigure:", cm.savefig(fig, "layout_literature_pxdeg.png"))
+    print("\nfigure:", pp.savefig(fig, "layout_literature_pxdeg.png"))
 
 
 if __name__ == "__main__":
