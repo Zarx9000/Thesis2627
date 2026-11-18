@@ -48,13 +48,26 @@ def set_weather(world, name="ClearNoon"):
     world.set_weather(getattr(carla.WeatherParameters, name))
 
 
+def restart_carla(quality="Epic"):
+    """Fresh CARLA process (the only crash-safe way to get an identical start state: reloading the world on a
+    running server crashed with EXCEPTION_ACCESS_VIOLATION, as in the original baseline's log of 2026-11-17)."""
+    import subprocess
+    ps = os.path.join(ROOT, "carla_autoware", "scripts", "start_carla.ps1")
+    subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+                    "Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 4"], check=False)
+    r = subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps, "-Quality", quality],
+                       capture_output=True, text=True)
+    if "listening" not in r.stdout:
+        raise RuntimeError("CARLA did not start: " + r.stdout + r.stderr)
+
+
 def connect(town="Town01", port=2000, weather="ClearNoon"):
     import carla
     client = carla.Client("127.0.0.1", port)
     client.set_timeout(120.0)
     world = client.get_world()
     if not world.get_map().name.endswith(town):
-        world = client.load_world(town)
+        world = client.load_world(town)                        # on a fresh server (restart_carla) only
     s = world.get_settings()
     s.synchronous_mode = True
     s.fixed_delta_seconds = TICK
@@ -90,7 +103,8 @@ def camera_specs(layout_name, arm=None):
         x, y, z, roll, pitch, yaw = layout_io.to_carla_transform(c["pose_xyz_rpy"], lay)
         sp = dict(name=c["name"], arm=arm or layout_name, tier=c["tier"], mode=mode, pod=c["pod"],
                   tf=(x, y, z, roll, pitch, yaw), render=(w, h), fov=float(c["hfov_deg"]), down=k,
-                  net=tuple(c["crop"]["network_input_px"]), rate=float(c["rate_hz"]), pose_ego=c["pose_xyz_rpy"],
+                  net=(w, h) if mode == "conv1280" else tuple(c["crop"]["network_input_px"]),   # REF: the 1600x900 image (the detector rescales)
+                  rate=float(c["rate_hz"]), pose_ego=c["pose_xyz_rpy"],
                   render_fov=float(c["hfov_deg"]))
         if mode in REMAP:
             sp["render_fov"] = REMAP[mode]["src_fov"]

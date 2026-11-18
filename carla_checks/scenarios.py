@@ -189,3 +189,16 @@ def s3_junction(cmap, seed=0, from_left=True, corner_van=True, v_kmh=50.0, gap_s
         actors.append(dict(id="van", kind="static", bp=str(rng.choice(VANS)), tf=offset(corner, right=entry.lane_width / 2 + PARK_OUT, up=0.3)))
     return dict(id="S3", params=dict(from_left=from_left, corner_van=corner_van, v_kmh=v_kmh, seed=seed, junction=jid),
                 ego=dict(tf=ego_tf), actors=actors, duration_s=(back + 30.0) / v, requirement_m=req, targets=["target"])
+
+
+def s10_lead_vehicle(cmap, seed=0, v_kmh=50.0, braking=False):
+    """Stationary vehicle in the ego lane (pre-registered S10, stationary cell): the AEB must stop before it."""
+    rng = np.random.default_rng(seed)
+    v = v_kmh / 3.6
+    gap = 110.0 + rng.uniform(-1, 1)
+    start = straight_start(cmap, gap + 40.0)
+    path = lane_path(start, gap + 40.0)
+    car_tf = interp(path, gap)
+    actors = [dict(id="target", kind="static", bp=str(rng.choice(CARS)), tf=car_tf)]
+    return dict(id="S10", params=dict(v_kmh=v_kmh, braking=braking, seed=seed), ego=dict(path=path, v=v, t0=0.0), actors=actors,
+                duration_s=(gap + 10.0) / v, requirement_m=stopping(v), targets=["target"])

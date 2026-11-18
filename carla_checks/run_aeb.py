@@ -65,11 +65,13 @@ def main():
     ap.add_argument("--weather", default="ClearNoon")
     ap.add_argument("--quality", default="Epic")
     ap.add_argument("--gt-perception", action="store_true", help="perfect perception (controller validation)")
+    ap.add_argument("--no-restart", action="store_true", help="reuse the running CARLA (development only)")
     a = ap.parse_args()
+    if not a.no_restart:
+        cc.restart_carla(a.quality)                           # fresh server per episode (crash-safe, identical start state)
     params = {k: eval(v, {}, {}) for k, v in (kv.split("=", 1) for kv in a.param)}
     model = None if a.gt_perception else YOLO(WEIGHTS)
     client, world = cc.connect(weather=a.weather)
-    world = client.reload_world(False)
     s = world.get_settings()
     s.synchronous_mode, s.fixed_delta_seconds = True, cc.TICK
     world.apply_settings(s)
@@ -137,9 +139,10 @@ def main():
             ty_e = -(-dxw * math.sin(yaw) + dyw * math.cos(yaw))
             # perception
             dets = []
-            if a.gt_perception:
+            if a.gt_perception:                                # perfect perception: the target's near edge (as a camera's box bottom sees it)
+                half_len = target.bounding_box.extent.x
                 if abs(ty_e) < 6 and tx_e > 0:
-                    dets.append((tx_e, ty_e))
+                    dets.append((tx_e - half_len, ty_e))
             else:
                 for sp, kind, actor, q in sensors:
                     while not q.empty():

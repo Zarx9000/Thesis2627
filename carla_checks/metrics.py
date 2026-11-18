@@ -91,7 +91,10 @@ def load_arm(d, setting):
 
 def score_arm(d, setting, targets_kind):
     meta, poses, gt, det, mounts = load_arm(d, setting)
-    cams = {c["name"]: c for c in meta["cameras"]}
+    cams = {c["name"]: dict(c) for c in meta["cameras"]}
+    for c in cams.values():                                    # REF images are 1600x900 (older meta files list the 1280 detector size)
+        if c["mode"] == "conv1280":
+            c["net"] = [1600, 900]
     tids = {k: v for k, v in meta["target_carla_ids"].items() if k in meta["targets"]}
     obs = {k: [] for k in tids}                                # per target: (t, camera, visible, detected, range)
     fp = []

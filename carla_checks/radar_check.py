@@ -40,7 +40,6 @@ def main():
     out = os.path.join(cc.RUNS, "artifacts")
     os.makedirs(out, exist_ok=True)
     client, world = cc.connect()
-    world = client.reload_world(False)
     s = world.get_settings()
     s.synchronous_mode, s.fixed_delta_seconds = True, 0.05
     world.apply_settings(s)

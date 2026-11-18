@@ -43,7 +43,7 @@ def tf_list(t):
 
 
 def build(name, cmap, seed, params):
-    fn = {"S0": SC.s0_empty, "S1": SC.s1_occluded_pedestrian, "S3": SC.s3_junction}[name]
+    fn = {"S0": SC.s0_empty, "S1": SC.s1_occluded_pedestrian, "S3": SC.s3_junction, "S10": SC.s10_lead_vehicle}[name]
     return fn(cmap, seed=seed, **params)
 
 
@@ -59,13 +59,15 @@ def main():
     ap.add_argument("--weather", default="ClearNoon")
     ap.add_argument("--quality", default="Epic", help="recorded in meta.json (set when CARLA is started)")
     ap.add_argument("--max-s", type=float, default=None, help="cap the episode length (development)")
+    ap.add_argument("--no-restart", action="store_true", help="reuse the running CARLA (development only)")
     a = ap.parse_args()
+    if not a.no_restart:
+        cc.restart_carla(a.quality)                           # fresh server per episode (crash-safe, identical start state)
     params = {}
     for kv in a.param:
         k, v = kv.split("=", 1)
         params[k] = eval(v, {}, {})
     client, world = cc.connect(weather=a.weather)
-    world = client.reload_world(False)                         # identical start state for every pass
     s = world.get_settings()
     s.synchronous_mode, s.fixed_delta_seconds = True, cc.TICK
     world.apply_settings(s)
