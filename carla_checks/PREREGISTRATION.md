@@ -1,0 +1,57 @@
+# Pre-registration of the CARLA tests (written 2026-11-18, before any CARLA scenario run)
+
+Purpose: fix the scenarios, parameter cells, metrics, pass criteria and analysis before results exist, so that no choice can be steered by the outcome. Anything added later is labelled **exploratory**. Only two items are left open on purpose and are set from the pilot's timing, before the matrix starts: the number of seeds per cell and the subset of modifier cells. Neither may be changed after matrix results are seen.
+
+## Arms
+| Arm | Cameras | Detector | Rate |
+|---|---|---|---|
+| REF12 (primary baseline) | nuScenes 6 cameras, 1600x900, nuScenes poses on the Prius roof (`placement/layouts/REF_nuscenes.yaml`) | YOLO11n, input 1280 px | 12 Hz (nuScenes, SOURCED) |
+| REF30 | same | same | 30 Hz |
+| REF1600 | same | YOLO11n, input 1600 px | 12 Hz |
+| C90 | `C90_mixed_native_sides.yaml` (35 nodes, 7 pods) | YOLO11n, 256 px per crop | 30 Hz |
+| C | `C_mixed.yaml` (25 nodes) | same | 30 Hz |
+| Cb | `Cb_mixed_multicrop.yaml` (25 crops on 15 modules) | same | 10 to 15 Hz per crop as in the file |
+Tier 3 adds: GT (ground-truth objects, upper bound), REF-real (Autoware YOLOX on rendered 800x450 as in the original baseline, and on 1600x900), and the emulated arms REF-emu, C90-emu, C-emu, Cb-emu.
+Detector weights: the parent study's `yolo11n.pt` (Playground_ComputerVison_1/smart_sensor_thesis/weights), confidence 0.25, NMS IoU 0.7 (ultralytics defaults), identical for every arm.
+
+## Scenarios and parameter cells
+| ID | Cells (all crossed) | Requirement distance used for pass / fail |
+|---|---|---|
+| S1 occluded pedestrian | walker adult / child; ego 30 / 50 km/h; step-out distance 15 / 25 m; occluder van | stopping distance at the ego speed (requirements.yaml) |
+| S2 cyclist crossing | nearside / farside; ego 30 / 50 km/h | stopping distance |
+| S3 junction departure | crossing car from left / right; 50 km/h; corner van yes / no | 104.2 m (AASHTO B1 7.5 s x 50 km/h) |
+| S4 left turn across oncoming | oncoming 30 / 50 km/h | 5.5 s x oncoming speed (AASHTO F) |
+| S5 motorcycle closing | closing 10 / 15 / 20 m/s; left / right lane | 25 / 45 / 70 m (ISO 17387 SAV / MAV / FAV) |
+| S6 child near the car | front 1 m / rear 1 m; standing / crossing | in view before the ego moves (coverage) |
+| S7 seam crossing | distance 15 / 25 m; left / right side | continuity (no pass / fail distance) |
+| S8 large vehicle alongside | truck / bus; lateral 1.5 / 3 m; with cut-in yes / no | in view (coverage) |
+| S9 oblique approach | car / pedestrian; azimuth 35 / 55 deg; range 15 / 30 m | stopping distance (pedestrian), 5.5 s gap (car) |
+| S10 lead vehicle | stationary / braking 6 m/s^2; ego 50 km/h | stopping distance |
+Modifiers (on a subset fixed after the pilot): weather ClearNoon (all cells), WetCloudySunset, HardRainNight; dirt on mounts below 1 m (Gaussian blur sigma 3 px plus 30 % opacity smear, ASSUMED); failure of the worst pod of the MC run (node arms) and of the camera covering the target (REF).
+Seed effects: actor start time +-0.3 s, actor start offset +-1 m, walker or vehicle blueprint from a fixed list, all from the seed.
+
+## Ground truth and matching
+- Per camera: CARLA 3D boxes projected with the arm's intrinsics and extrinsics; visible fraction from an instance-segmentation camera at the same pose and FOV.
+- A target is "visible to a camera" when at least 25 % of its projected box area is unoccluded and its box is at least 4 px high (ASSUMED); "physically visible" = visible to any camera of any arm.
+- Match: same class group (person / rider / vehicle), IoU >= 0.3 between detection and the visible part of the projected box (parent study rule).
+- Object level per arm: detected in a frame if any camera of the arm matches it; confirmed after 3 consecutive detections at the arm's rate.
+
+## Metrics (primary first)
+1. **Pass rate and margin**: distance from ego to target at first confirmed detection minus the requirement distance (m, and pass if >= 0).
+2. **Visibility latency**: time from first physical visibility to first confirmation (s).
+3. TTC at first confirmation (s).
+4. Per-frame recall per range bin (0 to 10, 10 to 30, 30 to 60, 60 to 120 m).
+5. False positives per frame (detections matching no GT target), before and after confirmation; share on vegetation (semantic camera).
+6. Track continuity: share of frames detected after the first confirmation until the episode ends or the target leaves all FOVs.
+7. Seam duplicates: detections of one target by two or more crops of the same arm in a frame, left after cross-crop NMS.
+Tier 2 (AEB): collision yes / no, impact speed, minimum TTC, stopping margin.
+Tier 3 (Autoware): route completion, infraction score, driving score (CARLA Leaderboard rules as in run_scenario.py), collisions, red-light crossings, MRM count, minimum TTC to VRUs, time from physical visibility to first brake command, object recall vs GT within 0 to 30 and 30 to 60 m.
+
+## Analysis
+- Every metric as a paired difference vs REF12 per episode, with a bootstrap 95 % interval (2,000 resamples over episodes); REF30 and REF1600 rows shown next to it.
+- A difference is called a difference only when the interval excludes 0; no p-value hunting, no per-arm thresholds.
+- Tier 3 claims are reported next to the emulator bias (REF-real minus REF-emu, same runs).
+- Every result is reported, including those against the node layouts.
+
+## Validity checks that must pass before the matrix
+GT-as-detection gives recall 1.0 and confirmation at first visibility; projected-box vs instance-mask IoU median >= 0.9 per arm; known-size target gives the expected pixel height within +-1 px; actor poses identical across rendering passes (max difference 0); Tier 2 with GT perception never collides in S10 at 50 km/h; spurious radar and vegetation false-positive rates measured on empty-map runs and, if needed, mitigated with thresholds fixed on those runs only.
