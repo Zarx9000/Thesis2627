@@ -118,5 +118,5 @@ No Jupyter notebooks were found.
 - `Playground_ComputerVison_1/thesis-handoff.md` (git-ignored; thesis scope, RQ1 to RQ4, hypotheses H1 to H4; written when GAP9 was the planned MCU)
 - `Playground_Autoware_2/README.md`, `docs/01_concepts.md`, `docs/02_interfaces.md`, `docs/03_error_budget.md`
 - `MCU_Selection/MCU_Selection_Matrix.xlsx`, `Smart_node_Alif_Ensemble_E8.docx`, `Smart_node_Infineon_PSOC_Edge_E84.docx`, `Smart_node_NXP_iMX93.docx`
-- `Research_docs/`: 8 PDFs (Autoware papers and docs, automotive radar and companion-MCU whitepapers, a patent, arXiv 2605.30001)
-- `IOAndBaseline.af` (Affinity document, not opened)
+- `Research_docs/`: 9 PDFs (Autoware papers and docs, automotive radar and companion-MCU whitepapers, a patent, arXiv 2605.30001)
+- `Research_graphics/IOAndBaseline.af` (Affinity document, not opened)
