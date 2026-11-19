@@ -273,3 +273,29 @@ ESTIMATE about 10 to 12 h.
 - The NOCAM route-A stall at the lunch run (cause unknown, episodes are not affected).
 - Two CARLA crashes, mitigated as above.
 - Emergency stops from Autoware's watchdog during simulator stalls (flagged per episode).
+
+## 11. Literature anchors: what we test against (added 2026-11-19 evening)
+
+**End goal.** Can many low-resolution cameras (VGA-level pixel density, YOLO-nano at the edge on an STM32N6-class
+MCU) sustain or improve perception, driving and redundancy compared with fewer, high-quality cameras processed
+centrally with YOLO? In both cases the boxes feed Autoware and are fused with LiDAR and radar.
+
+| # | Source | Sensor placement | Reported (SOURCED) | Our matching test |
+|---|---|---|---|---|
+| L1 | [A1] Tab. 1 and 2, nuScenes val | nuScenes rig: 6 roof cameras 1600x900 + 32-beam roof LiDAR (our REF placement) | Camera gain over LiDAR-only, TransFusion-L to BEVFusion: +4.3 mAP (64.2 to 68.5). By range: +0.97 (0-18 m), +5.53 (18-36 m), +5.77 (36-54 m). By class: pedestrian +2.0, bicycle +8.8, motorcycle +7.7 AP | WP0: Autoware object recall and class accuracy in the same bands and classes; gain = arm minus NOCAM |
+| L2 | [A2] nuScenes test | nuScenes rig | Painting camera semantics onto LiDAR: +6.3 mAP (PointPillars+); every class improves | As L1 (Autoware's roi_cluster_fusion also labels LiDAR objects with camera classes) |
+| L3 | [A3] CARLA, Euro NCAP CPNC-50 and CBNA, ego 20-60 km/h | One front camera 1920x1080, 110 deg, 10 Hz + 72x30 deg solid-state LiDAR | Vehicle-only avoidance: CPNC-50 65.6 %, CBNA about 33 % (braking 7.72 m/s^2, 3-frame confirmation) | Tier 2 replication, night 2 (REF, C90, C, Cb) |
+| L4 | [A4] | Multi-camera vehicle rig | Downsampling 8K to 2K cut the person detection range from 40 m to 10 m | Tier 1 detection range per arm vs pixel density |
+| L5 | [A5] CARLA dart-out from behind a parked vehicle | nuScenes-style rig | With a camera cue the crosser is first detected at about 15 m vs 11.9 m without | S1 / S1E first detection and visibility latency |
+
+**What the literature does and doesn't settle.**
+- **Where cameras add the most** on top of LiDAR on our exact baseline placement: at 18-54 m and for two-wheelers
+  (L1), with almost nothing near the car.
+- **No published evaluation of Autoware's own camera-LiDAR fusion (roi_cluster_fusion) was found**, so WP0 is new
+  evidence.
+
+[A1] Q. Jiang, H. Sun, and X. Zhang, "SemanticBEVFusion: Rethink LiDAR-camera fusion in unified bird's-eye view representation for 3D object detection," arXiv:2212.04675, 2022.
+[A2] S. Vora, A. H. Lang, B. Helou, and O. Beijbom, "PointPainting: Sequential fusion for 3D object detection," in Proc. IEEE/CVF CVPR, 2020, pp. 4604-4612.
+[A3] J. Gamerdinger, S. Teufel, S. Roller, and O. Bringmann, "CarlaNCAP: A framework for quantifying the safety of vulnerable road users in infrastructure-assisted collective perception using EuroNCAP scenarios," arXiv:2512.11551, 2025.
+[A4] P. Radecki, M. Campbell, and K. Matzen, "All weather perception: Joint data association, tracking, and classification for autonomous ground vehicles," arXiv:1605.02196, 2016.
+[A5] J. Gong, Y. Li, E. Javanmardi, W. Mao, and M. Tsukada, "CARE: Camera-residual reserves for first sightings in adaptive LiDAR sensing," arXiv:2608.24282, 2026.

@@ -95,9 +95,12 @@ def s0_empty(cmap, seed=0, v_kmh=30.0, length=250.0):
                 requirement_m=None, targets=[])
 
 
-def s1_occluded_pedestrian(cmap, seed=0, v_kmh=50.0, child=False, step_out_m=None):
+def s1_occluded_pedestrian(cmap, seed=0, v_kmh=50.0, child=False, step_out_m=None, extra_m=0.0):
     """Pedestrian steps out from behind a parked van at the right kerb (Euro NCAP CPNC-50 style: without braking
-    the pedestrian would reach the ego centreline when the ego front reaches the conflict point)."""
+    the pedestrian would reach the ego centreline when the ego front reaches the conflict point).
+    extra_m > 0 (cell S1E, amendment A12): the pedestrian starts extra_m further from the road, behind the parked-car
+    line, so it walks longer (about 1.8 s more for 2.5 m) and can be seen earlier through the gap; same timing rule,
+    so earlier detection can prevent the collision (S1 itself is unavoidable for Autoware at 30 km/h, smoke tests)."""
     rng = np.random.default_rng(seed)
     v = v_kmh / 3.6
     v_ped = 5.0 / 3.6                                         # SOURCED, Euro NCAP
@@ -106,7 +109,7 @@ def s1_occluded_pedestrian(cmap, seed=0, v_kmh=50.0, child=False, step_out_m=Non
     start = straight_start(cmap, lead + 40.0)
     half = start.lane_width / 2
     park = half + PARK_OUT
-    lateral = park                                             # in the gap between two parked vehicles, in line with them
+    lateral = park + float(extra_m)                            # in the gap between two parked vehicles, in line with them (+ extra_m behind it)
     t_walk = lateral / v_ped                                   # (Euro NCAP CPNC: VRU emerging from between parked cars)
     path = lane_path(start, lead + 40.0)
     s_conf = lead + EGO_FRONT_FROM_ORIGIN
@@ -120,7 +123,10 @@ def s1_occluded_pedestrian(cmap, seed=0, v_kmh=50.0, child=False, step_out_m=Non
                    direction=(-conf.get_right_vector().x, -conf.get_right_vector().y), walk_s=lateral + 3.0),
               dict(id="van", kind="static", bp=str(rng.choice(VANS)), tf=van)]
     actors += [dict(id=f"parked{i}", kind="static", bp=str(rng.choice(CARS)), tf=t) for i, t in enumerate(parked)]
-    return dict(id="S1", params=dict(v_kmh=v_kmh, child=child, seed=seed), ego=dict(path=path, v=v, t0=0.0), actors=actors,
+    params = dict(v_kmh=v_kmh, child=child, seed=seed)
+    if extra_m:
+        params["extra_m"] = float(extra_m)                     # only when set, so plain S1 episodes stay byte-identical
+    return dict(id="S1", params=params, ego=dict(path=path, v=v, t0=0.0), actors=actors,
                 duration_s=lead / v + 1.0, requirement_m=stopping(v), targets=["target"],
                 conflict=(conf.location.x, conf.location.y))
 

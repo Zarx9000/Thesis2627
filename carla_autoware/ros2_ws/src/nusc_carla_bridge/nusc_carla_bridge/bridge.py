@@ -379,13 +379,16 @@ class BridgeExtension:
                     fire = st["t_moving"] is not None and sim_t - st["t_moving"] >= trg.get("delay", 0.0)
                 elif trg["kind"] == "ttc" and conf is not None and v > 1.0:
                     d = (conf[0] - front.x) * fwd.x + (conf[1] - front.y) * fwd.y
-                    fire = d > 0 and d / v <= trg["t_actor"] - trg.get("jitter", 0.0)
+                    # timing at the episode's set speed (A12): with the momentary speed the actor started too late
+                    # when Autoware was still accelerating (SFP smoke: the pedestrian missed the lane by 4 m)
+                    v_ref = max(v, float(self.episode.get("v_ego", v)))
+                    fire = d > 0 and d / v_ref <= trg["t_actor"] - trg.get("jitter", 0.0)
                     if fire:
                         st["d_at_trigger"], st["v_at_trigger"] = round(d, 2), round(v, 2)
                 if fire:
                     st["t_start"] = sim_t
                     self.event("episode_trigger", sim_t, actor=spec["id"], ego_speed=round(v, 2),
-                               ego_front_to_conflict=st.get("d_at_trigger"))
+                               ego_set_speed=self.episode.get("v_ego"), ego_front_to_conflict=st.get("d_at_trigger"))
             if st["t_start"] is None:
                 continue
             if spec["kind"] == "walker":

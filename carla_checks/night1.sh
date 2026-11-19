@@ -58,7 +58,7 @@ t1() {
 log "night1 start (DRY=$DRY)"
 # ------------------------------------------------------------------ Block 1: WP0 in Autoware
 # cells at 30 km/h (Town01 limit): Autoware accelerates at about 0.4 m/s^2 (MEASURED, smoke S10) and does not reach 50 km/h on Town01 run-ups
-WP0_CELLS=("S1 v_kmh=30" "S1 v_kmh=30 child=True" "S2 v_kmh=30" "SFP v_kmh=30" "S10 v_kmh=30")
+WP0_CELLS=("S1 v_kmh=30" "S1 v_kmh=30 extra_m=2.5" "S1 v_kmh=30 child=True" "S2 v_kmh=30" "SFP v_kmh=30" "S10 v_kmh=30")
 for cell in "${WP0_CELLS[@]}"; do
   tag=$(echo "$cell" | tr ' =' '__' | tr -d '.')
   t3 n1_${tag}_GT       REF_nuscenes           gt    nuscenes_no_cameras 0.10 25 "$cell"
@@ -68,14 +68,14 @@ for cell in "${WP0_CELLS[@]}"; do
   t3 n1_${tag}_C90emu   C90_mixed_native_sides emu   nuscenes_no_cameras 0.25 40 "$cell"
 done
 # ------------------------------------------------------------------ Block 2: Tier 2 AEB (A8)
-T2_CELLS=("S1 v_kmh=30" "S1 v_kmh=50" "S1 v_kmh=50 child=True" "S2 v_kmh=50" "S2 v_kmh=50 farside=True" "SFP v_kmh=50")
+T2_CELLS=("S1 v_kmh=30 extra_m=2.5" "S1 v_kmh=50" "S1 v_kmh=50 child=True" "S2 v_kmh=50" "S2 v_kmh=50 farside=True" "SFP v_kmh=50")
 for cell in "${T2_CELLS[@]}"; do
   for arm in REF_nuscenes C90_mixed_native_sides C_mixed Cb_mixed_multicrop; do
     t2 $(echo $cell | cut -d' ' -f1) $arm $(echo $cell | cut -s -d' ' -f2-)
   done
 done
 # ------------------------------------------------------------------ Block 3: Tier 1 open loop
-T1_CELLS=("S1 v_kmh=50 child=True" "S2 v_kmh=50" "SFP v_kmh=50")
+T1_CELLS=("S1 v_kmh=50 child=True" "S1 v_kmh=30 extra_m=2.5" "S2 v_kmh=50" "SFP v_kmh=50")
 for cell in "${T1_CELLS[@]}"; do
   for arm in REF_nuscenes C90_mixed_native_sides C_mixed Cb_mixed_multicrop; do
     t1 $(echo $cell | cut -d' ' -f1) $arm $(echo $cell | cut -s -d' ' -f2-)
@@ -104,7 +104,7 @@ if [ "$DRY" != 1 ]; then
     [ -f $d/carla.log ] || continue
     ls $d/video_multiview_*.mp4 >/dev/null 2>&1 && continue
     timeout 1800 $PY carla_checks/replay_multiview.py carla_autoware/results/raw/$id 2>&1 | grep -v "^INFO" | tail -1
-    case $id in *C90emu|*REFreal) other=$([ "${id%C90emu}" != "$id" ] && echo REF_nuscenes || echo C90_mixed_native_sides)
+    case $id in *extra_m_25*C90emu|*extra_m_25*REFreal|*SFP*C90emu|*SFP*REFreal) other=$([ "${id%C90emu}" != "$id" ] && echo REF_nuscenes || echo C90_mixed_native_sides)
       timeout 1800 $PY carla_checks/replay_multiview.py carla_autoware/results/raw/$id --layout $other 2>&1 | grep -v "^INFO" | tail -1;; esac
   done
   carla_stop

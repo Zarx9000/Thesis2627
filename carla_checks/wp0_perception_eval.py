@@ -7,7 +7,7 @@ Frames: map = (CARLA x, -CARLA y). Autoware's final objects (/perception/object_
 A GT actor counts per sample when it is within 80 m of the ego and the ego is driving (engaged; samples before the
 first Autoware object are skipped). Match: nearest Autoware object within 2.0 m (vehicles) or 1.5 m (walkers) of the
 actor centre (ASSUMED gates), one-to-one, greedy by distance.
-Reported per range bin (0-15, 15-30, 30-50, 50-80 m) and class (vehicle / walker):
+Reported per range bin (0-18, 18-36, 36-54 m as in literature anchor L1, plus 54-80 m) and class (vehicle / walker):
     found     share of GT samples with any matched object
     class_ok  share with a matched object of the right class (vehicle: car/truck/bus/trailer/motorcycle/bicycle
               for 2-wheelers; walker: pedestrian)
@@ -21,7 +21,7 @@ import math
 import os
 import sys
 
-BINS = [(0, 15), (15, 30), (30, 50), (50, 80)]
+BINS = [(0, 18), (18, 36), (36, 54), (54, 80)]   # L1 bands (SemanticBEVFusion Tab. 2: near 0-18, mid 18-36, far 36-54 m) + 54-80
 VEH_OK = {1, 2, 3, 4}
 TWO_WHEEL = ("bh.crossbike", "diamondback", "gazelle", "harley", "kawasaki", "yamaha", "vespa")
 LAB = ["unknown", "car", "truck", "bus", "trailer", "motorcycle", "bicycle", "pedestrian"]
