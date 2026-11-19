@@ -12,6 +12,10 @@ set -u
 ROOT=/d/Uni/Node_Placement_Study
 PY=/d/Uni/Thesis/many_nodes_study/.venv/Scripts/python.exe
 cd $ROOT
+# single instance: stopping the calling shell does not stop this script, and two copies restart CARLA under each other
+LOCK=$ROOT/carla_checks/runs/night_pilot.lock
+if ! mkdir "$LOCK" 2>/dev/null; then echo "another night_pilot.sh holds $LOCK; remove it if no copy is running"; exit 1; fi
+trap 'rmdir "$LOCK"' EXIT
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
 carla_fresh() {
   powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 4; & 'D:/Uni/Node_Placement_Study/carla_autoware/scripts/start_carla.ps1' -Quality Low" 2>&1 | tail -1
