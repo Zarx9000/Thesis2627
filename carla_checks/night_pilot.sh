@@ -77,6 +77,10 @@ else:
         return [o] if isinstance(o, (int, float)) and not isinstance(o, bool) else []
     n = min(len(la), len(lb)); d = 0.0
     for x, y in zip(la[:n], lb[:n]):
+        x = {k: v for k, v in x.items() if k != "frame"}; y = {k: v for k, v in y.items() if k != "frame"}   # frame and carla_id differ per CARLA start
+        for o in (x, y):
+            for v in o.get("actors", {}).values():
+                v.pop("carla_id", None)
         fx, fy = flat(x), flat(y)
         if len(fx) == len(fy):
             d = max([d] + [abs(p - q) for p, q in zip(fx, fy)])

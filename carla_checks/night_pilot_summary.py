@@ -25,6 +25,8 @@ def tier3_rows():
         died = []
         if os.path.exists(f"{d}/autoware.log"):
             died = sorted(set(re.findall(r"\[ERROR\] \[([a-z_0-9]+)-\d+\]: process has died", open(d + "/autoware.log", errors="ignore").read())))
+            if s.get("mode") == "gt":   # stack.sh stops empty_objects_publisher on purpose in gt mode (the GT publisher replaces it)
+                died = [x for x in died if x != "empty_objects_publisher"]
         stats = ""
         if os.path.exists(f"{d}/node_roi_emulator.log"):
             st = [l for l in open(d + "/node_roi_emulator.log", errors="ignore") if "stats t=" in l]
