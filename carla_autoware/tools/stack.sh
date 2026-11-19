@@ -25,6 +25,13 @@ if [ "$MODE" = emu ]; then
   echo "emu: layout $NODE_LAYOUT, $NPODS pods, model $NODE_MODEL"
 fi
 
+# fusion lists sized to this run's ROI inputs (stock for 6 real cameras); bind-mounted overlay, see docker/compose.yaml
+FC=/opt/autoware/autoware_launch/share/autoware_launch/config/perception/object_recognition/detection/image_projection_based_fusion/fusion_common.param.yaml
+if [ "$MODE" = emu ]; then python3 /home/aw/baseline/tools/make_fusion_params.py /home/aw/baseline/docker/overlay/fusion_common.param.yaml.stock $FC emu $NPODS
+else python3 /home/aw/baseline/tools/make_fusion_params.py /home/aw/baseline/docker/overlay/fusion_common.param.yaml.stock $FC stock; fi
+grep -m1 "rois_timestamp_offsets" $FC
+cp $FC "$RUN/fusion_common.param.yaml"
+
 ros2 launch nusc_carla_bridge nusc_carla_bridge.launch.xml map_path:=$MAP sensor_mapping:=$MAPPING \
   max_real_delta_seconds:=$DT scenario_file:=$SCEN publish_gt_objects:=$GT lockstep:=$LOCK $BRIDGE_EXTRA \
   > "$RUN/bridge.log" 2>&1 &
