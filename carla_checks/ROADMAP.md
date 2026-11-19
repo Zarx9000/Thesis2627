@@ -1,0 +1,105 @@
+# CARLA node-layout study: roadmap (state 2026-11-19 evening)
+
+How to continue: read this file first, then the latest night summary (`runs/night*_summary.md`), `PROGRESS.md`
+(dated log) and `PREREGISTRATION.md` (fixed design, amendments A0 to A13). `SETUP_AND_PILOT.md` explains the
+setup for readers.
+
+## End goal
+
+Can **many low-resolution (VGA-level pixel density) cameras, each processed at the edge** (YOLO-nano on an MCU with
+NPU, STM32N6 class) bring an advantage over the **conventional suite of 6 high-resolution cameras processed centrally**
+with YOLO? In both cases the boxes feed **Autoware and are fused with the LiDAR**. Three axes:
+
+1. **Perception:** detection range, occlusion, near field, two-wheelers.
+2. **Redundancy:** what is lost when one camera, node or pod fails.
+3. **Central compute scaling:** central GPU load and data rate against the number of cameras.
+
+**Fixed scope decisions (user):**
+- **Fusion:** camera-LiDAR fusion is tested now. Radar stays stock Autoware in every arm; LiDAR-radar fusion is a
+  later study.
+- **LiDAR:** a modern 128-channel unit for every arm. A cheap or low-resolution LiDAR is a later, separate study.
+- **Fusion method:** prefer existing, tested methods, ideally Autoware's, applied identically to REF and the nodes.
+  A new method only if none works.
+
+## Literature anchors (SOURCED, details in SETUP_AND_PILOT.md section 11)
+
+- **L1** SemanticBEVFusion (nuScenes, our REF placement): camera on top of LiDAR is worth +1.0 mAP at 0-18 m, +5.5
+  at 18-36 m and +5.8 at 36-54 m; pedestrian +2.0, bicycle +8.8, motorcycle +7.7 AP.
+- **L2** PointPainting: +6.3 mAP.
+- **L3** CarlaNCAP (CARLA, Euro NCAP): vehicle-only avoidance CPNC-50 65.6 %, CBNA about 33 %.
+- **L4** Resolution vs range: 8K to 2K cut the person range from 40 m to 10 m.
+- **L5** CARE: a camera cue moves the first detection of an occluded pedestrian from 11.9 m to about 15 m.
+
+No published evaluation of Autoware's own camera-LiDAR fusion was found.
+
+## Where we stand (MEASURED, mostly single runs)
+
+**Tier 1 / Tier 2** (rendered images, real YOLO11n, shared AEB) work for REF, C90, C and Cb. Videos exist for both.
+
+**Autoware tier:**
+- **On the old 32-beam LiDAR, Autoware detected 0 % of pedestrians at every range**, with and without cameras.
+- **With the 128-channel LiDAR** (probe sm16, no cameras):
+  - cars are detected to 40 m (98 %);
+  - LiDAR clusters exist on pedestrians at 5-20 m, but CenterPoint does not classify them, and Autoware's lanelet
+    filter drops UNKNOWN objects off the road;
+  - so a camera label on those clusters (roi_cluster_fusion) is the concrete place where cameras can add value in
+    stock Autoware.
+- **Pedestrian LiDAR point counts are lower than expected** (7-17 at 20 m): this is open.
+
+**Scenario episodes in Autoware:**
+- position-triggered, ego-synchronised actors;
+- physical impacts;
+- Autoware MRM after a hit;
+- traffic lights frozen green;
+- 30 km/h (Autoware does not reach 50 km/h in Town01).
+
+**Infrastructure:**
+- offline episode builder (no extra CARLA client);
+- watchdog for a dead or frozen CARLA;
+- supervisor with auto-restart;
+- multi-view replays with every camera of a layout.
+
+## Night plan
+
+| Night | Content | Decides |
+|---|---|---|
+| 1 (2026-11-19) | Probe matrix with the 128-channel LiDAR: CenterPoint tiny / full x NOCAM / REF-real / ORACLE-CAM / C90-emu, plus the camera VRU detector. Tier 1 and Tier 2: 7 cells x 4 arms x 2 seeds, L3 replication (S1 child at 20/40/60 km/h, 7.72 m/s^2). Redundancy rescoring. Compute benchmark. Videos | CenterPoint variant (A13 rule: pedestrians >= 80 % to 30 m, cars to 50 m); first node-vs-REF numbers in Autoware |
+| 2 | Fusion survey F2 with the chosen variant: each camera-agnostic Autoware method on its own (roi_cluster_fusion stock, roi_detected_object_fusion, near_range_camera_vru_detector, camera_lidar_merger priority modes, then the best combination), arms NOCAM / ORACLE-CAM / REF-real, cells probe / S1E / SFP. PointPainting if its download is approved | Fusion row(s) for the node comparison |
+| 3 | Tier 3 WP0 with the chosen fusion: NOCAM / ORACLE-CAM / REF-real / C90-emu on S1E, SFP, S2, S10, S5 (motorcycle, to implement), with Autoware videos and multi-view replays | Camera value in Autoware, REF vs nodes |
+| 4+ | Real node crops in the loop (node_crop_detector.py: crop cameras in the bridge, YOLO11n ONNX on the CPU) replacing C90-emu; C and Cb arms; redundancy cells in the closed loop (one pod down vs one REF camera down) | The main closed-loop result |
+
+## Open items (in order)
+
+1. **Read night 1:**
+   - `runs/night1_summary.md`, `runs/night1_probe.md`, `runs/night1/compute_scaling.md`;
+   - the `metrics_drop_*.json` files.
+   - Choose the CenterPoint variant by the A13 rule.
+2. **Check the low pedestrian point counts:**
+   - the recorder's box test vs a direct count in CARLA (semantic LiDAR or ray count);
+   - Autoware's sensing preprocessing (crop box, ring outlier filter, distortion corrector).
+3. **Probe the fusion switches by hand once each** before night 2 (launch arguments in
+   `tier4_perception_component.launch.xml`: `use_camera_vru_detector`, `camera_vru_detector_rois_ids`,
+   `ml_camera_lidar_merger_priority_mode`, `use_roi_detected_object_validator`, `lidar_detection_model`).
+4. **PointPainting model:** check the size (`image_projection_based_fusion` in Autoware's artifacts) and ask the
+   user before any download over 2 GB.
+5. **Implement S5** (motorcycle: L1's largest camera gain) and the CBNA occluded-cyclist cell for the L3
+   replication.
+6. **Real node crops in the Autoware loop** (night 4+).
+7. **Known limitations to keep reporting:**
+   - CARLA domain gap and the CARLA intensity channel (attenuation);
+   - MRM watchdog stalls at RTF 0.2 (lockstep mode untested);
+   - 0.4 deg LiDAR horizontal resolution (simulation cost);
+   - no crosswalks in the Town01 map.
+
+## How to run a night
+
+**Start:** `powershell -ExecutionPolicy Bypass -File D:\Uni\Node_Placement_Study\carla_checks\night1_start.ps1`
+(or the night's own start script).
+
+**Unattended:**
+- VS Code and Claude Code can be closed.
+- The laptop must stay **on mains power and logged in**: locking is fine, but logging off or a Windows Update
+  restart stops it.
+- The supervisor restarts the queue up to 3 times, and finished steps are skipped.
+
+**Logs:** `runs/night1.log` (steps) and `runs/night1_supervisor.log` (restarts).

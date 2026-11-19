@@ -1,13 +1,19 @@
-# night1_start.ps1 -- start the first night queue detached (no Claude process involved, so it survives a closed
-# terminal or a memory-pressure stop of Claude Code). Log: carla_checks\runs\night1.log
+# night1_start.ps1 -- start the night-1 queue unattended. VS Code and Claude Code can be closed afterwards.
+# Requirements: laptop on mains power (sleep is "never" on AC, 30 min on battery), stay logged in (locking the screen
+# is fine; logging off or a Windows Update restart stops it). The supervisor (night1_supervisor.ps1) runs hidden,
+# checks the Autoware container and disk space, removes stale locks, and restarts the queue after an unexpected stop
+# (finished steps are skipped). Progress: carla_checks\runs\night1.log and night1_supervisor.log
 # Usage: powershell -ExecutionPolicy Bypass -File D:\Uni\Node_Placement_Study\carla_checks\night1_start.ps1
-$lock = "D:\Uni\Node_Placement_Study\carla_checks\runs\queue.lock"
-if (Test-Path $lock) {
-    Write-Host "A queue lock exists ($lock). If no queue is running (check Task Manager for bash.exe / CarlaUE4), delete it and start again."
-    exit 1
+$runs = "D:\Uni\Node_Placement_Study\carla_checks\runs"
+$sup = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*night1_supervisor.ps1*" }
+if ($sup) { Write-Host "A night-1 supervisor is already running (PID $($sup.ProcessId)). Not starting a second one."; exit 1 }
+if ((Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue | Select-Object -First 1).BatteryStatus -eq 1) {
+    Write-Host "WARNING: running on battery. Plug in the charger (on battery the PC sleeps after 30 min)."
 }
-$bash = "C:\Program Files\Git\bin\bash.exe"
-Start-Process -FilePath $bash -ArgumentList '-c', '"bash /d/Uni/Node_Placement_Study/carla_checks/night1.sh >> /d/Uni/Node_Placement_Study/carla_checks/runs/night1.log 2>&1"' -WindowStyle Hidden
-Start-Sleep 5
-Get-Content D:\Uni\Node_Placement_Study\carla_checks\runs\night1.log -Tail 3
-Write-Host "Night queue started. Progress: Get-Content D:\Uni\Node_Placement_Study\carla_checks\runs\night1.log -Wait"
+Start-Process -FilePath "powershell.exe" -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File D:\Uni\Node_Placement_Study\carla_checks\night1_supervisor.ps1" -WindowStyle Hidden
+Start-Sleep 15
+Write-Host "Supervisor started. Last lines:"
+if (Test-Path "$runs\night1_supervisor.log") { Get-Content "$runs\night1_supervisor.log" -Tail 3 }
+if (Test-Path "$runs\night1.log") { Get-Content "$runs\night1.log" -Tail 3 }
+Write-Host "Follow progress:  Get-Content $runs\night1.log -Wait"
+Write-Host "Stop everything:   Get-CimInstance Win32_Process | ? { `$_.CommandLine -like '*night1*' } | % { Stop-Process -Id `$_.ProcessId -Force }; Get-Process CarlaUE4* | Stop-Process -Force"

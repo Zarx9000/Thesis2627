@@ -37,19 +37,46 @@ probe() {
   local o=""; [ "$orc" = 1 ] && o=1
   VIDEO=0 RUNNER_EXTRA="--observe-s 40" AUTOWARE_EXTRA="$aw" bash $ROOT/carla_checks/t3_episode.sh $id REF_nuscenes $mode $map $dt 60 "SPROBE" $o
 }
+# guarded <timeout_s> <cmd...>: run a CARLA client step with the frozen/dead-CARLA watchdog (two failed checks 30 s
+# apart after a 90 s grace, so the step's own CARLA restart is not mistaken for a crash); the step is ended and the
+# queue continues; a later restart of the queue re-runs it (--skip-done skips only finished steps)
+guarded() {
+  local tmo=$1; shift
+  timeout $tmo "$@" &
+  local pid=$! bad=0 waited=0
+  while kill -0 $pid 2>/dev/null; do
+    sleep 2; waited=$((waited + 2))
+    [ $waited -lt 90 ] && continue
+    [ $((waited % 30)) -ne 0 ] && continue
+    if ! powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:/Uni/Node_Placement_Study/carla_autoware/scripts/carla_health.ps1 >/dev/null 2>&1; then
+      bad=$((bad + 1))
+      if [ $bad -ge 2 ] && kill -0 $pid 2>/dev/null; then
+        log "watchdog: CARLA dead or frozen, ending this step"
+        kill $pid 2>/dev/null; sleep 2; pkill -P $pid 2>/dev/null
+        carla_stop
+        break
+      fi
+    else
+      bad=0
+    fi
+  done
+  wait $pid 2>/dev/null
+}
 # t2 <scenario> <arm> <seed> <extra args...>
 t2() {
   local sc=$1 arm=$2 seed=$3; shift 3
   log "T2 $sc $arm seed $seed $*"
   [ "$DRY" = 1 ] && return
-  timeout 1800 $PY carla_checks/run_aeb.py --scenario $sc --arm $arm --seed $seed "$@" --run $RUN --quality Low --skip-done 2>&1 | grep -v "^INFO" | tail -1
+  guarded 1800 $PY carla_checks/run_aeb.py --scenario $sc --arm $arm --seed $seed "$@" --run $RUN --quality Low --skip-done > $ROOT/carla_checks/runs/night1_step.log 2>&1
+  grep -v "^INFO" $ROOT/carla_checks/runs/night1_step.log | tail -1
 }
 # t1 <scenario> <arm> <seed> <extra args...>
 t1() {
   local sc=$1 arm=$2 seed=$3; shift 3
   log "T1 $sc $arm seed $seed $*"
   [ "$DRY" = 1 ] && return
-  timeout 2400 $PY carla_checks/run_open_loop.py --scenario $sc --arm $arm --seed $seed "$@" --run $RUN --quality Low --skip-done 2>&1 | grep -v "^INFO" | tail -1
+  guarded 2400 $PY carla_checks/run_open_loop.py --scenario $sc --arm $arm --seed $seed "$@" --run $RUN --quality Low --skip-done > $ROOT/carla_checks/runs/night1_step.log 2>&1
+  grep -v "^INFO" $ROOT/carla_checks/runs/night1_step.log | tail -1
 }
 ARMS="REF_nuscenes C90_mixed_native_sides C_mixed Cb_mixed_multicrop"
 # cells: scenario | params (pre-registered seeds 0 and 1)
@@ -64,6 +91,15 @@ for m in tiny full; do
   probe n1p_L128_${m}_ORACLE  emu   $LIDAR_NOCAM 0.25 1 "$mdl"
   probe n1p_L128_${m}_REFreal full  $LIDAR_CAMS  0.40 0 "$mdl"
 done
+# first node-vs-REF look through stock fusion: C90 emulated ROIs (7 pods) on the same probe scene
+probe_c90() {
+  local id=$1 aw=$2
+  if [ -f $RAW/$id/summary.json ] && grep -q '"observed"' $RAW/$id/summary.json; then log "probe $id done, skipped"; return; fi
+  if [ "$DRY" = 1 ]; then log "probe $id would run (emu C90, $aw)"; return; fi
+  VIDEO=0 RUNNER_EXTRA="--observe-s 40" AUTOWARE_EXTRA="$aw" bash $ROOT/carla_checks/t3_episode.sh $id C90_mixed_native_sides emu $LIDAR_NOCAM 0.25 60 "SPROBE"
+}
+probe_c90 n1p_L128_tiny_C90emu "lidar_detection_model:=centerpoint/centerpoint_tiny"
+probe_c90 n1p_L128_full_C90emu "lidar_detection_model:=centerpoint/centerpoint"
 VRU="use_camera_vru_detector:=true camera_vru_detector_rois_ids:=[0,1,2,3,4,5]"
 probe n1p_L128_tiny_VRU_ORACLE  emu  $LIDAR_NOCAM 0.25 1 "lidar_detection_model:=centerpoint/centerpoint_tiny $VRU"
 probe n1p_L128_tiny_VRU_REFreal full $LIDAR_CAMS  0.40 0 "lidar_detection_model:=centerpoint/centerpoint_tiny $VRU"
