@@ -36,6 +36,23 @@ TAIL_M = 100.0        # ASSUMED
 EGO_FRONT = SC.EGO_FRONT_FROM_ORIGIN
 
 BUILD = SC.REGISTRY
+XODR = "/home/aw/baseline/maps/Town01/Town01.xodr"          # copy of CARLA 0.9.16's Town01.xodr
+SPAWNS = "/home/aw/carla_checks/town01_spawn_points.json"
+
+
+class OfflineMap:
+    """carla.Map built from OpenDRIVE, plus the server's recommended spawn points from the saved file."""
+
+    def __init__(self, m, spawn_file):
+        self._m = m
+        sp = json.load(open(spawn_file))["spawn_points"]
+        self._sp = [carla.Transform(carla.Location(x=p[0], y=p[1], z=p[2]), carla.Rotation(roll=p[3], pitch=p[4], yaw=p[5])) for p in sp]
+
+    def get_spawn_points(self):
+        return list(self._sp)
+
+    def __getattr__(self, name):
+        return getattr(self._m, name)
 
 
 def tf_list(t):
@@ -65,17 +82,24 @@ def main():
     ap.add_argument("params", nargs="*")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--host", default="host.docker.internal")
+    ap.add_argument("--live", action="store_true", help="use the running CARLA's map (old behaviour) instead of the offline map")
     a = ap.parse_args()
     params = {}
     for kv in a.params:
         k, v = kv.split("=", 1)
         params[k] = True if v.lower() == "true" else False if v.lower() == "false" else float(v) if v.replace(".", "", 1).lstrip("-").isdigit() else v
-    client = carla.Client(a.host, 2000)
-    client.set_timeout(120.0)
-    world = client.get_world()
-    if "Town01" not in world.get_map().name:
-        world = client.load_world("Town01")
-    cmap = world.get_map()
+    if a.live:
+        client = carla.Client(a.host, 2000)
+        client.set_timeout(120.0)
+        world = client.get_world()
+        if "Town01" not in world.get_map().name:
+            world = client.load_world("Town01")
+        cmap = world.get_map()
+    else:
+        # offline (default): no CARLA client -- a short-lived client's disconnect set off CARLA's MultiStreamState
+        # assertion (modal dialog, frozen server, 2026-11-19). The OpenDRIVE map gives the same lanes and waypoints;
+        # the recommended spawn points are server-side data, saved once by carla_checks/dump_spawn_points.py.
+        cmap = OfflineMap(carla.Map("Town01", open(XODR).read()), SPAWNS)
     sc = BUILD[a.scenario](cmap, seed=a.seed, **params)
     ego = sc["ego"]
     if "path" in ego:

@@ -21,7 +21,7 @@ if [ "$DRY" != 1 ]; then
 fi
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
 carla_fresh() {
-  powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 4; & 'D:/Uni/Node_Placement_Study/carla_autoware/scripts/start_carla.ps1' -Quality Low" 2>&1 | tail -1
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:/Uni/Node_Placement_Study/carla_autoware/scripts/carla_fresh.ps1 -Quality Low 2>&1 | tail -1
 }
 carla_stop() {
   powershell.exe -NoProfile -Command "Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force" >/dev/null 2>&1

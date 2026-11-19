@@ -52,9 +52,9 @@ def restart_carla(quality="Epic"):
     """Fresh CARLA process (the only crash-safe way to get an identical start state: reloading the world on a
     running server crashed with EXCEPTION_ACCESS_VIOLATION, as in the original baseline's log of 2026-11-17)."""
     import subprocess
-    ps = os.path.join(ROOT, "carla_autoware", "scripts", "start_carla.ps1")
-    subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
-                    "Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 4"], check=False)
+    # carla_fresh.ps1: stop, wait until the old process and port 2000 are gone (a CARLA frozen behind the assertion
+    # dialog kept the port, 2026-11-19), then start_carla.ps1
+    ps = os.path.join(ROOT, "carla_autoware", "scripts", "carla_fresh.ps1")
     r = subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps, "-Quality", quality],
                        capture_output=True, text=True)
     if "listening" not in r.stdout:

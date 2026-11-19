@@ -15,7 +15,8 @@ else route=EP; nv=0; nw=0
   vmax=$(awk "BEGIN{printf \"%.2f\", $v/3.6}")
 fi
 log "T3 $id start ($mode $lay, ${ep:-route $route}, vmax $vmax${orc:+, ORACLE})"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 4; & 'D:/Uni/Node_Placement_Study/carla_autoware/scripts/start_carla.ps1' -Quality Low" 2>&1 | tail -1
+PS1=D:/Uni/Node_Placement_Study/carla_autoware/scripts
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $PS1/carla_fresh.ps1 -Quality Low 2>&1 | tail -1
 # episodes end 40 s after the ego stops (stopped behind the target, or after a collision); routes keep 120 s
 rx="${RUNNER_EXTRA:-}"; [ "$route" = EP ] && rx="$rx --stuck-s 40 --end-after-hit-s 8"
 export VIDEO=1 EPISODE="$ep" VMAX=$vmax NODE_ORACLE=$orc RUNNER_EXTRA="$rx" WSLENV=VIDEO/u:EPISODE/u:VMAX/u:NODE_ORACLE/u:RUNNER_EXTRA/u
@@ -30,9 +31,10 @@ fi
 dead=0
 while kill -0 $RUNPID 2>/dev/null; do
   sleep 30
-  if ! powershell.exe -NoProfile -Command "if (Get-Process CarlaUE4* -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }" >/dev/null 2>&1; then
+  if ! powershell.exe -NoProfile -ExecutionPolicy Bypass -File $PS1/carla_health.ps1 >/dev/null 2>&1; then
     kill -0 $RUNPID 2>/dev/null || break
-    log "T3 $id: CARLA died, stopping the run"
+    log "T3 $id: CARLA died or froze (assertion dialog), stopping the run"
+    powershell.exe -NoProfile -Command "Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force" >/dev/null 2>&1
     dead=1
     MSYS_NO_PATHCONV=1 wsl.exe -e bash -lc "cd /mnt/d/Uni/Node_Placement_Study/carla_autoware && scripts/container.sh exec 'bash tools/stop_stack.sh'" >/dev/null 2>&1
     sleep 20
