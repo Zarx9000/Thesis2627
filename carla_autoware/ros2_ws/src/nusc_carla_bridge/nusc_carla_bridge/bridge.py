@@ -201,6 +201,9 @@ class BridgeExtension:
         self.episode = json.load(open(self.scenario["episode_file"])) if self.scenario.get("episode_file") else None
         self.ep_actors = []      # (spec, actor, state dict)
         self.stop_after_hit = False
+        self.stop_after_hit_t = 0.0
+        self.mrm_client = None
+        self.mrm_pending = False
         self.wall_in_lockstep = 0.0
         self._last_stats_pub = 0.0
 
@@ -480,14 +483,31 @@ class BridgeExtension:
                 st["hit"] = True
                 st.setdefault("t_release", GameTime.get_time())
                 if spec["id"] in self.episode.get("targets", []) and not self.stop_after_hit:
-                    # post-collision rule (simulation, after the impact is measured): the ego stops as a driver would
-                    # after hitting someone; Autoware itself does not register collisions and would drive on
+                    # post-collision rule: stock Autoware has no collision detection and would drive on. The bridge acts
+                    # as the collision sensor and requests a minimal-risk manoeuvre through Autoware's AD API
+                    # (/api/fail_safe/mrm_request/send, strategy DELEGATE); Autoware then stops the car with its own
+                    # MRM emergency stop (-2.5 m/s^2, jerk -1.5 m/s^3, mrm_emergency_stop_operator.param.yaml)
                     self.stop_after_hit = True
+                    self.stop_after_hit_t = GameTime.get_time()
                     self.event("episode_target_hit", None, actor=spec["id"])
+                    self.mrm_pending = True              # sent from on_tick (the ROS thread), not this CARLA callback
         imp = e.normal_impulse
         self.event("collision", None,other_type=other.type_id if other else "static",
                    other_id=other.id if other else -1,
                    impulse=round(math.sqrt(imp.x ** 2 + imp.y ** 2 + imp.z ** 2), 1))
+
+    def request_mrm(self):
+        try:
+            from autoware_adapi_v1_msgs.msg import MrmRequest
+            from autoware_adapi_v1_msgs.srv import SendMrmRequest
+            if self.mrm_client is None:
+                self.mrm_client = self.node.create_client(SendMrmRequest, "/api/fail_safe/mrm_request/send")
+            req = SendMrmRequest.Request()
+            req.request = MrmRequest(sender="episode_collision_detector", strategy=MrmRequest.DELEGATE)
+            self.mrm_client.call_async(req)
+            self.event("mrm_requested", None, sender="episode_collision_detector")
+        except Exception as ex:                      # never fail the run for this
+            self.iface.logger.error(f"[nusc_bridge] MRM request failed: {ex}")
 
     def _on_lane_invasion(self, e):
         kinds = sorted({str(m.type) for m in e.crossed_lane_markings})
@@ -532,6 +552,9 @@ class BridgeExtension:
         self.check_red_lights(sim_t)
         if self.episode:
             self.episode_step(sim_t)
+        if self.mrm_pending:
+            self.mrm_pending = False
+            self.request_mrm()
         if self.tick_count % 10 == 0:     # 2 Hz sim: CARLA ground truth for tools/perception_eval_recorder.py (no extra CARLA client)
             self.publish_gt_actors(sim_t)
         self.tick_count += 1
@@ -768,10 +791,6 @@ def _run_step(self, input_data, timestamp):
     control = _orig_run_step(self, input_data, timestamp)
     if EXT is not None:
         EXT.on_tick(radar, timestamp)
-        if EXT.stop_after_hit and control is not None:   # post-collision rule of the scenario episodes
-            # a copy: run_step returns the interface's shared current_control
-            control = carla.VehicleControl(throttle=0.0, steer=control.steer, brake=1.0, hand_brake=False,
-                                           reverse=control.reverse, manual_gear_shift=control.manual_gear_shift, gear=control.gear)
     return control
 
 

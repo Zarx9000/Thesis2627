@@ -79,3 +79,12 @@ GT-as-detection gives recall 1.0 and confirmation at first visibility; projected
   (stock perception_mode lidar_radar_fusion, no camera input) and ORACLE-CAM (the emulator with perfect detection:
   every target in view with visible share >= 0.25, true class, noise-free projected 3D box, REF camera layout).
   Camera value captured = (arm - NOCAM) / (ORACLE-CAM - NOCAM) per metric. WP0 results are labelled exploratory.
+- A11 (2026-11-19, after user review of the videos): episode physics and post-collision behaviour. Scripted moving
+  vehicles (the S2 bicycle) follow their path kinematically on the road surface and switch to physics at contact
+  (released, then braked after 0.3 s); parked and stationary vehicles have physics with the handbrake; a hit
+  pedestrian stops walking. A physics-off actor acted as infinite mass (ego from 26 km/h to 0 in one tick). Stock
+  Autoware has no collision detection; when the ego hits the scenario target, the bridge acts as the collision
+  sensor and requests a minimal-risk manoeuvre through Autoware's AD API (/api/fail_safe/mrm_request/send, strategy
+  DELEGATE), so Autoware stops the car with its own MRM emergency stop (-2.5 m/s^2, jerk -1.5 m/s^3, SOURCED:
+  autoware_launch 0.52.0 mrm_emergency_stop_operator.param.yaml). The episode ends 8 s after the hit. All metrics
+  (impact speed, first detection, first brake) are taken before the hit, so the rule does not affect them.
