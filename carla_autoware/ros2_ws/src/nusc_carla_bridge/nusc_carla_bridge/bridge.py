@@ -368,6 +368,15 @@ class BridgeExtension:
         front = etf.transform(carla.Location(x=2.257))     # ego front bumper (MEASURED, scenarios.EGO_FRONT_FROM_ORIGIN)
         conf = self.episode.get("conflict")
         dt = 0.05
+        # distance ego front -> conflict point, only on the final approach (heading within 20 deg of the conflict
+        # point): the run-up passes a junction turn, where a projection on the current heading is meaningless (a
+        # pedestrian was started with the ego still about 140 m away, before the turn; smoke 2026-11-19)
+        d_conf = None
+        if conf is not None:
+            vx_, vy_ = conf[0] - front.x, conf[1] - front.y
+            dist_ = math.hypot(vx_, vy_)
+            if dist_ > 0.01 and (vx_ * fwd.x + vy_ * fwd.y) / dist_ > math.cos(math.radians(20.0)):
+                d_conf = dist_
         for spec, x, st in self.ep_actors:
             trg = spec.get("trigger", {"kind": "none"})
             if st["t_start"] is None and trg["kind"] != "none":
@@ -377,8 +386,8 @@ class BridgeExtension:
                     if v > 0.5 and st["t_moving"] is None:
                         st["t_moving"] = sim_t
                     fire = st["t_moving"] is not None and sim_t - st["t_moving"] >= trg.get("delay", 0.0)
-                elif trg["kind"] == "ttc" and conf is not None and v > 1.0:
-                    d = (conf[0] - front.x) * fwd.x + (conf[1] - front.y) * fwd.y
+                elif trg["kind"] == "ttc" and d_conf is not None and v > 1.0:
+                    d = d_conf
                     # timing at the episode's set speed (A12): with the momentary speed the actor started too late
                     # when Autoware was still accelerating (SFP smoke: the pedestrian missed the lane by 4 m)
                     v_ref = max(v, float(self.episode.get("v_ego", v)))
@@ -400,9 +409,10 @@ class BridgeExtension:
             if trg["kind"] == "ttc" and conf is not None and not st.get("hit"):
                 prog = st["walked"] if spec["kind"] == "walker" else st.get("s", 0.0)
                 rem = trg["t_actor"] * spec["speed"] - prog
-                d = (conf[0] - front.x) * fwd.x + (conf[1] - front.y) * fwd.y
+                d = d_conf if d_conf is not None else -1.0
                 if rem > 0.3 and d > 0 and v > 1.0 and d / v > 0.5:
-                    lo, hi = (0.7, 2.5) if spec["kind"] == "walker" else (2.0, 7.0)
+                    # lower bound 0: the VRU may wait (at the kerb) while the ego is slowed, e.g. by an MRM stall
+                    lo, hi = (0.0, 2.5) if spec["kind"] == "walker" else (0.0, 7.0)
                     vcur = min(hi, max(lo, rem / max(d / v + trg.get("jitter", 0.0), 0.1)))
                 st.setdefault("v_min", vcur)
                 st["v_min"], st["v_max"] = min(st["v_min"], vcur), max(st.get("v_max", vcur), vcur)
