@@ -44,7 +44,7 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
     filter drops UNKNOWN objects off the road;
   - so a camera label on those clusters (roi_cluster_fusion) is the concrete place where cameras can add value in
     stock Autoware.
-- **Pedestrian LiDAR point counts are lower than expected** (7-17 at 20 m): this is open.
+- **Pedestrian LiDAR point counts** were halved by CARLA's default LiDAR drop-off (about 45 % of points removed); drop-off disabled for every arm (MEASURED with lidar_count_check.py).
 
 **Scenario episodes in Autoware:**
 - position-triggered, ego-synchronised actors;
@@ -74,7 +74,7 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
    - `runs/night1_summary.md`, `runs/night1_probe.md`, `runs/night1/compute_scaling.md`;
    - the `metrics_drop_*.json` files.
    - Choose the CenterPoint variant by the A13 rule.
-2. **Check the low pedestrian point counts:**
+2. **(Done 2026-11-19: drop-off disabled.) Re-check pedestrian points in the night-1 probes:**
    - the recorder's box test vs a direct count in CARLA (semantic LiDAR or ray count);
    - Autoware's sensing preprocessing (crop box, ring outlier filter, distortion corrector).
 3. **Probe the fusion switches by hand once each** before night 2 (launch arguments in

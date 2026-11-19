@@ -16,6 +16,9 @@ PY=/d/Uni/Thesis/many_nodes_study/.venv/Scripts/python.exe
 RUN=night1
 cd $ROOT
 DRY=${DRY:-0}
+MINI=${MINI:-0}            # MINI=1: one step of every kind (end-to-end rehearsal), outputs night1mini / n1m*
+P=n1p
+[ "$MINI" = 1 ] && { RUN=night1mini; P=n1m; }
 LOCK=$ROOT/carla_checks/runs/queue.lock
 if [ "$DRY" != 1 ]; then
   if ! mkdir "$LOCK" 2>/dev/null; then echo "another queue holds $LOCK; remove it if no queue is running"; exit 1; fi
@@ -79,17 +82,21 @@ t1() {
   grep -v "^INFO" $ROOT/carla_checks/runs/night1_step.log | tail -1
 }
 ARMS="REF_nuscenes C90_mixed_native_sides C_mixed Cb_mixed_multicrop"
+SEEDS="0 1"; MODELS="tiny full"; L3V="20 40 60"
+[ "$MINI" = 1 ] && { ARMS="REF_nuscenes C90_mixed_native_sides"; SEEDS="0"; MODELS="tiny"; L3V="40"; }
 # cells: scenario | params (pre-registered seeds 0 and 1)
 CELLS=("S1|--param v_kmh=50" "S1|--param v_kmh=50 --param child=True" "S1|--param v_kmh=30 --param extra_m=2.5 --param van=False"
        "S2|--param v_kmh=50" "S2|--param v_kmh=50 --param farside=True" "SFP|--param v_kmh=50" "S10|--param v_kmh=50")
+[ "$MINI" = 1 ] && CELLS=("S1|--param v_kmh=30 --param extra_m=2.5 --param van=False")
 
 log "night1 start (DRY=$DRY)"
 # ------------------------------------------------------------------ Block P: detection-range probes (128-channel LiDAR)
-for m in tiny full; do
+for m in $MODELS; do
   mdl="lidar_detection_model:=centerpoint/centerpoint"; [ $m = tiny ] && mdl="lidar_detection_model:=centerpoint/centerpoint_tiny"
-  probe n1p_L128_${m}_NOCAM   nocam $LIDAR_NOCAM 0.25 0 "$mdl"
-  probe n1p_L128_${m}_ORACLE  emu   $LIDAR_NOCAM 0.25 1 "$mdl"
-  probe n1p_L128_${m}_REFreal full  $LIDAR_CAMS  0.40 0 "$mdl"
+  probe ${P}_L128_${m}_NOCAM   nocam $LIDAR_NOCAM 0.25 0 "$mdl"
+  [ "$MINI" = 1 ] && continue
+  probe ${P}_L128_${m}_ORACLE  emu   $LIDAR_NOCAM 0.25 1 "$mdl"
+  probe ${P}_L128_${m}_REFreal full  $LIDAR_CAMS  0.40 0 "$mdl"
 done
 # first node-vs-REF look through stock fusion: C90 emulated ROIs (7 pods) on the same probe scene
 probe_c90() {
@@ -98,14 +105,16 @@ probe_c90() {
   if [ "$DRY" = 1 ]; then log "probe $id would run (emu C90, $aw)"; return; fi
   VIDEO=0 RUNNER_EXTRA="--observe-s 40" AUTOWARE_EXTRA="$aw" bash $ROOT/carla_checks/t3_episode.sh $id C90_mixed_native_sides emu $LIDAR_NOCAM 0.25 60 "SPROBE"
 }
+if [ "$MINI" != 1 ]; then
 probe_c90 n1p_L128_tiny_C90emu "lidar_detection_model:=centerpoint/centerpoint_tiny"
 probe_c90 n1p_L128_full_C90emu "lidar_detection_model:=centerpoint/centerpoint"
 VRU="use_camera_vru_detector:=true camera_vru_detector_rois_ids:=[0,1,2,3,4,5]"
 probe n1p_L128_tiny_VRU_ORACLE  emu  $LIDAR_NOCAM 0.25 1 "lidar_detection_model:=centerpoint/centerpoint_tiny $VRU"
 probe n1p_L128_tiny_VRU_REFreal full $LIDAR_CAMS  0.40 0 "lidar_detection_model:=centerpoint/centerpoint_tiny $VRU"
+fi
 carla_stop
 # ------------------------------------------------------------------ Block 1: Tier 1
-for seed in 0 1; do
+for seed in $SEEDS; do
   for cell in "${CELLS[@]}"; do
     sc=${cell%%|*}; args=${cell#*|}
     for arm in $ARMS; do t1 $sc $arm $seed $args; done
@@ -122,20 +131,20 @@ if [ "$DRY" != 1 ]; then
   done
 fi
 # ------------------------------------------------------------------ Block 2: Tier 2
-for seed in 0 1; do
+for seed in $SEEDS; do
   for cell in "${CELLS[@]}"; do
     sc=${cell%%|*}; args=${cell#*|}
     for arm in $ARMS; do t2 $sc $arm $seed $args; done
   done
 done
-for v in 20 40 60; do                                   # L3 replication (CarlaNCAP CPNC-50-like, 7.72 m/s^2)
+for v in $L3V; do                                   # L3 replication (CarlaNCAP CPNC-50-like, 7.72 m/s^2)
   for arm in $ARMS; do t2 S1 $arm 0 --param v_kmh=$v --param child=True --decel 7.72; done
 done
 carla_stop
 # ------------------------------------------------------------------ Block 3: offline
 if [ "$DRY" != 1 ]; then
   log "compute scaling (GPU benchmark)"; timeout 1800 $PY carla_checks/compute_scaling.py carla_checks/runs/$RUN --bench 2>&1 | tail -12
-  log "probe report"; $PY carla_checks/probe_report.py $RAW/n1p_* > carla_checks/runs/night1_probe.md 2>&1
+  log "probe report"; $PY carla_checks/probe_report.py $RAW/${P}_* > carla_checks/runs/${RUN}_probe.md 2>&1
   log "videos"
   for ep in carla_checks/runs/$RUN/S*_s0; do timeout 1800 $PY carla_checks/render_scenario_video.py $ep 2>&1 | tail -1; done
   for cell in carla_checks/runs/$RUN/aeb/*_s0; do timeout 900 $PY carla_checks/render_aeb_video.py $cell 2>&1 | tail -1; done

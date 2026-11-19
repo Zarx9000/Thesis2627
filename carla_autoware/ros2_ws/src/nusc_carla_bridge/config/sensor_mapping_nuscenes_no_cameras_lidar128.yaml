@@ -35,6 +35,12 @@ sensor_mappings:
       rotation_frequency: 20
       sensor_tick: 0.05
       noise_stddev: 0.0
+      # CARLA's default random drop-off removes about 45 % of all points (53.4k vs 98.0k points per sweep; a pedestrian
+      # at 20 m: 21 vs 35 points; MEASURED, carla_checks/lidar_count_check.py) -- a simulator default, not a property of
+      # the Pandar128 -> disabled for every arm
+      dropoff_general_rate: 0.0
+      dropoff_intensity_limit: 1.0
+      dropoff_zero_intensity: 0.0
   CAM_FRONT/camera_link:
     carla_type: sensor.camera.rgb
     id: CAM_FRONT
