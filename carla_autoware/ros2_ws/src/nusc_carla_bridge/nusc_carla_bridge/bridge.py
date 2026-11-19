@@ -391,12 +391,30 @@ class BridgeExtension:
                                ego_set_speed=self.episode.get("v_ego"), ego_front_to_conflict=st.get("d_at_trigger"))
             if st["t_start"] is None:
                 continue
+            # synchronisation with the ego (as Euro NCAP target systems are synchronised with the test vehicle): until
+            # 0.5 s before the meeting, the actor's speed is set so that it reaches the conflict point when the ego
+            # front does (+ the seed's jitter); clamped to a plausible range (walker 0.7-2.5 m/s, cyclist 2-7 m/s,
+            # ASSUMED); nominal speed when the ego is (nearly) stopped or after the meeting. A one-shot trigger missed
+            # the conflict when Autoware's speed varied (smoke 2026-11-19: SFP and S1E gaps of 2 to 4 m)
+            vcur = spec["speed"]
+            if trg["kind"] == "ttc" and conf is not None and not st.get("hit"):
+                prog = st["walked"] if spec["kind"] == "walker" else st.get("s", 0.0)
+                rem = trg["t_actor"] * spec["speed"] - prog
+                d = (conf[0] - front.x) * fwd.x + (conf[1] - front.y) * fwd.y
+                if rem > 0.3 and d > 0 and v > 1.0 and d / v > 0.5:
+                    lo, hi = (0.7, 2.5) if spec["kind"] == "walker" else (2.0, 7.0)
+                    vcur = min(hi, max(lo, rem / max(d / v + trg.get("jitter", 0.0), 0.1)))
+                st.setdefault("v_min", vcur)
+                st["v_min"], st["v_max"] = min(st["v_min"], vcur), max(st.get("v_max", vcur), vcur)
             if spec["kind"] == "walker":
                 on = st["walked"] < spec["walk_s"] and not st.get("hit")      # a pedestrian that was hit stops walking
                 x.apply_control(carla.WalkerControl(direction=carla.Vector3D(spec["direction"][0], spec["direction"][1], 0.0),
-                                                    speed=spec["speed"] if on else 0.0))
+                                                    speed=vcur if on else 0.0))
                 if on:
-                    st["walked"] += spec["speed"] * dt
+                    st["walked"] += vcur * dt
+                elif not st.get("sync_logged"):
+                    st["sync_logged"] = True
+                    self.event("episode_actor_done", sim_t, actor=spec["id"], v_min=round(st.get("v_min", vcur), 2), v_max=round(st.get("v_max", vcur), 2))
             elif spec["kind"] == "vehicle" and "path" in spec:
                 # kinematic on its exact path (on the road surface), switched to physics just before contact with
                 # the ego, with its current velocity: the impact is physical instead of an immovable wall (a
@@ -408,7 +426,8 @@ class BridgeExtension:
                         x.apply_control(carla.VehicleControl(throttle=0.0, brake=1.0, hand_brake=True))
                         st["braked"] = True
                     continue
-                sd = spec["speed"] * (sim_t - st["t_start"])
+                st["s"] = st.get("s", 0.0) + vcur * dt
+                sd = st["s"]
                 want = self._interp(spec["path"], sd)
                 ahead = self._interp(spec["path"], sd + 0.5)
                 wp = self.world.get_map().get_waypoint(want.location, project_to_road=True, lane_type=carla.LaneType.Any)
@@ -427,8 +446,9 @@ class BridgeExtension:
                     dx, dy = ahead.location.x - want.location.x, ahead.location.y - want.location.y
                     nrm = math.hypot(dx, dy) or 1.0
                     moving = sd < 0.5 * (len(spec["path"]) - 1)
-                    x.set_target_velocity(carla.Vector3D(spec["speed"] * dx / nrm if moving else 0.0, spec["speed"] * dy / nrm if moving else 0.0, 0.0))
-                    self.event("episode_release", sim_t, actor=spec["id"], reason="contact" if close else "path_end")
+                    x.set_target_velocity(carla.Vector3D(vcur * dx / nrm if moving else 0.0, vcur * dy / nrm if moving else 0.0, 0.0))
+                    self.event("episode_release", sim_t, actor=spec["id"], reason="contact" if close else "path_end",
+                               v_min=round(st.get("v_min", vcur), 2), v_max=round(st.get("v_max", vcur), 2))
                     continue
                 x.set_transform(carla.Transform(carla.Location(want.location.x, want.location.y, z), want.rotation))
 
