@@ -200,6 +200,7 @@ class BridgeExtension:
         # scenario episode (node-placement copy, tools/make_episode.py): scripted actors triggered by the ego position
         self.episode = json.load(open(self.scenario["episode_file"])) if self.scenario.get("episode_file") else None
         self.ep_actors = []      # (spec, actor, state dict)
+        self.stop_after_hit = False
         self.wall_in_lockstep = 0.0
         self._last_stats_pub = 0.0
 
@@ -385,7 +386,7 @@ class BridgeExtension:
             if st["t_start"] is None:
                 continue
             if spec["kind"] == "walker":
-                on = st["walked"] < spec["walk_s"]
+                on = st["walked"] < spec["walk_s"] and not st.get("hit")      # a pedestrian that was hit stops walking
                 x.apply_control(carla.WalkerControl(direction=carla.Vector3D(spec["direction"][0], spec["direction"][1], 0.0),
                                                     speed=spec["speed"] if on else 0.0))
                 if on:
@@ -396,6 +397,10 @@ class BridgeExtension:
                 # physics-off actor stopped the ego from 26 km/h in one tick; physics during the whole crossing made
                 # the bicycle fly, both smoke 2026-11-19)
                 if st.get("hit"):
+                    # 0.3 s after the release (the push is transferred) the bicycle brakes and stays where it ends up
+                    if not st.get("braked") and sim_t - st.get("t_release", sim_t) >= 0.3:
+                        x.apply_control(carla.VehicleControl(throttle=0.0, brake=1.0, hand_brake=True))
+                        st["braked"] = True
                     continue
                 sd = spec["speed"] * (sim_t - st["t_start"])
                 want = self._interp(spec["path"], sd)
@@ -411,6 +416,7 @@ class BridgeExtension:
                          abs(ry - ebb.location.y) <= ebb.extent.y + max(xb.x, xb.y) + 0.4)
                 if close or sd >= 0.5 * (len(spec["path"]) - 1):
                     st["hit"] = True
+                    st["t_release"] = sim_t
                     x.set_simulate_physics(True)
                     dx, dy = ahead.location.x - want.location.x, ahead.location.y - want.location.y
                     nrm = math.hypot(dx, dy) or 1.0
@@ -472,6 +478,12 @@ class BridgeExtension:
         for spec, x, st in self.ep_actors:          # release a scripted actor after contact (physical impact)
             if other is not None and x.id == other.id:
                 st["hit"] = True
+                st.setdefault("t_release", GameTime.get_time())
+                if spec["id"] in self.episode.get("targets", []) and not self.stop_after_hit:
+                    # post-collision rule (simulation, after the impact is measured): the ego stops as a driver would
+                    # after hitting someone; Autoware itself does not register collisions and would drive on
+                    self.stop_after_hit = True
+                    self.event("episode_target_hit", None, actor=spec["id"])
         imp = e.normal_impulse
         self.event("collision", None,other_type=other.type_id if other else "static",
                    other_id=other.id if other else -1,
@@ -756,6 +768,10 @@ def _run_step(self, input_data, timestamp):
     control = _orig_run_step(self, input_data, timestamp)
     if EXT is not None:
         EXT.on_tick(radar, timestamp)
+        if EXT.stop_after_hit and control is not None:   # post-collision rule of the scenario episodes
+            # a copy: run_step returns the interface's shared current_control
+            control = carla.VehicleControl(throttle=0.0, steer=control.steer, brake=1.0, hand_brake=False,
+                                           reverse=control.reverse, manual_gear_shift=control.manual_gear_shift, gear=control.gear)
     return control
 
 

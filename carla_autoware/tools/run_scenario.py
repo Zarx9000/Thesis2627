@@ -227,8 +227,11 @@ class Runner(Node):
                     last_track = self.sim_t
                     self.track.append((round(t, 2), round(self.pose[0], 2), round(self.pose[1], 2),
                                        round(self.speed, 2), round(self.completion(), 4)))
+                hit = next((e for e in self.events if e.get("type") == "episode_target_hit"), None)
                 if self.route_state == RouteState.ARRIVED:
                     outcome = "arrived"
+                elif hit is not None and a.end_after_hit_s > 0 and self.sim_t - hit["sim_time"] >= a.end_after_hit_s:
+                    outcome = "target_hit"                     # scenario episode: ended after the target was hit
                 elif self.op_mode != OperationModeState.AUTONOMOUS:
                     outcome = "left_autonomous"
                 elif t > limit:
@@ -281,6 +284,7 @@ def main():
     ap.add_argument("--max-velocity", type=float, default=0.0, help="m/s, 0 = Autoware default")
     ap.add_argument("--min-avg-speed", type=float, default=2.0, help="m/s for the sim-time limit")
     ap.add_argument("--stuck-s", type=float, default=120.0, help="sim s below 0.1 m/s = stuck")
+    ap.add_argument("--end-after-hit-s", type=float, default=0.0, help="episodes: end this many sim s after the scenario target was hit (0 = off)")
     ap.add_argument("--wall-limit-s", type=float, default=7200.0)
     ap.add_argument("--waypoint-spacing-m", type=float, default=40.0,
                     help="route waypoints along the reference polyline, so Autoware takes the same path")

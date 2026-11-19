@@ -17,7 +17,7 @@ fi
 log "T3 $id start ($mode $lay, ${ep:-route $route}, vmax $vmax${orc:+, ORACLE})"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 4; & 'D:/Uni/Node_Placement_Study/carla_autoware/scripts/start_carla.ps1' -Quality Low" 2>&1 | tail -1
 # episodes end 40 s after the ego stops (stopped behind the target, or after a collision); routes keep 120 s
-rx="${RUNNER_EXTRA:-}"; [ "$route" = EP ] && rx="$rx --stuck-s 40"
+rx="${RUNNER_EXTRA:-}"; [ "$route" = EP ] && rx="$rx --stuck-s 40 --end-after-hit-s 8"
 export VIDEO=1 EPISODE="$ep" VMAX=$vmax NODE_ORACLE=$orc RUNNER_EXTRA="$rx" WSLENV=VIDEO/u:EPISODE/u:VMAX/u:NODE_ORACLE/u:RUNNER_EXTRA/u
 MSYS_NO_PATHCONV=1 timeout $((tmo * 60)) wsl.exe -e bash /mnt/d/Uni/Node_Placement_Study/carla_checks/wsl/tier3_run.sh $id $lay $mode $map $dt $nv $nw 0 $route \
   > $ROOT/carla_checks/runs/$id.log 2>&1 &
