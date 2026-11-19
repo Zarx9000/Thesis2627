@@ -19,7 +19,7 @@ OUT = f"{ROOT}/carla_checks/runs/night_pilot_summary.md"
 
 def tier3_rows():
     rows = []
-    for rid in ("t3_pilot_C90emu_A_s0", "t3_pilot_REFemu_A_s0", "t3_pilot_GT_A_s0", "t3_pilot_REFreal_A_s0"):
+    for rid in ("t3_pilot_C90emu_A_s0_n1", "t3_pilot_REFemu_A_s0_n1", "t3_pilot_GT_A_s0_n1", "t3_pilot_REFreal_A_s0_n1"):
         d = f"{RAW}/{rid}"
         s = json.load(open(f"{d}/summary.json")) if os.path.exists(f"{d}/summary.json") else {}
         died = []

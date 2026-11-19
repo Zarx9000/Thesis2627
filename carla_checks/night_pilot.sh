@@ -23,7 +23,7 @@ t3() {   # id layout mode mapping pacing timeout_min
   local id=$1 lay=$2 mode=$3 map=$4 dt=$5 tmo=$6
   log "T3 $id start"
   carla_fresh
-  rm -rf $ROOT/carla_autoware/results/raw/$id
+  # the run folder is cleared inside WSL by tier3_run.sh (a delete from Windows leaves a stale entry in the container)
   MSYS_NO_PATHCONV=1 timeout $((tmo * 60)) wsl.exe -e bash /mnt/d/Uni/Node_Placement_Study/carla_checks/wsl/tier3_run.sh $id $lay $mode $map $dt 20 10 0 A > $ROOT/carla_checks/runs/$id.log 2>&1
   local rc=$?
   [ $rc -eq 124 ] && { log "T3 $id TIMEOUT after $tmo min, stopping the stack"; MSYS_NO_PATHCONV=1 wsl.exe -e bash -lc "cd /mnt/d/Uni/Node_Placement_Study/carla_autoware && scripts/container.sh exec 'bash tools/stop_stack.sh'" >/dev/null 2>&1; }
@@ -32,10 +32,10 @@ t3() {   # id layout mode mapping pacing timeout_min
 
 log "night pilot start"
 # ---------------------------------------------------------------- A  Tier 3
-t3 t3_pilot_C90emu_A_s0 C90_mixed_native_sides emu nuscenes_no_cameras 0.25 70
-t3 t3_pilot_REFemu_A_s0 REF_nuscenes emu nuscenes_no_cameras 0.25 70
-t3 t3_pilot_GT_A_s0 REF_nuscenes gt nuscenes_no_cameras 0.10 60
-t3 t3_pilot_REFreal_A_s0 REF_nuscenes full nuscenes_800x450 0.40 120
+t3 t3_pilot_C90emu_A_s0_n1 C90_mixed_native_sides emu nuscenes_no_cameras 0.25 70
+t3 t3_pilot_REFemu_A_s0_n1 REF_nuscenes emu nuscenes_no_cameras 0.25 70
+t3 t3_pilot_GT_A_s0_n1 REF_nuscenes gt nuscenes_no_cameras 0.10 60
+t3 t3_pilot_REFreal_A_s0_n1 REF_nuscenes full nuscenes_800x450 0.40 120
 
 # ---------------------------------------------------------------- B  Tier 2, S1
 for arm in REF_nuscenes C90_mixed_native_sides C_mixed Cb_mixed_multicrop; do
