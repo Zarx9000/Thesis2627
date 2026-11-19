@@ -10,8 +10,11 @@ reacts to its own perception:
                 road (cc.pixel_ground_point), in the ego frame
     tracking    detections within 1.5 m (ASSUMED) of a track update it; a track is confirmed after detections in
                 3 consecutive slots at the arm's rate (requirement constant)
-    decision    brake if a confirmed track is in the ego corridor (|y| <= half width 0.945 + 0.5 m, ASSUMED) ahead of
-                the front bumper within the stopping distance at the current speed (requirements.yaml constants)
+    decision    brake if a confirmed track ahead of the front bumper within the stopping distance at the current speed
+                (requirements.yaml constants) is in the ego corridor (|y| <= half width 0.945 + 0.5 m, ASSUMED), or (A8,
+                shared crossing prediction, default on) its constant-velocity lateral path, from a least-squares fit
+                over the track's last 0.3 s (ASSUMED, >= 3 detections spanning >= 0.1 s), crosses into the corridor
+                before the ego front reaches it (y interval [y, y + vy * (x - x_front) / v] meets the corridor)
     actuation   after 0.5 s latency (ASSUMED) decelerate at 6 m/s^2 (ASSUMED) to standstill
 Outcome: collision (ego footprint overlaps the target box), impact speed, minimum TTC, stopping distance left.
 Output: <run>/aeb/<episode>/<arm>/outcome.json, poses.jsonl, tracks.jsonl.
@@ -34,6 +37,7 @@ LATENCY_S = 0.5
 DECEL = 6.0
 CORRIDOR = 0.945 + 0.5
 ASSOC_M = 1.5
+PRED_WIN_S = 0.3                                              # A8: lateral-velocity fit window (ASSUMED)
 EGO_FRONT_X = 3.658                                           # front bumper in the ego frame (MEASURED)
 WEIGHTS = "D:/Uni/Thesis/Playground_ComputerVison_1/smart_sensor_thesis/weights/yolo11n.pt"
 
@@ -67,6 +71,7 @@ def main():
     ap.add_argument("--gt-perception", action="store_true", help="perfect perception (controller validation)")
     ap.add_argument("--no-restart", action="store_true", help="reuse the running CARLA (development only)")
     ap.add_argument("--rate", type=float, default=None, help="camera rate override (REF30: --rate 30)")
+    ap.add_argument("--no-predict", action="store_true", help="corridor-entry rule only (pre-A8 behaviour)")
     a = ap.parse_args()
     if not a.no_restart:
         cc.restart_carla(a.quality)                           # fresh server per episode (crash-safe, identical start state)
@@ -80,7 +85,7 @@ def main():
     world.tick()
     sc = build(a.scenario, world.get_map(), a.seed, params)
     tag = "_".join(f"{k}{v}" for k, v in sorted(params.items())) or "default"
-    arm_name = a.arm + ("_GT" if a.gt_perception else "") + (f"_r{int(a.rate)}" if a.rate else "")
+    arm_name = a.arm + ("_GT" if a.gt_perception else "") + (f"_r{int(a.rate)}" if a.rate else "") + ("_nopred" if a.no_predict else "")
     out = os.path.join(cc.RUNS, a.run, "aeb", f"{a.scenario}_{tag}_s{a.seed}", arm_name)
     os.makedirs(out, exist_ok=True)
     lib = world.get_blueprint_library()
@@ -144,7 +149,7 @@ def main():
             dets = []
             if a.gt_perception:                                # perfect perception: the target's near edge (as a camera's box bottom sees it)
                 half_len = target.bounding_box.extent.x
-                if abs(ty_e) < 6 and tx_e > 0:
+                if abs(ty_e) < 12 and tx_e > 0:
                     dets.append((tx_e - half_len, ty_e, t, 30.0))
             else:
                 for sp, kind, actor, q in sensors:
@@ -172,10 +177,13 @@ def main():
                 if best is not None and math.hypot(best["x"] - gx, best["y"] - gy) <= ASSOC_M:
                     best.update(x=gx, y=gy, last=max(best["last"], tc))
                     best["times"].add(round(tc, 4))
+                    best["hist"].append((tc, gx, gy))
                     best["rate"] = min(best["rate"], rc)
                 else:
-                    tracks.append(dict(x=gx, y=gy, times={round(tc, 4)}, last=tc, rate=rc))
+                    tracks.append(dict(x=gx, y=gy, times={round(tc, 4)}, last=tc, rate=rc, hist=[(tc, gx, gy)]))
             tracks = [tr for tr in tracks if t - tr["last"] <= 3.0 / tr["rate"] + 1e-6]
+            for tr in tracks:
+                tr["hist"] = [q for q in tr["hist"] if q[0] >= tr["last"] - 1.0]
             stop_d = stopping(v)
             if k % 6 == 0:
                 ftr.write(json.dumps(dict(t=round(t, 4), event="tracks", ks=ks, true_target=[round(tx_e, 2), round(ty_e, 2)],
@@ -188,9 +196,22 @@ def main():
                 # 10 to 15 Hz, so fixed 30 Hz slots penalised them a second time)
                 win = 3.0 / tr["rate"] + 1e-6
                 conf = len([x for x in tr["times"] if x >= tr["last"] - win + 1.0 / tr["rate"] - 1e-6]) >= 3 and t - tr["last"] <= win
-                if conf and abs(tr["y"]) <= CORRIDOR and 0 < tr["x"] - EGO_FRONT_X <= stop_d and brake_cmd_t is None and v > 0:
+                in_corr = abs(tr["y"]) <= CORRIDOR
+                vy, y_pred = None, None
+                if not in_corr and not a.no_predict and v > 0 and tr["x"] > EGO_FRONT_X:
+                    h = [q for q in tr["hist"] if q[0] >= tr["last"] - PRED_WIN_S - 1e-6]
+                    if len(h) >= 3 and h[-1][0] - h[0][0] >= 0.1 - 1e-6:
+                        ts = np.array([q[0] for q in h])
+                        ys = np.array([q[2] for q in h])
+                        vy = float(np.polyfit(ts - ts.mean(), ys, 1)[0])
+                        y_pred = tr["y"] + vy * (tr["x"] - EGO_FRONT_X) / v
+                        lo, hi = min(tr["y"], y_pred), max(tr["y"], y_pred)
+                        in_corr = lo <= CORRIDOR and hi >= -CORRIDOR
+                if conf and in_corr and 0 < tr["x"] - EGO_FRONT_X <= stop_d and brake_cmd_t is None and v > 0:
                     brake_cmd_t = t
                     ftr.write(json.dumps(dict(t=round(t, 4), event="brake_command", track=[round(tr["x"], 2), round(tr["y"], 2)],
+                                              predicted=y_pred is not None, vy=None if vy is None else round(vy, 2),
+                                              y_pred=None if y_pred is None else round(y_pred, 2),
                                               range_front_m=round(tr["x"] - EGO_FRONT_X, 2), stop_d=round(stop_d, 2))) + "\n")
             # outcome
             bb = ego.bounding_box
@@ -213,7 +234,8 @@ def main():
                    git_commit=git_commit(), weather=a.weather, quality=a.quality, collision=collision,
                    impact_speed_kmh=None if impact_v is None else round(impact_v * 3.6, 2),
                    brake_command_t=brake_cmd_t, brake_onset_t=brake_t, min_ttc_s=None if math.isinf(min_ttc) else round(min_ttc, 3),
-                   final_speed_kmh=round(v * 3.6, 2), constants=dict(latency_s=LATENCY_S, decel_ms2=DECEL, corridor_m=CORRIDOR, assoc_m=ASSOC_M),
+                   final_speed_kmh=round(v * 3.6, 2), constants=dict(latency_s=LATENCY_S, decel_ms2=DECEL, corridor_m=CORRIDOR, assoc_m=ASSOC_M,
+                                                                     predict=not a.no_predict, pred_window_s=PRED_WIN_S),
                    wall_s=round(time.time() - t_wall, 1))
         json.dump(res, open(os.path.join(out, "outcome.json"), "w"), indent=1)
         print(json.dumps(res))

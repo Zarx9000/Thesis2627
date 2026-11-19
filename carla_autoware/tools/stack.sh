@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start bridge + Autoware inside the container, logs into <run_dir>.
-# Usage: tools/stack.sh <run_dir> <gt|full|emu> <sensor_mapping> <max_real_delta_s> <scenario_json> [lockstep true|false]
+# Usage: tools/stack.sh <run_dir> <gt|full|emu|nocam> <sensor_mapping> <max_real_delta_s> <scenario_json> [lockstep true|false]
 #   emu (node-placement copy): camera ROIs from tools/node_roi_emulator.py for the layout in $NODE_LAYOUT
 #        (/home/aw/placement/layouts/<name>.yaml) with the model $NODE_MODEL; use sensor_mapping nuscenes_no_cameras
 #   sensor_mapping: nuscenes_800x450 | nuscenes_1600x900 | nuscenes_no_cameras
@@ -18,6 +18,8 @@ trap cleanup INT TERM
 
 GT=false; PERC=camera_lidar_radar_fusion; EMPTY=false
 if [ "$MODE" = gt ]; then GT=true; PERC=lidar; EMPTY=true; fi
+# nocam (WP0): stock Autoware without any camera input (perception_mode lidar_radar_fusion); use sensor_mapping nuscenes_no_cameras
+if [ "$MODE" = nocam ]; then PERC=lidar_radar_fusion; fi
 if [ "$MODE" = emu ]; then
   NODE_MODEL=${NODE_MODEL:-/home/aw/carla_checks/perception_model.json}
   NPODS=$(python3 -c "import yaml,sys; print(len(yaml.safe_load(open(sys.argv[1]))['pods']))" "$NODE_LAYOUT")
@@ -47,6 +49,9 @@ ros2 launch autoware_launch e2e_simulator.launch.xml map_path:=$MAP vehicle_mode
   > "$RUN/autoware.log" 2>&1 &
 pids+=($!)
 echo "autoware launching"
+# object-level perception record next to CARLA ground truth (WP0 camera-value analysis), every mode
+python3 /home/aw/baseline/tools/perception_eval_recorder.py "$RUN" --ros-args -p use_sim_time:=true > "$RUN/perception_eval_recorder.log" 2>&1 &
+pids+=($!)
 if [ "$MODE" = full ]; then
   # Autoware 0.52 does not start YOLOX itself (enable_2d_detection=false); 6 YOLOX in one container
   ros2 launch nusc_carla_bridge camera_detector.launch.py > "$RUN/camera_detector.log" 2>&1 &

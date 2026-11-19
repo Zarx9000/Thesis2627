@@ -202,3 +202,58 @@ def s10_lead_vehicle(cmap, seed=0, v_kmh=50.0, braking=False):
     actors = [dict(id="target", kind="static", bp=str(rng.choice(CARS)), tf=car_tf)]
     return dict(id="S10", params=dict(v_kmh=v_kmh, braking=braking, seed=seed), ego=dict(path=path, v=v, t0=0.0), actors=actors,
                 duration_s=(gap + 10.0) / v, requirement_m=stopping(v), targets=["target"])
+
+
+CYCLES = ["vehicle.bh.crossbike", "vehicle.diamondback.century", "vehicle.gazelle.omafiets"]
+
+
+def s2_cyclist(cmap, seed=0, v_kmh=50.0, farside=False):
+    """Cyclist crossing the ego lane unobstructed (Euro NCAP CBNA nearside from the right kerb, CBFA farside from the
+    left, cyclist 15 km/h SOURCED): without braking the cyclist reaches the ego centreline when the ego front reaches
+    the conflict point. The bicycle moves kinematically on a straight crossing path."""
+    rng = np.random.default_rng(seed)
+    v, v_c = v_kmh / 3.6, 15.0 / 3.6
+    lead = 40.0 + v * 6.0
+    start = straight_start(cmap, lead + 40.0)
+    half = start.lane_width / 2
+    lateral = (half + start.lane_width + 1.5) if farside else (half + PARK_OUT + 1.0)   # ASSUMED start offsets from the centreline
+    path = lane_path(start, lead + 40.0)
+    conf = interp(path, lead + EGO_FRONT_FROM_ORIGIN)
+    t_cross = lateral / v_c
+    t0 = lead / v - t_cross + rng.uniform(-0.3, 0.3)
+    side = -1.0 if farside else 1.0                          # right of the ego = +
+    a = offset(conf, right=side * lateral, up=0.3, yaw=-90.0 * side)
+    b = offset(conf, right=-side * (half + 4.0), up=0.3, yaw=-90.0 * side)
+    n = int(math.hypot(b.location.x - a.location.x, b.location.y - a.location.y) / 0.5)
+    import carla
+    cpath = [carla.Transform(carla.Location(a.location.x + (b.location.x - a.location.x) * k / n, a.location.y + (b.location.y - a.location.y) * k / n,
+                                            a.location.z), a.rotation) for k in range(n + 1)]
+    actors = [dict(id="target", kind="vehicle", bp=str(rng.choice(CYCLES)), path=cpath, speed=v_c, t0=float(t0),
+                   t_conflict=float(t_cross), t_front=float(lead / v))]
+    return dict(id="S2", params=dict(v_kmh=v_kmh, farside=farside, seed=seed), ego=dict(path=path, v=v, t0=0.0), actors=actors,
+                duration_s=lead / v + 2.0, requirement_m=stopping(v), targets=["target"], conflict=(conf.location.x, conf.location.y))
+
+
+def sfp_far_pedestrian(cmap, seed=0, v_kmh=50.0, lateral_m=9.0, child=False):
+    """WP0 cell: pedestrian crossing from the far side, unobstructed, starting lateral_m from the ego centreline
+    (ASSUMED 9 m: opposite lane plus pavement), so it is in view from long range (about v * lateral / 1.39 m s^-1,
+    90 m at 50 km/h) while LiDAR returns are sparse. Without braking it reaches the ego path when the ego front arrives."""
+    rng = np.random.default_rng(seed)
+    v, v_p = v_kmh / 3.6, 5.0 / 3.6
+    t_walk = lateral_m / v_p
+    lead = 40.0 + v * (t_walk + 2.0)
+    start = straight_start(cmap, lead + 40.0)
+    path = lane_path(start, lead + 40.0)
+    conf = interp(path, lead + EGO_FRONT_FROM_ORIGIN)
+    t0 = lead / v - t_walk + rng.uniform(-0.3, 0.3)
+    ped = offset(conf, right=-lateral_m, fwd=rng.uniform(-0.3, 0.3), up=1.0, yaw=90.0)
+    r = conf.get_right_vector()
+    actors = [dict(id="target", kind="walker", bp=str(rng.choice(WALKERS_CHILD if child else WALKERS_ADULT)), tf=ped, speed=v_p,
+                   t0=float(t0), direction=(r.x, r.y), walk_s=lateral_m + 4.0, t_front=float(lead / v))]
+    return dict(id="SFP", params=dict(v_kmh=v_kmh, lateral_m=lateral_m, child=child, seed=seed), ego=dict(path=path, v=v, t0=0.0),
+                actors=actors, duration_s=lead / v + 2.0, requirement_m=stopping(v), targets=["target"],
+                conflict=(conf.location.x, conf.location.y))
+
+
+REGISTRY = {"S0": s0_empty, "S1": s1_occluded_pedestrian, "S2": s2_cyclist, "S3": s3_junction, "S10": s10_lead_vehicle,
+            "SFP": sfp_far_pedestrian}

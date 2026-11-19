@@ -196,6 +196,9 @@ class BridgeExtension:
         self.prev_red_side = {}
         self.last_tick_wall = None
         self.tick_count = 0
+        # scenario episode (node-placement copy, tools/make_episode.py): scripted actors triggered by the ego position
+        self.episode = json.load(open(self.scenario["episode_file"])) if self.scenario.get("episode_file") else None
+        self.ep_actors = []      # (spec, actor, state dict)
         self.wall_in_lockstep = 0.0
         self._last_stats_pub = 0.0
 
@@ -274,6 +277,8 @@ class BridgeExtension:
         self.event_sensors = [col, lane]
         if self.demo_dir:
             self._setup_demo_cameras(world, ego, bpl)
+        if self.episode:
+            self._setup_episode(world, bpl)
         # traffic lights and their stop waypoints (red-light infraction check)
         self.lights = list(world.get_actors().filter("traffic.traffic_light"))
         for tl in self.lights:
@@ -287,6 +292,83 @@ class BridgeExtension:
                     ego_type=ego.type_id, map=world.get_map().name)
         self.pub_scenario.publish(String(data=json.dumps(info)))
         self.iface.logger.info(f"[nusc_bridge] scenario ready: {info}")
+
+    # ---------------------------------------------------------------- scenario episode
+    @staticmethod
+    def _tf(v):
+        return carla.Transform(carla.Location(x=v[0], y=v[1], z=v[2]), carla.Rotation(roll=v[3], pitch=v[4], yaw=v[5]))
+
+    @staticmethod
+    def _interp(path, s, step=0.5):
+        i = max(0.0, min(s / step, len(path) - 1.000001))
+        k = int(i)
+        f = i - k
+        a, b = path[k], path[min(k + 1, len(path) - 1)]
+        yaw = a[5] + ((b[5] - a[5] + 180) % 360 - 180) * f
+        return carla.Transform(carla.Location(x=a[0] + (b[0] - a[0]) * f, y=a[1] + (b[1] - a[1]) * f, z=a[2] + (b[2] - a[2]) * f + 0.05),
+                               carla.Rotation(yaw=yaw))
+
+    def _setup_episode(self, world, bpl):
+        for spec in self.episode["actors"]:
+            bp = bpl.find(spec["bp"])
+            if bp.has_attribute("role_name"):
+                bp.set_attribute("role_name", "episode_" + spec["id"])
+            if bp.has_attribute("is_invincible"):
+                bp.set_attribute("is_invincible", "false")
+            tf0 = self._tf(spec["tf"] if "tf" in spec else spec["path"][0])
+            if spec["kind"] == "walker":
+                x = world.try_spawn_actor(bp, tf0)
+            else:
+                x = world.try_spawn_actor(bp, carla.Transform(carla.Location(tf0.location.x, tf0.location.y, tf0.location.z + 150.0 + 10.0 * len(self.ep_actors)), tf0.rotation))
+                if x:
+                    x.set_simulate_physics(False)
+                    x.set_transform(carla.Transform(carla.Location(tf0.location.x, tf0.location.y, tf0.location.z + 0.05), tf0.rotation))
+            if x is None:
+                self.iface.logger.error(f"[nusc_bridge] episode actor {spec['id']} ({spec['bp']}) could not be spawned")
+                self.event("episode_spawn_failed", 0.0, actor=spec["id"])
+                continue
+            self.ep_actors.append((spec, x, dict(t_start=None, walked=0.0)))
+        world.tick()
+        self.iface.logger.info(f"[nusc_bridge] episode {self.episode['id']} {self.episode['params']}: {len(self.ep_actors)} actors")
+
+    def episode_step(self, sim_t):
+        if not self.ep_actors:
+            return
+        etf = self.ego.get_transform()
+        ev = self.ego.get_velocity()
+        v = math.hypot(ev.x, ev.y)
+        fwd = etf.get_forward_vector()
+        front = etf.transform(carla.Location(x=2.257))     # ego front bumper (MEASURED, scenarios.EGO_FRONT_FROM_ORIGIN)
+        conf = self.episode.get("conflict")
+        dt = 0.05
+        for spec, x, st in self.ep_actors:
+            trg = spec.get("trigger", {"kind": "none"})
+            if st["t_start"] is None and trg["kind"] != "none":
+                fire = False
+                if trg["kind"] == "moving":
+                    st.setdefault("t_moving", None)
+                    if v > 0.5 and st["t_moving"] is None:
+                        st["t_moving"] = sim_t
+                    fire = st["t_moving"] is not None and sim_t - st["t_moving"] >= trg.get("delay", 0.0)
+                elif trg["kind"] == "ttc" and conf is not None and v > 1.0:
+                    d = (conf[0] - front.x) * fwd.x + (conf[1] - front.y) * fwd.y
+                    fire = d > 0 and d / v <= trg["t_actor"] - trg.get("jitter", 0.0)
+                    if fire:
+                        st["d_at_trigger"], st["v_at_trigger"] = round(d, 2), round(v, 2)
+                if fire:
+                    st["t_start"] = sim_t
+                    self.event("episode_trigger", sim_t, actor=spec["id"], ego_speed=round(v, 2),
+                               ego_front_to_conflict=st.get("d_at_trigger"))
+            if st["t_start"] is None:
+                continue
+            if spec["kind"] == "walker":
+                on = st["walked"] < spec["walk_s"]
+                x.apply_control(carla.WalkerControl(direction=carla.Vector3D(spec["direction"][0], spec["direction"][1], 0.0),
+                                                    speed=spec["speed"] if on else 0.0))
+                if on:
+                    st["walked"] += spec["speed"] * dt
+            elif spec["kind"] == "vehicle" and "path" in spec:
+                x.set_transform(self._interp(spec["path"], spec["speed"] * (sim_t - st["t_start"])))
 
     def _setup_demo_cameras(self, world, ego, bpl):
         """Two extra RGB cameras for the demo video, 10 Hz sim, saved as JPEG named by game time.
@@ -361,7 +443,7 @@ class BridgeExtension:
                 c.destroy()
             except Exception:
                 pass
-        for a in self.npcs:
+        for a in self.npcs + [x for _, x, _ in self.ep_actors]:
             try:
                 a.destroy()
             except Exception:
@@ -378,6 +460,8 @@ class BridgeExtension:
         if self.tl_map and self.tick_count % 2 == 0:  # 10 Hz in sim time
             self.publish_lights(sim_t)
         self.check_red_lights(sim_t)
+        if self.episode:
+            self.episode_step(sim_t)
         self.tick_count += 1
 
     def publish_radar(self, radar_data, sim_t):

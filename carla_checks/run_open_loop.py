@@ -43,7 +43,7 @@ def tf_list(t):
 
 
 def build(name, cmap, seed, params):
-    fn = {"S0": SC.s0_empty, "S1": SC.s1_occluded_pedestrian, "S3": SC.s3_junction, "S10": SC.s10_lead_vehicle}[name]
+    fn = SC.REGISTRY[name]
     return fn(cmap, seed=seed, **params)
 
 

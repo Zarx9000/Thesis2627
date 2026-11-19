@@ -20,6 +20,9 @@ within 120 m:
                    (run seed, frame, camera, actor) -> deterministic
     box            the target's projected 3D box in the pod's virtual camera, with Gaussian noise (sigma from the
                    model json) on its edges
+ORACLE-CAM (--oracle, WP0 camera-value bracket): every target in view with visible share >= 0.25 is detected with
+its true class and an exact (noise-free) projected 3D box, independent of its pixel size: the most any camera of
+this layout could hand to Autoware's fusion through this box type.
 Per pod one virtual pinhole camera (centre = pod centre, yaw = mean of its crops, HFOV = crop span + widest crop,
 capped at 150 deg, 1600 px wide) publishes camera_info and rois{i}; static TF base_link -> pod{i}/camera_optical_link.
 
@@ -69,6 +72,7 @@ class Emulator(Node):
         self.lay = lay
         self.model = json.load(open(a.model))
         self.seed = a.seed
+        self.oracle = bool(getattr(a, "oracle", False))
         self.conv = lay["name"].startswith("REF")
         origin = lay["vehicle"]["ego_origin_in_actor_frame_m"]   # actor frame with y LEFT
         self.origin = np.array(origin)
@@ -102,7 +106,7 @@ class Emulator(Node):
         self.next_log = 0.0
         self.create_subscription(Clock, "/clock", self.on_clock, QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT))
         self.get_logger().info(f"{lay['name']}: {len(self.cams)} cameras in {len(self.pods)} pods, rate {self.rate} Hz, "
-                               f"model {self.model.get('source')}")
+                               f"model {self.model.get('source')}" + (", ORACLE (perfect detection)" if self.oracle else ""))
 
     # ------------------------------------------------------------------ static TF + camera_info
     def publish_static_tf(self):
@@ -188,13 +192,13 @@ class Emulator(Node):
             m = self.model["conv" if self.conv else "node"][cls]
             pdet = m["pmax"] / (1 + math.exp(-(m["a"] + m["b"] * math.log(max(px, 1e-3)))))
             h = int(hashlib.sha256(f"{self.seed}/{frame}/{c['name']}/{x.id}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
-            if vis < 0.25 or h >= pdet:
+            if vis < 0.25 or (h >= pdet and not self.oracle):
                 continue
             pod = next(p for p in self.pods if p["name"] == c["pod"])
             box = self.project_box(pod, E, corners_w)
             if box is None:
                 continue
-            sig = self.model.get("box_sigma_frac", 0.05)
+            sig = 0.0 if self.oracle else self.model.get("box_sigma_frac", 0.05)
             rng_ = np.random.default_rng(int(h * 1e9))
             w_, h_ = box[2] - box[0], box[3] - box[1]
             box = [box[0] + rng_.normal(0, sig) * w_, box[1] + rng_.normal(0, sig) * h_, box[2] + rng_.normal(0, sig) * w_, box[3] + rng_.normal(0, sig) * h_]
@@ -295,6 +299,7 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--host", default="host.docker.internal")
+    ap.add_argument("--oracle", action="store_true")
     a, ros_args = ap.parse_known_args()
     rclpy.init(args=ros_args)
     node = Emulator(a)
