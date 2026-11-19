@@ -14,7 +14,7 @@ PY=/d/Uni/Thesis/many_nodes_study/.venv/Scripts/python.exe
 cd $ROOT
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
 carla_fresh() {
-  powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 4; & '$ROOT/carla_autoware/scripts/start_carla.ps1' -Quality Low" 2>&1 | tail -1
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 4; & 'D:/Uni/Node_Placement_Study/carla_autoware/scripts/start_carla.ps1' -Quality Low" 2>&1 | tail -1
 }
 carla_stop() {
   powershell.exe -NoProfile -Command "Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force" >/dev/null 2>&1
@@ -24,9 +24,9 @@ t3() {   # id layout mode mapping pacing timeout_min
   log "T3 $id start"
   carla_fresh
   rm -rf $ROOT/carla_autoware/results/raw/$id
-  timeout $((tmo * 60)) wsl.exe -e bash /mnt/d/Uni/Node_Placement_Study/carla_checks/wsl/tier3_run.sh $id $lay $mode $map $dt 20 10 0 A > $ROOT/carla_checks/runs/$id.log 2>&1
+  MSYS_NO_PATHCONV=1 timeout $((tmo * 60)) wsl.exe -e bash /mnt/d/Uni/Node_Placement_Study/carla_checks/wsl/tier3_run.sh $id $lay $mode $map $dt 20 10 0 A > $ROOT/carla_checks/runs/$id.log 2>&1
   local rc=$?
-  [ $rc -eq 124 ] && { log "T3 $id TIMEOUT after $tmo min, stopping the stack"; wsl.exe -e bash -lc "cd /mnt/d/Uni/Node_Placement_Study/carla_autoware && scripts/container.sh exec 'bash tools/stop_stack.sh'" >/dev/null 2>&1; }
+  [ $rc -eq 124 ] && { log "T3 $id TIMEOUT after $tmo min, stopping the stack"; MSYS_NO_PATHCONV=1 wsl.exe -e bash -lc "cd /mnt/d/Uni/Node_Placement_Study/carla_autoware && scripts/container.sh exec 'bash tools/stop_stack.sh'" >/dev/null 2>&1; }
   log "T3 $id end rc=$rc: $(tr -d '\n' < $ROOT/carla_autoware/results/raw/$id/summary.json 2>/dev/null | head -c 300)"
 }
 
