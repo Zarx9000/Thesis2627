@@ -95,12 +95,15 @@ def s0_empty(cmap, seed=0, v_kmh=30.0, length=250.0):
                 requirement_m=None, targets=[])
 
 
-def s1_occluded_pedestrian(cmap, seed=0, v_kmh=50.0, child=False, step_out_m=None, extra_m=0.0):
+def s1_occluded_pedestrian(cmap, seed=0, v_kmh=50.0, child=False, step_out_m=None, extra_m=0.0, van=True):
     """Pedestrian steps out from behind a parked van at the right kerb (Euro NCAP CPNC-50 style: without braking
     the pedestrian would reach the ego centreline when the ego front reaches the conflict point).
     extra_m > 0 (cell S1E, amendment A12): the pedestrian starts extra_m further from the road, behind the parked-car
     line, so it walks longer (about 1.8 s more for 2.5 m) and can be seen earlier through the gap; same timing rule,
-    so earlier detection can prevent the collision (S1 itself is unavoidable for Autoware at 30 km/h, smoke tests)."""
+    so earlier detection can prevent the collision (S1 itself is unavoidable for Autoware at 30 km/h, smoke tests).
+    van=False: no occluding van (Euro NCAP CPNA-like nearside crossing). With the van the extra walk does not make the
+    pedestrian visible earlier (Tier 1 smoke: first visibility 14.68 s vs 14.34 s, confirmation at 7.9 vs 8.1 m), so
+    the avoidable cell S1E is extra_m=2.5 with van=False."""
     rng = np.random.default_rng(seed)
     v = v_kmh / 3.6
     v_ped = 5.0 / 3.6                                         # SOURCED, Euro NCAP
@@ -116,16 +119,20 @@ def s1_occluded_pedestrian(cmap, seed=0, v_kmh=50.0, child=False, step_out_m=Non
     conf = interp(path, s_conf)
     t_start = lead / v - t_walk + rng.uniform(-0.3, 0.3)     # ego front reaches the conflict point at t = lead / v
     ped_start = offset(conf, right=lateral, fwd=rng.uniform(-0.3, 0.3), up=1.0, yaw=-90.0)
-    van = offset(conf, right=park, fwd=-4.25, up=0.3)          # van spans about -7 .. -1.5 m (hides the VRU from the approaching ego)
+    van_tf = offset(conf, right=park, fwd=-4.25, up=0.3)       # van spans about -7 .. -1.5 m (hides the VRU from the approaching ego)
     parked = [offset(conf, right=park, fwd=dx, up=0.3) for dx in (-13.5, 3.6, 9.5)]   # gap -1.5 .. +1.35 m for the VRU
     bp = rng.choice(WALKERS_CHILD if child else WALKERS_ADULT)
     actors = [dict(id="target", kind="walker", bp=str(bp), tf=ped_start, speed=v_ped, t0=float(t_start),
-                   direction=(-conf.get_right_vector().x, -conf.get_right_vector().y), walk_s=lateral + 3.0),
-              dict(id="van", kind="static", bp=str(rng.choice(VANS)), tf=van)]
+                   direction=(-conf.get_right_vector().x, -conf.get_right_vector().y), walk_s=lateral + 3.0)]
+    van_bp = str(rng.choice(VANS))                             # drawn in every case so the random sequence stays the same
+    if van:
+        actors.append(dict(id="van", kind="static", bp=van_bp, tf=van_tf))
     actors += [dict(id=f"parked{i}", kind="static", bp=str(rng.choice(CARS)), tf=t) for i, t in enumerate(parked)]
     params = dict(v_kmh=v_kmh, child=child, seed=seed)
     if extra_m:
         params["extra_m"] = float(extra_m)                     # only when set, so plain S1 episodes stay byte-identical
+    if not van:
+        params["van"] = False
     return dict(id="S1", params=params, ego=dict(path=path, v=v, t0=0.0), actors=actors,
                 duration_s=lead / v + 1.0, requirement_m=stopping(v), targets=["target"],
                 conflict=(conf.location.x, conf.location.y))
