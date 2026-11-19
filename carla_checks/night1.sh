@@ -68,14 +68,14 @@ for cell in "${WP0_CELLS[@]}"; do
   t3 n1_${tag}_C90emu   C90_mixed_native_sides emu   nuscenes_no_cameras 0.25 40 "$cell"
 done
 # ------------------------------------------------------------------ Block 2: Tier 2 AEB (A8)
-T2_CELLS=("S1 v_kmh=30" "S1 v_kmh=50" "S1 v_kmh=50 child=True" "S2 v_kmh=50" "S2 v_kmh=50 farside=True" "SFP v_kmh=50" "S10 v_kmh=50")
+T2_CELLS=("S1 v_kmh=30" "S1 v_kmh=50" "S1 v_kmh=50 child=True" "S2 v_kmh=50" "S2 v_kmh=50 farside=True" "SFP v_kmh=50")
 for cell in "${T2_CELLS[@]}"; do
   for arm in REF_nuscenes C90_mixed_native_sides C_mixed Cb_mixed_multicrop; do
     t2 $(echo $cell | cut -d' ' -f1) $arm $(echo $cell | cut -s -d' ' -f2-)
   done
 done
 # ------------------------------------------------------------------ Block 3: Tier 1 open loop
-T1_CELLS=("S1 v_kmh=50 child=True" "S2 v_kmh=50" "S2 v_kmh=50 farside=True" "SFP v_kmh=50" "S3 from_left=False corner_van=True")
+T1_CELLS=("S1 v_kmh=50 child=True" "S2 v_kmh=50" "SFP v_kmh=50")
 for cell in "${T1_CELLS[@]}"; do
   for arm in REF_nuscenes C90_mixed_native_sides C_mixed Cb_mixed_multicrop; do
     t1 $(echo $cell | cut -d' ' -f1) $arm $(echo $cell | cut -s -d' ' -f2-)
@@ -96,6 +96,7 @@ if [ "$DRY" != 1 ]; then
     MSYS_NO_PATHCONV=1 timeout 1800 wsl.exe -e bash -lc "cd /mnt/d/Uni/Node_Placement_Study/carla_autoware && scripts/container.sh exec 'python3 /home/aw/carla_checks/render_episode_video.py /home/aw/baseline/results/raw/$id'" 2>&1 | tail -2
   done
   for ep in carla_checks/runs/$RUN/S*_s0; do timeout 1800 $PY carla_checks/render_scenario_video.py $ep 2>&1 | tail -1; done
+  for cell in carla_checks/runs/$RUN/aeb/*_s0; do timeout 900 $PY carla_checks/render_aeb_video.py $cell 2>&1 | tail -1; done
   log "WP0 table"
   $PY carla_checks/wp0_perception_eval.py $RAW/n1_* > carla_checks/runs/night1_wp0.md 2>&1
   $PY carla_checks/night1_summary.py 2>&1 | tail -3

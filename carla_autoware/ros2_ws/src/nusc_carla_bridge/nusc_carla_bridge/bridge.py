@@ -175,6 +175,7 @@ class BridgeExtension:
         self.pub_events = node.create_publisher(String, "/baseline/events", QoSProfile(depth=100))
         self.pub_stats = node.create_publisher(String, "/baseline/tick_stats", QoSProfile(depth=10))
         self.pub_scenario = node.create_publisher(String, "/baseline/scenario", latched)
+        self.pub_gt_actors = node.create_publisher(String, "/baseline/gt_actors", QoSProfile(depth=20))
 
         self.tl_map = json.load(open(self.tl_map_file)) if self.tl_map_file else {}
         self.scenario = json.load(open(self.scenario_file)) if self.scenario_file else {}
@@ -467,7 +468,25 @@ class BridgeExtension:
         self.check_red_lights(sim_t)
         if self.episode:
             self.episode_step(sim_t)
+        if self.tick_count % 10 == 0:     # 2 Hz sim: CARLA ground truth for tools/perception_eval_recorder.py (no extra CARLA client)
+            self.publish_gt_actors(sim_t)
         self.tick_count += 1
+
+    def publish_gt_actors(self, sim_t):
+        et = self.ego.get_transform()
+        gt = []
+        for a in self.world.get_actors():
+            tid = a.type_id
+            if a.id == self.ego.id or not (tid.startswith("vehicle.") or tid.startswith("walker.")):
+                continue
+            tf = a.get_transform()
+            if tf.location.distance(et.location) > 120.0:
+                continue
+            e, v = a.bounding_box.extent, a.get_velocity()
+            gt.append([a.id, "walker" if tid.startswith("walker.") else "vehicle", tid, round(tf.location.x, 2), round(tf.location.y, 2),
+                       round(tf.location.z, 2), round(tf.rotation.yaw, 1), round(e.x, 2), round(e.y, 2), round(e.z, 2), round(math.hypot(v.x, v.y), 2)])
+        self.pub_gt_actors.publish(String(data=json.dumps(dict(
+            t=round(sim_t, 3), ego_carla=[round(et.location.x, 3), round(et.location.y, 3), round(et.location.z, 3), round(et.rotation.yaw, 2)], gt=gt))))
 
     def publish_radar(self, radar_data, sim_t):
         ego_tf = self.ego.get_transform()

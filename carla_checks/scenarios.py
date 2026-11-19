@@ -216,7 +216,10 @@ def s2_cyclist(cmap, seed=0, v_kmh=50.0, farside=False):
     lead = 40.0 + v * 6.0
     start = straight_start(cmap, lead + 40.0)
     half = start.lane_width / 2
-    lateral = (half + start.lane_width + 1.5) if farside else (half + PARK_OUT + 1.0)   # ASSUMED start offsets from the centreline
+    # ASSUMED start offsets from the ego lane centreline: 8 m nearside, 11 m farside (1.9 / 2.6 s of crossing at
+    # 15 km/h, so detection time decides the outcome; the first version started 3.5 m out, 0.84 s before the conflict,
+    # which no perception could avoid at 50 km/h, MEASURED smoke 2026-11-19)
+    lateral = 11.0 if farside else 8.0
     path = lane_path(start, lead + 40.0)
     conf = interp(path, lead + EGO_FRONT_FROM_ORIGIN)
     t_cross = lateral / v_c

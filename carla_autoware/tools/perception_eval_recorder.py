@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
 perception_eval_recorder.py -- object-level record of Autoware perception next to CARLA ground truth, for the
-camera-value analysis (WP0). Read-only CARLA client (same pattern as node_roi_emulator.py).
+camera-value analysis (WP0). ROS only: the ground truth comes from the bridge on /baseline/gt_actors (2 Hz sim),
+so no extra CARLA client is connected (a third client was present in both CARLA crashes of 2026-11-19).
 
-Every 0.5 s of sim time writes one line to <run_dir>/perception_eval.jsonl:
+One line per /baseline/gt_actors message in <run_dir>/perception_eval.jsonl:
     t            sim time (s)
     ego_carla    ego [x, y, z, yaw_deg] in CARLA coordinates
     ego_map      ego [x, y, yaw_rad] from /localization/kinematic_state (Autoware map frame), for the frame check
@@ -21,13 +22,12 @@ import json
 import math
 import sys
 
-import carla
 import rclpy
 from autoware_perception_msgs.msg import DetectedObjects, PredictedObjects
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy
-from rosgraph_msgs.msg import Clock
+from std_msgs.msg import String
 
 
 def yaw_q(q):
@@ -40,20 +40,17 @@ def best(o):
 
 
 class Rec(Node):
-    def __init__(self, run_dir, host="host.docker.internal"):
+    def __init__(self, run_dir):
         super().__init__("perception_eval_recorder")
         self.out = open(f"{run_dir}/perception_eval.jsonl", "a", buffering=1)
-        self.client = carla.Client(host, 2000)
-        self.client.set_timeout(30.0)
-        self.world = self.client.get_world()
-        self.ego, self.last_t, self.det, self.det_frame, self.obj, self.ego_map = None, -1.0, [], "", [], None
+        self.det, self.det_frame, self.obj, self.ego_map = [], "", [], None
         be = QoSProfile(depth=5, reliability=ReliabilityPolicy.BEST_EFFORT)
         rel = QoSProfile(depth=5)
-        self.create_subscription(Clock, "/clock", self.on_clock, be)
         for q in (be, rel):
             self.create_subscription(DetectedObjects, "/perception/object_recognition/detection/objects", self.on_det, q)
             self.create_subscription(PredictedObjects, "/perception/object_recognition/objects", self.on_obj, q)
         self.create_subscription(Odometry, "/localization/kinematic_state", self.on_odom, rel)
+        self.create_subscription(String, "/baseline/gt_actors", self.on_gt, QoSProfile(depth=20))
 
     def on_det(self, m):
         self.det_frame = m.header.frame_id
@@ -74,35 +71,10 @@ class Rec(Node):
         p = m.pose.pose
         self.ego_map = [round(p.position.x, 3), round(p.position.y, 3), round(yaw_q(p.orientation), 4)]
 
-    def on_clock(self, msg):
-        t = msg.clock.sec + msg.clock.nanosec * 1e-9
-        if t - self.last_t < 0.5:
-            return
-        self.last_t = t
-        try:
-            if self.ego is None or not self.ego.is_alive:
-                eg = [a for a in self.world.get_actors().filter("vehicle.*") if a.attributes.get("role_name") == "ego_vehicle"]
-                if not eg:
-                    return
-                self.ego = eg[0]
-            et = self.ego.get_transform()
-            gt = []
-            for a in self.world.get_actors():
-                if a.id == self.ego.id or not (a.type_id.startswith("vehicle.") or a.type_id.startswith("walker.")):
-                    continue
-                tf = a.get_transform()
-                if tf.location.distance(et.location) > 120.0:
-                    continue
-                e, v = a.bounding_box.extent, a.get_velocity()
-                gt.append([a.id, "walker" if a.type_id.startswith("walker.") else "vehicle", a.type_id,
-                           round(tf.location.x, 2), round(tf.location.y, 2), round(tf.location.z, 2), round(tf.rotation.yaw, 1),
-                           round(e.x, 2), round(e.y, 2), round(e.z, 2), round(math.hypot(v.x, v.y), 2)])
-            rec = dict(t=round(t, 3), ego_carla=[round(et.location.x, 3), round(et.location.y, 3), round(et.location.z, 3),
-                                                 round(et.rotation.yaw, 2)],
-                       ego_map=self.ego_map, gt=gt, det=self.det, det_frame=self.det_frame, obj=self.obj)
-            self.out.write(json.dumps(rec) + "\n")
-        except RuntimeError as e:          # CARLA timeout while the server stalls: skip this sample
-            self.get_logger().warning(f"carla: {e}")
+    def on_gt(self, m):
+        g = json.loads(m.data)
+        g.update(ego_map=self.ego_map, det=self.det, det_frame=self.det_frame, obj=self.obj)
+        self.out.write(json.dumps(g) + "\n")
 
 
 def main():

@@ -130,8 +130,13 @@ def main():
     t_all = passenger.ts
     t_lo, t_hi = t_all[0], t_all[-1]
     clips = [("video_full.mp4", t_lo, t_hi)]
-    if marks:
-        clips.append(("video_highlight.mp4", max(t_lo, marks[0][0] - 6.0), min(t_hi, marks[-1][0] + 8.0)))
+    # highlight: 6 s before the episode trigger to 15 s after it (or 5 s after the last collision); routes and
+    # episodes without a trigger: around the collisions only (MRMs are marked but do not set the window)
+    key = [tm for tm, txt in marks if txt.startswith("TRIGGER")] or [tm for tm, txt in marks if txt.startswith("COLLISION")]
+    if key:
+        coll = [tm for tm, txt in marks if txt.startswith("COLLISION")]
+        end = max([key[0] + 15.0] + [c + 5.0 for c in coll])
+        clips.append(("video_highlight.mp4", max(t_lo, key[0] - 6.0), min(t_hi, end)))
     for name, a, b in clips:
         raw = d / ("raw_" + name)
         vw = cv2.VideoWriter(str(raw), cv2.VideoWriter_fourcc(*"mp4v"), 10, (W, H))
