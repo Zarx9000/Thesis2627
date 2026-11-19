@@ -218,3 +218,58 @@ The matrix starts only on an explicit go, after `PREREGISTRATION.md` records the
 | `../carla_autoware/results/raw/t3_pilot_*_n1/` | Tier 3 run folders (summary, logs, fusion parameters used) |
 | `../carla_autoware/docs/` | Setup and running of the Autoware stack (copied from the original baseline) |
 | `../placement/` | Layout design and the layout files used by every arm |
+
+## 10. Update 2026-11-19 afternoon: does the camera matter in Autoware? (WP0)
+
+**Why.** In the stock Autoware setup the cameras only label LiDAR clusters (Section 6.3), so the camera layout might
+not change driving at all. Before engineering a better fusion, the camera's value in Autoware is bracketed between
+"no camera" and "perfect camera" in the same scenarios.
+
+**Where the class matters (SOURCED, autoware_launch 0.52.0 parameter files).**
+- `obstacle_stop` checks objects that will cut in from outside the ego's path only when they are not UNKNOWN.
+- `road_user_stop` acts only on PEDESTRIAN and BICYCLE.
+- `obstacle_slow_down` ignores UNKNOWN.
+
+So a camera that turns an UNKNOWN cluster into PEDESTRIAN can make Autoware react before a crossing VRU enters the path.
+Town01's map has no crosswalks, so the crosswalk module is never active here.
+
+**Arms (amendment A10, exploratory).**
+- GT: perfect objects. This includes occluded ones, so it is not a ceiling for occlusion scenarios.
+- NOCAM: stock `lidar_radar_fusion`, no camera input.
+- ORACLE-CAM: perfect detection of every visible object, through the stock fusion.
+- REF-real and C90-emu.
+
+**Scenario episodes in Autoware (A9).**
+- The pedestrian or cyclist is started by the ego's position.
+- Traffic lights are frozen green.
+- Speed is 30 km/h: Autoware accelerates at about 0.4 m/s² (MEASURED) and does not reach 50 km/h in Town01.
+
+**First single runs (MEASURED, exploratory, one run each, 30 km/h).**
+
+| Episode | Arm | First Autoware object on the target | Outcome |
+|---|---|---|---|
+| S10 stationary car | NOCAM | at about 20 m | stopped about 7 m short after hard braking |
+| S1 occluded pedestrian | GT | at 116 m (sees through the van) | stopped 1.3 m short |
+| S1 occluded pedestrian | ORACLE-CAM | 0.95 s after step-out, 4.8 m ahead | collision at about 22 km/h |
+| S2 crossing cyclist | REF-real | 1.6 s after it set off, 0.2 s before impact | collision at about 12 km/h |
+
+In the S2 video, YOLOX boxes the cyclist 0.8 s before impact while Autoware has no object on it and no stop reason.
+
+**Tier 2 (A8 prediction rule).** S1 at 50 km/h: REF brakes at 8.27 s and hits at 31.6 km/h. Perfect perception
+brakes at 8.23 s and hits at 30.6 km/h. Without prediction it was 8.87 s and 47.8 km/h.
+
+**Videos.** Every Tier 3 episode now records the passenger view, chase view, camera inputs, top view (ground truth
+under Autoware's objects) and dashboard, with an event timeline. Tier 2 has a side-by-side top view per cell.
+
+**Night 1 (prepared, started by the user).** `night1.sh`, started with `night1_start.ps1`.
+- 25 Autoware episodes: GT, NOCAM, ORACLE-CAM, REF-real and C90-emu on S1 adult, S1 child, S2, SFP and S10.
+- 24 Tier 2 runs.
+- 12 Tier 1 runs plus detection.
+- All videos, plus `runs/night1_summary.md` and `runs/night1_wp0.md`.
+
+ESTIMATE about 10 to 12 h.
+
+**Open:**
+- The NOCAM route-A stall at the lunch run (cause unknown, episodes are not affected).
+- Two CARLA crashes, mitigated as above.
+- Emergency stops from Autoware's watchdog during simulator stalls (flagged per episode).
