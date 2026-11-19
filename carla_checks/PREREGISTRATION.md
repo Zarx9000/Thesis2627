@@ -65,3 +65,17 @@ GT-as-detection gives recall 1.0 and confirmation at first visibility; projected
 - A5: every episode on a fresh CARLA process (reload_world crashed the server).
 - A6: Tier 2 confirmation uses each image's capture time; detections inside the ego footprint (own bonnet) are dropped.
 - A7: the radars in the copied stack fire every world tick (20 Hz) with velocity sign +1 and rigid-body compensation (MEASURED root cause of the spurious radar points).
+- A8 (2026-11-19, user decision): the Tier 2 AEB uses one shared crossing prediction for every arm. A confirmed track
+  also triggers braking when its constant-velocity lateral path (least-squares fit over the track's last 0.3 s, at
+  least 3 detections spanning 0.1 s, ASSUMED) enters the corridor before the ego front reaches it, within the
+  stopping distance. The corridor-entry-only rule stays available as --no-predict (rows marked _nopred).
+- A9 (2026-11-19): Tier 3 scenario episodes (tools/make_episode.py, bridge episode hook). The scripted actors start
+  when the ego front's time to the conflict point equals the actor's own time to it (Euro NCAP-style timing in the
+  closed loop); the ego route gets a 120 m run-up and a 100 m tail (ASSUMED); all traffic lights are frozen green so
+  light phases cannot differ between arms; no background traffic. Episodes run at 30 km/h: Autoware accelerates at
+  about 0.4 m/s^2 from standstill (MEASURED, smoke S10) and does not reach 50 km/h on Town01 run-ups. An episode ends
+  40 s after the ego comes to rest.
+- A10 (2026-11-19, user request: does the camera matter in Autoware at all?): exploratory WP0 arms in Tier 3: NOCAM
+  (stock perception_mode lidar_radar_fusion, no camera input) and ORACLE-CAM (the emulator with perfect detection:
+  every target in view with visible share >= 0.25, true class, noise-free projected 3D box, REF camera layout).
+  Camera value captured = (arm - NOCAM) / (ORACLE-CAM - NOCAM) per metric. WP0 results are labelled exploratory.

@@ -13,7 +13,7 @@
 
 /**:
   ros__parameters:
-    max_vel: 8.33           # max velocity limit [m/s]  {OVERRIDE: node placement study, Town01 limit 30 km/h, see PROGRESS}
+    max_vel: 13.89          # max velocity limit [m/s]  {OVERRIDE: node placement study; 50 km/h scenario episodes; routes are capped at 8.33 m/s (Town01 limit) by the runner's velocity-limit topic, see PROGRESS}
 
     # constraints param for normal driving
     normal:

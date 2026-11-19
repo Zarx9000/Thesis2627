@@ -72,10 +72,16 @@ def main():
     ap.add_argument("--no-restart", action="store_true", help="reuse the running CARLA (development only)")
     ap.add_argument("--rate", type=float, default=None, help="camera rate override (REF30: --rate 30)")
     ap.add_argument("--no-predict", action="store_true", help="corridor-entry rule only (pre-A8 behaviour)")
+    ap.add_argument("--skip-done", action="store_true", help="exit if this episode / arm already has outcome.json (resumable queues)")
     a = ap.parse_args()
+    params = {k: eval(v, {}, {}) for k, v in (kv.split("=", 1) for kv in a.param)}
+    _tag = "_".join(f"{k}{v}" for k, v in sorted(params.items())) or "default"
+    _arm = a.arm + ("_GT" if a.gt_perception else "") + (f"_r{int(a.rate)}" if a.rate else "") + ("_nopred" if a.no_predict else "")
+    if a.skip_done and os.path.exists(os.path.join(cc.RUNS, a.run, "aeb", f"{a.scenario}_{_tag}_s{a.seed}", _arm, "outcome.json")):
+        print(f"done, skipped: {a.scenario} {_tag} {_arm}")
+        return
     if not a.no_restart:
         cc.restart_carla(a.quality)                           # fresh server per episode (crash-safe, identical start state)
-    params = {k: eval(v, {}, {}) for k, v in (kv.split("=", 1) for kv in a.param)}
     model = None if a.gt_perception else YOLO(WEIGHTS)
     client, world = cc.connect(weather=a.weather)
     s = world.get_settings()

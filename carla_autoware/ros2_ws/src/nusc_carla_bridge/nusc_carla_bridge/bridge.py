@@ -328,8 +328,13 @@ class BridgeExtension:
                 self.event("episode_spawn_failed", 0.0, actor=spec["id"])
                 continue
             self.ep_actors.append((spec, x, dict(t_start=None, walked=0.0)))
+        # all traffic lights green and frozen in episodes: light phases would otherwise depend on each arm's engagement
+        # time and could stop one arm on its run-up but not another (the scenarios themselves are on straight roads)
+        for tl in world.get_actors().filter("traffic.traffic_light"):
+            tl.set_state(carla.TrafficLightState.Green)
+            tl.freeze(True)
         world.tick()
-        self.iface.logger.info(f"[nusc_bridge] episode {self.episode['id']} {self.episode['params']}: {len(self.ep_actors)} actors")
+        self.iface.logger.info(f"[nusc_bridge] episode {self.episode['id']} {self.episode['params']}: {len(self.ep_actors)} actors, lights frozen green")
 
     def episode_step(self, sim_t):
         if not self.ep_actors:

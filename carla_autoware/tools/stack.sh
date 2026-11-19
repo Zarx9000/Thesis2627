@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Start bridge + Autoware inside the container, logs into <run_dir>.
 # Usage: tools/stack.sh <run_dir> <gt|full|emu|nocam> <sensor_mapping> <max_real_delta_s> <scenario_json> [lockstep true|false]
+#   emu with NODE_ORACLE=1: ORACLE-CAM (perfect detection, WP0)
 #   emu (node-placement copy): camera ROIs from tools/node_roi_emulator.py for the layout in $NODE_LAYOUT
 #        (/home/aw/placement/layouts/<name>.yaml) with the model $NODE_MODEL; use sensor_mapping nuscenes_no_cameras
 #   sensor_mapping: nuscenes_800x450 | nuscenes_1600x900 | nuscenes_no_cameras
@@ -59,7 +60,7 @@ if [ "$MODE" = full ]; then
   echo "camera detector launching"
 fi
 if [ "$MODE" = emu ]; then
-  python3 /home/aw/baseline/tools/node_roi_emulator.py --layout "$NODE_LAYOUT" --model "$NODE_MODEL" --seed "${NODE_SEED:-0}"     --ros-args -p use_sim_time:=true > "$RUN/node_roi_emulator.log" 2>&1 &
+  python3 /home/aw/baseline/tools/node_roi_emulator.py --layout "$NODE_LAYOUT" --model "$NODE_MODEL" --seed "${NODE_SEED:-0}" ${NODE_ORACLE:+--oracle}     --ros-args -p use_sim_time:=true > "$RUN/node_roi_emulator.log" 2>&1 &
   pids+=($!)
   echo "node ROI emulator launching"
 fi

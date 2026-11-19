@@ -48,7 +48,10 @@ def layout_sha(cfg):
     return hashlib.sha256(p.read_bytes()).hexdigest()[:12] if p.exists() else "n/a"
 
 
-def git_commit():
+def git_commit(d):
+    f = d / "git_commit.txt"                         # written by carla_checks/t3_episode.sh (no git in the container)
+    if f.exists():
+        return f.read_text().strip()
     try:
         return subprocess.check_output(["git", "-C", "/home/aw/baseline/..", "rev-parse", "--short", "HEAD"], text=True,
                                        stderr=subprocess.DEVNULL).strip()
@@ -122,7 +125,7 @@ def main():
     marks.sort()
     hdr = (f"{cfg.get('id', d.name)} | mode {cfg.get('mode')} | layout {cfg.get('layout', 'REF_nuscenes')} sha {layout_sha(cfg)} | "
            f"{('episode ' + ep['id'] + ' ' + json.dumps(ep['params'])) if ep else 'route ' + str(cfg.get('route'))} | "
-           f"seed {cfg.get('seed')} | {cfg.get('weather')} | commit {git_commit()}")
+           f"seed {cfg.get('seed')} | {cfg.get('weather')} | commit {git_commit(d)}")
     outcome = f"outcome {summ.get('outcome')}  infractions {json.dumps(summ.get('infractions', {}))}"
     t_all = passenger.ts
     t_lo, t_hi = t_all[0], t_all[-1]
@@ -138,9 +141,16 @@ def main():
                 continue
             frame = np.zeros((H, W, 3), np.uint8)
             frame[0:720, 0:1280] = cv2.resize(cv2.imread(str(f)), (1280, 720))
-            RD.label(frame, hdr[:150], (12, 28), 0.5)
-            RD.label(frame, hdr[150:] if len(hdr) > 150 else outcome, (12, 54), 0.5)
-            RD.label(frame, outcome if len(hdr) > 150 else "", (12, 80), 0.5) if len(hdr) > 150 else None
+            parts, lines, cur = hdr.split(" | "), [], ""
+            for prt in parts:                            # wrap the header at field boundaries
+                if cur and len(cur) + len(prt) + 3 > 120:
+                    lines.append(cur)
+                    cur = prt
+                else:
+                    cur = prt if not cur else cur + " | " + prt
+            lines.append(cur)
+            for li, txt in enumerate(lines + [outcome]):
+                RD.label(frame, txt, (12, 28 + 26 * li), 0.5)
             cf = chase.at(t)
             if cf is not None:
                 frame[0:360, 1280:1920] = cv2.resize(cv2.imread(str(cf)), (640, 360))
