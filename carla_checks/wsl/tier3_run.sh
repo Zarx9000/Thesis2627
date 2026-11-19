@@ -5,4 +5,4 @@
 ID=$1; LAYOUT=$2; MODE=$3; MAPPING=$4; DT=$5; NV=$6; NW=$7; SEED=$8; ROUTE=${9:-A}
 cd /mnt/d/Uni/Node_Placement_Study/carla_autoware
 rm -rf "results/raw/$ID"
-scripts/container.sh exec "VIDEO=${VIDEO:-0} NODE_ORACLE=$NODE_ORACLE EPISODE=\"$EPISODE\" RUNNER_EXTRA=\"$RUNNER_EXTRA\" NODE_LAYOUT=/home/aw/placement/layouts/$LAYOUT.yaml NODE_SEED=$SEED tools/run_one.sh $ID $ROUTE $MODE $MAPPING $DT $NV $NW $SEED ${WEATHER:-ClearNoon} false ${VMAX:-8.33}"
+scripts/container.sh exec "AUTOWARE_EXTRA=\"$AUTOWARE_EXTRA\" VIDEO=${VIDEO:-0} NODE_ORACLE=$NODE_ORACLE EPISODE=\"$EPISODE\" RUNNER_EXTRA=\"$RUNNER_EXTRA\" NODE_LAYOUT=/home/aw/placement/layouts/$LAYOUT.yaml NODE_SEED=$SEED tools/run_one.sh $ID $ROUTE $MODE $MAPPING $DT $NV $NW $SEED ${WEATHER:-ClearNoon} false ${VMAX:-8.33}"

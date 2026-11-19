@@ -43,7 +43,7 @@ WEIGHTS = "D:/Uni/Thesis/Playground_ComputerVison_1/smart_sensor_thesis/weights/
 
 
 def stopping(v):
-    return SC.stopping(v)
+    return SC.stopping(v, decel=DECEL)          # the stopping distance follows the braking deceleration (--decel)
 
 
 def footprint(x, y, yaw_deg, L, Wd):
@@ -72,11 +72,14 @@ def main():
     ap.add_argument("--no-restart", action="store_true", help="reuse the running CARLA (development only)")
     ap.add_argument("--rate", type=float, default=None, help="camera rate override (REF30: --rate 30)")
     ap.add_argument("--no-predict", action="store_true", help="corridor-entry rule only (pre-A8 behaviour)")
+    ap.add_argument("--decel", type=float, default=6.0, help="braking deceleration m/s^2 (L3 replication: 7.72, CarlaNCAP)")
     ap.add_argument("--skip-done", action="store_true", help="exit if this episode / arm already has outcome.json (resumable queues)")
     a = ap.parse_args()
+    global DECEL
+    DECEL = a.decel
     params = {k: eval(v, {}, {}) for k, v in (kv.split("=", 1) for kv in a.param)}
     _tag = "_".join(f"{k}{v}" for k, v in sorted(params.items())) or "default"
-    _arm = a.arm + ("_GT" if a.gt_perception else "") + (f"_r{int(a.rate)}" if a.rate else "") + ("_nopred" if a.no_predict else "")
+    _arm = a.arm + ("_GT" if a.gt_perception else "") + (f"_r{int(a.rate)}" if a.rate else "") + ("_nopred" if a.no_predict else "") + (f"_d{a.decel:g}" if a.decel != 6.0 else "")
     if a.skip_done and os.path.exists(os.path.join(cc.RUNS, a.run, "aeb", f"{a.scenario}_{_tag}_s{a.seed}", _arm, "outcome.json")):
         print(f"done, skipped: {a.scenario} {_tag} {_arm}")
         return
@@ -91,7 +94,7 @@ def main():
     world.tick()
     sc = build(a.scenario, world.get_map(), a.seed, params)
     tag = "_".join(f"{k}{v}" for k, v in sorted(params.items())) or "default"
-    arm_name = a.arm + ("_GT" if a.gt_perception else "") + (f"_r{int(a.rate)}" if a.rate else "") + ("_nopred" if a.no_predict else "")
+    arm_name = a.arm + ("_GT" if a.gt_perception else "") + (f"_r{int(a.rate)}" if a.rate else "") + ("_nopred" if a.no_predict else "") + (f"_d{a.decel:g}" if a.decel != 6.0 else "")
     out = os.path.join(cc.RUNS, a.run, "aeb", f"{a.scenario}_{tag}_s{a.seed}", arm_name)
     os.makedirs(out, exist_ok=True)
     lib = world.get_blueprint_library()

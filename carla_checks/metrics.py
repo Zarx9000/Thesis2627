@@ -89,7 +89,8 @@ def load_arm(d, setting):
     return meta, poses, gt, det, mounts
 
 
-def score_arm(d, setting, targets_kind):
+def score_arm(d, setting, targets_kind, drop=frozenset()):
+    """drop: camera names treated as failed (redundancy rescoring, A13): their images are ignored."""
     meta, poses, gt, det, mounts = load_arm(d, setting)
     cams = {c["name"]: dict(c) for c in meta["cameras"]}
     for c in cams.values():                                    # REF images are 1600x900 (older meta files list the 1280 detector size)
@@ -100,6 +101,8 @@ def score_arm(d, setting, targets_kind):
     fp = []
     frames = sorted(poses)
     for g in gt:
+        if g["camera"] in drop:
+            continue
         cam = cams[g["camera"]]
         pose = poses.get(g["frame"])
         if pose is None:
@@ -173,6 +176,9 @@ def gate_for(scenario, lat0=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
+    ap.add_argument("--drop-best", choices=["camera", "pod"], default=None,
+                    help="redundancy (A13): per arm, remove the camera / pod that detects the target most often, rescore; "
+                         "output metrics_drop_<camera|pod>.json (metrics.json is not touched)")
     a = ap.parse_args()
     arms = sorted(glob.glob(os.path.join(a.episode, "*", "meta.json")))
     results = {}
@@ -189,6 +195,24 @@ def main():
             if not os.path.exists(os.path.join(d, f"detections_{st}.jsonl")):
                 continue
             meta, obs, fp, n_img = score_arm(d, st, kinds)
+            if a.drop_best:
+                hits = {}
+                for o in obs.values():
+                    for x in o:
+                        if x[3]:
+                            hits[x[1]] = hits.get(x[1], 0) + 1
+                pod_of = {c["name"]: c.get("pod", c["name"]) for c in meta["cameras"]}
+                if a.drop_best == "pod":
+                    ph = {}
+                    for cname, n in hits.items():
+                        ph[pod_of.get(cname, cname)] = ph.get(pod_of.get(cname, cname), 0) + n
+                    best = max(ph, key=ph.get) if ph else None
+                    drop = frozenset(c for c, pd in pod_of.items() if pd == best) if best else frozenset()
+                else:
+                    best = max(hits, key=hits.get) if hits else None
+                    drop = frozenset([best]) if best else frozenset()
+                meta, obs, fp, n_img = score_arm(d, st, kinds, drop)
+                meta = dict(meta, dropped=sorted(drop), dropped_unit=best)
             rates = sorted({c["rate"] for c in meta["cameras"]})
             name = meta["arm"] + ("" if st == "det" else f"_{st}")
             per[name] = (meta, obs, fp, n_img, max(rates))
@@ -217,7 +241,12 @@ def main():
         r["fp_per_image"] = len(fp) / max(n_img, 1)
         results[name] = r
     out = dict(episode=os.path.basename(a.episode), first_physical_visibility_t=t_vis, arms=results)
-    json.dump(out, open(os.path.join(a.episode, "metrics.json"), "w"), indent=1, default=float)
+    if a.drop_best:
+        for name, (meta, obs, fp, n_img, rate) in per.items():
+            results[name]["dropped"] = meta.get("dropped", [])
+            results[name]["dropped_unit"] = meta.get("dropped_unit")
+        out["drop_best"] = a.drop_best
+    json.dump(out, open(os.path.join(a.episode, f"metrics_drop_{a.drop_best}.json" if a.drop_best else "metrics.json"), "w"), indent=1, default=float)
     ref = results.get("REF_nuscenes_det1280")
     print(f"episode {out['episode']}: first physical visibility t = {t_vis}")
     for name, r in results.items():

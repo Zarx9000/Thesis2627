@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# night1.sh -- first night of the CARLA tests (prepared 2026-11-19; started by the user, which is the go).
-# Resumable: a finished step (summary.json / outcome.json / meta.json present) is skipped on a restart.
-# Single instance (lock runs/queue.lock). Every CARLA step on a fresh CARLA at Low quality. Logs: runs/night1.log.
-#   Block 1  WP0 camera value in Autoware: scenario episodes x arms GT, NOCAM, ORACLE-CAM, REF-real, C90-emu (+ video)
-#   Block 2  Tier 2 AEB with the A8 crossing prediction: scenario cells x 4 arms
-#   Block 3  Tier 1 open loop: scenario cells x 4 arms, then GPU detection and metrics (CARLA stopped)
-#   Block 4  videos (Tier 3 render in the container, Tier 1 side-by-side), WP0 table, summary
+# night1.sh -- night 1 (plan 2026-11-19 evening, amendment A13; started by the user, which is the go).
+# Resumable: finished steps are skipped on a restart. Single instance (lock runs/queue.lock). Fresh CARLA per step.
+#   Block P  detection-range probes with the 128-channel LiDAR (SPROBE, observe only): CenterPoint tiny / full x
+#            NOCAM / REF-real / ORACLE-CAM, plus the camera VRU detector on (REF-real, ORACLE-CAM)
+#   Block 1  Tier 1 open loop: 7 cells x 4 arms x 2 seeds, then GPU detection (CARLA stopped), metrics, redundancy
+#            rescoring (best camera / best pod removed)
+#   Block 2  Tier 2 AEB (A8): the same cells x 4 arms x 2 seeds, plus the L3 replication (CPNC-like S1 child at
+#            20 / 40 / 60 km/h, 7.72 m/s^2, seed 0)
+#   Block 3  compute scaling (GPU benchmark, CARLA stopped), probe report, videos, summary
 # Start (PowerShell):  powershell -ExecutionPolicy Bypass -File D:\Uni\Node_Placement_Study\carla_checks\night1_start.ps1
 # Dry run (Git Bash):  DRY=1 bash carla_checks/night1.sh
 set -u
@@ -20,96 +22,87 @@ if [ "$DRY" != 1 ]; then
   trap 'rmdir "$LOCK"' EXIT
 fi
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
-carla_fresh() {
-  powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:/Uni/Node_Placement_Study/carla_autoware/scripts/carla_fresh.ps1 -Quality Low 2>&1 | tail -1
-}
 carla_stop() {
   powershell.exe -NoProfile -Command "Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force" >/dev/null 2>&1
 }
 RAW=$ROOT/carla_autoware/results/raw
+LIDAR_NOCAM=${LIDAR_NOCAM:-nuscenes_no_cameras_lidar128}
+LIDAR_CAMS=${LIDAR_CAMS:-nuscenes_800x450_lidar128}
 
-# t3 <id> <layout> <mode> <mapping> <pacing> <timeout_min> <episode spec> [oracle]
-t3() {
-  local id=$1 lay=$2 mode=$3 map=$4 dt=$5 tmo=$6 ep=$7 orc=${8:-}
-  if [ -f $RAW/$id/summary.json ] && ! grep -q '"setup_failed"' $RAW/$id/summary.json; then log "T3 $id done, skipped"; return; fi
-  if [ "$DRY" = 1 ]; then log "T3 $id would run ($mode $lay, '$ep'${orc:+, ORACLE})"; return; fi
-  # fresh CARLA, run with video, CARLA watchdog, git commit stamp (carla_checks/t3_episode.sh)
-  bash $ROOT/carla_checks/t3_episode.sh $id $lay $mode $map $dt $tmo "$ep" $orc
+# probe <id> <mode> <mapping> <pacing> <oracle 0|1> <autoware extra args>
+probe() {
+  local id=$1 mode=$2 map=$3 dt=$4 orc=$5 aw=$6
+  if [ -f $RAW/$id/summary.json ] && grep -q '"observed"' $RAW/$id/summary.json; then log "probe $id done, skipped"; return; fi
+  if [ "$DRY" = 1 ]; then log "probe $id would run ($mode, $map, $aw)"; return; fi
+  local o=""; [ "$orc" = 1 ] && o=1
+  VIDEO=0 RUNNER_EXTRA="--observe-s 40" AUTOWARE_EXTRA="$aw" bash $ROOT/carla_checks/t3_episode.sh $id REF_nuscenes $mode $map $dt 60 "SPROBE" $o
 }
-# t2 <scenario> <arm> <params...>
+# t2 <scenario> <arm> <seed> <extra args...>
 t2() {
-  local sc=$1 arm=$2; shift 2
-  local pargs="" tag=""
-  for p in "$@"; do pargs="$pargs --param $p"; done
-  log "T2 $sc $arm $*"
+  local sc=$1 arm=$2 seed=$3; shift 3
+  log "T2 $sc $arm seed $seed $*"
   [ "$DRY" = 1 ] && return
-  timeout 1800 $PY carla_checks/run_aeb.py --scenario $sc --arm $arm $pargs --run $RUN --quality Low --skip-done 2>&1 | grep -v "^INFO" | tail -1
+  timeout 1800 $PY carla_checks/run_aeb.py --scenario $sc --arm $arm --seed $seed "$@" --run $RUN --quality Low --skip-done 2>&1 | grep -v "^INFO" | tail -1
 }
-# t1 <scenario> <arm> <params...>
+# t1 <scenario> <arm> <seed> <extra args...>
 t1() {
-  local sc=$1 arm=$2; shift 2
-  local pargs=""
-  for p in "$@"; do pargs="$pargs --param $p"; done
-  log "T1 $sc $arm $*"
+  local sc=$1 arm=$2 seed=$3; shift 3
+  log "T1 $sc $arm seed $seed $*"
   [ "$DRY" = 1 ] && return
-  timeout 2400 $PY carla_checks/run_open_loop.py --scenario $sc --arm $arm $pargs --run $RUN --quality Low --skip-done 2>&1 | grep -v "^INFO" | tail -1
+  timeout 2400 $PY carla_checks/run_open_loop.py --scenario $sc --arm $arm --seed $seed "$@" --run $RUN --quality Low --skip-done 2>&1 | grep -v "^INFO" | tail -1
 }
+ARMS="REF_nuscenes C90_mixed_native_sides C_mixed Cb_mixed_multicrop"
+# cells: scenario | params (pre-registered seeds 0 and 1)
+CELLS=("S1|--param v_kmh=50" "S1|--param v_kmh=50 --param child=True" "S1|--param v_kmh=30 --param extra_m=2.5 --param van=False"
+       "S2|--param v_kmh=50" "S2|--param v_kmh=50 --param farside=True" "SFP|--param v_kmh=50" "S10|--param v_kmh=50")
 
 log "night1 start (DRY=$DRY)"
-# ------------------------------------------------------------------ Block 1: WP0 in Autoware
-# cells at 30 km/h (Town01 limit): Autoware accelerates at about 0.4 m/s^2 (MEASURED, smoke S10) and does not reach 50 km/h on Town01 run-ups
-WP0_CELLS=("S1 v_kmh=30" "S1 v_kmh=30 extra_m=2.5 van=False" "S1 v_kmh=30 child=True" "S2 v_kmh=30" "SFP v_kmh=30" "S10 v_kmh=30")
-for cell in "${WP0_CELLS[@]}"; do
-  tag=$(echo "$cell" | tr ' =' '__' | tr -d '.')
-  t3 n1_${tag}_GT       REF_nuscenes           gt    nuscenes_no_cameras 0.10 25 "$cell"
-  t3 n1_${tag}_NOCAM    REF_nuscenes           nocam nuscenes_no_cameras 0.25 35 "$cell"
-  t3 n1_${tag}_ORACLE   REF_nuscenes           emu   nuscenes_no_cameras 0.25 40 "$cell" 1
-  t3 n1_${tag}_REFreal  REF_nuscenes           full  nuscenes_800x450    0.40 50 "$cell"
-  t3 n1_${tag}_C90emu   C90_mixed_native_sides emu   nuscenes_no_cameras 0.25 40 "$cell"
+# ------------------------------------------------------------------ Block P: detection-range probes (128-channel LiDAR)
+for m in tiny full; do
+  mdl="lidar_detection_model:=centerpoint/centerpoint"; [ $m = tiny ] && mdl="lidar_detection_model:=centerpoint/centerpoint_tiny"
+  probe n1p_L128_${m}_NOCAM   nocam $LIDAR_NOCAM 0.25 0 "$mdl"
+  probe n1p_L128_${m}_ORACLE  emu   $LIDAR_NOCAM 0.25 1 "$mdl"
+  probe n1p_L128_${m}_REFreal full  $LIDAR_CAMS  0.40 0 "$mdl"
 done
-# ------------------------------------------------------------------ Block 2: Tier 2 AEB (A8)
-T2_CELLS=("S1 v_kmh=30 extra_m=2.5 van=False" "S1 v_kmh=50" "S1 v_kmh=50 child=True" "S2 v_kmh=50" "S2 v_kmh=50 farside=True" "SFP v_kmh=50")
-for cell in "${T2_CELLS[@]}"; do
-  for arm in REF_nuscenes C90_mixed_native_sides C_mixed Cb_mixed_multicrop; do
-    t2 $(echo $cell | cut -d' ' -f1) $arm $(echo $cell | cut -s -d' ' -f2-)
-  done
-done
-# ------------------------------------------------------------------ Block 3: Tier 1 open loop
-T1_CELLS=("S1 v_kmh=50 child=True" "S1 v_kmh=30 extra_m=2.5 van=False" "S2 v_kmh=50" "SFP v_kmh=50")
-for cell in "${T1_CELLS[@]}"; do
-  for arm in REF_nuscenes C90_mixed_native_sides C_mixed Cb_mixed_multicrop; do
-    t1 $(echo $cell | cut -d' ' -f1) $arm $(echo $cell | cut -s -d' ' -f2-)
+VRU="use_camera_vru_detector:=true camera_vru_detector_rois_ids:=[0,1,2,3,4,5]"
+probe n1p_L128_tiny_VRU_ORACLE  emu  $LIDAR_NOCAM 0.25 1 "lidar_detection_model:=centerpoint/centerpoint_tiny $VRU"
+probe n1p_L128_tiny_VRU_REFreal full $LIDAR_CAMS  0.40 0 "lidar_detection_model:=centerpoint/centerpoint_tiny $VRU"
+carla_stop
+# ------------------------------------------------------------------ Block 1: Tier 1
+for seed in 0 1; do
+  for cell in "${CELLS[@]}"; do
+    sc=${cell%%|*}; args=${cell#*|}
+    for arm in $ARMS; do t1 $sc $arm $seed $args; done
   done
 done
 carla_stop
 if [ "$DRY" != 1 ]; then
   log "T1 detection (GPU, CARLA stopped)"
-  timeout 7200 $PY carla_checks/detect_offline.py carla_checks/runs/$RUN/S*/* --device 0 2>&1 | tail -3
-  for ep in carla_checks/runs/$RUN/S*_s0; do timeout 600 $PY carla_checks/metrics.py $ep 2>&1 | tail -2; done
-fi
-# ------------------------------------------------------------------ Block 4: videos, WP0 table, summary
-if [ "$DRY" != 1 ]; then
-  log "videos"
-  for d in $RAW/n1_*; do
-    id=$(basename $d)
-    [ -f $d/video_full.mp4 ] && continue
-    MSYS_NO_PATHCONV=1 timeout 1800 wsl.exe -e bash -lc "cd /mnt/d/Uni/Node_Placement_Study/carla_autoware && scripts/container.sh exec 'python3 /home/aw/carla_checks/render_episode_video.py /home/aw/baseline/results/raw/$id'" 2>&1 | tail -2
+  timeout 10800 $PY carla_checks/detect_offline.py carla_checks/runs/$RUN/S*/* --device 0 2>&1 | tail -3
+  for ep in carla_checks/runs/$RUN/S*_s[01]; do
+    timeout 900 $PY carla_checks/metrics.py $ep 2>&1 | tail -2
+    timeout 900 $PY carla_checks/metrics.py $ep --drop-best camera 2>&1 | tail -1
+    timeout 900 $PY carla_checks/metrics.py $ep --drop-best pod 2>&1 | tail -1
   done
+fi
+# ------------------------------------------------------------------ Block 2: Tier 2
+for seed in 0 1; do
+  for cell in "${CELLS[@]}"; do
+    sc=${cell%%|*}; args=${cell#*|}
+    for arm in $ARMS; do t2 $sc $arm $seed $args; done
+  done
+done
+for v in 20 40 60; do                                   # L3 replication (CarlaNCAP CPNC-50-like, 7.72 m/s^2)
+  for arm in $ARMS; do t2 S1 $arm 0 --param v_kmh=$v --param child=True --decel 7.72; done
+done
+carla_stop
+# ------------------------------------------------------------------ Block 3: offline
+if [ "$DRY" != 1 ]; then
+  log "compute scaling (GPU benchmark)"; timeout 1800 $PY carla_checks/compute_scaling.py carla_checks/runs/$RUN --bench 2>&1 | tail -12
+  log "probe report"; $PY carla_checks/probe_report.py $RAW/n1p_* > carla_checks/runs/night1_probe.md 2>&1
+  log "videos"
   for ep in carla_checks/runs/$RUN/S*_s0; do timeout 1800 $PY carla_checks/render_scenario_video.py $ep 2>&1 | tail -1; done
   for cell in carla_checks/runs/$RUN/aeb/*_s0; do timeout 900 $PY carla_checks/render_aeb_video.py $cell 2>&1 | tail -1; done
-  # multi-view replays (CARLA recorder log): every camera of the arm's own layout, focus on the cameras that see
-  # the target; C90 episodes also get the REF view and vice versa for the S1 / S2 cells (direct comparison)
-  for d in $RAW/n1_*; do
-    id=$(basename $d)
-    [ -f $d/carla.log ] || continue
-    ls $d/video_multiview_*.mp4 >/dev/null 2>&1 && continue
-    timeout 1800 $PY carla_checks/replay_multiview.py carla_autoware/results/raw/$id 2>&1 | grep -v "^INFO" | tail -1
-    case $id in *extra_m_25*C90emu|*extra_m_25*REFreal|*SFP*C90emu|*SFP*REFreal) other=$([ "${id%C90emu}" != "$id" ] && echo REF_nuscenes || echo C90_mixed_native_sides)
-      timeout 1800 $PY carla_checks/replay_multiview.py carla_autoware/results/raw/$id --layout $other 2>&1 | grep -v "^INFO" | tail -1;; esac
-  done
-  carla_stop
-  log "WP0 table"
-  $PY carla_checks/wp0_perception_eval.py $RAW/n1_* > carla_checks/runs/night1_wp0.md 2>&1
   $PY carla_checks/night1_summary.py 2>&1 | tail -3
 fi
 log "night1 done"

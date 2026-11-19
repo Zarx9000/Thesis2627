@@ -271,5 +271,27 @@ def sfp_far_pedestrian(cmap, seed=0, v_kmh=50.0, lateral_m=9.0, child=False):
                 conflict=(conf.location.x, conf.location.y))
 
 
+def sprobe(cmap, seed=0, v_kmh=30.0):
+    """Detection-range probe (A13): the ego stands at the start of a straight; standing pedestrians on both kerbs and
+    parked cars in the opposite lane at 5 to 60 m, staggered so nearer ones do not hide farther ones. Nothing moves;
+    the runner observes without engaging (run_scenario.py --observe-s)."""
+    rng = np.random.default_rng(seed)
+    start = straight_start(cmap, 90.0)
+    path = lane_path(start, 90.0)
+    half = start.lane_width / 2
+    actors = []
+    for k, r in enumerate((5.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0)):
+        base = interp(path, r + EGO_FRONT_FROM_ORIGIN)
+        actors.append(dict(id=f"ped_r{int(r)}_right", kind="walker", bp=str(rng.choice(WALKERS_ADULT)),
+                           tf=offset(base, right=half + 1.5 + 0.4 * (k % 2), up=1.0), speed=0.0, direction=(0.0, 0.0), walk_s=0.0))
+        actors.append(dict(id=f"ped_r{int(r)}_left", kind="walker", bp=str(rng.choice(WALKERS_ADULT)),
+                           tf=offset(interp(path, r + 1.5 + EGO_FRONT_FROM_ORIGIN), right=-(half + start.lane_width + 1.5), up=1.0),
+                           speed=0.0, direction=(0.0, 0.0), walk_s=0.0))
+        actors.append(dict(id=f"car_r{int(r)}", kind="static", bp=str(rng.choice(CARS)),
+                           tf=offset(interp(path, r + 3.0 + EGO_FRONT_FROM_ORIGIN), right=-start.lane_width, up=0.3)))
+    return dict(id="SPROBE", params=dict(seed=seed), ego=dict(path=path, v=v_kmh / 3.6, t0=0.0), actors=actors,
+                duration_s=60.0, requirement_m=None, targets=[a["id"] for a in actors], conflict=None, runup_m=0.0)
+
+
 REGISTRY = {"S0": s0_empty, "S1": s1_occluded_pedestrian, "S2": s2_cyclist, "S3": s3_junction, "S10": s10_lead_vehicle,
-            "SFP": sfp_far_pedestrian}
+            "SFP": sfp_far_pedestrian, "SPROBE": sprobe}

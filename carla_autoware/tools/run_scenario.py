@@ -163,6 +163,14 @@ class Runner(Node):
         if self.loc_state != LocalizationInitializationState.INITIALIZED:
             res["outcome"] = "localization_failed"
             return res
+        if a.observe_s > 0:
+            # detection-range probe (A13): no route, no engagement; the stack runs and the recorders record
+            t0 = self.sim_t
+            wall0 = time.time()
+            self.spin_until(lambda: self.sim_t - t0 >= a.observe_s, a.observe_s * 30 + 120, "observation window")
+            res.update(outcome="observed", sim_duration_s=round(self.sim_t - t0, 1), wall_duration_s=round(time.time() - wall0, 1),
+                       real_time_factor=round((self.sim_t - t0) / max(time.time() - wall0, 1e-3), 3), scenario=self.scenario_info)
+            return res
         if a.max_velocity > 0:
             v = VelocityLimit()
             v.stamp = self.get_clock().now().to_msg()
@@ -284,6 +292,7 @@ def main():
     ap.add_argument("--max-velocity", type=float, default=0.0, help="m/s, 0 = Autoware default")
     ap.add_argument("--min-avg-speed", type=float, default=2.0, help="m/s for the sim-time limit")
     ap.add_argument("--stuck-s", type=float, default=120.0, help="sim s below 0.1 m/s = stuck")
+    ap.add_argument("--observe-s", type=float, default=0.0, help="probe: observe this many sim s without route or engagement (0 = off)")
     ap.add_argument("--end-after-hit-s", type=float, default=0.0, help="episodes: end this many sim s after the scenario target was hit (0 = off)")
     ap.add_argument("--wall-limit-s", type=float, default=7200.0)
     ap.add_argument("--waypoint-spacing-m", type=float, default=40.0,

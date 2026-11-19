@@ -60,11 +60,11 @@ def tf_list(t):
             round(t.rotation.roll, 2), round(t.rotation.pitch, 2), round(t.rotation.yaw, 3)]
 
 
-def extend(cmap, path):
+def extend(cmap, path, runup_m=RUNUP_M):
     """Run-up before and tail after the scenario's ego path (0.5 m spacing)."""
     w0 = cmap.get_waypoint(path[0].location)
     pre, w, d = [], w0, 0.0
-    while d < RUNUP_M:
+    while d < runup_m:
         p = w.previous(0.5)
         if not p:
             break
@@ -108,7 +108,7 @@ def main():
     else:                                         # S3: ego starts at the stem stop line and turns onto the through road
         base = SC.lane_path(cmap.get_waypoint(ego["tf"].location), 60.0)
         v_ego = float(sc["params"].get("v_ego_kmh", 30.0)) / 3.6
-    path, runup = extend(cmap, base)
+    path, runup = extend(cmap, base, sc.get("runup_m", RUNUP_M))     # SPROBE: 0 (the ego stands at the start)
     poly = [[round(t.location.x, 2), -round(t.location.y, 2)] for t in path[::4]]   # map frame, 2 m spacing
     g = path[-1]
     route = {"EP": dict(ego_spawn_carla=[path[0].location.x, path[0].location.y, path[0].location.z + 0.3, 0.0, 0.0, path[0].rotation.yaw],
@@ -123,7 +123,10 @@ def main():
             d["tf"] = tf_list(act["tf"])
         if "path" in act:
             d["path"] = [tf_list(t) for t in act["path"]]
-        if act["kind"] == "walker":
+        if act["kind"] == "walker" and (conflict is None or not act.get("speed")):
+            d.update(speed=0.0, direction=list(act.get("direction", (0.0, 0.0))), walk_s=0.0)   # standing (SPROBE)
+            d["trigger"] = dict(kind="none")
+        elif act["kind"] == "walker":
             d.update(speed=act["speed"], direction=list(act["direction"]), walk_s=act["walk_s"])
             # time the VRU needs to reach the ego path; the scripted start is t0 = t_front_at_conflict - t_walk + jitter
             st = act["tf"].location
