@@ -1,0 +1,220 @@
+# CARLA tests of the node layouts: setup and pilot results
+
+Status 2026-11-19. Pilot only (one seed per cell); the matrix has not run. Every number is labelled
+**MEASURED** (from a run in this folder), **SOURCED** (from a standard or dataset, with reference) or **ASSUMED**
+(a chosen value). Detailed day-by-day log: `PROGRESS.md`. Fixed test design: `PREREGISTRATION.md`.
+
+## 1. Question and approach
+
+Can many cheap low-resolution camera nodes replace the nuScenes 6-camera suite without losing perception or
+driving performance? The placement study (`../placement/`) answered this geometrically and with a Monte Carlo
+model. The CARLA tests check it with rendered images, a real detector and a real driving stack, always paired
+against the nuScenes rig (REF) on the same car, the same trajectories and the same seeds.
+
+Three tiers, each closer to driving:
+
+| Tier | What runs | What it answers | Script |
+|---|---|---|---|
+| 1 Open loop | Scripted, identical trajectories; every setup's cameras rendered; YOLO11n offline | When and at what distance each setup first confirms a target | `run_open_loop.py`, `detect_offline.py`, `metrics.py` |
+| 2 Closed-loop AEB | Same scenarios; one shared rule-based emergency brake driven by each setup's detections | Does the earlier or later detection change the collision outcome | `run_aeb.py` |
+| 3 Autoware | Autoware 0.52 drives a route with traffic; camera boxes per setup feed its fusion | Does the setup change end-to-end driving | `../carla_autoware/tools/run_one.sh` |
+
+## 2. Simulator setup
+
+- CARLA 0.9.16, Town01, synchronous mode. Tier 1 and 2 tick 1/60 s; the Autoware stack ticks 0.05 s (MEASURED settings).
+- Every episode starts a fresh CARLA process, because `reload_world` crashed the server twice (MEASURED).
+- Ego: `vehicle.toyota.prius`; its CARLA box equals the mesh (4.514 x 2.007 x 1.525 m, MEASURED), so the ego frame
+  used by the layout files is confirmed.
+- Render quality: Epic for the first Tier 1 pilot, Low for Tier 2, Tier 3 and the night runs (Section 6.3 shows Low is acceptable).
+- Determinism: all actors move kinematically through `apply_batch_sync` before each tick. Two renders of the same
+  episode give identical poses, boxes and times (difference 0, MEASURED).
+
+## 3. Setups compared (arms)
+
+| Arm | Cameras | Detector input | Rate |
+|---|---|---|---|
+| REF (baseline) | nuScenes 6 cameras, 1600x900, nuScenes poses moved to the Prius roof | YOLO11n at 1280 px (also a 1600 px row) | 30 Hz (user decision, amendment A0; nuScenes records at 12 Hz [SOURCED, nuScenes]) |
+| C90 | 35 nodes in 7 pods (`C90_mixed_native_sides.yaml`) | YOLO11n at 256 px per crop | 30 Hz |
+| C | 25 nodes, the cost variant (`C_mixed.yaml`) | same | 30 Hz |
+| Cb | 25 crops on 15 modules, crops taken in turn (`Cb_mixed_multicrop.yaml`) | same | 10 to 15 Hz per crop |
+
+Tier 3 adds GT (Autoware gets perfect objects; upper bound), REF-real (Autoware's own YOLOX on rendered 800x450
+images, the original baseline path) and the emulated arms (Section 5.3).
+
+Same for every arm: detector weights and thresholds (confidence 0.25, NMS IoU 0.7), LiDAR, radars, controller,
+Autoware parameters.
+
+Wide nodes are rendered through an equisolid lens model, not a plain pinhole: a 120 deg pinhole made off-axis
+targets 1.8x too tall (30.5 vs 16.9 px, MEASURED).
+
+## 4. Scenarios
+
+Catalogue S1 to S10, each aimed at a known weak spot (full table in `PREREGISTRATION.md`):
+
+| ID | Scenario | Stresses |
+|---|---|---|
+| S0 | Empty road, no actors | False detections (trees, flicker) |
+| S1 | Pedestrian steps out between parked cars (Euro NCAP CPNC style) | Occlusion, near field |
+| S2 | Cyclist crossing | Side diagonals |
+| S3 | Junction departure, car crossing; requirement 104.2 m (AASHTO B1, 7.5 s at 50 km/h) | Side range |
+| S4 | Left turn across oncoming traffic | Forward-left band |
+| S5 | Motorcycle closing in the adjacent lane (ISO 17387) | Rear and blind spot |
+| S6 | Child 1 m in front of or behind the car | Bonnet and roof blind zones |
+| S7 | Pedestrian crossing several node seams | Seam continuity |
+| S8 | Truck or bus alongside, cut-in | Large objects in narrow crops |
+| S9 | Oblique approach at 35 to 55 deg | Diagonals |
+| S10 | Stationary or braking lead car at 50 km/h | Sanity check |
+
+Implemented and piloted so far: S0, S1, S3, S10.
+
+## 5. How each tier measures
+
+### 5.1 Tier 1 (open loop)
+- Ground truth: the instance-segmentation box of the target in each camera (the visible part).
+- Visible: mask box at least 4 px high and at least 25 % of the target's full height (ASSUMED, amendment A2).
+- Match: same class group and IoU >= 0.3 (parent study rule).
+- A setup detects a target in a frame if any of its cameras matches it. It confirms after 3 consecutive detections at its own rate.
+- Primary metric: distance at first confirmation minus the scenario's requirement distance.
+
+### 5.2 Tier 2 (AEB)
+- The ego cruises at the scenario speed.
+- A track is confirmed after 3 detections within 3 frame periods of the observing camera, using each image's capture time.
+- The ego brakes when a confirmed object is inside the corridor and within the stopping distance.
+- Corridor: ego half width + 0.5 m = 1.445 m (ASSUMED).
+- Brake latency: 0.5 s (ASSUMED).
+- Deceleration: 6 m/s^2 (ASSUMED).
+- Detections inside the ego footprint are dropped, because the windscreen node saw the car's own bonnet as a car.
+- Outcomes: collision, impact speed, minimum TTC.
+
+### 5.3 Tier 3 (Autoware)
+**Stack:**
+- Autoware 0.52 in Docker (`nodeplace` container).
+- LiDAR CenterPoint, radar and the fusion chain are unchanged.
+- Speed cap raised to 8.33 m/s, the Town01 limit (overlay file).
+- Route A: about 1.0 km in Town01, 20 vehicles and 10 walkers, seed 0.
+
+**Node arms (no camera rendering in the loop):** `tools/node_roi_emulator.py` publishes camera boxes (ROIs) for each pod.
+- Inputs: CARLA ground truth, ray-cast visibility, and detection probability from pixel height.
+- Detection probability currently uses the nuScenes recall curves. The CARLA curve fit from Tier 1 was rejected as degenerate on the pilot data (MEASURED).
+- Each pod is one virtual camera with its own `camera_info` and TF frame.
+
+**REF is run twice, emulated and real.** The gap between REF-real and REF-emu is the emulator's bias. It will be reported next to every Tier 3 claim.
+
+**Validity:** a run counts only if no Autoware process died. The first C90-emu run failed this check: the fusion node crashed on 7 inputs, and that is now fixed.
+
+## 6. Pilot results
+
+### 6.1 Tier 1, one seed (2026-11-18, Epic)
+- **S1, pedestrian behind a van, 50 km/h:** REF, C90 and C confirm 0.2 s after the pedestrian steps out, at 11.7 m. Cb confirms 0.57 s after, 5.1 m later than REF, because of its crop rate (MEASURED).
+- **S3, crossing car with a van at the corner:** first confirmation per setup (MEASURED):
+
+  | Setup | First confirmation |
+  |---|---|
+  | REF at 1600 px | 50.7 m |
+  | C90 | 32.0 m |
+  | C | 27.5 m |
+  | REF at 1280 px | 26.2 m |
+  | Cb | 15.1 m |
+
+  The requirement is 104.2 m, so no setup meets it in this cell. With the van in place, the crossing car becomes visible only late, so placement matters more here than resolution.
+- **Videos:** `runs/pilot/S1_v_kmh50_s0/video_highlight.mp4` and `runs/pilot/S3_corner_vanTrue_from_leftTrue_s0/video_highlight.mp4`, each with a full-length `video_full.mp4`.
+
+### 6.2 Tier 2, S10 sanity check (stationary car, 50 km/h)
+- **REF and C90:** brake at about 5.93 to 5.97 s and stop; minimum TTC 0.86 to 0.94 s (MEASURED). C, the 12 Hz REF variant and ground-truth perception also stop.
+- **Cb:** brakes at 6.22 s and hits at 22 km/h (MEASURED). At 10 Hz it needs 0.3 s for 3 frames, where the requirement assumed 0.1 s.
+
+### 6.3 Night pilot, 2026-11-19 01:27 to 04:21 (Low quality, one seed)
+All results MEASURED; generated tables in `runs/night_pilot_summary.md`, raw log in `runs/night_pilot.log`.
+
+**Tier 3, route A with traffic**
+
+| Run | Valid | Outcome | Route completion | Driving score | MRMs | Sim s | Wall s | Real-time factor | VRAM peak GiB |
+|---|---|---|---|---|---|---|---|---|---|
+| C90-emu | yes | arrived | 1.0 | 1.0 | 5 | 385 | 1923 | 0.20 | 3.0 |
+| REF-emu | yes | arrived | 1.0 | 1.0 | 6 | 431 | 2155 | 0.20 | 3.0 |
+| GT | yes | arrived | 1.0 | 1.0 | 9 | 322 | 649 | 0.50 | 2.4 |
+| REF-real | yes | arrived | 1.0 | 1.0 | 7 | 344 | 2744 | 0.125 | 4.4 |
+
+**What the table shows:**
+- All four arrived along the reference route without infractions.
+- **Emergency stops (MRMs) are not caused by perception.** They are watchdog stops during simulator stalls, and they happen in GT too. The analysis will report them minus the GT count on the same route and seed.
+- **One route is too easy to separate the setups.** The scenario episodes (S1 to S10) are where differences are expected.
+- **Visible actors get detected less often in C90 than in REF.**
+  - C90-emu: 11,479 of 30,289 visible actor-frames (0.38).
+  - REF-emu: 16,696 of 38,697 (0.43).
+
+  The traffic and run length differ between the two runs, so this is not a paired comparison.
+- **Camera boxes rarely change Autoware's object labels.** Autoware's stock fusion labels an object only when the camera box and the projected LiDAR cluster overlap with IoU >= 0.65 (stock parameter file). The roof LiDAR sees a nearby car as a thin vertical band, which a full-object box rarely overlaps that much. In the C90-emu run, 8 samples counted 499 unlabelled objects, 6 cars, 2 trucks and 1 other. The other runs have no samples: the sampler was stopped when memory ran low.
+
+**Tier 2, S1 (occluded adult pedestrian, 50 km/h)**
+
+| Arm | Collision | Impact km/h | Brake command s |
+|---|---|---|---|
+| REF | yes | 47.8 | 8.87 |
+| Cb | yes | 50.0 | 8.97 |
+| C90 | yes | 50.0 | 9.07 |
+| C | yes | 50.0 | 9.07 |
+
+**Why S1 can't separate the setups yet:**
+- Every setup collides.
+- The pedestrian enters the corridor at about 8.85 s, when the bumper is about 6 m away (MEASURED from the logged poses).
+- Stopping needs about 23 m: 0.5 s latency at 13.9 m/s, plus 13.9² / (2 x 6) (from the ASSUMED constants).
+- So no perception can prevent this impact with a brake rule that waits for corridor entry. As configured, S1 at 50 km/h does not separate the setups.
+- REF commanded the brake 0.2 s before C90 and C. This is one seed.
+
+**Tier 1, S0 empty road: false detections at Low vs Epic**
+
+| Quality | Arm | False detections per image | Share on vegetation | Confirmed false detections per image |
+|---|---|---|---|---|
+| Epic | C90 | 0.016 | 0.03 | 0.003 |
+| Epic | REF 1280 px | 0.051 | 0.00 | 0.011 |
+| Epic | REF 1600 px | 0.096 | 0.00 | 0.013 |
+| Low | C90 | 0.026 | 0.01 | 0.006 |
+| Low | REF 1280 px | 0.050 | 0.03 | 0.004 |
+| Low | REF 1600 px | 0.058 | 0.02 | 0.006 |
+
+- **Trees are not the problem.** Low quality does not raise false detections, and at most 3 % of the false boxes lie on vegetation.
+- **What the tree flicker in the baseline video likely was:** Autoware's YOLOX at 800x450, not this detector.
+- **Short-lived:** 89 to 93 % of the false tracks; the 3-frame confirmation removes most of them.
+
+**Other night checks:**
+- **Determinism:** a second render of S1 REF matches the first exactly. The night log printed a difference, but it came only from frame numbers and actor IDs that change with every CARLA start; the check is fixed.
+- **Detection speed on the GPU:** REF 7,200 images in 190 s; C90 21,000 crops in 196 s (MEASURED).
+
+### 6.4 Simulator artifacts from the baseline demo
+- **Spurious radar points.** Root cause MEASURED:
+  - CARLA scales the radar velocity of static returns with sensor tick / world tick;
+  - an earlier sign change marked 92.7 % of static returns as moving.
+
+  Fixed in the copy (radars fire every world tick, velocity sign +1, rigid-body ego-motion compensation): the spurious share is now 0.056 % (MEASURED). The radars are identical in every arm.
+- **Flickering boxes on trees:** see S0 above. Not a material effect for YOLO11n.
+
+## 7. Known limitations
+- One seed per cell so far; no intervals yet.
+- **Tier 3 boxes are emulated:**
+  - the emulated box (a projected 3D box) is larger than a silhouette box, and it is not yet calibrated against the Tier 1 mask boxes;
+  - the detection probability uses the nuScenes curves, not CARLA-fitted curves;
+  - the REF-real minus REF-emu bias is not analysed yet.
+- **Autoware runs slowly:** a real-time factor of 0.125 to 0.5 causes the watchdog stops. Each run takes 11 to 46 min of wall time, about 3x the planned 12 min.
+- **CARLA domain gap and a COCO-trained detector:** absolute numbers do not carry over to real cameras; the paired differences are the result.
+- **Fixed AEB constants:** the S1 outcome depends on the brake rule (Section 6.3).
+
+## 8. Open decisions (needed before the matrix)
+1. **S1 brake rule:** add a shared constant-velocity crossing prediction to the AEB (recommended), or keep the corridor-entry rule and run S1 only at 30 km/h.
+2. **Autoware fusion rule:** keep the stock IoU 0.65 rule, or use one documented looser rule for all arms.
+3. **Matrix size.** At 35 to 45 min per emulated or real Autoware run, a 12 h night fits about 10 to 12 Tier 3 runs. Proposal: route A with 2 seeds for the 6 Tier 3 arms (GT, REF-real, REF-emu, C90-emu, C-emu, Cb-emu), and the rest of the night for Tiers 1 and 2.
+
+The matrix starts only on an explicit go, after `PREREGISTRATION.md` records these choices.
+
+## 9. Where things are
+
+| Path | Content |
+|---|---|
+| `PREREGISTRATION.md` | Fixed design, metrics, analysis, amendments A0 to A7 |
+| `PROGRESS.md` | Dated log of every step, bug and fix |
+| `runs/pilot/` | Tier 1 pilot episodes (frames, detections, videos) and Tier 2 `aeb/` outcomes |
+| `runs/pilot_low/`, `runs/pilot_det/` | Night S0 at Low, determinism rerun |
+| `runs/night_pilot_summary.md`, `runs/night_pilot.log` | Night pilot tables and raw log |
+| `../carla_autoware/results/raw/t3_pilot_*_n1/` | Tier 3 run folders (summary, logs, fusion parameters used) |
+| `../carla_autoware/docs/` | Setup and running of the Autoware stack (copied from the original baseline) |
+| `../placement/` | Layout design and the layout files used by every arm |

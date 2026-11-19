@@ -38,3 +38,4 @@ Plan: three tiers against the nuScenes baseline (REF) on the CARLA Prius: (1) op
 - Detection speed: REF 7200 images in 190 s, C90 21000 crops in 196 s (GPU).
 - Determinism: the night check reported 176008 only because frame numbers and CARLA actor ids differ per CARLA start; poses, bboxes and t differ by 0. Check fixed.
 - Open decisions for the user: (1) S1 AEB rule (shared constant-velocity crossing prediction, or S1 only at 30 km/h); (2) Autoware fusion rule; (3) matrix size given ~35 to 45 min per Tier 3 run.
+- 2026-11-19: readable setup and pilot-results document written: SETUP_AND_PILOT.md (linked from README.md).
