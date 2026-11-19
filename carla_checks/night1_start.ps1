@@ -5,7 +5,7 @@
 # (finished steps are skipped). Progress: carla_checks\runs\night1.log and night1_supervisor.log
 # Usage: powershell -ExecutionPolicy Bypass -File D:\Uni\Node_Placement_Study\carla_checks\night1_start.ps1
 $runs = "D:\Uni\Node_Placement_Study\carla_checks\runs"
-$sup = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*night1_supervisor.ps1*" }
+$sup = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*-File*night1_supervisor.ps1*" -and $_.CommandLine -notlike "*-Mini*" }
 if ($sup) { Write-Host "A night-1 supervisor is already running (PID $($sup.ProcessId)). Not starting a second one."; exit 1 }
 if ((Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue | Select-Object -First 1).BatteryStatus -eq 1) {
     Write-Host "WARNING: running on battery. Plug in the charger (on battery the PC sleeps after 30 min)."
