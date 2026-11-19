@@ -23,6 +23,8 @@ r = json.load(open(routes))[route]
 d = dict(route=route, vehicles=int(nv), walkers=int(nw), seed=int(seed), weather=weather, ego_spawn_carla=r["ego_spawn_carla"])
 if route == "EP":
     d["episode_file"] = os.path.join(run, "episode.json")
+# CARLA recorder log, written by the Windows CARLA server: the run folder as a Windows path
+d["carla_log"] = run.replace("/home/aw/baseline", "D:/Uni/Node_Placement_Study/carla_autoware") + "/carla.log"
 json.dump(d, open(out, "w"), indent=1)
 PY
 LAYOUT_NAME=$(basename "${NODE_LAYOUT:-REF_nuscenes.yaml}" .yaml)

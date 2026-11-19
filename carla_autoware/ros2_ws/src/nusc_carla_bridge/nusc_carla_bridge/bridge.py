@@ -280,6 +280,15 @@ class BridgeExtension:
             self._setup_demo_cameras(world, ego, bpl)
         if self.episode:
             self._setup_episode(world, bpl)
+        # CARLA recorder (server side, no rendering): every actor's motion, so the episode can be replayed later with
+        # any camera set attached (multi-view videos of node layouts that run on emulated ROIs in the loop)
+        self.client = client
+        if self.scenario.get("carla_log"):
+            try:
+                client.start_recorder(self.scenario["carla_log"], True)
+                self.iface.logger.info(f"[nusc_bridge] CARLA recorder -> {self.scenario['carla_log']}")
+            except Exception as e:          # never fail a run for the recorder
+                self.iface.logger.error(f"[nusc_bridge] CARLA recorder failed: {e}")
         # traffic lights and their stop waypoints (red-light infraction check)
         self.lights = list(world.get_actors().filter("traffic.traffic_light"))
         for tl in self.lights:
@@ -323,7 +332,15 @@ class BridgeExtension:
                 x = world.try_spawn_actor(bp, carla.Transform(carla.Location(tf0.location.x, tf0.location.y, tf0.location.z + 150.0 + 10.0 * len(self.ep_actors)), tf0.rotation))
                 if x:
                     x.set_simulate_physics(False)
-                    x.set_transform(carla.Transform(carla.Location(tf0.location.x, tf0.location.y, tf0.location.z + 0.05), tf0.rotation))
+                    # scenario poses carry +0.3 m spawn clearance: moving vehicles are placed on the road (-0.28 m), statics
+                    # drop to the ground once physics is on
+                    dz = -0.28 if spec["kind"] == "vehicle" else 0.05
+                    x.set_transform(carla.Transform(carla.Location(tf0.location.x, tf0.location.y, tf0.location.z + dz), tf0.rotation))
+            if x is not None and spec["kind"] == "static":
+                # parked / stationary vehicles: physics on with the handbrake, so a collision is physical (a
+                # physics-off actor acts as infinite mass: the ego stopped from 26 km/h in one tick, smoke 2026-11-19)
+                x.set_simulate_physics(True)
+                x.apply_control(carla.VehicleControl(hand_brake=True, brake=1.0))
             if x is None:
                 self.iface.logger.error(f"[nusc_bridge] episode actor {spec['id']} ({spec['bp']}) could not be spawned")
                 self.event("episode_spawn_failed", 0.0, actor=spec["id"])
@@ -374,7 +391,34 @@ class BridgeExtension:
                 if on:
                     st["walked"] += spec["speed"] * dt
             elif spec["kind"] == "vehicle" and "path" in spec:
-                x.set_transform(self._interp(spec["path"], spec["speed"] * (sim_t - st["t_start"])))
+                # kinematic on its exact path (on the road surface), switched to physics just before contact with
+                # the ego, with its current velocity: the impact is physical instead of an immovable wall (a
+                # physics-off actor stopped the ego from 26 km/h in one tick; physics during the whole crossing made
+                # the bicycle fly, both smoke 2026-11-19)
+                if st.get("hit"):
+                    continue
+                sd = spec["speed"] * (sim_t - st["t_start"])
+                want = self._interp(spec["path"], sd)
+                ahead = self._interp(spec["path"], sd + 0.5)
+                wp = self.world.get_map().get_waypoint(want.location, project_to_road=True, lane_type=carla.LaneType.Any)
+                z = wp.transform.location.z + 0.02 if wp and abs(wp.transform.location.z - want.location.z) < 1.0 else want.location.z - 0.3
+                bl = x.get_location()
+                ebb = self.ego.bounding_box
+                M = np.array(self.ego.get_transform().get_inverse_matrix())
+                rx, ry = (M @ np.array([bl.x, bl.y, bl.z, 1.0]))[:2]       # bicycle centre in the ego actor frame
+                xb = x.bounding_box.extent
+                close = (abs(rx - ebb.location.x) <= ebb.extent.x + max(xb.x, xb.y) + 0.4 and
+                         abs(ry - ebb.location.y) <= ebb.extent.y + max(xb.x, xb.y) + 0.4)
+                if close or sd >= 0.5 * (len(spec["path"]) - 1):
+                    st["hit"] = True
+                    x.set_simulate_physics(True)
+                    dx, dy = ahead.location.x - want.location.x, ahead.location.y - want.location.y
+                    nrm = math.hypot(dx, dy) or 1.0
+                    moving = sd < 0.5 * (len(spec["path"]) - 1)
+                    x.set_target_velocity(carla.Vector3D(spec["speed"] * dx / nrm if moving else 0.0, spec["speed"] * dy / nrm if moving else 0.0, 0.0))
+                    self.event("episode_release", sim_t, actor=spec["id"], reason="contact" if close else "path_end")
+                    continue
+                x.set_transform(carla.Transform(carla.Location(want.location.x, want.location.y, z), want.rotation))
 
     def _setup_demo_cameras(self, world, ego, bpl):
         """Two extra RGB cameras for the demo video, 10 Hz sim, saved as JPEG named by game time.
@@ -425,6 +469,9 @@ class BridgeExtension:
 
     def _on_collision(self, e):
         other = e.other_actor
+        for spec, x, st in self.ep_actors:          # release a scripted actor after contact (physical impact)
+            if other is not None and x.id == other.id:
+                st["hit"] = True
         imp = e.normal_impulse
         self.event("collision", None,other_type=other.type_id if other else "static",
                    other_id=other.id if other else -1,
@@ -435,6 +482,11 @@ class BridgeExtension:
         self.event("lane_invasion", None,markings=kinds)
 
     def cleanup(self):
+        if getattr(self, "client", None) is not None and self.scenario.get("carla_log"):
+            try:
+                self.client.stop_recorder()
+            except Exception:
+                pass
         if self.demo_queue is not None:
             self.demo_queue.put(None)
         for s in self.event_sensors:

@@ -97,6 +97,17 @@ if [ "$DRY" != 1 ]; then
   done
   for ep in carla_checks/runs/$RUN/S*_s0; do timeout 1800 $PY carla_checks/render_scenario_video.py $ep 2>&1 | tail -1; done
   for cell in carla_checks/runs/$RUN/aeb/*_s0; do timeout 900 $PY carla_checks/render_aeb_video.py $cell 2>&1 | tail -1; done
+  # multi-view replays (CARLA recorder log): every camera of the arm's own layout, focus on the cameras that see
+  # the target; C90 episodes also get the REF view and vice versa for the S1 / S2 cells (direct comparison)
+  for d in $RAW/n1_*; do
+    id=$(basename $d)
+    [ -f $d/carla.log ] || continue
+    ls $d/video_multiview_*.mp4 >/dev/null 2>&1 && continue
+    timeout 1800 $PY carla_checks/replay_multiview.py carla_autoware/results/raw/$id 2>&1 | grep -v "^INFO" | tail -1
+    case $id in *C90emu|*REFreal) other=$([ "${id%C90emu}" != "$id" ] && echo REF_nuscenes || echo C90_mixed_native_sides)
+      timeout 1800 $PY carla_checks/replay_multiview.py carla_autoware/results/raw/$id --layout $other 2>&1 | grep -v "^INFO" | tail -1;; esac
+  done
+  carla_stop
   log "WP0 table"
   $PY carla_checks/wp0_perception_eval.py $RAW/n1_* > carla_checks/runs/night1_wp0.md 2>&1
   $PY carla_checks/night1_summary.py 2>&1 | tail -3
