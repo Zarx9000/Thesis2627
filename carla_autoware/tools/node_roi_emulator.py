@@ -12,8 +12,9 @@ Per tick at the node rate, for every camera (node crop or REF camera) of the lay
 within 120 m:
     in view        target centre inside the crop's horizontal and vertical FOV (lens model: equisolid for wide
                    'full' crops, pinhole otherwise)
-    visible share  CARLA world.cast_ray from the camera to the target at 25 / 50 / 85 % of its height; a ray counts as
-                   clear when its first hit lies within 1.0 m of the target box (fraction of clear rays)
+    visible share  CARLA world.cast_ray from the camera to the target at 25 / 50 / 85 % of its height; hits inside the
+                   ego's own box (+0.3 m) and unlabelled geometry (ASSUMED invisible) are skipped; a ray counts as clear when its first
+                   remaining hit lies inside the target's box (+0.3 m) or there is none (fraction of clear rays)
     pixels         full target height through the lens model x visible share
     detected       Bernoulli draw with p = pmax / (1 + exp(-(a + b ln px))) of the class (model json), seeded per
                    (run seed, frame, camera, actor) -> deterministic
@@ -97,6 +98,8 @@ class Emulator(Node):
         self.ego = None
         self.rate = max(c["rate_hz"] for c in self.cams)
         self.next_t = 0.0
+        self.stats = dict(actors=0, in_view=0, visible=0, detected=0, person=0, vehicle=0)
+        self.next_log = 0.0
         self.create_subscription(Clock, "/clock", self.on_clock, QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT))
         self.get_logger().info(f"{lay['name']}: {len(self.cams)} cameras in {len(self.pods)} pods, rate {self.rate} Hz, "
                                f"model {self.model.get('source')}")
@@ -146,6 +149,7 @@ class Emulator(Node):
         actors = [x for x in self.world.get_actors() if (x.type_id.startswith("vehicle.") or x.type_id.startswith("walker.")) and x.id != self.ego.id
                   and x.get_location().distance(etf.location) < 120.0]
         frame = int(round(t * 1000))
+        self.stats["actors"] += len(actors)
         outs = {p["i"]: [] for p in self.pods}
         for x in actors:
             cls = "person" if x.type_id.startswith("walker.") else "vehicle"
@@ -171,7 +175,7 @@ class Emulator(Node):
                 rng = float(np.linalg.norm(d))
                 full_px = self.lens_px(c, (top_z - bot_z), rng)
                 if c["pod"] not in vis_cache:
-                    vis_cache[c["pod"]] = self.visible_share(cam_w, centre_w, bot_z, top_z, x)
+                    vis_cache[c["pod"]] = self.visible_share(cam_w, centre_w, bot_z, top_z, x, etf)
                 vis = vis_cache[c["pod"]]
                 px = full_px * vis
                 if best is None or px > best[1]:
@@ -179,6 +183,8 @@ class Emulator(Node):
             if best is None:
                 continue
             c, px, vis = best
+            self.stats["in_view"] += 1
+            self.stats["visible"] += vis >= 0.25
             m = self.model["conv" if self.conv else "node"][cls]
             pdet = m["pmax"] / (1 + math.exp(-(m["a"] + m["b"] * math.log(max(px, 1e-3)))))
             h = int(hashlib.sha256(f"{self.seed}/{frame}/{c['name']}/{x.id}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
@@ -193,6 +199,8 @@ class Emulator(Node):
             w_, h_ = box[2] - box[0], box[3] - box[1]
             box = [box[0] + rng_.normal(0, sig) * w_, box[1] + rng_.normal(0, sig) * h_, box[2] + rng_.normal(0, sig) * w_, box[3] + rng_.normal(0, sig) * h_]
             outs[pod["i"]].append((cls, x.type_id, box))
+            self.stats["detected"] += 1
+            self.stats[cls] += 1
         stamp = msg.clock
         for p in self.pods:
             o = DetectedObjectsWithFeature()
@@ -209,6 +217,9 @@ class Emulator(Node):
                 o.feature_objects.append(f)
             self.pub_roi[p["i"]].publish(o)
             self.pub_info[p["i"]].publish(self.camera_info(p, stamp))
+        if t >= self.next_log:                                 # running totals, so an empty emulator is visible in the log
+            self.next_log = t + 10.0
+            self.get_logger().info(f"stats t={t:.1f}: " + json.dumps(self.stats))
 
     # ------------------------------------------------------------------ geometry helpers
     def ego_to_world(self, E, xyz):
@@ -228,14 +239,22 @@ class Emulator(Node):
             return c["f_network_px"] * height_m / rng
         return c["f_network_px"] * height_m / rng
 
-    def visible_share(self, cam_w, centre_w, bot_z, top_z, actor):
+    @staticmethod
+    def grown(bb, m):
+        return carla.BoundingBox(bb.location, carla.Vector3D(bb.extent.x + m, bb.extent.y + m, bb.extent.z + m))
+
+    def visible_share(self, cam_w, centre_w, bot_z, top_z, actor, etf):
         clear = 0
-        tloc = actor.get_location()
+        ego_bb, ego_tf = self.grown(self.ego.bounding_box, 0.3), etf
+        tgt_bb, tgt_tf = self.grown(actor.bounding_box, 0.3), actor.get_transform()
         for frac in (0.25, 0.5, 0.85):
             tgt = carla.Location(float(centre_w[0]), float(centre_w[1]), float(bot_z + frac * (top_z - bot_z)))
             hits = self.world.cast_ray(carla.Location(*map(float, cam_w)), tgt)
-            first = hits[0].location if hits else None
-            if first is None or first.distance(tgt) <= 1.0 or abs(first.distance(tloc)) <= 1.0:
+            # skip the ego's own body and unlabelled (CityObjectLabel.NONE) geometry: invisible collision volumes that
+            # do not hide anything from a camera (MEASURED: a NONE plane 2.3 m in front of a walker blocked every ray)
+            first = next((h.location for h in hits if not ego_bb.contains(h.location, ego_tf)
+                          and (h.label != carla.CityObjectLabel.NONE or tgt_bb.contains(h.location, tgt_tf))), None)
+            if first is None or tgt_bb.contains(first, tgt_tf):
                 clear += 1
         return clear / 3.0
 
