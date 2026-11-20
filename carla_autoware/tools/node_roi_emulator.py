@@ -20,7 +20,7 @@ within 120 m:
                    (run seed, frame, camera, actor) -> deterministic
     box            (A14 default, --boxes silhouette) the bounding box of the target's VISIBLE pixels in the pod's virtual
                    camera, from a CARLA instance-segmentation camera at the pod pose rendered by the bridge
-                   (nusc_carla_bridge/silhouettes.py; 800 x 450, every tick, scaled to
+                   (nusc_carla_bridge/silhouettes.py; 400 x 225 on the LiDAR ticks, scaled to
                    the 1600 x 900 virtual image), with Gaussian noise (sigma from the model json) on its edges; a real
                    detector draws the visible silhouette. The earlier projected 3D box (--boxes cuboid) is wider than
                    a car's visible outline (fusion IoU about 0.52 < 0.65 car threshold) and narrower than a walker
@@ -61,8 +61,10 @@ from autoware_perception_msgs.msg import ObjectClassification
 
 EGO_ORIGIN = None          # ego origin in the CARLA actor frame (y left), from the layout file
 VW, VH = 1600, 900         # virtual camera image size
-SW, SH = 800, 450          # instance-segmentation render size (scaled x2 to the virtual image)
-MIN_SIL_PX = 4             # ASSUMED: fewer visible pixels (at 800 x 450) give no box
+SW, SH = 400, 225          # instance-segmentation render size (x4 to the virtual image); A14 option A: 800 x 450 every
+                           # tick ran CARLA out of the 6 GB VRAM next to Autoware (2026-11-20)
+SEG_TICK = 0.1             # rendered on the LiDAR ticks only (10 Hz)
+MIN_SIL_PX = 1             # ASSUMED: at least one visible pixel at 400 x 225 (4 x 4 px of the virtual image)
 BICYCLES = ("vehicle.bh.crossbike", "vehicle.diamondback.century", "vehicle.gazelle.omafiets")
 
 
@@ -145,7 +147,7 @@ class Emulator(Node):
             self.pub_segspec = self.create_publisher(String, "/baseline/seg_cameras", latched)
             cams = [dict(i=p["i"], x=float(p["pos"][0] + self.origin[0]), y=float(-(p["pos"][1] + self.origin[1])),
                          z=float(p["pos"][2] + self.origin[2]), yaw=float(-p["yaw"]), fov=float(p["hfov"])) for p in self.pods]
-            self.pub_segspec.publish(String(data=json.dumps(dict(w=SW, h=SH, cams=cams))))
+            self.pub_segspec.publish(String(data=json.dumps(dict(w=SW, h=SH, tick=SEG_TICK, cams=cams))))
             self.create_subscription(String, "/baseline/silhouettes", self.on_sil, QoSProfile(depth=200))
         # the LiDAR frame triggers the ROI publication (A14); the raw top LiDAR is published best-effort
         self.create_subscription(PointCloud2, "/sensing/lidar/top/pointcloud_before_sync", self.on_lidar,

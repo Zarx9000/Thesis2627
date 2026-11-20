@@ -18,7 +18,10 @@ import math
 
 import numpy as np
 
-WALKERS_ADULT = ["walker.pedestrian.0001", "walker.pedestrian.0002", "walker.pedestrian.0005", "walker.pedestrian.0015"]
+# A14 (user decision 2026-11-20): walker.pedestrian.0005 left out for now: never detected by CenterPoint (tiny or
+# full) at any range 5-40 m in the SPROBE runs although its LiDAR returns match its silhouette (MEASURED); visual
+# inspection of all walker models pending (carla_checks/walker_gallery.py)
+WALKERS_ADULT = ["walker.pedestrian.0001", "walker.pedestrian.0002", "walker.pedestrian.0015"]
 WALKERS_CHILD = ["walker.pedestrian.0009", "walker.pedestrian.0010", "walker.pedestrian.0011", "walker.pedestrian.0012"]
 VANS = ["vehicle.ford.ambulance", "vehicle.mercedes.sprinter", "vehicle.volkswagen.t2"]
 CARS = ["vehicle.audi.a2", "vehicle.toyota.prius", "vehicle.citroen.c3", "vehicle.nissan.micra"]

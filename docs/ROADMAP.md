@@ -76,6 +76,35 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
   (also with perfect boxes). **New first open item: diagnose the camera-fusion matching** (collector timestamps,
   IoU geometry) before night 2.
 
+## Simulation fidelity fixes (2026-11-20, amendment A14, details in PROGRESS.md)
+
+- Camera-LiDAR fusion timing fixed (capture-tick stamps, no dropped LiDAR sweeps, 10 Hz synchronised sensors,
+  simulator fusion windows): REF-real's real camera boxes now label clusters (e.g. a pedestrian at 20 m that the
+  LiDAR alone never classifies: 0.89 in the final output vs 0.00 without cameras).
+- CenterPoint tiny: cars to 50 m, motorcycles to 30 m and bicycles to 20 m with the right class, pedestrians to 30 m
+  depending on the CARLA walker model; walker.pedestrian.0005 never detected -> left out of the scenarios (user,
+  pending a visual inspection: carla_checks/walker_gallery.py). CenterPoint does not use intensity.
+- Emulated boxes (ORACLE, C90-emu) changed from the projected 3D box to the visible silhouette (bridge-rendered
+  instance-segmentation cameras); first version (800x450 every tick) ran CARLA out of VRAM; option A (400x225 on
+  the LiDAR ticks, VRAM guard) under test.
+- Known property of stock roi_cluster_fusion at 800x450: its inside gate (all cluster points inside the box + 10 %)
+  rejects small objects on 1-2 px of quantisation (MEASURED: LiDAR returns match the silhouette to 1-2.5 px).
+
+## Next steps (2026-11-20)
+
+1. **Option A check:** ORACLE and C90-emu probes with silhouette boxes, VRAM logged (carla_checks/runs/fusion_fix/audit7.sh).
+   Pass: ORACLE labels clusters at least as often as REF-real; peak VRAM below 5.8 GB.
+2. **Choose the CenterPoint variant** (A13 rule not met strictly by either; tiny reaches cars to 50 m and riders,
+   full only cars to 30 m): proposal tiny, user decision.
+3. **Fit the emulator's detection model on CARLA Tier 1 data** (carla_checks/fit_curves.py): it still uses the parent
+   study's nuScenes curves (placeholder), which matters as soon as C90-emu is compared with REF-real in Autoware.
+4. **Night 2 = fusion survey on the fixed setup:** arms NOCAM / ORACLE / REF-real / C90-emu; methods
+   roi_cluster_fusion (stock, plus roi_scale_factor sensitivity), roi_detected_object_fusion, camera VRU detector,
+   merger priority modes; cells probe, S1E, SFP, S2 (riders), with videos. Decides the fusion row(s) for WP0.
+5. **Night 3 = WP0 again in Autoware** with the chosen fusion (night 1's Tier 3 rows predate A14 and are superseded;
+   Tiers 1 and 2 are unaffected).
+6. **Night 4+ = real node crops in the loop.**
+
 ## Open items (in order)
 
 1. **Read night 1:**

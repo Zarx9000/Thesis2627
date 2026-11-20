@@ -133,12 +133,15 @@ cw.CallBack.__call__ = _callback
 # rejected every scan.) A frame captured in the current tick gets exactly the interface's own stamp.
 _orig_submit = cr.carla_ros2_interface._submit_to_publish_worker
 _tick_dt = []
+LIDAR_FRAME = [None]                                           # CARLA frame of the latest LiDAR capture
 
 
 def _submit_capture_stamp(self, key, fn, *args):
     if len(args) == 3 and hasattr(args[0], "frame") and hasattr(args[0], "raw_data") and self.timestamp is not None:
         if not _tick_dt:
             _tick_dt.append(float(CarlaDataProvider.get_world().get_settings().fixed_delta_seconds or 0.05))
+        if self.id_to_sensor_type_map.get(key, "").startswith("sensor.lidar"):
+            LIDAR_FRAME[0] = int(args[0].frame)                  # capture phase for the silhouette cameras (A14)
         k = max(0, GameTime.get_frame() - int(args[0].frame))
         args = (args[0], args[1], self.timestamp - k * _tick_dt[0] if k else self.timestamp)
     return _orig_submit(self, key, fn, *args)
@@ -666,7 +669,7 @@ class BridgeExtension:
         self.pub_tick.publish(self._Header(stamp=_stamp(sim_t), frame_id=str(GameTime.get_frame())))
         if self._dt is None:
             self._dt = float(self.world.get_settings().fixed_delta_seconds or 0.05)
-        self.sil.step(self.world, self.ego, sim_t, GameTime.get_frame(), self._dt)
+        self.sil.step(self.world, self.ego, sim_t, GameTime.get_frame(), self._dt, LIDAR_FRAME[0])
         if radar_data:
             self.publish_radar(radar_data, sim_t)
         if self.pub_gt is not None:

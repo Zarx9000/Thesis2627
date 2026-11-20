@@ -52,6 +52,7 @@ class SilhouetteCams:
         self.log = log
         self.spec, self.cams, self.raw = None, [], {}
         self.states, self.actor_list, self.actor_list_frame = {}, [], -10 ** 9
+        self.phase_ok, self.respawns = False, 0
         self.lock = threading.Lock()
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE, history=HistoryPolicy.KEEP_LAST,
                              durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -67,22 +68,43 @@ class SilhouetteCams:
         with self.lock:
             self.raw.setdefault(int(img.frame), {})[i] = boxes
 
-    def step(self, world, ego, sim_t, frame, dt):
-        """Called once per tick from the bridge's tick hook (main thread)."""
+    def step(self, world, ego, sim_t, frame, dt, lidar_frame=None):
+        """Called once per tick from the bridge's tick hook (main thread). With spec "tick" > 0 (e.g. 0.1 s, the
+        LiDAR rate; A14 option A against the VRAM limit) the cameras must fire on the LiDAR's ticks: if their first
+        images come on the other tick parity they are destroyed and respawned one tick later."""
         if self.spec is None or ego is None:
             return
+        tick = float(self.spec.get("tick", 0.0))
+        if self.cams and tick > 0 and not self.phase_ok and lidar_frame is not None:
+            with self.lock:
+                seen = sorted(self.raw)
+            if seen:
+                period = max(1, int(round(tick / dt)))
+                if (seen[0] - lidar_frame) % period == 0:
+                    self.phase_ok = True
+                    self.log(f"silhouette cameras in phase with the LiDAR (frame {seen[0]}, LiDAR {lidar_frame})")
+                else:
+                    self.destroy()
+                    with self.lock:
+                        self.raw.clear()
+                    self.respawns += 1
+                    return
         if not self.cams:
+            if tick > 0 and lidar_frame is None:
+                return                                         # wait for the first LiDAR sweep to know the phase
             lib = world.get_blueprint_library()
             for c in self.spec["cams"]:
                 bp = lib.find("sensor.camera.instance_segmentation")
                 for k, v in dict(image_size_x=str(self.spec["w"]), image_size_y=str(self.spec["h"]),
-                                 fov=str(c["fov"]), sensor_tick="0.0").items():
+                                 fov=str(c["fov"]), sensor_tick=str(tick)).items():
                     bp.set_attribute(k, v)
                 cam = world.spawn_actor(bp, carla.Transform(carla.Location(float(c["x"]), float(c["y"]), float(c["z"])),
                                                             carla.Rotation(yaw=float(c["yaw"]))), attach_to=ego)
                 cam.listen(lambda img, i=int(c["i"]): self._on_image(i, img))
                 self.cams.append(cam)
-            self.log(f"silhouette cameras: {len(self.cams)} ({self.spec['w']}x{self.spec['h']}, every tick)")
+            self.log(f"silhouette cameras: {len(self.cams)} ({self.spec['w']}x{self.spec['h']}, sensor_tick {tick}, respawns {self.respawns})")
+            return
+        if tick > 0 and not self.phase_ok:
             return
         # actor states of this tick from the local snapshot (no server call); the actor list itself every 40 ticks
         snap = world.get_snapshot()
