@@ -258,6 +258,10 @@ class BridgeExtension:
         from std_msgs.msg import Header as _Header
         self._Header = _Header
         self.pub_tick = node.create_publisher(_Header, "/baseline/tick", QoSProfile(depth=50))
+        # A14: instance-segmentation cameras for the node ROI emulator's silhouette boxes (silhouettes.py)
+        from nusc_carla_bridge.silhouettes import SilhouetteCams
+        self.sil = SilhouetteCams(node, lambda s: node.get_logger().info(s))
+        self._dt = None
 
         self.tl_map = json.load(open(self.tl_map_file)) if self.tl_map_file else {}
         self.scenario = json.load(open(self.scenario_file)) if self.scenario_file else {}
@@ -636,6 +640,7 @@ class BridgeExtension:
                 pass
         if self.demo_queue is not None:
             self.demo_queue.put(None)
+        self.sil.destroy()
         for s in self.event_sensors:
             try:
                 s.stop()
@@ -659,6 +664,9 @@ class BridgeExtension:
         if self.world is None:
             return
         self.pub_tick.publish(self._Header(stamp=_stamp(sim_t), frame_id=str(GameTime.get_frame())))
+        if self._dt is None:
+            self._dt = float(self.world.get_settings().fixed_delta_seconds or 0.05)
+        self.sil.step(self.world, self.ego, sim_t, GameTime.get_frame(), self._dt)
         if radar_data:
             self.publish_radar(radar_data, sim_t)
         if self.pub_gt is not None:
