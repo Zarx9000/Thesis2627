@@ -68,6 +68,14 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
 | 3 | Tier 3 WP0 with the chosen fusion: NOCAM / ORACLE-CAM / REF-real / C90-emu on S1E, SFP, S2, S10, S5 (motorcycle, to implement), with Autoware videos and multi-view replays | Camera value in Autoware, REF vs nodes |
 | 4+ | Real node crops in the loop (node_crop_detector.py: crop cameras in the bridge, YOLO11n ONNX on the CPU) replacing C90-emu; C and Cb arms; redundancy cells in the closed loop (one pod down vs one REF camera down) | The main closed-loop result |
 
+## Night 1 outcome (2026-11-20, details in NIGHT1_RESULTS.md)
+
+- Tiers 1 and 2 and the compute analysis favour C90 / C over REF; Cb is limited by its crop rate.
+- Redundancy: a single REF camera failure loses crossing VRUs completely.
+- Autoware: no CenterPoint variant meets the A13 rule, and the stock roi_cluster_fusion almost never labels clusters
+  (also with perfect boxes). **New first open item: diagnose the camera-fusion matching** (collector timestamps,
+  IoU geometry) before night 2.
+
 ## Open items (in order)
 
 1. **Read night 1:**

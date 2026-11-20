@@ -121,7 +121,9 @@ def score_arm(d, setting, targets_kind, drop=frozenset()):
                 grp = targets_kind[name]
                 for j, b in enumerate(dets):
                     gname = GROUP.get(b[5])
-                    ok = gname == grp or (grp == "person" and gname == "rider")
+                    # class groups (pre-registration): person / rider / vehicle; a cyclist (rider) is found by YOLO's
+                    # person or bicycle box, a pedestrian also by a rider-group box
+                    ok = gname == grp or (grp == "person" and gname == "rider") or (grp == "rider" and gname == "person")
                     if ok and iou(b[:4], box[:4]) >= 0.3:
                         hit = True
                         matched.add(j)
@@ -190,7 +192,11 @@ def main():
         settings = ["det1280", "det1600"] if meta["arm"].startswith("REF") else ["det"]
         kinds = {}
         for act in meta["targets"]:
-            kinds[act] = "person" if meta["scenario"] in ("S1", "S6", "S7") else "vehicle"
+            # target class group from the scenario (meta.json has no blueprint): pedestrians in S1 / S6 / S7 / SFP,
+            # the S2 cyclist is a rider; the first version mapped SFP and S2 to 'vehicle' and never matched them
+            # (night-1 review 2026-11-20)
+            kinds[act] = ("person" if meta["scenario"] in ("S1", "S6", "S7", "SFP")
+                          else "rider" if meta["scenario"] in ("S2",) else "vehicle")
         for st in settings:
             if not os.path.exists(os.path.join(d, f"detections_{st}.jsonl")):
                 continue
