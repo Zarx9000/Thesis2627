@@ -253,6 +253,11 @@ class BridgeExtension:
         self.pub_stats = node.create_publisher(String, "/baseline/tick_stats", QoSProfile(depth=10))
         self.pub_scenario = node.create_publisher(String, "/baseline/scenario", latched)
         self.pub_gt_actors = node.create_publisher(String, "/baseline/gt_actors", QoSProfile(depth=20))
+        # A14: per tick, the interface's simulation time (stamp) and the CARLA frame number (frame_id), so other
+        # CARLA clients (node_roi_emulator.py instance-segmentation cameras) can stamp their sensor data exactly
+        from std_msgs.msg import Header as _Header
+        self._Header = _Header
+        self.pub_tick = node.create_publisher(_Header, "/baseline/tick", QoSProfile(depth=50))
 
         self.tl_map = json.load(open(self.tl_map_file)) if self.tl_map_file else {}
         self.scenario = json.load(open(self.scenario_file)) if self.scenario_file else {}
@@ -653,6 +658,7 @@ class BridgeExtension:
     def on_tick(self, radar_data, sim_t):
         if self.world is None:
             return
+        self.pub_tick.publish(self._Header(stamp=_stamp(sim_t), frame_id=str(GameTime.get_frame())))
         if radar_data:
             self.publish_radar(radar_data, sim_t)
         if self.pub_gt is not None:

@@ -18,8 +18,15 @@ within 120 m:
     pixels         full target height through the lens model x visible share
     detected       Bernoulli draw with p = pmax / (1 + exp(-(a + b ln px))) of the class (model json), seeded per
                    (run seed, frame, camera, actor) -> deterministic
-    box            the target's projected 3D box in the pod's virtual camera, with Gaussian noise (sigma from the
-                   model json) on its edges
+    box            (A14 default, --boxes silhouette) the bounding box of the target's VISIBLE pixels in the pod's virtual
+                   camera, from a CARLA instance-segmentation camera at the pod pose (800 x 450, every tick, scaled to
+                   the 1600 x 900 virtual image), with Gaussian noise (sigma from the model json) on its edges; a real
+                   detector draws the visible silhouette. The earlier projected 3D box (--boxes cuboid) is wider than
+                   a car's visible outline (fusion IoU about 0.52 < 0.65 car threshold) and narrower than a walker
+                   (CARLA walker box 0.38 m wide; the LiDAR cluster then fails the fusion's inside gate), MEASURED
+                   with carla_checks/fusion_geometry_check.py, so no ORACLE box was ever fused.
+    class          walker -> PEDESTRIAN; vehicle by CARLA base_type: bicycle -> BICYCLE, motorcycle -> MOTORCYCLE,
+                   truck / bus / vans -> TRUCK, else CAR (A14; before, two-wheelers were published as CAR)
 ORACLE-CAM (--oracle, WP0 camera-value bracket): every target in view with visible share >= 0.25 is detected with
 its true class and an exact (noise-free) projected 3D box, independent of its pixel size: the most any camera of
 this layout could hand to Autoware's fusion through this box type.
@@ -34,6 +41,7 @@ import hashlib
 import json
 import math
 import sys
+import threading
 
 import numpy as np
 import yaml
@@ -45,12 +53,47 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
 from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import CameraInfo, PointCloud2, RegionOfInterest
 from geometry_msgs.msg import TransformStamped
+from std_msgs.msg import Header
 from tf2_ros.static_transform_broadcaster import StaticTransformBroadcaster
 from tier4_perception_msgs.msg import DetectedObjectsWithFeature, DetectedObjectWithFeature
 from autoware_perception_msgs.msg import ObjectClassification
 
 EGO_ORIGIN = None          # ego origin in the CARLA actor frame (y left), from the layout file
 VW, VH = 1600, 900         # virtual camera image size
+SW, SH = 800, 450          # instance-segmentation render size (scaled x2 to the virtual image)
+SEG_TAGS = np.array([12, 13, 14, 15, 16, 18, 19], dtype=np.uint8)   # CARLA tags: pedestrian, rider, car, truck, bus, motorcycle, bicycle
+MIN_SIL_PX = 4             # ASSUMED: fewer visible pixels (at 800 x 450) give no box
+BICYCLES = ("vehicle.bh.crossbike", "vehicle.diamondback.century", "vehicle.gazelle.omafiets")
+
+
+def roi_label(type_id, base_type):
+    if type_id.startswith("walker."):
+        return ObjectClassification.PEDESTRIAN
+    if base_type == "bicycle" or type_id in BICYCLES:
+        return ObjectClassification.BICYCLE
+    if base_type == "motorcycle":
+        return ObjectClassification.MOTORCYCLE
+    if base_type in ("truck", "bus", "van") or any(k in type_id for k in ("truck", "ambulance", "sprinter")):
+        return ObjectClassification.TRUCK
+    return ObjectClassification.CAR
+
+
+def seg_boxes(img):
+    """Instance-segmentation image -> {instance id: (x0, y0, x1, y1, pixels)} in virtual-image pixels."""
+    a = np.frombuffer(img.raw_data, dtype=np.uint8).reshape(SH, SW, 4)          # BGRA: R tag, G + B * 256 id
+    m = np.isin(a[:, :, 2], SEG_TAGS)
+    ys, xs = np.nonzero(m)
+    if len(xs) == 0:
+        return {}
+    ids = a[:, :, 1][m].astype(np.int64) + a[:, :, 0][m].astype(np.int64) * 256
+    o = np.argsort(ids, kind="stable")
+    ids, xs, ys = ids[o], xs[o], ys[o]
+    st = np.r_[0, np.flatnonzero(np.diff(ids)) + 1]
+    n = np.diff(np.r_[st, len(ids)])
+    x0, x1 = np.minimum.reduceat(xs, st), np.maximum.reduceat(xs, st)
+    y0, y1 = np.minimum.reduceat(ys, st), np.maximum.reduceat(ys, st)
+    k = VW / SW
+    return {int(ids[s]): (x0[j] * k, y0[j] * k, (x1[j] + 1) * k, (y1[j] + 1) * k, int(n[j])) for j, s in enumerate(st)}
 
 
 def quat_from_euler(roll, pitch, yaw):
@@ -105,7 +148,13 @@ class Emulator(Node):
         self.stats = dict(actors=0, in_view=0, visible=0, detected=0, person=0, vehicle=0)
         self.next_log = 0.0
         self.create_subscription(Clock, "/clock", self.on_clock, QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT))
-        self.cache, self.n_pub, self.n_miss, self.pending, self.last_miss = {}, 0, 0, [], None
+        self.cache, self.n_pub, self.n_miss, self.pending, self.last_miss, self.n_nosil = {}, 0, 0, [], None, 0
+        # A14 silhouette boxes: instance-segmentation cameras per pod (spawned once the ego exists); their frames are
+        # mapped to the interface's simulation time through the bridge's /baseline/tick (stamp = time, frame_id = frame)
+        self.boxes = a.boxes
+        self.seg_cams, self.seg_raw, self.sil, self.frame_t = [], {}, {}, {}
+        self.seg_lock = threading.Lock()
+        self.create_subscription(Header, "/baseline/tick", self.on_tick, QoSProfile(depth=50))
         # the LiDAR frame triggers the ROI publication (A14); the raw top LiDAR is published best-effort
         self.create_subscription(PointCloud2, "/sensing/lidar/top/pointcloud_before_sync", self.on_lidar,
                                  QoSProfile(depth=5, reliability=ReliabilityPolicy.BEST_EFFORT))
@@ -151,6 +200,8 @@ class Emulator(Node):
                     self.ego = x
             if self.ego is None:
                 return
+            if self.boxes == "silhouette":
+                self.spawn_seg_cams()
         etf = self.ego.get_transform()
         E = np.array(etf.get_matrix())                          # actor (y right) -> world
         Einv = np.array(etf.get_inverse_matrix())
@@ -199,14 +250,16 @@ class Emulator(Node):
             if vis < 0.25 or (h >= pdet and not self.oracle):
                 continue
             pod = next(p for p in self.pods if p["name"] == c["pod"])
-            box = self.project_box(pod, E, corners_w)
-            if box is None:
-                continue
             sig = 0.0 if self.oracle else self.model.get("box_sigma_frac", 0.05)
-            rng_ = np.random.default_rng(int(h * 1e9))
-            w_, h_ = box[2] - box[0], box[3] - box[1]
-            box = [box[0] + rng_.normal(0, sig) * w_, box[1] + rng_.normal(0, sig) * h_, box[2] + rng_.normal(0, sig) * w_, box[3] + rng_.normal(0, sig) * h_]
-            outs[pod["i"]].append((cls, x.type_id, box))
+            noise = np.random.default_rng(int(h * 1e9)).normal(0, 1, 4) * sig
+            lab = roi_label(x.type_id, x.attributes.get("base_type", ""))
+            if self.boxes == "silhouette":
+                box = ("sil", x.id & 0xFFFF)                    # resolved from the segmentation image of the tick
+            else:
+                box = self.project_box(pod, E, corners_w)
+                if box is None:
+                    continue
+            outs[pod["i"]].append((lab, noise, box))
             self.stats["detected"] += 1
             self.stats[cls] += 1
         # A14: the boxes are cached per tick and published when the LiDAR frame of that tick arrives, with the LiDAR
@@ -215,27 +268,81 @@ class Emulator(Node):
         self.cache[round(t, 3)] = outs
         for k in [k for k in self.cache if k < t - 1.0]:
             del self.cache[k]
-        # LiDAR frames that arrived before the boxes of their tick were computed are published now
-        for st in [st for st in self.pending if self._t(st) <= t + 1e-6]:
-            self.pending.remove(st)
-            self.try_publish(st)
+        self.flush()
         if t >= self.next_log:                                 # running totals, so an empty emulator is visible in the log
             self.next_log = t + 10.0
             self.get_logger().info(f"stats t={t:.1f}: " + json.dumps(self.stats) + f" lidar-synced publishes {self.n_pub}, misses {self.n_miss}"
+                                   + (f", silhouette frames {len(self.sil)}, missing silhouettes {self.n_nosil}" if self.boxes == "silhouette" else "")
                                    + (f", last miss: lidar t={self.last_miss[0]:.3f}, cache {self.last_miss[1]}" if self.last_miss else ""))
 
     @staticmethod
     def _t(st):
         return round(st.sec + st.nanosec * 1e-9, 3)
 
-    def on_lidar(self, msg):
-        st = msg.header.stamp
-        t = self._t(st)
-        if not self.cache or t > max(self.cache) + 1e-6:       # boxes of this tick not computed yet: wait for them
-            self.pending.append(st)
-            self.pending = self.pending[-20:]
+    # ------------------------------------------------------------------ silhouette cameras (A14)
+    def spawn_seg_cams(self):
+        if self.seg_cams:
             return
-        self.try_publish(st)
+        lib = self.world.get_blueprint_library()
+        for p in self.pods:
+            bp = lib.find("sensor.camera.instance_segmentation")
+            for k, v in dict(image_size_x=str(SW), image_size_y=str(SH), fov=str(p["hfov"]), sensor_tick="0.0").items():
+                bp.set_attribute(k, v)
+            x, y, z = p["pos"]
+            loc = carla.Location(float(x + self.origin[0]), float(-(y + self.origin[1])), float(z + self.origin[2]))
+            cam = self.world.spawn_actor(bp, carla.Transform(loc, carla.Rotation(yaw=float(-p["yaw"]))), attach_to=self.ego)
+            cam.listen(lambda img, i=p["i"]: self.on_seg(i, img))
+            self.seg_cams.append(cam)
+        self.get_logger().info(f"silhouette boxes: {len(self.seg_cams)} instance-segmentation cameras ({SW}x{SH}, every tick)")
+
+    def on_seg(self, i, img):                                  # CARLA client thread
+        boxes = seg_boxes(img)
+        with self.seg_lock:
+            self.seg_raw.setdefault(int(img.frame), {})[i] = boxes
+
+    def on_tick(self, msg):
+        self.frame_t[int(msg.frame_id)] = self._t(msg.stamp)
+        self.flush()
+
+    def collect_sil(self):
+        with self.seg_lock:
+            for f in [f for f in self.seg_raw if f in self.frame_t and len(self.seg_raw[f]) == len(self.pods)]:
+                self.sil[self.frame_t[f]] = self.seg_raw.pop(f)
+            newest = max(self.frame_t, default=0)
+            for f in [f for f in self.seg_raw if f < newest - 100]:
+                del self.seg_raw[f]
+        if self.frame_t:
+            newest_t = max(self.frame_t.values())
+            for k in [k for k in self.sil if k < newest_t - 2.0]:
+                del self.sil[k]
+            for f in [f for f, tt in self.frame_t.items() if tt < newest_t - 5.0]:
+                del self.frame_t[f]
+
+    def ready(self, t):
+        if not self.cache or t > max(self.cache) + 1e-6:       # detection decisions of this tick not computed yet
+            return False
+        if self.boxes == "silhouette" and t not in self.sil:   # silhouettes of this tick not in yet
+            return False
+        return True
+
+    def flush(self):
+        if self.boxes == "silhouette":
+            self.collect_sil()
+        newest = max(self.frame_t.values(), default=None)
+        for st in list(self.pending):
+            t = self._t(st)
+            if self.ready(t):
+                self.pending.remove(st)
+                self.try_publish(st)
+            elif newest is not None and t < newest - 1.0:      # gave up on this frame
+                self.pending.remove(st)
+                self.n_miss += 1
+                self.last_miss = (t, "no silhouettes" if self.cache and t <= max(self.cache) else "no decisions")
+
+    def on_lidar(self, msg):
+        self.pending.append(msg.header.stamp)
+        self.pending = self.pending[-20:]
+        self.flush()
 
     def try_publish(self, st):
         t = self._t(st)
@@ -248,19 +355,26 @@ class Emulator(Node):
                 return
             outs = self.cache[near]
         self.n_pub += 1
-        self.publish_rois(outs, st)
+        self.publish_rois(outs, st, self.sil.get(t))
 
-    def publish_rois(self, outs, stamp):
+    def publish_rois(self, outs, stamp, sil=None):
         for p in self.pods:
             o = DetectedObjectsWithFeature()
             o.header.stamp, o.header.frame_id = stamp, p["frame"]
-            for cls, tid, (x0, y0, x1, y1) in outs[p["i"]]:
+            for lab, noise, box in outs[p["i"]]:
+                if box[0] == "sil":                            # visible silhouette of this actor in this pod's image
+                    b = (sil or {}).get(p["i"], {}).get(box[1])
+                    if b is None or b[4] < MIN_SIL_PX:
+                        self.n_nosil += 1
+                        continue
+                    box = b[:4]
+                w_, h_ = box[2] - box[0], box[3] - box[1]
+                x0, y0, x1, y1 = box[0] + noise[0] * w_, box[1] + noise[1] * h_, box[2] + noise[2] * w_, box[3] + noise[3] * h_
                 x0, y0, x1, y1 = max(0, x0), max(0, y0), min(VW - 1, x1), min(VH - 1, y1)
                 if x1 - x0 < 2 or y1 - y0 < 2:
                     continue
                 f = DetectedObjectWithFeature()
                 f.object.existence_probability = 0.9
-                lab = ObjectClassification.PEDESTRIAN if cls == "person" else (ObjectClassification.TRUCK if "truck" in tid or "ambulance" in tid or "sprinter" in tid else ObjectClassification.CAR)
                 f.object.classification = [ObjectClassification(label=lab, probability=0.9)]
                 f.feature.roi = RegionOfInterest(x_offset=int(x0), y_offset=int(y0), width=int(x1 - x0), height=int(y1 - y0), do_rectify=False)
                 o.feature_objects.append(f)
@@ -342,6 +456,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--host", default="host.docker.internal")
     ap.add_argument("--oracle", action="store_true")
+    ap.add_argument("--boxes", choices=("silhouette", "cuboid"), default="silhouette")
     a, ros_args = ap.parse_known_args()
     rclpy.init(args=ros_args)
     node = Emulator(a)
