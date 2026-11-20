@@ -9,6 +9,8 @@ Per target (pedestrian left / right kerb, parked car) and nominal range:
     <stage>      share of samples in which that stage has an object within 2.0 m (car) / 1.5 m (pedestrian) of the
                  target (ASSUMED gates); stage objects in base_link are moved to map with the logged ego pose
     final        same for the final tracked objects (/perception/object_recognition/objects)
+    <stage>+cls  (A14) the same, but the matched object must also carry the target's class (Autoware labels:
+                 pedestrian 7; bicycle target 6, motorcycle target 5, either accepted for a rider; car 1-3)
 Output: Markdown table on stdout and <run_dir>/probe_report.json. MEASURED.
 
     python carla_checks/probe_report.py <run_dir> [<run_dir> ...]
@@ -21,6 +23,7 @@ import statistics
 import sys
 
 SHORT = {"/perception/object_recognition/detection/": ""}
+OK_LABELS = {"ped": {7}, "bic": {6, 5}, "mot": {5, 6}, "car": {1, 2, 3}}      # Autoware ObjectClassification labels
 
 
 def short(topic):
@@ -57,23 +60,27 @@ def report(run):
             if not name:
                 continue
             gx, gy = g[3], -g[4]                                  # map frame
-            gate = 1.5 if g[1] == "walker" else 2.0
-            a = acc.setdefault(name, dict(n=0, pts=[], hits={s: 0 for s in stages + ["final"]}))
+            gate = 1.5 if g[1] == "walker" or name[:3] in ("bic", "mot") else 2.0
+            ok = OK_LABELS.get(name[:3], set())
+            a = acc.setdefault(name, dict(n=0, pts=[], hits={s: 0 for s in stages + ["final"]}, cls={s: 0 for s in stages + ["final"]}))
             a["n"] += 1
             if str(g[0]) in r.get("pts", {}):
                 a["pts"].append(r["pts"][str(g[0])])
             for s in stages:
                 fr, objs = r["stages"].get(s, ["base_link", []])
-                if any(math.hypot(mx - gx, my - gy) <= gate for mx, my in (to_map(fr, o[1], o[2], r["ego_map"]) for o in objs)):
-                    a["hits"][s] += 1
-            if any(math.hypot(o[2] - gx, o[3] - gy) <= gate for o in r["obj"]):
-                a["hits"]["final"] += 1
+                near = [o[0] for o in objs if math.hypot(*(v - w for v, w in zip(to_map(fr, o[1], o[2], r["ego_map"]), (gx, gy)))) <= gate]
+                a["hits"][s] += bool(near)
+                a["cls"][s] += any(lab in ok for lab in near)
+            near = [o[0] for o in r["obj"] if math.hypot(o[2] - gx, o[3] - gy) <= gate]
+            a["hits"]["final"] += bool(near)
+            a["cls"]["final"] += any(lab in ok for lab in near)
     def key(n):
-        m = re.match(r"(ped|car)_r(\d+)(?:_(\w+))?", n)
+        m = re.match(r"(ped|car|bic|mot)_r(\d+)(?:_(\w+))?", n)
         return (m.group(1), int(m.group(2)), m.group(3) or "") if m else (n, 0, "")
     out = dict(run=os.path.basename(run.rstrip("/\\")), samples=len(rows), stages=stages,
                targets={n: dict(samples=a["n"], pts_median=statistics.median(a["pts"]) if a["pts"] else None,
-                                found={s: round(h / a["n"], 2) for s, h in a["hits"].items()}) for n, a in sorted(acc.items(), key=lambda kv: key(kv[0]))})
+                                found={s: round(h / a["n"], 2) for s, h in a["hits"].items()},
+                                found_cls={s: round(h / a["n"], 2) for s, h in a["cls"].items()}) for n, a in sorted(acc.items(), key=lambda kv: key(kv[0]))})
     json.dump(out, open(os.path.join(run, "probe_report.json"), "w"), indent=1)
     return out
 
@@ -89,7 +96,8 @@ def main():
         print("| Target | LiDAR pts | " + " | ".join(short(c) for c in cols) + " |")
         print("|---|---|" + "---|" * len(cols))
         for n, t in o["targets"].items():
-            print(f"| {n} | {t['pts_median']} | " + " | ".join(f"{t['found'][c]:.2f}" for c in cols) + " |")
+            print(f"| {n} | {t['pts_median']} | " + " | ".join(f"{t['found'][c]:.2f} / {t['found_cls'][c]:.2f}" for c in cols) + " |")
+        print("\nCells: found / found with the correct class.")
 
 
 if __name__ == "__main__":

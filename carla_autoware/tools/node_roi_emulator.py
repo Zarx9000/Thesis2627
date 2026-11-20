@@ -43,7 +43,7 @@ import rclpy
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
 from rosgraph_msgs.msg import Clock
-from sensor_msgs.msg import CameraInfo, RegionOfInterest
+from sensor_msgs.msg import CameraInfo, PointCloud2, RegionOfInterest
 from geometry_msgs.msg import TransformStamped
 from tf2_ros.static_transform_broadcaster import StaticTransformBroadcaster
 from tier4_perception_msgs.msg import DetectedObjectsWithFeature, DetectedObjectWithFeature
@@ -105,6 +105,10 @@ class Emulator(Node):
         self.stats = dict(actors=0, in_view=0, visible=0, detected=0, person=0, vehicle=0)
         self.next_log = 0.0
         self.create_subscription(Clock, "/clock", self.on_clock, QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT))
+        self.cache, self.n_pub, self.n_miss, self.pending, self.last_miss = {}, 0, 0, [], None
+        # the LiDAR frame triggers the ROI publication (A14); the raw top LiDAR is published best-effort
+        self.create_subscription(PointCloud2, "/sensing/lidar/top/pointcloud_before_sync", self.on_lidar,
+                                 QoSProfile(depth=5, reliability=ReliabilityPolicy.BEST_EFFORT))
         self.get_logger().info(f"{lay['name']}: {len(self.cams)} cameras in {len(self.pods)} pods, rate {self.rate} Hz, "
                                f"model {self.model.get('source')}" + (", ORACLE (perfect detection)" if self.oracle else ""))
 
@@ -205,7 +209,48 @@ class Emulator(Node):
             outs[pod["i"]].append((cls, x.type_id, box))
             self.stats["detected"] += 1
             self.stats[cls] += 1
-        stamp = msg.clock
+        # A14: the boxes are cached per tick and published when the LiDAR frame of that tick arrives, with the LiDAR
+        # frame's stamp (simulation of cameras triggered by the LiDAR sweep); publishing on /clock at 30 Hz put two
+        # ROI messages into one fusion collector and stamped them with the received clock, not the capture tick
+        self.cache[round(t, 3)] = outs
+        for k in [k for k in self.cache if k < t - 1.0]:
+            del self.cache[k]
+        # LiDAR frames that arrived before the boxes of their tick were computed are published now
+        for st in [st for st in self.pending if self._t(st) <= t + 1e-6]:
+            self.pending.remove(st)
+            self.try_publish(st)
+        if t >= self.next_log:                                 # running totals, so an empty emulator is visible in the log
+            self.next_log = t + 10.0
+            self.get_logger().info(f"stats t={t:.1f}: " + json.dumps(self.stats) + f" lidar-synced publishes {self.n_pub}, misses {self.n_miss}"
+                                   + (f", last miss: lidar t={self.last_miss[0]:.3f}, cache {self.last_miss[1]}" if self.last_miss else ""))
+
+    @staticmethod
+    def _t(st):
+        return round(st.sec + st.nanosec * 1e-9, 3)
+
+    def on_lidar(self, msg):
+        st = msg.header.stamp
+        t = self._t(st)
+        if not self.cache or t > max(self.cache) + 1e-6:       # boxes of this tick not computed yet: wait for them
+            self.pending.append(st)
+            self.pending = self.pending[-20:]
+            return
+        self.try_publish(st)
+
+    def try_publish(self, st):
+        t = self._t(st)
+        outs = self.cache.get(t)
+        if outs is None:                                       # emulator ran at a lower rate: nearest cached tick within 0.05 s
+            near = min(self.cache, key=lambda k: abs(k - t), default=None)
+            if near is None or abs(near - t) > 0.051:
+                self.n_miss += 1
+                self.last_miss = (t, (min(self.cache), max(self.cache), len(self.cache)) if self.cache else None)
+                return
+            outs = self.cache[near]
+        self.n_pub += 1
+        self.publish_rois(outs, st)
+
+    def publish_rois(self, outs, stamp):
         for p in self.pods:
             o = DetectedObjectsWithFeature()
             o.header.stamp, o.header.frame_id = stamp, p["frame"]
@@ -221,9 +266,6 @@ class Emulator(Node):
                 o.feature_objects.append(f)
             self.pub_roi[p["i"]].publish(o)
             self.pub_info[p["i"]].publish(self.camera_info(p, stamp))
-        if t >= self.next_log:                                 # running totals, so an empty emulator is visible in the log
-            self.next_log = t + 10.0
-            self.get_logger().info(f"stats t={t:.1f}: " + json.dumps(self.stats))
 
     # ------------------------------------------------------------------ geometry helpers
     def ego_to_world(self, E, xyz):

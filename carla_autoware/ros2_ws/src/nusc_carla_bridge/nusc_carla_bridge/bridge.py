@@ -122,6 +122,83 @@ def _callback(self, data):
 
 cw.CallBack.__call__ = _callback
 
+# --------------------------------------------------------------------------- patch 8 (A14, 2026-11-20)
+# Capture-time stamps. Upstream collects sensor data without blocking and stamps every message with the CURRENT
+# tick, so a camera image that arrives one or two ticks after capture (rendering is slower than the LiDAR) was
+# stamped 50-100 ms late (MEASURED: 19-74 % of camera frames off the LiDAR stamp, stamp_audit.py). On a real
+# vehicle the driver stamps with the exposure / sweep time; here every camera and LiDAR message carries the
+# interface's simulation time of the tick it was captured in: current tick time minus (current frame - capture
+# frame) x tick length. (carla.SensorData.timestamp cannot be used directly: it counts from the world load, the
+# interface's clock from its own first tick; using it put the sensor stamps 5.6 s ahead of /clock, MEASURED, and NDT
+# rejected every scan.) A frame captured in the current tick gets exactly the interface's own stamp.
+_orig_submit = cr.carla_ros2_interface._submit_to_publish_worker
+_tick_dt = []
+
+
+def _submit_capture_stamp(self, key, fn, *args):
+    if len(args) == 3 and hasattr(args[0], "frame") and hasattr(args[0], "raw_data") and self.timestamp is not None:
+        if not _tick_dt:
+            _tick_dt.append(float(CarlaDataProvider.get_world().get_settings().fixed_delta_seconds or 0.05))
+        k = max(0, GameTime.get_frame() - int(args[0].frame))
+        args = (args[0], args[1], self.timestamp - k * _tick_dt[0] if k else self.timestamp)
+    return _orig_submit(self, key, fn, *args)
+
+
+cr.carla_ros2_interface._submit_to_publish_worker = _submit_capture_stamp
+
+# patch 10 (A14): lossless sensor publishing. Upstream converts the LiDAR with a Python loop over every point
+# (create_cloud, struct.pack_into per point) and 128 successive vstack calls, about 0.2-0.4 s for a 211k-point
+# sweep, and its publish worker keeps only the newest frame, so sweeps were silently dropped (MEASURED: LiDAR at
+# 6-7.7 Hz instead of 10 in simulation time). The vectorised conversion below writes the identical byte layout
+# (x, y, z float32, intensity uint8, return_type uint8, channel uint16; y negated, intensity = clip(i, 0, 1) * 255
+# truncated) in one numpy call, and the workers wait for a free slot instead of dropping a frame (the tick loop
+# then waits, which only lowers the real-time factor).
+from sensor_msgs.msg import PointCloud2, PointField  # noqa: E402
+from autoware_carla_interface.modules import sensor_publish_worker as spw  # noqa: E402
+
+_PC_DTYPE = np.dtype([("x", "<f4"), ("y", "<f4"), ("z", "<f4"), ("intensity", "u1"), ("return_type", "u1"), ("channel", "<u2")])
+_PC_FIELDS = [PointField(name="x", offset=0, datatype=PointField.FLOAT32, count=1),
+              PointField(name="y", offset=4, datatype=PointField.FLOAT32, count=1),
+              PointField(name="z", offset=8, datatype=PointField.FLOAT32, count=1),
+              PointField(name="intensity", offset=12, datatype=PointField.UINT8, count=1),
+              PointField(name="return_type", offset=13, datatype=PointField.UINT8, count=1),
+              PointField(name="channel", offset=14, datatype=PointField.UINT16, count=1)]
+
+
+def _fast_lidar(self, meas, id_, timestamp=None):
+    config = self.sensor_registry.get_sensor(id_)
+    publisher = self.pub_lidar.get(id_)
+    if not config or publisher is None or publisher.get_subscription_count() == 0:
+        return
+    header = self.get_msg_header(frame_id=config.frame_id or "base_link", timestamp=timestamp)
+    d = np.frombuffer(meas.raw_data, dtype=np.float32).reshape(-1, 4)
+    n_ch = int(config.parameters.get("channels", 32))
+    ch = np.repeat(np.arange(n_ch, dtype=np.uint16), [meas.get_point_count(i) for i in range(n_ch)])
+    s = np.zeros(len(d), dtype=_PC_DTYPE)
+    s["x"], s["y"], s["z"] = d[:, 0], -d[:, 1], d[:, 2]
+    s["intensity"] = (np.clip(d[:, 3], 0, 1) * 255).astype(np.uint8)
+    s["channel"][: len(ch)] = ch[: len(d)]
+    publisher.publish(PointCloud2(header=header, height=1, width=len(s), is_dense=False, is_bigendian=False,
+                                  fields=_PC_FIELDS, point_step=16, row_step=16 * len(s), data=s.tobytes()))
+
+
+cr.carla_ros2_interface.lidar = _fast_lidar
+
+
+def _submit_wait(self, fn, args):
+    try:
+        self._queue.put((fn, args), timeout=10.0)            # wait for the previous frame to be published
+    except Exception:
+        self._dropped += 1                                     # wedged publisher: drop as upstream does
+
+
+spw.SensorPublishWorker.submit = _submit_wait
+
+# patch 9 (A14): LiDAR intensity from the surface class for LiDARs with `intensity_model: semantic` (semantic_lidar.py)
+from nusc_carla_bridge import semantic_lidar  # noqa: E402
+
+semantic_lidar.install(cw, cr)
+
 # --------------------------------------------------------------------------- patch 3-6
 _CLASS = {
     "car": ObjectClassification.CAR, "van": ObjectClassification.CAR,

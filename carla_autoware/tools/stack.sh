@@ -30,8 +30,9 @@ fi
 
 # fusion lists sized to this run's ROI inputs (stock for 6 real cameras); bind-mounted overlay, see docker/compose.yaml
 FC=/opt/autoware/autoware_launch/share/autoware_launch/config/perception/object_recognition/detection/image_projection_based_fusion/fusion_common.param.yaml
-if [ "$MODE" = emu ]; then python3 /home/aw/baseline/tools/make_fusion_params.py /home/aw/baseline/docker/overlay/fusion_common.param.yaml.stock $FC emu $NPODS
-else python3 /home/aw/baseline/tools/make_fusion_params.py /home/aw/baseline/docker/overlay/fusion_common.param.yaml.stock $FC stock; fi
+# A14: simulation fusion timing for every arm (offsets 0, noise windows 0.01 s): cameras / ROIs share the LiDAR tick stamp
+NROI=6; [ "$MODE" = emu ] && NROI=$NPODS
+python3 /home/aw/baseline/tools/make_fusion_params.py /home/aw/baseline/docker/overlay/fusion_common.param.yaml.stock $FC sim $NROI
 grep -m1 "rois_timestamp_offsets" $FC
 cp $FC "$RUN/fusion_common.param.yaml"
 

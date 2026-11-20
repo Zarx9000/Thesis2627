@@ -218,6 +218,7 @@ def s10_lead_vehicle(cmap, seed=0, v_kmh=50.0, braking=False):
 
 
 CYCLES = ["vehicle.bh.crossbike", "vehicle.diamondback.century", "vehicle.gazelle.omafiets"]
+MOTORCYCLES = ["vehicle.harley-davidson.low_rider", "vehicle.kawasaki.ninja", "vehicle.yamaha.yzf", "vehicle.vespa.zx125"]
 
 
 def s2_cyclist(cmap, seed=0, v_kmh=50.0, farside=False):
@@ -289,6 +290,13 @@ def sprobe(cmap, seed=0, v_kmh=30.0):
                            speed=0.0, direction=(0.0, 0.0), walk_s=0.0))
         actors.append(dict(id=f"car_r{int(r)}", kind="static", bp=str(rng.choice(CARS)),
                            tf=offset(interp(path, r + 3.0 + EGO_FRONT_FROM_ORIGIN), right=-start.lane_width, up=0.3)))
+    # A14: standing riders (CARLA two-wheelers carry a rider), bicycles on the right road edge, motorcycles on the left
+    # road edge, 5-6 m behind the pedestrians of the same range; drawn after the A13 actors so those stay unchanged
+    for r in (10.0, 20.0, 30.0, 40.0):
+        actors.append(dict(id=f"bic_r{int(r)}", kind="static", bp=str(rng.choice(CYCLES)),
+                           tf=offset(interp(path, r + 5.0 + EGO_FRONT_FROM_ORIGIN), right=half - 0.6, up=0.3)))
+        actors.append(dict(id=f"mot_r{int(r)}", kind="static", bp=str(rng.choice(MOTORCYCLES)),
+                           tf=offset(interp(path, r + 6.0 + EGO_FRONT_FROM_ORIGIN), right=-(start.lane_width + half - 0.6), up=0.3)))
     return dict(id="SPROBE", params=dict(seed=seed), ego=dict(path=path, v=v_kmh / 3.6, t0=0.0), actors=actors,
                 duration_s=60.0, requirement_m=None, targets=[a["id"] for a in actors], conflict=None, runup_m=0.0)
 

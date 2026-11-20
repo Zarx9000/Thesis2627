@@ -22,19 +22,23 @@ sensor_mappings:
       # 128-channel LiDAR, Hesai Pandar128 values [Hesai Pandar128 product page, hesaitech.com/en/Pandar128, accessed
       # 2026-11-19]: 128 channels, 360 x 40 deg FOV, 0.1 x 0.125 deg resolution, 200 m @10 % reflectivity,
       # 3.46 M pts/s single return (SOURCED); the split of the 40 deg into +15 / -25 deg is ASSUMED (not on that page);
-      # Simulation deviations (ASSUMED, documented): 20 Hz rotation = one full 360 deg sweep per 0.05 s world tick
-      # (CARLA's ray-cast LiDAR covers rotation_frequency x tick of a turn per measurement; 10 Hz with sensor_tick 0.1
-      # gave half sweeps, MEASURED in the first probe); horizontal resolution 0.4 deg instead of the datasheet's 0.1 deg
-      # to keep CARLA's CPU cost manageable: 128 x 900 x 20 = 2.304 M rays/s; the 128 channels (vertical density) are
-      # kept. User decision 2026-11-19: modern 128-channel LiDAR for every arm; lower-resolution LiDARs are a later study.
+      # Simulation deviations (ASSUMED, documented; amendment A14): 10 Hz with one full 360 deg sweep per measurement
+      # (rotation_frequency 20 x the 0.05 s world tick = one turn, fired every second tick by sensor_tick 0.1; MEASURED:
+      # 211k points per sweep, azimuth -180..180, every other tick), 0.2 deg horizontal resolution (datasheet: 0.1 deg
+      # at 10 Hz); points_per_second counts as if fired every tick (128 x 1800 / 0.05 s = 4.608 M). Cameras run at
+      # 10 Hz on the same ticks (LiDAR-triggered cameras), so camera boxes carry the LiDAR frame's stamp.
+      # User decision 2026-11-19: modern 128-channel LiDAR for every arm; lower-resolution LiDARs are a later study.
       range: 200
       channels: 128
-      points_per_second: 2304000
+      points_per_second: 4608000
       upper_fov: 15.0
       lower_fov: -25.0
       rotation_frequency: 20
-      sensor_tick: 0.05
+      sensor_tick: 0.1
       noise_stddev: 0.0
+      # A14: intensity from the surface class (sensor.lidar.ray_cast_semantic + per-class reflectivity table,
+      # nusc_carla_bridge/semantic_lidar.py) instead of CARLA attenuation (about 243 of 255 for every point, MEASURED)
+      intensity_model: semantic
       # CARLA's default random drop-off removes about 45 % of all points (53.4k vs 98.0k points per sweep; a pedestrian
       # at 20 m: 21 vs 35 points; MEASURED, carla_checks/lidar_count_check.py) -- a simulator default, not a property of
       # the Pandar128 -> disabled for every arm
@@ -54,7 +58,7 @@ sensor_mappings:
       image_size_x: 800
       image_size_y: 450
       fov: 64.6
-      sensor_tick: 0.0833
+      sensor_tick: 0.1
   CAM_FRONT_LEFT/camera_link:
     carla_type: sensor.camera.rgb
     id: CAM_FRONT_LEFT
@@ -68,7 +72,7 @@ sensor_mappings:
       image_size_x: 800
       image_size_y: 450
       fov: 64.3
-      sensor_tick: 0.0833
+      sensor_tick: 0.1
   CAM_FRONT_RIGHT/camera_link:
     carla_type: sensor.camera.rgb
     id: CAM_FRONT_RIGHT
@@ -82,7 +86,7 @@ sensor_mappings:
       image_size_x: 800
       image_size_y: 450
       fov: 64.8
-      sensor_tick: 0.0833
+      sensor_tick: 0.1
   CAM_BACK/camera_link:
     carla_type: sensor.camera.rgb
     id: CAM_BACK
@@ -96,7 +100,7 @@ sensor_mappings:
       image_size_x: 800
       image_size_y: 450
       fov: 89.3
-      sensor_tick: 0.0833
+      sensor_tick: 0.1
   CAM_BACK_LEFT/camera_link:
     carla_type: sensor.camera.rgb
     id: CAM_BACK_LEFT
@@ -110,7 +114,7 @@ sensor_mappings:
       image_size_x: 800
       image_size_y: 450
       fov: 65.0
-      sensor_tick: 0.0833
+      sensor_tick: 0.1
   CAM_BACK_RIGHT/camera_link:
     carla_type: sensor.camera.rgb
     id: CAM_BACK_RIGHT
@@ -124,7 +128,7 @@ sensor_mappings:
       image_size_x: 800
       image_size_y: 450
       fov: 64.8
-      sensor_tick: 0.0833
+      sensor_tick: 0.1
   RADAR_FRONT/radar_link:
     carla_type: sensor.other.radar
     id: RADAR_FRONT
