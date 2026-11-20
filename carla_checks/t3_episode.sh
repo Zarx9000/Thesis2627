@@ -19,7 +19,7 @@ PS1=D:/Uni/Node_Placement_Study/carla_autoware/scripts
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $PS1/carla_fresh.ps1 -Quality Low 2>&1 | tail -1
 # episodes end 40 s after the ego stops (stopped behind the target, or after a collision); routes keep 120 s
 rx="${RUNNER_EXTRA:-}"; [ "$route" = EP ] && rx="$rx --stuck-s 40 --end-after-hit-s 8"
-export VIDEO=${VIDEO:-1} EPISODE="$ep" VMAX=$vmax NODE_ORACLE=$orc RUNNER_EXTRA="$rx" AUTOWARE_EXTRA="${AUTOWARE_EXTRA:-}" WSLENV=VIDEO/u:EPISODE/u:VMAX/u:NODE_ORACLE/u:RUNNER_EXTRA/u:AUTOWARE_EXTRA/u
+export LOCKSTEP=${LOCKSTEP:-false} VIDEO=${VIDEO:-1} EPISODE="$ep" VMAX=$vmax NODE_ORACLE=$orc RUNNER_EXTRA="$rx" AUTOWARE_EXTRA="${AUTOWARE_EXTRA:-}" WSLENV=LOCKSTEP/u:VIDEO/u:EPISODE/u:VMAX/u:NODE_ORACLE/u:RUNNER_EXTRA/u:AUTOWARE_EXTRA/u
 MSYS_NO_PATHCONV=1 timeout $((tmo * 60)) wsl.exe -e bash /mnt/d/Uni/Node_Placement_Study/carla_checks/wsl/tier3_run.sh $id $lay $mode $map $dt $nv $nw 0 $route \
   > $ROOT/carla_checks/runs/$id.log 2>&1 &
 RUNPID=$!

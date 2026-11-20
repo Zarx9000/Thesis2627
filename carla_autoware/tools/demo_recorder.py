@@ -13,6 +13,9 @@ passenger/chase camera JPEGs. Output in <out_dir>:
   control.jsonl                   control command (steer angle, target speed, accel)
   actuation.jsonl                 actuation command (throttle, brake, steering wheel)
   lights.jsonl, mode.jsonl, factors.jsonl   traffic lights, operation mode, stop reasons
+  (A15, fusion video) stage_lidar.jsonl / stage_fusion.jsonl / stage_merged.jsonl: CenterPoint (LiDAR only), camera-
+  LiDAR fusion clusters, merged detection, base_link; front/<t>.jpg: CAM_FRONT at 960x540; calib_front.json: CAM_FRONT
+  intrinsics and the base_link -> camera transform (to project LiDAR points into the front image)
 
 Usage: python3 demo_recorder.py <out_dir>
 """
@@ -75,6 +78,18 @@ class Recorder(Node):
         self.create_subscription(OperationModeState, "/api/operation_mode/state",
                                  lambda m: self.write("mode", dict(t=ts(m.stamp), mode=int(m.mode))), latched)
         self.create_subscription(VelocityFactorArray, "/api/planning/velocity_factors", self.on_factors, 10)
+        D = "/perception/object_recognition/detection"
+        for name, topic in (("stage_lidar", f"{D}/centerpoint/objects"),
+                            ("stage_fusion", f"{D}/clustering/camera_lidar_fusion/objects"),
+                            ("stage_merged", f"{D}/objects")):
+            self.create_subscription(DetectedObjects, topic, lambda m, name=name: self.on_stage(name, m), 10)
+        (self.out / "front").mkdir(parents=True, exist_ok=True)
+        from sensor_msgs.msg import CameraInfo
+        from tf2_ros import Buffer, TransformListener
+        self.tfb = Buffer()
+        self.tfl = TransformListener(self.tfb, self)
+        self.calib_done = False
+        self.create_subscription(CameraInfo, "/sensing/camera/camera0/camera_info", self.on_info0, 10)
 
     def write(self, name, rec):
         f = self.files.get(name)
@@ -94,9 +109,37 @@ class Recorder(Node):
         ch = 4 if m.encoding in ("bgra8", "rgba8") else 3
         img = np.frombuffer(m.data, dtype=np.uint8).reshape(m.height, m.width, ch)[:, :, :3]
         small = cv2.resize(img, (320, 180), interpolation=cv2.INTER_AREA)
+        if i == 0:
+            cv2.imwrite(str(self.out / "front" / f"{t:010.3f}.jpg"), cv2.resize(img, (960, 540), interpolation=cv2.INTER_AREA),
+                        [cv2.IMWRITE_JPEG_QUALITY, 85])
         cv2.imwrite(str(self.out / "cams" / f"camera{i}" / f"{t:010.3f}.jpg"), small,
                     [cv2.IMWRITE_JPEG_QUALITY, 80])
         self.write("caminfo", dict(t=t, cam=i, w=m.width, h=m.height))
+
+    def on_info0(self, m):
+        if self.calib_done:
+            return
+        try:
+            tr = self.tfb.lookup_transform(m.header.frame_id, "base_link", rclpy.time.Time())
+        except Exception:
+            return
+        q, p = tr.transform.rotation, tr.transform.translation
+        x, y, z, w = q.x, q.y, q.z, q.w
+        R = [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+             [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+             [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+        json.dump(dict(w=m.width, h=m.height, P=list(m.p), R_cam_from_base=R, t_cam_from_base=[p.x, p.y, p.z]),
+                  open(self.out / "calib_front.json", "w"))
+        self.calib_done = True
+
+    def on_stage(self, name, m):
+        objs = []
+        for o in m.objects:
+            p = o.kinematics.pose_with_covariance.pose
+            lab = LABELS[max(o.classification, key=lambda c: c.probability).label] if o.classification else "unknown"
+            objs.append([round(p.position.x, 2), round(p.position.y, 2), round(yaw_of(p.orientation), 3),
+                         round(o.shape.dimensions.x, 2), round(o.shape.dimensions.y, 2), lab])
+        self.write(name, dict(t=ts(m.header.stamp), frame=m.header.frame_id, objects=objs))
 
     def on_rois(self, i, m):
         boxes = []

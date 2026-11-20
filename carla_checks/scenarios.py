@@ -307,5 +307,49 @@ def sprobe(cmap, seed=0, v_kmh=30.0):
                 duration_s=60.0, requirement_m=None, targets=[a["id"] for a in actors], conflict=None, runup_m=0.0)
 
 
+def sdemo(cmap, seed=0, v_kmh=30.0):
+    """Demonstration drive (A15, 2026-11-20; not a test cell): the ego drives about 200 m on a straight past every
+    entity type the fusion must handle: standing adults and a child on both kerbs, a parked car and van (two wheels
+    on the kerb), oncoming car, motorcycle and cyclist in the opposite lane, and an adult crossing from the right kerb
+    that Autoware has to yield to (timed like SFP so it meets the ego). Used for the REF fusion video."""
+    import carla
+    rng = np.random.default_rng(seed)
+    v = v_kmh / 3.6
+    L = 200.0
+    start = straight_start(cmap, L + 60.0)
+    path = lane_path(start, L + 60.0)
+    lw = start.lane_width
+    half = lw / 2
+
+    def opp(s_from, s_to, right):
+        """Path in the opposite lane, driving towards the ego (from arc length s_from down to s_to)."""
+        out, s = [], s_from
+        while s >= s_to:
+            out.append(offset(interp(path, s), right=right, up=0.3, yaw=180.0))
+            s -= 0.5
+        return out
+
+    actors = []
+    for k, (s, side, kind) in enumerate([(25, 1, "adult"), (45, -1, "child"), (75, 1, "adult"), (110, -1, "adult"), (165, 1, "child")]):
+        bp = str(rng.choice(WALKERS_CHILD if kind == "child" else WALKERS_ADULT))
+        r = (half + 1.5) if side > 0 else -(half + lw + 1.5)
+        actors.append(dict(id=f"stand_{k}", kind="walker", bp=bp, tf=offset(interp(path, s), right=r, up=1.0, yaw=-90.0 * side),
+                           speed=0.0, direction=(0.0, 0.0), walk_s=0.0))
+    actors.append(dict(id="parked_car", kind="static", bp=str(rng.choice(CARS)), tf=offset(interp(path, 55.0), right=half + PARK_OUT, up=0.3)))
+    actors.append(dict(id="parked_van", kind="static", bp=str(rng.choice(VANS)), tf=offset(interp(path, 95.0), right=half + PARK_OUT, up=0.3)))
+    actors.append(dict(id="oncoming_car", kind="vehicle", bp=str(rng.choice(CARS)), path=opp(200.0, 0.0, -lw), speed=25 / 3.6, t0=0.0))
+    actors.append(dict(id="oncoming_motorcycle", kind="vehicle", bp=str(rng.choice(MOTORCYCLES)), path=opp(255.0, 0.0, -lw + 0.5), speed=30 / 3.6, t0=4.0))
+    actors.append(dict(id="oncoming_cyclist", kind="vehicle", bp=str(rng.choice(CYCLES)), path=opp(255.0, 0.0, -(lw + half - 0.8)), speed=15 / 3.6, t0=0.0))
+    # crossing adult (SFP timing from the right kerb): reaches the ego path when the ego front would arrive at 140 m
+    lead, v_p, lateral = 140.0, 5.0 / 3.6, half + 2.0
+    conf = interp(path, lead + EGO_FRONT_FROM_ORIGIN)
+    r = conf.get_right_vector()
+    t_walk = lateral / v_p
+    actors.append(dict(id="target", kind="walker", bp=str(rng.choice(WALKERS_ADULT)), tf=offset(conf, right=lateral, up=1.0, yaw=-90.0),
+                       speed=v_p, t0=float(lead / v - t_walk), direction=(-r.x, -r.y), walk_s=lateral + half + 4.0, t_front=float(lead / v)))
+    return dict(id="SDEMO", params=dict(v_kmh=v_kmh, seed=seed), ego=dict(path=path, v=v, t0=0.0), actors=actors,
+                duration_s=L / v + 15.0, requirement_m=None, targets=["target"], conflict=(conf.location.x, conf.location.y))
+
+
 REGISTRY = {"S0": s0_empty, "S1": s1_occluded_pedestrian, "S2": s2_cyclist, "S3": s3_junction, "S10": s10_lead_vehicle,
-            "SFP": sfp_far_pedestrian, "SPROBE": sprobe}
+            "SFP": sfp_far_pedestrian, "SPROBE": sprobe, "SDEMO": sdemo}

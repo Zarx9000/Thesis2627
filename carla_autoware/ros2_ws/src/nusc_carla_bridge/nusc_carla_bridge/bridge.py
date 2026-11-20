@@ -197,6 +197,30 @@ def _submit_wait(self, fn, args):
 
 spw.SensorPublishWorker.submit = _submit_wait
 
+
+# patch 11 (A15): upstream SensorInterface.get_data keeps only the newest frame per sensor when two are queued in one
+# step (dict overwrite); at 1600 x 900 images arrive later and frames were lost (MEASURED: LiDAR 8.4 Hz, cameras
+# 7.1-9.4 Hz instead of 10 in simulation time, carla_checks/stage_rates.py). The extra frame now stays queued and is
+# published in the next step, with its own capture stamp (patch 8).
+def _get_data_keep(self):
+    from queue import Empty
+    data, carry = {}, []
+    while True:
+        try:
+            item = self._new_data_buffers.get(block=False)
+        except Empty:
+            break
+        if item[0] in data:
+            carry.append(item)
+        else:
+            data[item[0]] = (item[1], item[2])
+    for item in carry:
+        self._new_data_buffers.put(item)
+    return data
+
+
+cw.SensorInterface.get_data = _get_data_keep
+
 # patch 9 (A14): LiDAR intensity from the surface class for LiDARs with `intensity_model: semantic` (semantic_lidar.py)
 from nusc_carla_bridge import semantic_lidar  # noqa: E402
 
@@ -221,10 +245,17 @@ class BridgeExtension:
         self.tl_map_file = p("traffic_light_id_map", "")
         self.scenario_file = p("scenario_file", "")
         self.lockstep = p("lockstep", False)
+        # A15: lockstep holds the simulation clock only for the camera-LiDAR fusion output by default. Planning and
+        # control run on wall-clock timers far faster than the simulation (RTF about 0.09); waiting for them stalled
+        # every tick for the 5 s timeout whenever they published rarely (ego standing in SPROBE, MEASURED
+        # 2026-11-20). A negative lag disables a topic; the launch file passes -1 for objects / trajectory / control.
         self.lockstep_max_lag = {
             "/perception/object_recognition/objects": p("lockstep_lag_objects", 0.30),
             "/planning/trajectory": p("lockstep_lag_trajectory", 0.30),
             "/control/command/control_cmd": p("lockstep_lag_control", 0.10),
+            # A15: the camera-LiDAR fusion output of the previous LiDAR frame must exist before the next tick, so the
+            # slow (wall-clock) camera path cannot fall behind in simulated time; ignored if never published (no cameras)
+            "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": p("lockstep_lag_fusion", 0.15),
         }
         self.lockstep_timeout = p("lockstep_timeout", 5.0)
         self.radar_min_speed = p("radar_min_speed", 1.0)
@@ -276,6 +307,9 @@ class BridgeExtension:
                                      lambda m: self._seen("/planning/trajectory", m.header.stamp), 1)
             node.create_subscription(Control, "/control/command/control_cmd",
                                      lambda m: self._seen("/control/command/control_cmd", m.stamp), 1)
+            from tier4_perception_msgs.msg import DetectedObjectsWithFeature as _DOWF
+            _fu = "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters"
+            node.create_subscription(_DOWF, _fu, lambda m: self._seen(_fu, m.header.stamp), 1)
         self.world = None
         self.ego = None
         self.event_sensors = []
@@ -878,7 +912,7 @@ class BridgeExtension:
         t0 = time.time()
         while time.time() - t0 < self.lockstep_timeout:
             lagging = [tp for tp, lag in self.lockstep_max_lag.items()
-                       if tp in self.latest and self.latest[tp] < sim_t - lag]
+                       if lag >= 0 and tp in self.latest and self.latest[tp] < sim_t - lag]
             if not lagging:
                 break
             time.sleep(0.002)
