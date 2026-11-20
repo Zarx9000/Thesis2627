@@ -2,14 +2,16 @@
 # Started hidden by night1_start.ps1; needs neither VS Code nor Claude Code. Needs: the PC awake on mains power,
 # the user logged in (Docker Desktop is a user application; locking the screen is fine, logging off is not).
 # Per attempt (at most 4): preflight (Autoware container up, D: free space), stale lock removed, night1.sh run to
-# its end; the queue resumes where it stopped (finished steps are skipped). Log: carla_checks\runs\night1.log,
-# supervisor events in carla_checks\runs\night1_supervisor.log.
+# its end; the queue resumes where it stopped (finished steps are skipped). Logs: carla_checks\runs\night1\logs\
+# (night1.log = steps, night1_supervisor.log = restarts).
 param([switch]$Mini)       # -Mini: one step of every kind (rehearsal), logs night1mini*.log
 $root = "D:\Uni\Node_Placement_Study"
 $runs = "$root\carla_checks\runs"
 $name = if ($Mini) { "night1mini" } else { "night1" }
-$slog = "$runs\${name}_supervisor.log"
-$qlog = "$runs\$name.log"
+$logd = "$runs\$name\logs"
+New-Item -ItemType Directory -Force $logd | Out-Null
+$slog = "$logd\${name}_supervisor.log"
+$qlog = "$logd\$name.log"
 $envp = if ($Mini) { "MINI=1 " } else { "" }
 $bash = "C:\Program Files\Git\bin\bash.exe"
 function Write-Sup($m) { "[{0}] {1}" -f (Get-Date -Format "HH:mm:ss"), $m | Out-File -FilePath $slog -Append -Encoding utf8 }
@@ -27,7 +29,7 @@ for ($attempt = 1; $attempt -le 4; $attempt++) {
     if (Test-Path "$runs\queue.lock") { Remove-Item "$runs\queue.lock" -Recurse -Force; Write-Sup "stale lock removed" }
     Get-Process CarlaUE4*, CrashReportClient* -ErrorAction SilentlyContinue | Stop-Process -Force
     Write-Sup "attempt ${attempt}: night1.sh started"
-    & $bash -c "${envp}bash /d/Uni/Node_Placement_Study/carla_checks/night1.sh >> /d/Uni/Node_Placement_Study/carla_checks/runs/$name.log 2>&1"
+    & $bash -c "${envp}bash /d/Uni/Node_Placement_Study/carla_checks/night1.sh >> /d/Uni/Node_Placement_Study/carla_checks/runs/$name/logs/$name.log 2>&1"
     $done = Select-String -Path $qlog -Pattern "night1 done" -Quiet
     if ($done) { Write-Sup "night1 finished"; break }
     Write-Sup "attempt ${attempt}: night1.sh stopped before the end; restarting in 60 s"

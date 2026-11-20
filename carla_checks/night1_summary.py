@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-night1_summary.py -- the first night's results in one Markdown file, carla_checks/runs/night1_summary.md (MEASURED).
+night1_summary.py -- the first night's results in one Markdown file, carla_checks/runs/night1/night1_summary.md (MEASURED).
 
 Tier 3 / WP0 (Autoware scenario episodes, carla_autoware/results/raw/n1_*): per run the outcome, collisions, and the
 target timeline from perception_eval.jsonl + events.jsonl:
@@ -24,7 +24,7 @@ import re
 ROOT = "D:/Uni/Node_Placement_Study"
 RAW = f"{ROOT}/carla_autoware/results/raw"
 RUNS = f"{ROOT}/carla_checks/runs"
-OUT = f"{RUNS}/night1_summary.md"
+OUT = f"{RUNS}/night1/night1_summary.md"
 CYCLE = ("crossbike", "diamondback", "gazelle", "harley", "kawasaki", "yamaha", "vespa")
 
 

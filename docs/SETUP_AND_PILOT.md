@@ -117,7 +117,7 @@ Implemented and piloted so far: S0, S1, S3, S10.
   | Cb | 15.1 m |
 
   The requirement is 104.2 m, so no setup meets it in this cell. With the van in place, the crossing car becomes visible only late, so placement matters more here than resolution.
-- **Videos:** `runs/pilot/S1_v_kmh50_s0/video_highlight.mp4` and `runs/pilot/S3_corner_vanTrue_from_leftTrue_s0/video_highlight.mp4`, each with a full-length `video_full.mp4`.
+- **Videos:** `videos/4_pilot_and_tests/pilot_2026-11-18/S1_v_kmh50_s0_highlight.mp4` and `videos/4_pilot_and_tests/pilot_2026-11-18/S3_corner_vanTrue_from_leftTrue_s0_highlight.mp4`, each with a full-length `video_full.mp4`.
 
 ### 6.2 Tier 2, S10 sanity check (stationary car, 50 km/h)
 - **REF and C90:** brake at about 5.93 to 5.97 s and stop; minimum TTC 0.86 to 0.94 s (MEASURED). C, the 12 Hz REF variant and ground-truth perception also stop.
@@ -212,8 +212,8 @@ The matrix starts only on an explicit go, after `PREREGISTRATION.md` records the
 |---|---|
 | `PREREGISTRATION.md` | Fixed design, metrics, analysis, amendments A0 to A7 |
 | `PROGRESS.md` | Dated log of every step, bug and fix |
-| `runs/pilot/` | Tier 1 pilot episodes (frames, detections, videos) and Tier 2 `aeb/` outcomes |
-| `runs/pilot_low/`, `runs/pilot_det/` | Night S0 at Low, determinism rerun |
+| `carla_checks/runs/archive/pilot_2026-11-18/pilot/` | Tier 1 pilot episodes (frames, detections, videos) and Tier 2 `aeb/` outcomes |
+| `carla_checks/runs/archive/pilot_2026-11-18/pilot_low/`, `.../pilot_det/` | Night S0 at Low, determinism rerun |
 | `runs/night_pilot_summary.md`, `runs/night_pilot.log` | Night pilot tables and raw log |
 | `../carla_autoware/results/raw/t3_pilot_*_n1/` | Tier 3 run folders (summary, logs, fusion parameters used) |
 | `../carla_autoware/docs/` | Setup and running of the Autoware stack (copied from the original baseline) |
@@ -265,7 +265,7 @@ under Autoware's objects) and dashboard, with an event timeline. Tier 2 has a si
 - 25 Autoware episodes: GT, NOCAM, ORACLE-CAM, REF-real and C90-emu on S1 adult, S1 child, S2, SFP and S10.
 - 24 Tier 2 runs.
 - 12 Tier 1 runs plus detection.
-- All videos, plus `runs/night1_summary.md` and `runs/night1_wp0.md`.
+- All videos, plus `carla_checks/runs/night1/night1_summary.md`.
 
 ESTIMATE about 10 to 12 h.
 

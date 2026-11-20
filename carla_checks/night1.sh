@@ -70,16 +70,16 @@ t2() {
   local sc=$1 arm=$2 seed=$3; shift 3
   log "T2 $sc $arm seed $seed $*"
   [ "$DRY" = 1 ] && return
-  guarded 1800 $PY carla_checks/run_aeb.py --scenario $sc --arm $arm --seed $seed "$@" --run $RUN --quality Low --skip-done > $ROOT/carla_checks/runs/night1_step.log 2>&1
-  grep -v "^INFO" $ROOT/carla_checks/runs/night1_step.log | tail -1
+  guarded 1800 $PY carla_checks/run_aeb.py --scenario $sc --arm $arm --seed $seed "$@" --run $RUN --quality Low --skip-done > $ROOT/carla_checks/runs/night1/logs/night1_step.log 2>&1
+  grep -v "^INFO" $ROOT/carla_checks/runs/night1/logs/night1_step.log | tail -1
 }
 # t1 <scenario> <arm> <seed> <extra args...>
 t1() {
   local sc=$1 arm=$2 seed=$3; shift 3
   log "T1 $sc $arm seed $seed $*"
   [ "$DRY" = 1 ] && return
-  guarded 2400 $PY carla_checks/run_open_loop.py --scenario $sc --arm $arm --seed $seed "$@" --run $RUN --quality Low --skip-done > $ROOT/carla_checks/runs/night1_step.log 2>&1
-  grep -v "^INFO" $ROOT/carla_checks/runs/night1_step.log | tail -1
+  guarded 2400 $PY carla_checks/run_open_loop.py --scenario $sc --arm $arm --seed $seed "$@" --run $RUN --quality Low --skip-done > $ROOT/carla_checks/runs/night1/logs/night1_step.log 2>&1
+  grep -v "^INFO" $ROOT/carla_checks/runs/night1/logs/night1_step.log | tail -1
 }
 ARMS="REF_nuscenes C90_mixed_native_sides C_mixed Cb_mixed_multicrop"
 SEEDS="0 1"; MODELS="tiny full"; L3V="20 40 60"
@@ -144,7 +144,7 @@ carla_stop
 # ------------------------------------------------------------------ Block 3: offline
 if [ "$DRY" != 1 ]; then
   log "compute scaling (GPU benchmark)"; timeout 1800 $PY carla_checks/compute_scaling.py carla_checks/runs/$RUN --bench 2>&1 | tail -12
-  log "probe report"; $PY carla_checks/probe_report.py $RAW/${P}_* > carla_checks/runs/${RUN}_probe.md 2>&1
+  log "probe report"; $PY carla_checks/probe_report.py $RAW/${P}_* > carla_checks/runs/$RUN/${RUN}_probe.md 2>&1
   log "videos"
   for ep in carla_checks/runs/$RUN/S*_s0; do timeout 1800 $PY carla_checks/render_scenario_video.py $ep 2>&1 | tail -1; done
   for cell in carla_checks/runs/$RUN/aeb/*_s0; do timeout 900 $PY carla_checks/render_aeb_video.py $cell 2>&1 | tail -1; done

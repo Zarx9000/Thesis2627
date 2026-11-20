@@ -1,6 +1,6 @@
 # CARLA node-layout study: roadmap (state 2026-11-19 evening)
 
-How to continue: read this file first, then the latest night summary (`runs/night*_summary.md`), `PROGRESS.md`
+How to continue: read this file first, then the latest results (`NIGHT1_RESULTS.md`), `PROGRESS.md`
 (dated log) and `PREREGISTRATION.md` (fixed design, amendments A0 to A13). `SETUP_AND_PILOT.md` explains the
 setup for readers.
 
@@ -79,7 +79,7 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
 ## Open items (in order)
 
 1. **Read night 1:**
-   - `runs/night1_summary.md`, `runs/night1_probe.md`, `runs/night1/compute_scaling.md`;
+   - `carla_checks/runs/night1/night1_summary.md`, `.../night1/night1_probe.md`, `.../night1/compute_scaling.md`;
    - the `metrics_drop_*.json` files.
    - Choose the CenterPoint variant by the A13 rule.
 2. **(Done 2026-11-19: drop-off disabled.) Re-check pedestrian points in the night-1 probes:**
@@ -110,4 +110,4 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
   restart stops it.
 - The supervisor restarts the queue up to 3 times, and finished steps are skipped.
 
-**Logs:** `runs/night1.log` (steps) and `runs/night1_supervisor.log` (restarts).
+**Logs:** `carla_checks/runs/night1/logs/night1.log` (steps) and `night1_supervisor.log` (restarts). **Videos:** `videos/` (rebuild the index with `python carla_checks/make_video_index.py` after a night).
