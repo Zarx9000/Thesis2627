@@ -107,6 +107,50 @@ Camera fusion now adds detections that the LiDAR alone misses, which is the mech
     an MRM. Worked around by starting the demo scene without run-up. Cause (map, light-ID mapping or Autoware bug)
     still to investigate before routes through signalised junctions are used.
 
+11. **Do cameras delay the crossing target? Checked 2026-11-22: no simulation fault found.** After the first three
+    baseline1 cells, the summary table showed the target later in Autoware's output with cameras than without on S1E
+    (2.1 s vs 1.35 s after it started walking) and S2 (1.55 s vs 1.1 s). If real, a camera penalty would point at the
+    simulation (cameras make AD perception better, not worse), so it was traced stage by stage at 10 Hz
+    (`target_stage_trace.py`, header stamps in sim time) before any further runs. MEASURED, one run per arm:
+
+    | Cell, arm | CenterPoint first | camera-LiDAR fusion first | final output first |
+    |---|---|---|---|
+    | S1E REF | +0.70 s (24.9 m) | +1.40 s | +1.90 s (16.9 m) |
+    | S1E NOCAM | +0.65 s (25.1 m) | - | +0.95 s (23.1 m) |
+    | S2 REF | +0.75 s (11.0 m) | +0.95 s | +1.10 s (8.1 m) |
+    | S2 NOCAM | +0.80 s (10.7 m) | - | +1.10 s (8.2 m) |
+    | SFP REF | +2.60 s (35.2 m) | +2.60 s | +2.85 s (33.3 m) |
+    | SFP NOCAM | +0.50 s (50.3 m) | - | +3.30 s (29.9 m) |
+
+    (time after the target starts moving; distance from the ego front)
+    - **S2: no difference.** The final output had the cyclist 1.10 s after it set off in both arms. The 0.45 s gap in
+      the summary came from perception_eval.jsonl, which samples at 2 Hz (0.5 s steps). baseline_summary.py now also
+      reports the 10 Hz times, and those are the ones to compare.
+    - **S1E: run-to-run variation in CenterPoint, not a camera effect.** In the REF run CenterPoint, which uses LiDAR
+      only, detected the pedestrian intermittently for the first 0.7 s (67.15, 67.25, gap, 67.45, 67.55, gap, then
+      steadily from 67.85). The tracker confirms a track after a few consecutive hits, so the gaps cost about 1 s. In
+      the NOCAM run CenterPoint detected it steadily from the first frame. YOLOX boxed the pedestrian only from 67.75
+      (front cameras sit lower than the roof LiDAR, behind the parked-car line), so the fusion channel could not help
+      earlier.
+    - **CenterPoint is equally good in both arms** (`centerpoint_recall.py`, pedestrians found by CenterPoint, REF /
+      NOCAM): S1E 0-18 m 0.61 / 0.43, 18-36 m 0.71 / 0.67; SFP 0-18 m 0.39 / 0.38, 18-36 m 0.45 / 0.55. So the
+      simulation does not degrade the LiDAR path in camera runs (lockstep, frames, TF).
+    - **The camera gain is large where expected:** pedestrians in the final output, REF / NOCAM: S1E 0-18 m 1.00 / 0.37,
+      SFP 0-18 m 0.92 / 0.41, SFP 18-36 m 1.00 / 0.36 (L1: camera gain mainly for VRUs at short to mid range).
+    - Ruled out on the way: tracker timing. Autoware's multi-channel tracker (InputManager) processes measurements
+      only when its slowest input channel delivers, up to now minus that channel's latency; in the live S1c REF run
+      the fusion channels' latency was 0.15 s sim (median, `tracker_channel_latency.py`), which shows up as the
+      0.15-0.35 s CenterPoint-to-final gap in both arms, not 1 s. The "failed to transform" warnings of the
+      irregular-object channel occur only during start-up (sim time below 21 s).
+    - **Still open, stock behaviour:** with cameras the tracker sometimes keeps two pedestrian tracks for one person
+      (S1E REF from 68.35: one moving, one standing): the camera-LiDAR fusion channel (polar association, cluster
+      centre) and CenterPoint (BEV association) are not merged. And in both arms the tracker's first velocity
+      estimate for the crossing pedestrian was 0.3 m/s (true about 1.4 m/s), so the planner brakes only when the
+      pedestrian is nearly in the lane; with the later detection in S1E REF that braking exceeded the planning
+      validator's limit and became an MRM. Both apply to every arm with cameras; one run per cell cannot separate
+      them from chance. Repeats of S1E per arm would.
+    - Decision: no change to the pipeline, the baseline night continues.
+
 ## 6. Tools
 
 | Tool | What it shows |

@@ -16,6 +16,9 @@ import os
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import target_stage_trace  # noqa: E402
+
 RAW = "D:/Uni/Node_Placement_Study/carla_autoware/results/raw"
 OK = {"walker": {7}, "vehicle": {1, 2, 3, 5, 6}}
 FRONT = 3.658                      # ego front bumper ahead of base_link (rear axle), MEASURED (scenarios.py)
@@ -76,8 +79,11 @@ def main():
     name, prefix = sys.argv[1], sys.argv[2]
     runs = sorted(d for d in os.listdir(RAW) if d.startswith(prefix + "_"))
     print(f"# {name}: REF baseline against NOCAM (MEASURED, one run per cell)\n")
-    print("| run | outcome | Autoware process died | target hit | collisions with | MRM events | target first in output (s after trigger / m) | with right class | RTF |")
-    print("|---|---|---|---|---|---|---|---|---|")
+    print("Target timing columns: 'first in output' and 'with right class' come from perception_eval.jsonl (2 Hz, so"
+          " quantised to 0.5 s); 'CenterPoint / final at 10 Hz' come from the demo recorder (target_stage_trace.py)"
+          " and are the ones to compare between arms.\n")
+    print("| run | outcome | Autoware process died | target hit | collisions with | MRM events | target first in output (s after trigger / m) | with right class | CenterPoint at 10 Hz (s / m) | final at 10 Hz (s / m) | RTF |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|")
     for r in runs:
         run = os.path.join(RAW, r)
         if not os.path.exists(os.path.join(run, "summary.json")):
@@ -96,7 +102,12 @@ def main():
         except (OSError, KeyError, StopIteration):
             fd = None
         f = lambda x: "-" if not x else f"{x['t_after_trigger']} / {x['ego_front_dist_m']}"
-        print(f"| {r} | {s.get('outcome')} | {', '.join(died) or 'no'} | {'yes' if hit else 'no'} | {', '.join(coll) or '-'} | {mrm} | {f(fd and fd['found'])} | {f(fd and fd['cls'])} | {s.get('real_time_factor')} |")
+        try:
+            st = target_stage_trace.first_in_stages(run) if os.path.exists(os.path.join(run, "rec", "objects.jsonl")) else {}
+        except (OSError, KeyError, StopIteration, ValueError):
+            st = {}
+        g = lambda k: f"{st[k][0]} / {st[k][1]}" if k in st else "-"
+        print(f"| {r} | {s.get('outcome')} | {', '.join(died) or 'no'} | {'yes' if hit else 'no'} | {', '.join(coll) or '-'} | {mrm} | {f(fd and fd['found'])} | {f(fd and fd['cls'])} | {g('centerpoint')} | {g('final')} | {s.get('real_time_factor')} |")
     print("\n## Autoware output against ground truth per L1 range band (wp0_perception_eval.py)\n")
     sys.stdout.flush()
     subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "wp0_perception_eval.py")] +
