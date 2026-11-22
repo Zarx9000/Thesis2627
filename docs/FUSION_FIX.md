@@ -89,6 +89,18 @@ Camera fusion now adds detections that the LiDAR alone misses, which is the mech
    episode takes about an hour. A night holds about 8-10 episodes (ESTIMATE) instead of night 1's 25; the night
    plan needs fewer, better-chosen cells.
 8. **Night 1's Autoware rows are superseded.** They predate these fixes. Tiers 1 and 2 (no Autoware) are unaffected.
+9. **Autoware's health monitors at slow simulation speed (found 2026-11-22, fix in test).** The component-state
+   monitors check topic rates on the wall clock (planning trajectory: error below 1 Hz, timeout 1 s). At 0.04 x real
+   time control runs at 41 Hz in simulated time but 1.5 Hz on the wall clock, with gaps up to 5.4 s (MEASURED,
+   `topic_clock_rate.py`), so healthy topics look dead and Autoware stops the car with an MRM. Fix: thresholds scaled
+   by the slowdown (`tools/make_monitor_params.py`, `MONITOR_SCALE` 30 with lockstep: timeouts 30 s, error rate
+   0.033 Hz), bind-mounted over Autoware's file (its config folder is read-only). Applied identically to every arm.
+10. **Autoware traffic-light module crash (found 2026-11-22, open).** On the demo route's run-up, which turned through
+    the signalised junction at about map x 396, y -330 (regulatory element 3694), behavior_velocity_planner's
+    traffic-light module could not compute a stop point and the behaviour-planning process died
+    (`std::out_of_range: unordered_map::at`) in both attempts, at the same place; planning stopped and Autoware made
+    an MRM. Worked around by starting the demo scene without run-up. Cause (map, light-ID mapping or Autoware bug)
+    still to investigate before routes through signalised junctions are used.
 
 ## 6. Tools
 
