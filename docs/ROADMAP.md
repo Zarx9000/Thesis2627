@@ -140,3 +140,8 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
 - The supervisor restarts the queue up to 3 times, and finished steps are skipped.
 
 **Logs:** `carla_checks/runs/night1/logs/night1.log` (steps) and `night1_supervisor.log` (restarts). **Videos:** `videos/` (rebuild the index with `python carla_checks/make_video_index.py` after a night).
+
+**Since 2026-11-22 (baseline night and later):** start any queue with
+`powershell -ExecutionPolicy Bypass -File D:\Uni\Node_Placement_Study\carla_checks\queue_start.ps1 -Queue /d/Uni/Node_Placement_Study/carla_checks/baseline_night.sh -Name baseline1`.
+The supervisor keeps the PC awake, starts Docker Desktop and the container if needed, and restarts the queue after a
+stop. Logs: `carla_checks/runs/baseline1/logs/`. Summary after the night: `carla_checks/runs/baseline1/baseline1_summary.md`.
