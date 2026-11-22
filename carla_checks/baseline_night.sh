@@ -62,6 +62,9 @@ done
 # probes: camera VRU detector, REF repeat (repeatability against rf4_tiny_REF1600)
 run ${P}_probe_REF1600_VRU full SPROBE 0 90 "use_camera_vru_detector:=true camera_vru_detector_rois_ids:=[0,1,2,3,4,5]"
 run ${P}_probe_REF1600_rep full SPROBE 0 90
+# fusion survey start: roi_detected_object_fusion (ROI validator of the LiDAR detections) is only launched with the
+# detection-level merger, not with the default multi-channel tracker merger (tier4_perception_launch, 0.52)
+run ${P}_probe_REF1600_roidet full SPROBE 0 90 "use_multi_channel_tracker_merger:=false use_roi_detected_object_validator:=true"
 # demo drive with a real crossing
 run ${P}_demo_REF1600 full "SDEMO" 1 -
 # diagnostic: the junction route on which Autoware's behaviour planning crashed twice (full camera stack, lockstep);
