@@ -307,7 +307,7 @@ def sprobe(cmap, seed=0, v_kmh=30.0):
                 duration_s=60.0, requirement_m=None, targets=[a["id"] for a in actors], conflict=None, runup_m=0.0)
 
 
-def sdemo(cmap, seed=0, v_kmh=30.0):
+def sdemo(cmap, seed=0, v_kmh=30.0, runup_m=0.0):
     """Demonstration drive (A15, 2026-11-20; not a test cell): the ego drives about 200 m on a straight past every
     entity type the fusion must handle: standing adults and a child on both kerbs, a parked car and van (two wheels
     on the kerb), oncoming car, motorcycle and cyclist in the opposite lane, and an adult crossing from the right kerb
@@ -340,16 +340,18 @@ def sdemo(cmap, seed=0, v_kmh=30.0):
     actors.append(dict(id="oncoming_car", kind="vehicle", bp=str(rng.choice(CARS)), path=opp(200.0, 0.0, -lw), speed=25 / 3.6, t0=0.0))
     actors.append(dict(id="oncoming_motorcycle", kind="vehicle", bp=str(rng.choice(MOTORCYCLES)), path=opp(255.0, 0.0, -lw + 0.5), speed=30 / 3.6, t0=4.0))
     actors.append(dict(id="oncoming_cyclist", kind="vehicle", bp=str(rng.choice(CYCLES)), path=opp(255.0, 0.0, -(lw + half - 0.8)), speed=15 / 3.6, t0=0.0))
-    # crossing adult (SFP timing from the right kerb): reaches the ego path when the ego front would arrive at 140 m
-    lead, v_p, lateral = 140.0, 5.0 / 3.6, half + 2.0
+    # crossing adult (SFP timing from the right kerb): reaches the ego path when the ego front would arrive at 40 m
+    # 40 m: open pavement; from about 75 m on the road runs between guard rails that a CARLA walker cannot cross
+    # (demo5_REF1600: the crossing pedestrian at 140 m stayed behind the rail, 2026-11-22)
+    lead, v_p, lateral = 40.0, 5.0 / 3.6, half + 2.0
     conf = interp(path, lead + EGO_FRONT_FROM_ORIGIN)
     r = conf.get_right_vector()
     t_walk = lateral / v_p
     actors.append(dict(id="target", kind="walker", bp=str(rng.choice(WALKERS_ADULT)), tf=offset(conf, right=lateral, up=1.0, yaw=-90.0),
                        speed=v_p, t0=float(lead / v - t_walk), direction=(-r.x, -r.y), walk_s=lateral + half + 4.0, t_front=float(lead / v)))
-    return dict(id="SDEMO", params=dict(v_kmh=v_kmh, seed=seed), ego=dict(path=path, v=v, t0=0.0), actors=actors,
+    return dict(id="SDEMO", params=dict(v_kmh=v_kmh, seed=seed, runup_m=float(runup_m)), ego=dict(path=path, v=v, t0=0.0), actors=actors,
                 duration_s=L / v + 15.0, requirement_m=None, targets=["target"], conflict=(conf.location.x, conf.location.y),
-                runup_m=0.0)   # no run-up: the 120 m run-up turned through a signalised junction where Autoware's
+                runup_m=float(runup_m))   # default no run-up: the 120 m run-up turned through a signalised junction where Autoware's
                                # traffic-light module crashed (regulatory element 3694, std::out_of_range), 2026-11-22
 
 
