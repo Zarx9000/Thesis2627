@@ -38,7 +38,7 @@ cp $FC "$RUN/fusion_common.param.yaml"
 # A15: topic-state monitors scaled to the simulation's slowdown (MONITOR_SCALE, default 1 = stock; 30 with lockstep)
 TM=/opt/autoware/autoware_launch/share/autoware_launch/config/system/component_state_monitor/topics.yaml
 python3 /home/aw/baseline/tools/make_monitor_params.py /home/aw/baseline/docker/overlay/component_state_monitor_topics.yaml.stock $TM ${MONITOR_SCALE:-1}
-cp $TM "$RUN/component_state_monitor_topics.yaml"
+head -1 $TM; cp $TM "$RUN/component_state_monitor_topics.yaml"
 
 ros2 launch nusc_carla_bridge nusc_carla_bridge.launch.xml map_path:=$MAP sensor_mapping:=$MAPPING \
   max_real_delta_seconds:=$DT scenario_file:=$SCEN publish_gt_objects:=$GT lockstep:=$LOCK $BRIDGE_EXTRA \

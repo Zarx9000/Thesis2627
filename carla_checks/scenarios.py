@@ -348,7 +348,9 @@ def sdemo(cmap, seed=0, v_kmh=30.0):
     actors.append(dict(id="target", kind="walker", bp=str(rng.choice(WALKERS_ADULT)), tf=offset(conf, right=lateral, up=1.0, yaw=-90.0),
                        speed=v_p, t0=float(lead / v - t_walk), direction=(-r.x, -r.y), walk_s=lateral + half + 4.0, t_front=float(lead / v)))
     return dict(id="SDEMO", params=dict(v_kmh=v_kmh, seed=seed), ego=dict(path=path, v=v, t0=0.0), actors=actors,
-                duration_s=L / v + 15.0, requirement_m=None, targets=["target"], conflict=(conf.location.x, conf.location.y))
+                duration_s=L / v + 15.0, requirement_m=None, targets=["target"], conflict=(conf.location.x, conf.location.y),
+                runup_m=0.0)   # no run-up: the 120 m run-up turned through a signalised junction where Autoware's
+                               # traffic-light module crashed (regulatory element 3694, std::out_of_range), 2026-11-22
 
 
 REGISTRY = {"S0": s0_empty, "S1": s1_occluded_pedestrian, "S2": s2_cyclist, "S3": s3_junction, "S10": s10_lead_vehicle,
