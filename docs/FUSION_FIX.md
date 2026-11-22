@@ -78,10 +78,15 @@ Camera fusion now adds detections that the LiDAR alone misses, which is the mech
 4. **Inside gate at small sizes.** A 1-2 px difference already violates the 10 % margin for pedestrians a few tens
    of pixels wide. A real property of the stock method; candidate for a sensitivity row in the night-2 fusion survey
    (roi_scale_factor, documented range 1.0-2.0), applied to all arms.
-5. **Not yet verified while driving.** All numbers above are from the standing probe. The demonstration drive
-   (SDEMO: standing adults and children, parked car and van, oncoming car, motorcycle and cyclist, crossing
-   pedestrian) with the fusion video is the first driving check; two attempts were lost to PC shutdowns, the third
-   started 2026-11-22.
+5. **First driving check (demo5_REF1600, 2026-11-22, one run).** Autoware drove the SDEMO straight (route completion
+   0.99) past standing adults and children, a parked car and van, an oncoming car, motorcycle and cyclist. In the
+   fusion video the projected LiDAR points lie on the objects in the camera image, YOLOX boxes and Autoware's final
+   objects carry the right classes (CAR, PED, BIKE; the van as BUS in YOLOX and TRUCK in the final output), and the
+   final objects sit on the ground-truth boxes. Scene flaw: the "crossing" pedestrian stood behind a guard rail and
+   could not enter the road; Autoware predicted the crossing, planned a stop harder than the planning validator allows
+   (9.8 m/s^2) and made an emergency stop, then drove on. Pedestrians behind the car (rear cameras) were not in the
+   final output at 66 s. Video: `videos/3_autoware_driving/ref_baseline/demo5_REF1600_fusion.mp4`. A crossing that
+   actually happens (no guard rail) is still to be shown.
 6. **Node arm not yet through the fixed pipeline.** The silhouette boxes for ORACLE and C90-emu (option A) are
    untested, and the emulator's detection model is still the parent study's nuScenes placeholder. Until both are
    done, no node-vs-REF comparison in Autoware is valid.
