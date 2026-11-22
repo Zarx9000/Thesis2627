@@ -255,7 +255,9 @@ class BridgeExtension:
             "/control/command/control_cmd": p("lockstep_lag_control", 0.10),
             # A15: the camera-LiDAR fusion output of the previous LiDAR frame must exist before the next tick, so the
             # slow (wall-clock) camera path cannot fall behind in simulated time; ignored if never published (no cameras)
-            "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": p("lockstep_lag_fusion", 0.15),
+            # 0.25 s: each frame's camera ROIs arrive only after the next tick started, so the fused output is always
+            # about 0.2 s behind; 0.15 s made every tick wait for the 5 s timeout (MEASURED 2026-11-20, RTF 0.009)
+            "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": p("lockstep_lag_fusion", 0.25),
         }
         self.lockstep_timeout = p("lockstep_timeout", 5.0)
         self.radar_min_speed = p("radar_min_speed", 1.0)
