@@ -76,7 +76,7 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
   (also with perfect boxes). **New first open item: diagnose the camera-fusion matching** (collector timestamps,
   IoU geometry) before night 2.
 
-## Simulation fidelity fixes (2026-11-20, amendment A14, details in PROGRESS.md)
+## Simulation fidelity fixes (2026-11-20/22, amendments A14-A15; full account in FUSION_FIX.md)
 
 - Camera-LiDAR fusion timing fixed (capture-tick stamps, no dropped LiDAR sweeps, 10 Hz synchronised sensors,
   simulator fusion windows): REF-real's real camera boxes now label clusters (e.g. a pedestrian at 20 m that the

@@ -1,0 +1,106 @@
+# Camera-LiDAR fusion in the CARLA + Autoware tier: what went wrong, what is fixed, what is open
+
+State 2026-11-22. Amendments A14 and A15 in PREREGISTRATION.md; dated log in PROGRESS.md. All numbers MEASURED in
+single SPROBE probe runs (ego standing, standing pedestrians, riders and parked cars at 5-60 m) unless labelled
+otherwise. "Label rate" = share of samples in which the object at that stage carries the correct class.
+
+## 1. Why it matters
+
+The study compares camera setups by what they add to Autoware's LiDAR-based perception. In stock Autoware the
+cameras act through camera-LiDAR fusion: YOLOX boxes from each camera label the LiDAR clusters (roi_cluster_fusion),
+validate LiDAR detections (roi_detected_object_fusion) and filter points (roi_pointcloud_fusion,
+segmentation_pointcloud_fusion). If that fusion does not work in the simulation, every arm looks like "LiDAR only"
+and the comparison measures the simulator, not the cameras.
+
+## 2. Symptom (night 1, 2026-11-20)
+
+- roi_cluster_fusion labelled about 5 % of samples with REF's real YOLOX boxes and none with perfect (ORACLE) boxes.
+- Autoware warned "ROIs '0' already exists in the collector".
+- CenterPoint missed many pedestrians, even at 5-20 m with 30-360 LiDAR points on them.
+
+## 3. What went wrong and how it was fixed
+
+Each cause was measured before it was fixed; every fix applies identically to all arms.
+
+| # | Cause | Evidence | Fix |
+|---|---|---|---|
+| 1 | Stock fusion timing describes the real TIER IV car: per-camera trigger offsets 0.062-0.147 s, 0.01 s windows. In CARLA every sensor is stamped at the same tick. | Fusion looked for camera boxes where none existed. | Offsets 0, windows 0.01 s (`tools/make_fusion_params.py`, mode `sim`). |
+| 2 | Cameras at 12 Hz against a 20 Hz LiDAR, no common ticks. | Most LiDAR frames had no camera frame. | LiDAR 10 Hz (full sweep, 0.2 deg horizontal) and cameras 10 Hz on the same ticks: the simulation version of LiDAR-triggered cameras. |
+| 3 | The CARLA interface stamped each message with the step in which it was *collected*, not the tick in which it was *captured*. | 19-74 % of camera frames 50-100 ms off the LiDAR stamp (`stamp_audit.py`). | Bridge patch 8: capture-tick stamps (current tick minus frames since capture). A first version used CARLA's own sensor time, which counts from world load: stamps 5.6 s ahead of the clock, NDT rejected every scan; corrected. |
+| 4 | The interface's LiDAR conversion packed every point in a Python loop (0.2-0.4 s per sweep) and its publish worker kept only the newest frame. | LiDAR 6-7.7 Hz instead of 10 in simulation time. | Bridge patch 10: vectorised conversion (byte-identical output, `conv_equiv_test.py`), workers wait instead of dropping. |
+| 5 | `get_data()` kept only the newest frame per sensor when two were queued in one step. | At 1600 x 900 the LiDAR ran at 8.4 Hz and the cameras at 7.1-9.4 Hz (`stage_rates.py`). | Bridge patch 11: the extra frame stays queued for the next step. Every stage now at 10.0 Hz. |
+| 6 | The node emulator published ROIs on every clock tick with a 0.05 s window. | Two ROI messages per collector: the "already exists" warnings. | Emulator publishes once per LiDAR frame with that frame's stamp. |
+| 7 | The fusion's waits run on wall-clock time. The simulation runs about 11 x slower than real time (RTF 0.087 with 6 x 1600 x 900 cameras), so camera boxes arrived 0.1-1.7 s (max 4.6 s) of wall time after the LiDAR clusters. After the clusters the stock fusion waits only `msg3d_timeout_sec` 0.05 s, then fuses without the cameras. | `roi_latency.py`: fused output a median 0.13-0.16 s after the clusters, camera boxes 0.3-1.7 s after. | Both fusion waits 3.0 s of wall time, plus the bridge's lockstep holding the simulation clock until the fusion output of the previous LiDAR frame exists (allowed lag 0.25 s of simulated time). Result: camera boxes now arrive just before the clusters (median -0.07 s), as on a real car. Lockstep on planning and control was switched off: it stalled every tick. |
+| 8 | ORACLE and node-emulator boxes were CARLA's projected 3D box: wider than a car's visible outline (fusion IoU about 0.52, below the 0.65 car threshold) and narrower than a walker (0.38 m wide box; the cluster then fails the fusion's inside gate). Two-wheelers were published as CAR. | `fusion_geometry_check.py`: no ORACLE box was ever fused. | Visible-silhouette boxes from instance-segmentation cameras rendered by the bridge; BICYCLE / MOTORCYCLE classes. First version ran CARLA out of VRAM; option A (400 x 225 on LiDAR ticks) is built but not yet tested (section 5). |
+| 9 | REF cameras at 800 x 450, half the nuScenes resolution; YOLOX works at 960 x 960, so small objects became a few pixels wide. | Not a clear win on its own (better at range, mixed near), measured with the older timing. | REF at the native 1600 x 900 (`sensor_mapping_nuscenes_1600x900_lidar128.yaml`). |
+
+Checked and ruled out:
+
+- **LiDAR geometry in CARLA.** LiDAR returns on walkers, bicycles, motorcycles and cars match their rendered
+  silhouette to 1-2.5 px (`lidar_silhouette_check.py`); no collision-geometry artefact.
+- **LiDAR intensity.** CARLA reports attenuation (about 243 of 255 for every point). Autoware's CenterPoint does not
+  use intensity: its point features are x, y, z and the time lag between stacked sweeps (`centerpoint_config.hpp`).
+  An ablation with and without a semantic intensity model gave the same detections. The semantic model stays for
+  realism (other nodes read intensity). The switch to 10 Hz did fix the time lag CenterPoint sees: 0.1 s as in
+  training instead of 0.05 s.
+- **Walker model 0005.** It was never detected by CenterPoint in the probe, but its LiDAR footprint is identical to
+  four other models (`walker_gallery.py`); its probe positions were the hardest ones. Left out of the scenarios for
+  now (user decision) until a model swap at fixed positions settles it.
+
+## 4. Result for the reference setup (REF, 1600 x 900, CenterPoint tiny, all fixes)
+
+Stage audit: 33 perception nodes, every stage at 10.0 Hz, camera boxes on the LiDAR stamp, no collector or NDT
+warnings. Label rate in Autoware's final output (fusion stage in brackets):
+
+| Target | Before (night 1) | Now |
+|---|---|---|
+| Pedestrian 5 m left (CenterPoint alone: 0.00) | about 0.05 overall | 0.98 (fusion 0.99) |
+| Pedestrian 10 m left / right | | 0.98 / 0.98 (fusion 0.99 / 0.90) |
+| Pedestrian 20 m right (CenterPoint alone: 0.01) | | 0.98 (fusion 0.98) |
+| Pedestrian 30 m right | | 0.98 (fusion 0.74) |
+| Car 5-40 m | | 0.98-0.99 (fusion 0.83-0.99, except 30 m: 0.00) |
+| Bicycle / motorcycle 10 m | | 0.99 / 0.99 |
+
+Camera fusion now adds detections that the LiDAR alone misses, which is the mechanism the study measures.
+
+## 5. Current problems
+
+1. **Pedestrian next to another object (5 m, right kerb): final 0.07.** Euclidean clustering merges the pedestrian
+   with its neighbour; the merged cluster is 1.6 x wider than the camera box and fails the fusion's inside gate
+   (all cluster points inside the box + 10 %). CenterPoint misses it too (0.26). Autoware's near-range camera VRU
+   detector (camera-only pedestrians within 10 m, disabled by default) raised it to 0.92 in an earlier run. A
+   lockstep run with the detector was interrupted by a PC shutdown. Decision pending: include it in REF (and then in
+   every arm).
+2. **Rider class at 20-30 m.** Bicycles and motorcycles are detected (0.98-0.99) but rarely carry the right class
+   (0.00-0.19): the merged bike + rider cluster does not fit inside YOLOX's bike box. Stock behaviour, to report.
+3. **Far-kerb pedestrians at 30-40 m and everything past 50 m: no LiDAR cluster** (7-17 points). A LiDAR-range limit
+   of cluster-based fusion, to report.
+4. **Inside gate at small sizes.** A 1-2 px difference already violates the 10 % margin for pedestrians a few tens
+   of pixels wide. A real property of the stock method; candidate for a sensitivity row in the night-2 fusion survey
+   (roi_scale_factor, documented range 1.0-2.0), applied to all arms.
+5. **Not yet verified while driving.** All numbers above are from the standing probe. The demonstration drive
+   (SDEMO: standing adults and children, parked car and van, oncoming car, motorcycle and cyclist, crossing
+   pedestrian) with the fusion video is the first driving check; two attempts were lost to PC shutdowns, the third
+   started 2026-11-22.
+6. **Node arm not yet through the fixed pipeline.** The silhouette boxes for ORACLE and C90-emu (option A) are
+   untested, and the emulator's detection model is still the parent study's nuScenes placeholder. Until both are
+   done, no node-vs-REF comparison in Autoware is valid.
+7. **Speed.** Lockstep brings REF runs to about 0.03 x real time (MEASURED: RTF 0.031 in the probe), so one Autoware
+   episode takes about an hour. A night holds about 8-10 episodes (ESTIMATE) instead of night 1's 25; the night
+   plan needs fewer, better-chosen cells.
+8. **Night 1's Autoware rows are superseded.** They predate these fixes. Tiers 1 and 2 (no Autoware) are unaffected.
+
+## 6. Tools
+
+| Tool | What it shows |
+|---|---|
+| `carla_checks/stamp_audit.py` | Header stamps and rates of LiDAR, clusters, ROIs and fusion output |
+| `carla_checks/stage_rates.py` | Every perception stage: rate, objects per message, class histogram |
+| `carla_checks/roi_latency.py` | Wall-time arrival of each camera's ROIs relative to the LiDAR clusters |
+| `carla_checks/fusion_geometry_check.py` | Autoware's projection reproduced: IoU, inside gate, overflow per side |
+| `carla_checks/lidar_silhouette_check.py` | LiDAR returns against the rendered silhouette, directly in CARLA |
+| `carla_checks/probe_report.py` | Per target and stage: found / found with the correct class |
+| `carla_checks/render_fusion_video.py` | Fusion video: LiDAR projected into CAM_FRONT, YOLOX boxes, bird's-eye view of all stages |
+
+Probe runs: `carla_autoware/results/raw/ff3_*`, `rf_*`, `rf2_*`, `rf3_*`, `rf4_*`; superseded and interrupted runs in
+`results/raw/archive/`.

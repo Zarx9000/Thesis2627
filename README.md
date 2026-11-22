@@ -11,6 +11,7 @@ when both feed Autoware and are fused with the LiDAR? Every result is measured a
 |---|---|
 | **Read the plan and next steps** | `docs/ROADMAP.md` |
 | **Read the latest results** | `docs/NIGHT1_RESULTS.md` |
+| **Understand the camera-LiDAR fusion fixes and open problems** | `docs/FUSION_FIX.md` |
 | **Understand the setup** (tiers, setups, scenarios, literature anchors) | `docs/SETUP_AND_PILOT.md` |
 | **Look up what happened when** (dated log of every step, bug, fix) | `docs/PROGRESS.md` |
 | **See the fixed test design** (metrics, rules, amendments A0-A13) | `docs/PREREGISTRATION.md` |
