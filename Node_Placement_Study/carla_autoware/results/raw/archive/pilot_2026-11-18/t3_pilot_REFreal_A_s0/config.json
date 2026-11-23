@@ -1,0 +1,1 @@
+{"id":"t3_pilot_REFreal_A_s0","route":"A","mode":"full","sensor_mapping":"nuscenes_800x450","max_real_delta_s":0.40,"vehicles":20,"walkers":10,"seed":0,"weather":"ClearNoon","lockstep":false,"max_velocity":8.33}

@@ -6,8 +6,21 @@ data/
 maps/*/pointcloud_map.pcd
 maps/*/*.osm.orig
 
-# Run outputs (results/summary.csv and results/results.md may be committed)
-results/raw/
+# Run outputs: results/raw/ holds about 27 GB per-run folders. Only the results digest is tracked (summary, config,
+# scenario, outcome, metrics, the generated param overlays and events.jsonl); frames, per-frame streams (*.jsonl)
+# and logs are in the external data backup (see DATA.md at the repo root).
+results/raw/**
+!results/raw/**/
+!results/raw/**/*.md
+!results/raw/**/*.csv
+!results/raw/**/*.json
+!results/raw/**/*.yaml
+!results/raw/**/*.txt
+!results/raw/**/events.jsonl
+results/raw/**/frames/
+results/raw/**/rec/
+results/raw/**/img/
+results/raw/**/sem/
 results/demo/
 results/*.mp4
 

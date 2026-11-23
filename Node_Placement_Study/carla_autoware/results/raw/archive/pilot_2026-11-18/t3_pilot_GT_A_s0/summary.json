@@ -1,0 +1,5 @@
+{
+ "route": "A",
+ "mode": "gt",
+ "outcome": "setup_failed"
+}

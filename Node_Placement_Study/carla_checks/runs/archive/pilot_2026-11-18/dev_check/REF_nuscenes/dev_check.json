@@ -1,0 +1,20 @@
+{
+ "arm": "REF_nuscenes",
+ "ego_bbox_extent_m": [
+  4.513522624969482,
+  2.006814479827881,
+  1.5248334407806396
+ ],
+ "ego_bbox_location_m": [
+  0.001992187462747097,
+  -0.0003808593610301614,
+  0.724169135093689
+ ],
+ "tick_s_median": 0.016578197479248047,
+ "cameras": 6,
+ "gpu_mib_before": 3215,
+ "gpu_mib_after": 4008,
+ "iou_median": 0.7237079432744183,
+ "instance_id_equals_actor_id_share": 1.0,
+ "mask_vs_pinhole_px_median_abs": 0.9682280680467272
+}

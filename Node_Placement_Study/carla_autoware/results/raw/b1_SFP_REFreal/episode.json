@@ -1,0 +1,47 @@
+{
+ "id": "SFP",
+ "params": {
+  "v_kmh": 30.0,
+  "lateral_m": 9.0,
+  "child": false,
+  "seed": 0
+ },
+ "seed": 0,
+ "v_ego": 8.333333333333334,
+ "runup_m": 120.0,
+ "conflict": [
+  186.47650146484375,
+  129.45289611816406
+ ],
+ "requirement_m": 10.78703703703704,
+ "targets": [
+  "target"
+ ],
+ "actors": [
+  {
+   "id": "target",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0001",
+   "tf": [
+    186.611,
+    138.453,
+    1.0,
+    0.0,
+    0.0,
+    270.026
+   ],
+   "speed": 1.3888888888888888,
+   "direction": [
+    0.0004468838160391897,
+    -0.9999998807907104
+   ],
+   "walk_s": 13.0,
+   "trigger": {
+    "kind": "ttc",
+    "t_actor": 6.481,
+    "jitter": 0.083
+   }
+  }
+ ],
+ "duration_after_trigger_s": 12.0
+}

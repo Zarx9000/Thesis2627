@@ -1,0 +1,4 @@
+dist_bumper_m,camera,tier,range_m,walker_bbox_h_m,instance_id,walker_actor_id,mask_h_px,proj_h_px,pinhole_h_px,iou_proj_vs_mask,mask_clipped
+8.0,CAM_FRONT_m00_c0,conv_64.6,9.965,1.86,210,210,188.0,193.255,188.968,0.724,False
+15.0,CAM_FRONT_m00_c0,conv_64.6,16.951,1.86,211,211,110.4,112.461,111.086,0.718,False
+25.0,CAM_FRONT_m00_c0,conv_64.6,26.944,1.86,212,212,68.8,70.41,69.887,0.727,False

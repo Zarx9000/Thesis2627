@@ -1,0 +1,87 @@
+{
+ "episode": "S2_v_kmh50_s1",
+ "first_physical_visibility_t": 10.95782,
+ "arms": {
+  "C90_mixed_native_sides": {
+   "target": {
+    "first_confirm_t": 11.8,
+    "range_at_confirm_m": 15.185631840935583,
+    "margin_m": -9.22280437305619,
+    "ttc_s": 1.0466707727143443,
+    "vis_latency_s": 0.8421800000000008,
+    "images_visible": 691,
+    "images_detected": 192
+   },
+   "fp_per_image": 0.033901266928789864,
+   "dropped": [
+    "C90_ws_m05_c0"
+   ],
+   "dropped_unit": "C90_ws_m05_c0"
+  },
+  "C_mixed": {
+   "target": {
+    "first_confirm_t": 11.7,
+    "range_at_confirm_m": 15.185631840935583,
+    "margin_m": -9.22280437305619,
+    "ttc_s": 1.0466707727143443,
+    "vis_latency_s": 0.7421799999999994,
+    "images_visible": 675,
+    "images_detected": 179
+   },
+   "fp_per_image": 0.037553516819571864,
+   "dropped": [
+    "C_ws_m05_c0"
+   ],
+   "dropped_unit": "C_ws_m05_c0"
+  },
+  "Cb_mixed_multicrop": {
+   "target": {
+    "first_confirm_t": 12.533333333333333,
+    "range_at_confirm_m": 3.5854246351612056,
+    "margin_m": -20.823011578830567,
+    "ttc_s": 0.24667058752363152,
+    "vis_latency_s": 1.5755133333333333,
+    "images_visible": 503,
+    "images_detected": 109
+   },
+   "fp_per_image": 0.02365898429532939,
+   "dropped": [
+    "Cb_mirl_m00_c0"
+   ],
+   "dropped_unit": "Cb_mirl_m00_c0"
+  },
+  "REF_nuscenes_det1280": {
+   "target": {
+    "first_confirm_t": null,
+    "range_at_confirm_m": null,
+    "margin_m": null,
+    "ttc_s": null,
+    "vis_latency_s": null,
+    "images_visible": 51,
+    "images_detected": 45
+   },
+   "fp_per_image": 0.03363914373088685,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT_m00_c0"
+  },
+  "REF_nuscenes_det1600": {
+   "target": {
+    "first_confirm_t": null,
+    "range_at_confirm_m": null,
+    "margin_m": null,
+    "ttc_s": null,
+    "vis_latency_s": null,
+    "images_visible": 51,
+    "images_detected": 48
+   },
+   "fp_per_image": 0.03771661569826707,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT_m00_c0"
+  }
+ },
+ "drop_best": "camera"
+}

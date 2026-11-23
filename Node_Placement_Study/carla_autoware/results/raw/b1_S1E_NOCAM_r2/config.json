@@ -1,0 +1,1 @@
+{"id":"b1_S1E_NOCAM_r2","layout":"REF_nuscenes","oracle":"","episode":"S1 extra_m=2.5 van=False v_kmh=30","route":"EP","mode":"nocam","sensor_mapping":"nuscenes_no_cameras_lidar128","max_real_delta_s":0.25,"vehicles":0,"walkers":0,"seed":0,"weather":"ClearNoon","lockstep":true,"max_velocity":8.33}

@@ -1,0 +1,10 @@
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 51.800000771, "x": 338.46, "y": -139.3, "route_completion": 0.226}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 52.40000078, "x": 337.94, "y": -137.3, "route_completion": 0.2316}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 53.300000794, "x": 336.58, "y": -134.45, "route_completion": 0.2429}
+{"actor": "target", "ego_speed": 6.26, "ego_front_to_conflict": 10.67, "type": "episode_trigger", "sim_time": 75.0, "x": 216.55, "y": -130.02, "route_completion": 0.5819}
+{"actor": "target", "type": "episode_target_hit", "sim_time": 76.65, "x": 206.03, "y": -130.08, "route_completion": 0.6102}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 0.0, "type": "collision", "sim_time": 76.65, "x": 206.03, "y": -130.08, "route_completion": 0.6102}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 38.6, "type": "collision", "sim_time": 76.75, "x": 205.37, "y": -130.07, "route_completion": 0.6102}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 25.9, "type": "collision", "sim_time": 76.8, "x": 205.04, "y": -130.07, "route_completion": 0.6158}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 3.2, "type": "collision", "sim_time": 77.2, "x": 203.44, "y": -130.04, "route_completion": 0.6158}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 3.2, "type": "collision", "sim_time": 77.25, "x": 203.47, "y": -130.04, "route_completion": 0.6158}

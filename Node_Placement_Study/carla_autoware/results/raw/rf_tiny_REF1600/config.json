@@ -1,0 +1,1 @@
+{"id":"rf_tiny_REF1600","layout":"REF_nuscenes","oracle":"","episode":"SPROBE","route":"EP","mode":"full","sensor_mapping":"nuscenes_1600x900_lidar128","max_real_delta_s":0.40,"vehicles":0,"walkers":0,"seed":0,"weather":"ClearNoon","lockstep":false,"max_velocity":8.33}

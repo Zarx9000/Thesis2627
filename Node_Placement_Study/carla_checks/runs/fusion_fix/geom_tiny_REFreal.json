@@ -1,0 +1,305 @@
+{
+ "cam0/bicycle": {
+  "rois": 100,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.7,
+   0.7,
+   0.7
+  ],
+  "inside_gate_pass": 1.0,
+  "centre_offset_px_median": [
+   1.2,
+   -2.7
+  ],
+  "width_ratio_cluster_to_roi_median": 0.91,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.099,
+   -0.07,
+   0.009,
+   -0.152
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 1.0
+ },
+ "cam0/car": {
+  "rois": 693,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.39,
+   0.65,
+   0.72
+  ],
+  "inside_gate_pass": 0.75,
+  "centre_offset_px_median": [
+   0.8,
+   0.4
+  ],
+  "width_ratio_cluster_to_roi_median": 0.87,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.031,
+   -0.174,
+   -0.003,
+   -0.115
+  ],
+  "worst_side_counts": {
+   "left": 145,
+   "top": 0,
+   "right": 13,
+   "bottom": 12
+  },
+  "share_iou_over_0_2": 0.99,
+  "share_iou_over_0_65": 0.51
+ },
+ "cam0/motorcycle": {
+  "rois": 100,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.7,
+   0.71,
+   0.71
+  ],
+  "inside_gate_pass": 0.05,
+  "centre_offset_px_median": [
+   1.0,
+   -4.0
+  ],
+  "width_ratio_cluster_to_roi_median": 1.05,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.019,
+   -0.032,
+   0.071,
+   -0.2
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 95,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 0.93
+ },
+ "cam0/pedestrian": {
+  "rois": 978,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.5,
+   0.59,
+   0.66
+  ],
+  "inside_gate_pass": 0.37,
+  "centre_offset_px_median": [
+   0.5,
+   -1.0
+  ],
+  "width_ratio_cluster_to_roi_median": 1.04,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.011,
+   -0.116,
+   0.071,
+   -0.167
+  ],
+  "worst_side_counts": {
+   "left": 155,
+   "top": 0,
+   "right": 459,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 0.27
+ },
+ "cam0/truck": {
+  "rois": 185,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.23,
+   0.35,
+   0.39
+  ],
+  "inside_gate_pass": 0.01,
+  "centre_offset_px_median": [
+   17.1,
+   6.5
+  ],
+  "width_ratio_cluster_to_roi_median": 0.47,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.511,
+   -0.022,
+   0.022,
+   0.274
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 183
+  },
+  "share_iou_over_0_2": 0.98,
+  "share_iou_over_0_65": 0.0
+ },
+ "cam1/car": {
+  "rois": 100,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "inside_gate_pass": 1.0,
+  "centre_offset_px_median": [
+   2.7,
+   -4.0
+  ],
+  "width_ratio_cluster_to_roi_median": 0.955,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.058,
+   -0.082,
+   0.02,
+   -0.147
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 1.0
+ },
+ "cam1/pedestrian": {
+  "rois": 41,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.75,
+   0.78,
+   0.79
+  ],
+  "inside_gate_pass": 0.98,
+  "centre_offset_px_median": [
+   0.8,
+   -7.6
+  ],
+  "width_ratio_cluster_to_roi_median": 0.92,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.059,
+   0.015,
+   -0.016,
+   -0.134
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 1,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 1.0
+ },
+ "cam2/pedestrian": {
+  "rois": 139,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.34,
+   0.41,
+   0.53
+  ],
+  "inside_gate_pass": 0.0,
+  "centre_offset_px_median": [
+   5.0,
+   -12.7
+  ],
+  "width_ratio_cluster_to_roi_median": 1.54,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.017,
+   -0.166,
+   0.551,
+   -0.341
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 139,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 0.97,
+  "share_iou_over_0_65": 0.0
+ },
+ "cam4/pedestrian": {
+  "rois": 1,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "inside_gate_pass": 0.0,
+  "centre_offset_px_median": [
+   37.3,
+   36.2
+  ],
+  "width_ratio_cluster_to_roi_median": 20.96,
+  "overflow_share_median_left_top_right_bottom": [
+   2.529,
+   -1.989,
+   17.435,
+   2.035
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 1,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 0.0,
+  "share_iou_over_0_65": 0.0
+ },
+ "cam5/pedestrian": {
+  "rois": 34,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "inside_gate_pass": 0.0,
+  "centre_offset_px_median": [
+   389.3,
+   156.35
+  ],
+  "width_ratio_cluster_to_roi_median": 8.364999999999998,
+  "overflow_share_median_left_top_right_bottom": [
+   -13.041,
+   -2.272,
+   20.665,
+   3.517
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 34,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 0.0,
+  "share_iou_over_0_65": 0.0
+ },
+ "_counts": {
+  "cluster_frames_matched": 100,
+  "camera_infos": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "clusters_buffered": 0,
+  "roi_stamps_buffered": 0
+ }
+}

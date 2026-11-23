@@ -1,3 +1,10 @@
+"""
+setup.py -- ament_python package definition of nusc_perception_sim (nuScenes replay through Autoware perception).
+
+Installs the six console-script nodes (bag writer, camera object lifter, predictor, occupancy grid, evaluator,
+web dashboard), the launch / config / rviz files and the dashboard web assets. Build inside the container
+(see ../../../README.md).
+"""
 import os
 from glob import glob
 

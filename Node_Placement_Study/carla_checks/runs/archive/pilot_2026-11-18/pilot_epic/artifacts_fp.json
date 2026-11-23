@@ -1,0 +1,35 @@
+[
+ {
+  "arm": "C90_mixed_native_sides",
+  "setting": "det",
+  "quality": "Epic",
+  "images": 21000,
+  "fp_per_image": 0.016476190476190478,
+  "vegetation_share": 0.03468208092485549,
+  "fp_tracks": 236,
+  "short_lived_share": 0.9110169491525424,
+  "confirmed_fp_per_image": 0.002761904761904762
+ },
+ {
+  "arm": "REF_nuscenes",
+  "setting": "det1280",
+  "quality": "Epic",
+  "images": 3600,
+  "fp_per_image": 0.050555555555555555,
+  "vegetation_share": 0.0,
+  "fp_tracks": 120,
+  "short_lived_share": 0.9333333333333333,
+  "confirmed_fp_per_image": 0.010555555555555556
+ },
+ {
+  "arm": "REF_nuscenes",
+  "setting": "det1600",
+  "quality": "Epic",
+  "images": 3600,
+  "fp_per_image": 0.09583333333333334,
+  "vegetation_share": 0.0,
+  "fp_tracks": 229,
+  "short_lived_share": 0.9126637554585153,
+  "confirmed_fp_per_image": 0.013055555555555556
+ }
+]

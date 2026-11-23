@@ -1,0 +1,7 @@
+{"actor": "target", "ego_speed": 7.34, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": 15.18, "type": "episode_trigger", "sim_time": 81.95, "x": 226.0, "y": -129.57, "route_completion": 0.56}
+{"actor": "target", "reason": "contact", "v_min": 3.68, "v_max": 4.17, "type": "episode_release", "sim_time": 83.85, "x": 212.06, "y": -129.54, "route_completion": 0.6}
+{"actor": "target", "type": "episode_target_hit", "sim_time": 84.0, "x": 210.95, "y": -129.53, "route_completion": 0.6057}
+{"other_type": "vehicle.diamondback.century", "other_id": 210, "impulse": 734.0, "type": "collision", "sim_time": 84.0, "x": 210.95, "y": -129.53, "route_completion": 0.6057}
+{"sender": "episode_collision_detector", "type": "mrm_requested", "sim_time": 84.05, "x": 210.6, "y": -129.53, "route_completion": 0.6057}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 84.100001253, "x": 210.26, "y": -129.53, "route_completion": 0.6057}
+{"type": "mrm", "state": 3, "behavior": 2, "sim_time": 85.000001266, "x": 206.79, "y": -129.53, "route_completion": 0.6171}

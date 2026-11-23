@@ -1,0 +1,86 @@
+{
+ "run": "b1_S1E_REFreal",
+ "samples": 208,
+ "false_objects_per_sample": 0.75,
+ "cells": {
+  "vehicle 0-18": {
+   "n": 178,
+   "found": 178,
+   "class_ok": 178,
+   "unknown": 0,
+   "found_rate": 1.0,
+   "class_ok_rate": 1.0,
+   "unknown_rate": 0.0
+  },
+  "vehicle 18-36": {
+   "n": 61,
+   "found": 61,
+   "class_ok": 61,
+   "unknown": 0,
+   "found_rate": 1.0,
+   "class_ok_rate": 1.0,
+   "unknown_rate": 0.0
+  },
+  "vehicle 36-54": {
+   "n": 38,
+   "found": 35,
+   "class_ok": 35,
+   "unknown": 0,
+   "found_rate": 0.921,
+   "class_ok_rate": 0.921,
+   "unknown_rate": 0.0
+  },
+  "vehicle 54-80": {
+   "n": 51,
+   "found": 27,
+   "class_ok": 25,
+   "unknown": 2,
+   "found_rate": 0.529,
+   "class_ok_rate": 0.49,
+   "unknown_rate": 0.039
+  },
+  "walker 0-18": {
+   "n": 68,
+   "found": 68,
+   "class_ok": 66,
+   "unknown": 0,
+   "found_rate": 1.0,
+   "class_ok_rate": 0.971,
+   "unknown_rate": 0.0
+  },
+  "walker 18-36": {
+   "n": 12,
+   "found": 7,
+   "class_ok": 7,
+   "unknown": 0,
+   "found_rate": 0.583,
+   "class_ok_rate": 0.583,
+   "unknown_rate": 0.0
+  },
+  "walker 36-54": {
+   "n": 12,
+   "found": 4,
+   "class_ok": 4,
+   "unknown": 0,
+   "found_rate": 0.333,
+   "class_ok_rate": 0.333,
+   "unknown_rate": 0.0
+  },
+  "walker 54-80": {
+   "n": 18,
+   "found": 0,
+   "class_ok": 0,
+   "unknown": 0,
+   "found_rate": 0.0,
+   "class_ok_rate": 0.0,
+   "unknown_rate": 0.0
+  }
+ },
+ "labels": {
+  "vehicle->car": 297,
+  "vehicle->truck": 2,
+  "vehicle->unknown": 2,
+  "walker->bicycle": 2,
+  "walker->pedestrian": 77
+ }
+}

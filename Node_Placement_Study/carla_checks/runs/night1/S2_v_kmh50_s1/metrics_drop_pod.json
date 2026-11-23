@@ -1,0 +1,105 @@
+{
+ "episode": "S2_v_kmh50_s1",
+ "first_physical_visibility_t": 10.95782,
+ "arms": {
+  "C90_mixed_native_sides": {
+   "target": {
+    "first_confirm_t": 12.633333333333333,
+    "range_at_confirm_m": 3.102094078211291,
+    "margin_m": -21.306342135780483,
+    "ttc_s": 0.21333724620174785,
+    "vis_latency_s": 1.675513333333333,
+    "images_visible": 402,
+    "images_detected": 132
+   },
+   "fp_per_image": 0.012319790301441678,
+   "dropped": [
+    "C90_ws_m00_c0",
+    "C90_ws_m01_c0",
+    "C90_ws_m02_c0",
+    "C90_ws_m03_c0",
+    "C90_ws_m04_c0",
+    "C90_ws_m05_c0",
+    "C90_ws_m06_c0"
+   ],
+   "dropped_unit": "C90_ws"
+  },
+  "C_mixed": {
+   "target": {
+    "first_confirm_t": 12.5,
+    "range_at_confirm_m": 3.5854246351612056,
+    "margin_m": -20.823011578830567,
+    "ttc_s": 0.24667058752363152,
+    "vis_latency_s": 1.54218,
+    "images_visible": 386,
+    "images_detected": 119
+   },
+   "fp_per_image": 0.006850152905198777,
+   "dropped": [
+    "C_ws_m00_c0",
+    "C_ws_m01_c0",
+    "C_ws_m02_c0",
+    "C_ws_m03_c0",
+    "C_ws_m04_c0",
+    "C_ws_m05_c0",
+    "C_ws_m06_c0"
+   ],
+   "dropped_unit": "C_ws"
+  },
+  "Cb_mixed_multicrop": {
+   "target": {
+    "first_confirm_t": 12.533333333333333,
+    "range_at_confirm_m": 3.5854246351612056,
+    "margin_m": -20.823011578830567,
+    "ttc_s": 0.24667058752363152,
+    "vis_latency_s": 1.5755133333333333,
+    "images_visible": 362,
+    "images_detected": 95
+   },
+   "fp_per_image": 0.00978992453599837,
+   "dropped": [
+    "Cb_ws_m00_c0",
+    "Cb_ws_m00_c1",
+    "Cb_ws_m00_c2",
+    "Cb_ws_m01_c0",
+    "Cb_ws_m02_c0",
+    "Cb_ws_m02_c1",
+    "Cb_ws_m02_c2"
+   ],
+   "dropped_unit": "Cb_ws"
+  },
+  "REF_nuscenes_det1280": {
+   "target": {
+    "first_confirm_t": null,
+    "range_at_confirm_m": null,
+    "margin_m": null,
+    "ttc_s": null,
+    "vis_latency_s": null,
+    "images_visible": 51,
+    "images_detected": 45
+   },
+   "fp_per_image": 0.03363914373088685,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT"
+  },
+  "REF_nuscenes_det1600": {
+   "target": {
+    "first_confirm_t": null,
+    "range_at_confirm_m": null,
+    "margin_m": null,
+    "ttc_s": null,
+    "vis_latency_s": null,
+    "images_visible": 51,
+    "images_detected": 48
+   },
+   "fp_per_image": 0.03771661569826707,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT"
+  }
+ },
+ "drop_best": "pod"
+}

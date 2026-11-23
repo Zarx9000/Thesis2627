@@ -130,7 +130,10 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
 
 ## How to run a night
 
-**Start:** `powershell -ExecutionPolicy Bypass -File D:\Uni\Node_Placement_Study\carla_checks\night1_start.ps1`
+All commands from the repository root (the Thesis2627 clone). The scripts find their own folders, so the clone can
+live anywhere on a path without spaces.
+
+**Start:** `powershell -ExecutionPolicy Bypass -File Node_Placement_Study\carla_checks\night1_start.ps1`
 (or the night's own start script).
 
 **Unattended:**
@@ -142,6 +145,8 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
 **Logs:** `carla_checks/runs/night1/logs/night1.log` (steps) and `night1_supervisor.log` (restarts). **Videos:** `videos/` (rebuild the index with `python carla_checks/make_video_index.py` after a night).
 
 **Since 2026-11-22 (baseline night and later):** start any queue with
-`powershell -ExecutionPolicy Bypass -File D:\Uni\Node_Placement_Study\carla_checks\queue_start.ps1 -Queue /d/Uni/Node_Placement_Study/carla_checks/baseline_night.sh -Name baseline1`.
+`powershell -ExecutionPolicy Bypass -File Node_Placement_Study\carla_checks\queue_start.ps1 -Queue baseline_night.sh -Name baseline1`
+(`-Queue` is a script name in `carla_checks/`). Progress and time left:
+`powershell -ExecutionPolicy Bypass -File Node_Placement_Study\carla_checks\queue_status.ps1 -Name baseline1`.
 The supervisor keeps the PC awake, starts Docker Desktop and the container if needed, and restarts the queue after a
 stop. Logs: `carla_checks/runs/baseline1/logs/`. Summary after the night: `carla_checks/runs/baseline1/baseline1_summary.md`.

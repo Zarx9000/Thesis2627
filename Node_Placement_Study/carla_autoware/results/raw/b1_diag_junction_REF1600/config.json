@@ -1,0 +1,1 @@
+{"id":"b1_diag_junction_REF1600","layout":"REF_nuscenes","oracle":"","episode":"SDEMO runup_m=120","route":"EP","mode":"full","sensor_mapping":"nuscenes_1600x900_lidar128","max_real_delta_s":0.40,"vehicles":0,"walkers":0,"seed":0,"weather":"ClearNoon","lockstep":true,"max_velocity":8.33}

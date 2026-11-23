@@ -1,0 +1,157 @@
+{
+ "seconds": 90.0,
+ "clock_rate_hz": 20.0,
+ "topics": {
+  "lidar_raw": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  },
+  "lidar_concat": {
+   "n": 112,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112
+   }
+  },
+  "clusters": {
+   "n": 112,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112
+   }
+  },
+  "fusion_out": {
+   "n": 112,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112
+   }
+  },
+  "rois0": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  },
+  "caminfo0": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  },
+  "rois1": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  },
+  "caminfo1": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  },
+  "rois2": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  },
+  "caminfo2": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  },
+  "rois3": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  },
+  "caminfo3": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  },
+  "rois4": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  },
+  "caminfo4": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  },
+  "rois5": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  },
+  "caminfo5": {
+   "n": 113,
+   "rate_hz": 10.0,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 112,
+    "100.0": 1
+   }
+  }
+ },
+ "rois_per_cluster_frame": {
+  "rois0": {
+   "per_cluster_within_10ms": 1.0,
+   "per_cluster_within_50ms": 1.0
+  },
+  "rois1": {
+   "per_cluster_within_10ms": 1.0,
+   "per_cluster_within_50ms": 1.0
+  },
+  "rois2": {
+   "per_cluster_within_10ms": 1.0,
+   "per_cluster_within_50ms": 1.0
+  },
+  "rois3": {
+   "per_cluster_within_10ms": 1.0,
+   "per_cluster_within_50ms": 1.0
+  },
+  "rois4": {
+   "per_cluster_within_10ms": 1.0,
+   "per_cluster_within_50ms": 1.0
+  },
+  "rois5": {
+   "per_cluster_within_10ms": 1.0,
+   "per_cluster_within_50ms": 1.0
+  }
+ }
+}

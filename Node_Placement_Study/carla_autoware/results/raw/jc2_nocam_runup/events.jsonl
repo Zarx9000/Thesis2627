@@ -1,0 +1,9 @@
+{"actor": "oncoming_car", "ego_speed": 0.56, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": null, "type": "episode_trigger", "sim_time": 31.75, "x": 279.33, "y": -330.59, "route_completion": 0.0042}
+{"actor": "oncoming_cyclist", "ego_speed": 0.56, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": null, "type": "episode_trigger", "sim_time": 31.75, "x": 279.33, "y": -330.59, "route_completion": 0.0042}
+{"actor": "oncoming_motorcycle", "ego_speed": 2.84, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": null, "type": "episode_trigger", "sim_time": 35.75, "x": 285.54, "y": -330.61, "route_completion": 0.0167}
+{"actor": "oncoming_car", "reason": "path_end", "v_min": 6.94, "v_max": 6.94, "type": "episode_release", "sim_time": 60.5, "x": 396.55, "y": -313.57, "route_completion": 0.2667}
+{"actor": "oncoming_motorcycle", "reason": "path_end", "v_min": 8.33, "v_max": 8.33, "type": "episode_release", "sim_time": 66.35, "x": 395.87, "y": -285.57, "route_completion": 0.325}
+{"actor": "target", "ego_speed": 7.12, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": 23.76, "type": "episode_trigger", "sim_time": 79.05, "x": 395.88, "y": -203.61, "route_completion": 0.4958}
+{"actor": "target", "v_min": 0.34, "v_max": 1.39, "type": "episode_actor_done", "sim_time": 86.7, "x": 396.31, "y": -184.7, "route_completion": 0.5333}
+{"actor": "oncoming_cyclist", "reason": "path_end", "v_min": 4.17, "v_max": 4.17, "type": "episode_release", "sim_time": 92.9, "x": 396.38, "y": -161.91, "route_completion": 0.5833}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 96.900001443, "x": 396.45, "y": -137.43, "route_completion": 0.6333}

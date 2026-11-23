@@ -1,0 +1,100 @@
+{
+ "episode": "S2_farsideTrue_v_kmh50_s0",
+ "first_physical_visibility_t": 10.20858,
+ "arms": {
+  "C90_mixed_native_sides": {
+   "target": {
+    "first_confirm_t": 12.233333333333333,
+    "range_at_confirm_m": 7.549133160529771,
+    "margin_m": -16.859303053462003,
+    "ttc_s": 0.5133365972021389,
+    "vis_latency_s": 2.024753333333333,
+    "images_visible": 422,
+    "images_detected": 169
+   },
+   "fp_per_image": 0.011970292704237658,
+   "dropped": [
+    "C90_ws_m00_c0",
+    "C90_ws_m01_c0",
+    "C90_ws_m02_c0",
+    "C90_ws_m03_c0",
+    "C90_ws_m04_c0",
+    "C90_ws_m05_c0",
+    "C90_ws_m06_c0"
+   ],
+   "dropped_unit": "C90_ws"
+  },
+  "C_mixed": {
+   "target": {
+    "first_confirm_t": 12.133333333333333,
+    "range_at_confirm_m": 8.031939496907746,
+    "margin_m": -16.376496717084027,
+    "ttc_s": 0.5466608620861687,
+    "vis_latency_s": 1.9247533333333333,
+    "images_visible": 407,
+    "images_detected": 158
+   },
+   "fp_per_image": 0.00672782874617737,
+   "dropped": [
+    "C_ws_m00_c0",
+    "C_ws_m01_c0",
+    "C_ws_m02_c0",
+    "C_ws_m03_c0",
+    "C_ws_m04_c0",
+    "C_ws_m05_c0",
+    "C_ws_m06_c0"
+   ],
+   "dropped_unit": "C_ws"
+  },
+  "Cb_mixed_multicrop": {
+   "target": {
+    "first_confirm_t": 12.2,
+    "range_at_confirm_m": 8.031939496907746,
+    "margin_m": -16.376496717084027,
+    "ttc_s": 0.5466608620861687,
+    "vis_latency_s": 1.9914199999999997,
+    "images_visible": 492,
+    "images_detected": 130
+   },
+   "fp_per_image": 0.02345502753416276,
+   "dropped": [
+    "Cb_mirr_m00_c0",
+    "Cb_mirr_m01_c0"
+   ],
+   "dropped_unit": "Cb_mirr"
+  },
+  "REF_nuscenes_det1280": {
+   "target": {
+    "first_confirm_t": null,
+    "range_at_confirm_m": null,
+    "margin_m": null,
+    "ttc_s": null,
+    "vis_latency_s": null,
+    "images_visible": 51,
+    "images_detected": 48
+   },
+   "fp_per_image": 0.029561671763506627,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT"
+  },
+  "REF_nuscenes_det1600": {
+   "target": {
+    "first_confirm_t": null,
+    "range_at_confirm_m": null,
+    "margin_m": null,
+    "ttc_s": null,
+    "vis_latency_s": null,
+    "images_visible": 51,
+    "images_detected": 48
+   },
+   "fp_per_image": 0.034148827726809376,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT"
+  }
+ },
+ "drop_best": "pod"
+}

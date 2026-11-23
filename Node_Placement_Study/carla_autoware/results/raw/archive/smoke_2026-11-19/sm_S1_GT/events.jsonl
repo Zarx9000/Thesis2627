@@ -1,0 +1,11 @@
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 91.600001364, "x": 338.91, "y": -143.58, "route_completion": 0.2203}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 96.200001433, "x": 331.92, "y": -130.48, "route_completion": 0.2542}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 96.70000144, "x": 330.44, "y": -129.96, "route_completion": 0.2599}
+{"actor": "target", "ego_speed": 6.42, "ego_front_to_conflict": 10.57, "type": "episode_trigger", "sim_time": 117.2, "x": 216.57, "y": -129.67, "route_completion": 0.5819}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 129.600001931, "x": 199.62, "y": -129.86, "route_completion": 0.6271}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 131.60000196, "x": 192.62, "y": -129.88, "route_completion": 0.6497}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 132.90000198, "x": 187.13, "y": -129.81, "route_completion": 0.6667}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 134.90000201, "x": 177.44, "y": -129.62, "route_completion": 0.6893}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 139.60000208, "x": 149.23, "y": -129.41, "route_completion": 0.774}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 146.600002184, "x": 105.1, "y": -129.32, "route_completion": 0.8983}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 160.500002391, "x": 88.37, "y": -158.86, "route_completion": 1.0}

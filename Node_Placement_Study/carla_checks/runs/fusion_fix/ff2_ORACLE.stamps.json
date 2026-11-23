@@ -1,0 +1,22 @@
+{
+ "seconds": 90.0,
+ "clock_rate_hz": 20.0,
+ "topics": {
+  "lidar_raw": {
+   "n": 107,
+   "rate_hz": 6.06,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 106,
+    "200.0": 1
+   }
+  },
+  "lidar_concat": {
+   "n": 106,
+   "rate_hz": 6.07,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 106
+   }
+  }
+ },
+ "rois_per_cluster_frame": {}
+}

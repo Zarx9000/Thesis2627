@@ -1,0 +1,90 @@
+{
+ "run": "b1_diag_junction_REF1600",
+ "samples": 130,
+ "false_objects_per_sample": 0.131,
+ "cells": {
+  "vehicle 0-18": {
+   "n": 30,
+   "found": 28,
+   "class_ok": 28,
+   "unknown": 0,
+   "found_rate": 0.933,
+   "class_ok_rate": 0.933,
+   "unknown_rate": 0.0
+  },
+  "vehicle 18-36": {
+   "n": 120,
+   "found": 120,
+   "class_ok": 118,
+   "unknown": 0,
+   "found_rate": 1.0,
+   "class_ok_rate": 0.983,
+   "unknown_rate": 0.0
+  },
+  "vehicle 36-54": {
+   "n": 206,
+   "found": 180,
+   "class_ok": 176,
+   "unknown": 1,
+   "found_rate": 0.874,
+   "class_ok_rate": 0.854,
+   "unknown_rate": 0.005
+  },
+  "vehicle 54-80": {
+   "n": 133,
+   "found": 103,
+   "class_ok": 103,
+   "unknown": 0,
+   "found_rate": 0.774,
+   "class_ok_rate": 0.774,
+   "unknown_rate": 0.0
+  },
+  "walker 0-18": {
+   "n": 232,
+   "found": 157,
+   "class_ok": 156,
+   "unknown": 0,
+   "found_rate": 0.677,
+   "class_ok_rate": 0.672,
+   "unknown_rate": 0.0
+  },
+  "walker 18-36": {
+   "n": 24,
+   "found": 8,
+   "class_ok": 8,
+   "unknown": 0,
+   "found_rate": 0.333,
+   "class_ok_rate": 0.333,
+   "unknown_rate": 0.0
+  },
+  "walker 36-54": {
+   "n": 118,
+   "found": 3,
+   "class_ok": 3,
+   "unknown": 0,
+   "found_rate": 0.025,
+   "class_ok_rate": 0.025,
+   "unknown_rate": 0.0
+  },
+  "walker 54-80": {
+   "n": 143,
+   "found": 0,
+   "class_ok": 0,
+   "unknown": 0,
+   "found_rate": 0.0,
+   "class_ok_rate": 0.0,
+   "unknown_rate": 0.0
+  }
+ },
+ "labels": {
+  "vehicle->bicycle": 127,
+  "vehicle->bus": 19,
+  "vehicle->car": 212,
+  "vehicle->motorcycle": 3,
+  "vehicle->pedestrian": 4,
+  "vehicle->truck": 65,
+  "vehicle->unknown": 1,
+  "walker->bicycle": 1,
+  "walker->pedestrian": 167
+ }
+}

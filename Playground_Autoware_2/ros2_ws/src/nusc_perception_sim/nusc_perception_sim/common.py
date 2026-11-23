@@ -1,4 +1,7 @@
-"""Bits every node needs."""
+"""common.py -- Helpers shared by every node of nusc_perception_sim: on_time_jump_back() resets node state when
+simulated time jumps backwards (bag restart or scene switch), TfRetryQueue retries messages whose TF has not arrived
+yet without ever blocking a callback.
+"""
 import time
 from collections import deque
 

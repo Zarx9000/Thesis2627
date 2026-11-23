@@ -1,0 +1,334 @@
+{
+ "cam0/bicycle": {
+  "rois": 28,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.66,
+   0.68,
+   0.69
+  ],
+  "inside_gate_pass": 1.0,
+  "centre_offset_px_median": [
+   0.5,
+   -5.9
+  ],
+  "width_ratio_cluster_to_roi_median": 0.87,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.075,
+   -0.056,
+   -0.054,
+   -0.148
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 0.96
+ },
+ "cam0/car": {
+  "rois": 208,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.36,
+   0.66,
+   0.7
+  ],
+  "inside_gate_pass": 0.8,
+  "centre_offset_px_median": [
+   0.3,
+   0.8
+  ],
+  "width_ratio_cluster_to_roi_median": 0.94,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.039,
+   -0.15,
+   -0.018,
+   -0.138
+  ],
+  "worst_side_counts": {
+   "left": 2,
+   "top": 0,
+   "right": 27,
+   "bottom": 12
+  },
+  "share_iou_over_0_2": 0.88,
+  "share_iou_over_0_65": 0.5
+ },
+ "cam0/motorcycle": {
+  "rois": 28,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.69,
+   0.69,
+   0.74
+  ],
+  "inside_gate_pass": 0.32,
+  "centre_offset_px_median": [
+   3.0,
+   -7.9
+  ],
+  "width_ratio_cluster_to_roi_median": 1.01,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.061,
+   -0.032,
+   0.068,
+   -0.2
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 19,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 1.0
+ },
+ "cam0/pedestrian": {
+  "rois": 271,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.49,
+   0.61,
+   0.67
+  ],
+  "inside_gate_pass": 0.64,
+  "centre_offset_px_median": [
+   0.4,
+   -2.8
+  ],
+  "width_ratio_cluster_to_roi_median": 0.93,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.011,
+   -0.078,
+   0.013,
+   -0.164
+  ],
+  "worst_side_counts": {
+   "left": 37,
+   "top": 0,
+   "right": 61,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 0.97,
+  "share_iou_over_0_65": 0.31
+ },
+ "cam0/truck": {
+  "rois": 11,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.04,
+   0.04,
+   0.27
+  ],
+  "inside_gate_pass": 0.36,
+  "centre_offset_px_median": [
+   -53.0,
+   52.7
+  ],
+  "width_ratio_cluster_to_roi_median": 4.0,
+  "overflow_share_median_left_top_right_bottom": [
+   2.732,
+   -0.398,
+   0.262,
+   2.567
+  ],
+  "worst_side_counts": {
+   "left": 6,
+   "top": 0,
+   "right": 0,
+   "bottom": 1
+  },
+  "share_iou_over_0_2": 0.45,
+  "share_iou_over_0_65": 0.0
+ },
+ "cam1/car": {
+  "rois": 28,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.73,
+   0.73,
+   0.74
+  ],
+  "inside_gate_pass": 1.0,
+  "centre_offset_px_median": [
+   3.8,
+   -10.6
+  ],
+  "width_ratio_cluster_to_roi_median": 0.95,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.05,
+   -0.073,
+   0.005,
+   -0.156
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 1.0
+ },
+ "cam1/pedestrian": {
+  "rois": 56,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.66,
+   0.71,
+   0.78
+  ],
+  "inside_gate_pass": 1.0,
+  "centre_offset_px_median": [
+   0.9,
+   -14.7
+  ],
+  "width_ratio_cluster_to_roi_median": 0.92,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.052,
+   -0.029,
+   -0.022,
+   -0.182
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 0.79
+ },
+ "cam2/car": {
+  "rois": 2,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "inside_gate_pass": 0.0,
+  "centre_offset_px_median": [
+   -644.5,
+   309.2
+  ],
+  "width_ratio_cluster_to_roi_median": 1.2,
+  "overflow_share_median_left_top_right_bottom": [
+   16.016,
+   -10.939,
+   -15.814,
+   15.95
+  ],
+  "worst_side_counts": {
+   "left": 1,
+   "top": 0,
+   "right": 0,
+   "bottom": 1
+  },
+  "share_iou_over_0_2": 0.0,
+  "share_iou_over_0_65": 0.0
+ },
+ "cam2/pedestrian": {
+  "rois": 36,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.34,
+   0.36,
+   0.38
+  ],
+  "inside_gate_pass": 0.0,
+  "centre_offset_px_median": [
+   9.3,
+   -27.6
+  ],
+  "width_ratio_cluster_to_roi_median": 1.5950000000000002,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.019,
+   -0.173,
+   0.615,
+   -0.362
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 36,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 0.0
+ },
+ "cam5/car": {
+  "rois": 1,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "inside_gate_pass": 0.0,
+  "centre_offset_px_median": [
+   952.5,
+   376.9
+  ],
+  "width_ratio_cluster_to_roi_median": 11.15,
+  "overflow_share_median_left_top_right_bottom": [
+   -21.385,
+   -16.507,
+   31.532,
+   30.605
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 1,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 0.0,
+  "share_iou_over_0_65": 0.0
+ },
+ "cam5/truck": {
+  "rois": 2,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "inside_gate_pass": 0.0,
+  "centre_offset_px_median": [
+   711.85,
+   315.35
+  ],
+  "width_ratio_cluster_to_roi_median": 0.96,
+  "overflow_share_median_left_top_right_bottom": [
+   -1.716,
+   -1.932,
+   1.679,
+   2.684
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 2
+  },
+  "share_iou_over_0_2": 0.0,
+  "share_iou_over_0_65": 0.0
+ },
+ "_counts": {
+  "cluster_frames_matched": 28,
+  "camera_infos": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "clusters_buffered": 0,
+  "roi_stamps_buffered": 0
+ }
+}

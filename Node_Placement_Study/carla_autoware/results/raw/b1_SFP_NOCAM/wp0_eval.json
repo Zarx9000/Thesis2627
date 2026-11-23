@@ -1,0 +1,46 @@
+{
+ "run": "b1_SFP_NOCAM",
+ "samples": 179,
+ "false_objects_per_sample": 0.827,
+ "cells": {
+  "walker 0-18": {
+   "n": 32,
+   "found": 13,
+   "class_ok": 13,
+   "unknown": 0,
+   "found_rate": 0.406,
+   "class_ok_rate": 0.406,
+   "unknown_rate": 0.0
+  },
+  "walker 18-36": {
+   "n": 11,
+   "found": 4,
+   "class_ok": 4,
+   "unknown": 0,
+   "found_rate": 0.364,
+   "class_ok_rate": 0.364,
+   "unknown_rate": 0.0
+  },
+  "walker 36-54": {
+   "n": 11,
+   "found": 0,
+   "class_ok": 0,
+   "unknown": 0,
+   "found_rate": 0.0,
+   "class_ok_rate": 0.0,
+   "unknown_rate": 0.0
+  },
+  "walker 54-80": {
+   "n": 16,
+   "found": 0,
+   "class_ok": 0,
+   "unknown": 0,
+   "found_rate": 0.0,
+   "class_ok_rate": 0.0,
+   "unknown_rate": 0.0
+  }
+ },
+ "labels": {
+  "walker->pedestrian": 17
+ }
+}

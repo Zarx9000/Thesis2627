@@ -1,0 +1,87 @@
+{
+ "episode": "S1_childTrue_v_kmh50_s0",
+ "first_physical_visibility_t": 12.08199,
+ "arms": {
+  "C90_mixed_native_sides": {
+   "target": {
+    "first_confirm_t": 12.666666666666666,
+    "range_at_confirm_m": 5.2526234344448515,
+    "margin_m": -19.15581277954692,
+    "ttc_s": 0.3700075582690045,
+    "vis_latency_s": 0.5846766666666667,
+    "images_visible": 155,
+    "images_detected": 60
+   },
+   "fp_per_image": 0.0291156462585034,
+   "dropped": [
+    "C90_ws_m04_c0"
+   ],
+   "dropped_unit": "C90_ws_m04_c0"
+  },
+  "C_mixed": {
+   "target": {
+    "first_confirm_t": 12.866666666666667,
+    "range_at_confirm_m": 5.2526234344448515,
+    "margin_m": -19.15581277954692,
+    "ttc_s": 0.3700075582690045,
+    "vis_latency_s": 0.7846766666666678,
+    "images_visible": 157,
+    "images_detected": 59
+   },
+   "fp_per_image": 0.032634920634920635,
+   "dropped": [
+    "C_ws_m04_c0"
+   ],
+   "dropped_unit": "C_ws_m04_c0"
+  },
+  "Cb_mixed_multicrop": {
+   "target": {
+    "first_confirm_t": 12.9,
+    "range_at_confirm_m": 4.3286402037828635,
+    "margin_m": -20.07979601020891,
+    "ttc_s": 0.30333252658528786,
+    "vis_latency_s": 0.818010000000001,
+    "images_visible": 153,
+    "images_detected": 48
+   },
+   "fp_per_image": 0.02074952360787635,
+   "dropped": [
+    "Cb_fcr_m00_c0"
+   ],
+   "dropped_unit": "Cb_fcr_m00_c0"
+  },
+  "REF_nuscenes_det1280": {
+   "target": {
+    "first_confirm_t": null,
+    "range_at_confirm_m": null,
+    "margin_m": null,
+    "ttc_s": null,
+    "vis_latency_s": null,
+    "images_visible": 23,
+    "images_detected": 16
+   },
+   "fp_per_image": 0.02962962962962963,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT_m00_c0"
+  },
+  "REF_nuscenes_det1600": {
+   "target": {
+    "first_confirm_t": null,
+    "range_at_confirm_m": null,
+    "margin_m": null,
+    "ttc_s": null,
+    "vis_latency_s": null,
+    "images_visible": 23,
+    "images_detected": 15
+   },
+   "fp_per_image": 0.039153439153439155,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT_m00_c0"
+  }
+ },
+ "drop_best": "camera"
+}

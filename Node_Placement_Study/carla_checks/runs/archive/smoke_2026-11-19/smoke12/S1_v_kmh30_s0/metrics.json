@@ -1,0 +1,30 @@
+{
+ "episode": "S1_v_kmh30_s0",
+ "first_physical_visibility_t": 14.34477,
+ "arms": {
+  "REF_nuscenes_det1280": {
+   "target": {
+    "first_confirm_t": 14.533333333333333,
+    "range_at_confirm_m": 8.141159466724167,
+    "margin_m": -2.645877570312873,
+    "ttc_s": 0.95005940276564,
+    "vis_latency_s": 0.18856333333333275,
+    "images_visible": 46,
+    "images_detected": 38
+   },
+   "fp_per_image": 0.04614695340501792
+  },
+  "REF_nuscenes_det1600": {
+   "target": {
+    "first_confirm_t": 14.6,
+    "range_at_confirm_m": 7.579347941269753,
+    "margin_m": -3.207689095767287,
+    "ttc_s": 0.8833823562739055,
+    "vis_latency_s": 0.2552299999999992,
+    "images_visible": 46,
+    "images_detected": 35
+   },
+   "fp_per_image": 0.04525089605734767
+  }
+ }
+}

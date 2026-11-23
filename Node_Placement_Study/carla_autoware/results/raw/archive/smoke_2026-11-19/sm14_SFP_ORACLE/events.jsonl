@@ -1,0 +1,45 @@
+{"actor": "target", "ego_speed": 7.1, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": 53.29, "type": "episode_trigger", "sim_time": 67.7, "x": 243.45, "y": -129.41, "route_completion": 0.4811}
+{"actor": "target", "type": "episode_target_hit", "sim_time": 74.9, "x": 190.68, "y": -129.38, "route_completion": 0.627}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 0.0, "type": "collision", "sim_time": 74.9, "x": 190.68, "y": -129.38, "route_completion": 0.627}
+{"actor": "target", "v_min": 1.19, "v_max": 1.39, "type": "episode_actor_done", "sim_time": 74.95, "x": 190.36, "y": -129.38, "route_completion": 0.627}
+{"sender": "episode_collision_detector", "type": "mrm_requested", "sim_time": 74.95, "x": 190.36, "y": -129.38, "route_completion": 0.627}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 306.1, "type": "collision", "sim_time": 74.95, "x": 190.36, "y": -129.38, "route_completion": 0.627}
+{"type": "mrm", "state": 2, "behavior": 3, "sim_time": 75.100001119, "x": 189.56, "y": -129.38, "route_completion": 0.627}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 68.2, "type": "collision", "sim_time": 75.15, "x": 189.4, "y": -129.38, "route_completion": 0.627}
+{"type": "mrm", "state": 3, "behavior": 3, "sim_time": 75.400001123, "x": 189.26, "y": -129.38, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 31.7, "type": "collision", "sim_time": 79.75, "x": 188.08, "y": -129.39, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 30.4, "type": "collision", "sim_time": 79.8, "x": 188.03, "y": -129.39, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 10.2, "type": "collision", "sim_time": 79.85, "x": 187.97, "y": -129.39, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 5.0, "type": "collision", "sim_time": 79.9, "x": 187.92, "y": -129.39, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 10.5, "type": "collision", "sim_time": 79.95, "x": 187.86, "y": -129.39, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 5.1, "type": "collision", "sim_time": 80.0, "x": 187.81, "y": -129.39, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 10.7, "type": "collision", "sim_time": 80.05, "x": 187.76, "y": -129.39, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 5.2, "type": "collision", "sim_time": 80.1, "x": 187.71, "y": -129.4, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 10.8, "type": "collision", "sim_time": 80.15, "x": 187.65, "y": -129.4, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 5.4, "type": "collision", "sim_time": 80.2, "x": 187.6, "y": -129.4, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 10.0, "type": "collision", "sim_time": 80.25, "x": 187.55, "y": -129.4, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 5.1, "type": "collision", "sim_time": 80.3, "x": 187.5, "y": -129.4, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 10.6, "type": "collision", "sim_time": 80.35, "x": 187.45, "y": -129.4, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 4.9, "type": "collision", "sim_time": 80.4, "x": 187.4, "y": -129.4, "route_completion": 0.6324}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 10.7, "type": "collision", "sim_time": 80.45, "x": 187.35, "y": -129.4, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 4.7, "type": "collision", "sim_time": 80.5, "x": 187.3, "y": -129.4, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 10.2, "type": "collision", "sim_time": 80.55, "x": 187.25, "y": -129.41, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 4.7, "type": "collision", "sim_time": 80.6, "x": 187.21, "y": -129.41, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 10.2, "type": "collision", "sim_time": 80.65, "x": 187.16, "y": -129.41, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 3.3, "type": "collision", "sim_time": 80.7, "x": 187.11, "y": -129.41, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 8.7, "type": "collision", "sim_time": 80.75, "x": 187.06, "y": -129.41, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 4.8, "type": "collision", "sim_time": 80.8, "x": 187.01, "y": -129.41, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 7.1, "type": "collision", "sim_time": 80.85, "x": 186.97, "y": -129.41, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 5.2, "type": "collision", "sim_time": 80.9, "x": 186.92, "y": -129.41, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 7.0, "type": "collision", "sim_time": 80.95, "x": 186.87, "y": -129.41, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 7.8, "type": "collision", "sim_time": 81.0, "x": 186.83, "y": -129.42, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 9.2, "type": "collision", "sim_time": 81.05, "x": 186.78, "y": -129.42, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 10.6, "type": "collision", "sim_time": 81.1, "x": 186.74, "y": -129.42, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 7.0, "type": "collision", "sim_time": 81.15, "x": 186.69, "y": -129.42, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 0.0, "type": "collision", "sim_time": 81.2, "x": 186.65, "y": -129.42, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 3.0, "type": "collision", "sim_time": 81.25, "x": 186.6, "y": -129.42, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 2.0, "type": "collision", "sim_time": 81.3, "x": 186.56, "y": -129.42, "route_completion": 0.6378}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 7.6, "type": "collision", "sim_time": 82.35, "x": 185.29, "y": -129.45, "route_completion": 0.6432}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 9.9, "type": "collision", "sim_time": 82.4, "x": 185.22, "y": -129.45, "route_completion": 0.6432}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 2.7, "type": "collision", "sim_time": 82.45, "x": 185.14, "y": -129.45, "route_completion": 0.6432}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 0.7, "type": "collision", "sim_time": 82.5, "x": 185.07, "y": -129.45, "route_completion": 0.6432}

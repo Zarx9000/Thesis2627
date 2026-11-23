@@ -1,0 +1,42 @@
+{
+ "episode": "S1_v_kmh50_s0",
+ "first_physical_visibility_t": 8.5,
+ "arms": {
+  "C90_mixed_native_sides": {
+   "target": {
+    "first_confirm_t": 8.7,
+    "range_at_confirm_m": 11.749535021463668,
+    "margin_m": -12.658901192528106,
+    "ttc_s": 0.8366967767914615,
+    "vis_latency_s": 0.1999999999999993,
+    "images_visible": 198,
+    "images_detected": 77
+   },
+   "fp_per_image": 0.008798185941043084
+  },
+  "REF_nuscenes_det1280": {
+   "target": {
+    "first_confirm_t": 8.7,
+    "range_at_confirm_m": 11.749535021463668,
+    "margin_m": -12.658901192528106,
+    "ttc_s": 0.8366967767914615,
+    "vis_latency_s": 0.1999999999999993,
+    "images_visible": 118,
+    "images_detected": 42
+   },
+   "fp_per_image": 0.035449735449735446
+  },
+  "REF_nuscenes_det1600": {
+   "target": {
+    "first_confirm_t": 8.7,
+    "range_at_confirm_m": 11.749535021463668,
+    "margin_m": -12.658901192528106,
+    "ttc_s": 0.8366967767914615,
+    "vis_latency_s": 0.1999999999999993,
+    "images_visible": 118,
+    "images_detected": 40
+   },
+   "fp_per_image": 0.0328042328042328
+  }
+ }
+}

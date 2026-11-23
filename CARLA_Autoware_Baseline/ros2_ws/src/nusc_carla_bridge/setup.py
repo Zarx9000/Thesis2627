@@ -1,3 +1,9 @@
+"""
+setup.py -- ament_python package definition of the CARLA -> Autoware bridge (nusc_carla_bridge).
+
+Installs the bridge node (console script `nusc_carla_bridge`), the sensor mappings in config/ and the launch files.
+Build inside the container: scripts/container.sh ws
+"""
 from glob import glob
 from setuptools import setup
 

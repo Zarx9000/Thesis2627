@@ -1,0 +1,35 @@
+{
+ "id": "S10",
+ "params": {
+  "v_kmh": 50.0,
+  "braking": false,
+  "seed": 0
+ },
+ "seed": 0,
+ "v_ego": 13.88888888888889,
+ "runup_m": 120.0,
+ "conflict": null,
+ "requirement_m": 24.408436213991774,
+ "targets": [
+  "target"
+ ],
+ "actors": [
+  {
+   "id": "target",
+   "kind": "static",
+   "bp": "vehicle.citroen.c3",
+   "tf": [
+    189.126,
+    129.454,
+    0.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  }
+ ],
+ "duration_after_trigger_s": 12.0
+}

@@ -1,0 +1,888 @@
+{
+ "run": "ff4_tiny_ORACLE_sil",
+ "samples": 124,
+ "stages": [
+  "/perception/object_recognition/detection/centerpoint/objects",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects",
+  "/perception/object_recognition/detection/clustering/clusters",
+  "/perception/object_recognition/detection/irregular_object/clusters",
+  "/perception/object_recognition/detection/irregular_object/objects",
+  "/perception/object_recognition/detection/radar/far_objects",
+  "/perception/object_recognition/detection/radar/sorted_objects"
+ ],
+ "targets": {
+  "bic_r10": {
+   "samples": 124,
+   "pts_median": 100.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.83,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.83,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "bic_r20": {
+   "samples": 124,
+   "pts_median": 38.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "bic_r30": {
+   "samples": 124,
+   "pts_median": 21.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "bic_r40": {
+   "samples": 124,
+   "pts_median": 8.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "car_r5": {
+   "samples": 124,
+   "pts_median": 1460.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "car_r10": {
+   "samples": 124,
+   "pts_median": 363.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "car_r20": {
+   "samples": 124,
+   "pts_median": 180.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "car_r30": {
+   "samples": 124,
+   "pts_median": 55.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "car_r40": {
+   "samples": 124,
+   "pts_median": 24.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "car_r50": {
+   "samples": 124,
+   "pts_median": 16.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "car_r60": {
+   "samples": 124,
+   "pts_median": 8.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "mot_r10": {
+   "samples": 124,
+   "pts_median": 88.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "mot_r20": {
+   "samples": 124,
+   "pts_median": 35.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "mot_r30": {
+   "samples": 124,
+   "pts_median": 22.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "mot_r40": {
+   "samples": 124,
+   "pts_median": 14.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r5_left": {
+   "samples": 124,
+   "pts_median": 202.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r5_right": {
+   "samples": 124,
+   "pts_median": 365.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r10_left": {
+   "samples": 124,
+   "pts_median": 112.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "ped_r10_right": {
+   "samples": 124,
+   "pts_median": 189.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.68,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.76
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.68,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.76
+   }
+  },
+  "ped_r20_left": {
+   "samples": 124,
+   "pts_median": 26.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.81,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.96
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.81,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.96
+   }
+  },
+  "ped_r20_right": {
+   "samples": 124,
+   "pts_median": 59.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r30_left": {
+   "samples": 124,
+   "pts_median": 16.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r30_right": {
+   "samples": 124,
+   "pts_median": 26.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "ped_r40_left": {
+   "samples": 124,
+   "pts_median": 7.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r40_right": {
+   "samples": 124,
+   "pts_median": 6.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r50_left": {
+   "samples": 124,
+   "pts_median": 5.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r50_right": {
+   "samples": 124,
+   "pts_median": 6.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r60_left": {
+   "samples": 124,
+   "pts_median": 2.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r60_right": {
+   "samples": 124,
+   "pts_median": 7.0,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/clusters": 0.0,
+    "/perception/object_recognition/detection/irregular_object/objects": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  }
+ }
+}

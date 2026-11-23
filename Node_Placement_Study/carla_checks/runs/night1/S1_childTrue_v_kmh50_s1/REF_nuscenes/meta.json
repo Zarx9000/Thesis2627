@@ -1,0 +1,154 @@
+{
+ "scenario": "S1",
+ "params": {
+  "v_kmh": 50,
+  "child": true,
+  "seed": 1
+ },
+ "seed": 1,
+ "arm": "REF_nuscenes",
+ "arm_variant": "REF_nuscenes",
+ "layout_sha256": "6e253d6ac0ec",
+ "git_commit": "518bf7e",
+ "carla_quality": "Low",
+ "weather": "ClearNoon",
+ "tick_s": 0.016666666666666666,
+ "ticks": 629,
+ "duration_s": 10.48,
+ "requirement_m": 24.408436213991774,
+ "targets": [
+  "target"
+ ],
+ "target_carla_ids": {
+  "target": 198,
+  "van": 199,
+  "parked0": 200,
+  "parked1": 201,
+  "parked2": 202
+ },
+ "first_frame": 25,
+ "cameras": [
+  {
+   "name": "CAM_FRONT_m00_c0",
+   "tier": "conv_64.6",
+   "mode": "conv1280",
+   "pod": "CAM_FRONT",
+   "fov": 64.6,
+   "net": [
+    1600,
+    900
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    1.7278,
+    0.0202,
+    1.504,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "CAM_FRONT_LEFT_m00_c0",
+   "tier": "conv_64.6",
+   "mode": "conv1280",
+   "pod": "CAM_FRONT_LEFT",
+   "fov": 64.6,
+   "net": [
+    1600,
+    900
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    1.5343,
+    0.5088,
+    1.5085,
+    0.0,
+    0.0,
+    55.0
+   ]
+  },
+  {
+   "name": "CAM_FRONT_RIGHT_m00_c0",
+   "tier": "conv_64.6",
+   "mode": "conv1280",
+   "pod": "CAM_FRONT_RIGHT",
+   "fov": 64.6,
+   "net": [
+    1600,
+    900
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    1.5643,
+    -0.5088,
+    1.5052,
+    0.0,
+    0.0,
+    -55.0
+   ]
+  },
+  {
+   "name": "CAM_BACK_LEFT_m00_c0",
+   "tier": "conv_64.6",
+   "mode": "conv1280",
+   "pod": "CAM_BACK_LEFT",
+   "fov": 64.6,
+   "net": [
+    1600,
+    900
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    1.033,
+    0.5038,
+    1.5243,
+    0.0,
+    0.0,
+    110.0
+   ]
+  },
+  {
+   "name": "CAM_BACK_RIGHT_m00_c0",
+   "tier": "conv_64.6",
+   "mode": "conv1280",
+   "pod": "CAM_BACK_RIGHT",
+   "fov": 64.6,
+   "net": [
+    1600,
+    900
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    1.0033,
+    -0.5038,
+    1.5242,
+    0.0,
+    0.0,
+    -110.0
+   ]
+  },
+  {
+   "name": "CAM_BACK_m00_c0",
+   "tier": "conv_89.3",
+   "mode": "conv1280",
+   "pod": "CAM_BACK",
+   "fov": 89.3,
+   "net": [
+    1600,
+    900
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    0.0023,
+    -0.0003,
+    1.4196,
+    0.0,
+    0.0,
+    180.0
+   ]
+  }
+ ],
+ "unpaired_images": 0,
+ "wall_s": 74.4
+}

@@ -1,0 +1,29 @@
+{
+ "scenario": "S2",
+ "params": {
+  "v_kmh": 50,
+  "farside": true,
+  "seed": 0
+ },
+ "seed": 0,
+ "arm": "Cb_mixed_multicrop",
+ "layout_sha256": "95a5dcf6332f",
+ "git_commit": "518bf7e",
+ "weather": "ClearNoon",
+ "quality": "Low",
+ "collision": true,
+ "impact_speed_kmh": 50.0,
+ "brake_command_t": 8.4,
+ "brake_onset_t": 8.9,
+ "min_ttc_s": 0.013,
+ "final_speed_kmh": 27.68,
+ "constants": {
+  "latency_s": 0.5,
+  "decel_ms2": 6.0,
+  "corridor_m": 1.4449999999999998,
+  "assoc_m": 1.5,
+  "predict": true,
+  "pred_window_s": 0.3
+ },
+ "wall_s": 129.8
+}

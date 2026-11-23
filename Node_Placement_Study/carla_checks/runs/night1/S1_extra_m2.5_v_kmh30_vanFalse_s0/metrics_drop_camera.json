@@ -1,0 +1,87 @@
+{
+ "episode": "S1_extra_m2.5_v_kmh30_vanFalse_s0",
+ "first_physical_visibility_t": 12.50909,
+ "arms": {
+  "C90_mixed_native_sides": {
+   "target": {
+    "first_confirm_t": 13.033333333333333,
+    "range_at_confirm_m": 18.549239413047292,
+    "margin_m": 7.7622023760102525,
+    "ttc_s": 2.183356811895049,
+    "vis_latency_s": 0.5242433333333327,
+    "images_visible": 392,
+    "images_detected": 157
+   },
+   "fp_per_image": 0.026344086021505377,
+   "dropped": [
+    "C90_ws_m04_c0"
+   ],
+   "dropped_unit": "C90_ws_m04_c0"
+  },
+  "C_mixed": {
+   "target": {
+    "first_confirm_t": 13.066666666666666,
+    "range_at_confirm_m": 18.549239413047292,
+    "margin_m": 7.7622023760102525,
+    "ttc_s": 2.183356811895049,
+    "vis_latency_s": 0.5575766666666659,
+    "images_visible": 389,
+    "images_detected": 160
+   },
+   "fp_per_image": 0.028817204301075268,
+   "dropped": [
+    "C_ws_m04_c0"
+   ],
+   "dropped_unit": "C_ws_m04_c0"
+  },
+  "Cb_mixed_multicrop": {
+   "target": {
+    "first_confirm_t": 13.766666666666666,
+    "range_at_confirm_m": 11.232641118895833,
+    "margin_m": 0.44560408185879297,
+    "ttc_s": 1.3166271911588043,
+    "vis_latency_s": 1.2575766666666652,
+    "images_visible": 331,
+    "images_detected": 109
+   },
+   "fp_per_image": 0.023655913978494623,
+   "dropped": [
+    "Cb_front_m00_c0"
+   ],
+   "dropped_unit": "Cb_front_m00_c0"
+  },
+  "REF_nuscenes_det1280": {
+   "target": {
+    "first_confirm_t": null,
+    "range_at_confirm_m": null,
+    "margin_m": null,
+    "ttc_s": null,
+    "vis_latency_s": null,
+    "images_visible": 4,
+    "images_detected": 2
+   },
+   "fp_per_image": 0.036290322580645164,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT_m00_c0"
+  },
+  "REF_nuscenes_det1600": {
+   "target": {
+    "first_confirm_t": null,
+    "range_at_confirm_m": null,
+    "margin_m": null,
+    "ttc_s": null,
+    "vis_latency_s": null,
+    "images_visible": 4,
+    "images_detected": 1
+   },
+   "fp_per_image": 0.03763440860215054,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT_m00_c0"
+  }
+ },
+ "drop_best": "camera"
+}

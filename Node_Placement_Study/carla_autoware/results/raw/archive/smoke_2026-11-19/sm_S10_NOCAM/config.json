@@ -1,0 +1,1 @@
+{"id":"sm_S10_NOCAM","layout":"REF_nuscenes","oracle":"","episode":"S10 v_kmh=50","route":"EP","mode":"nocam","sensor_mapping":"nuscenes_no_cameras","max_real_delta_s":0.25,"vehicles":0,"walkers":0,"seed":0,"weather":"ClearNoon","lockstep":false,"max_velocity":13.89}

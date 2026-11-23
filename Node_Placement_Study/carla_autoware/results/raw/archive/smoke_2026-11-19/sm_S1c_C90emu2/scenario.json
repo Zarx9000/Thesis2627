@@ -1,0 +1,16 @@
+{
+ "route": "EP",
+ "vehicles": 0,
+ "walkers": 0,
+ "seed": 0,
+ "weather": "ClearNoon",
+ "ego_spawn_carla": [
+  338.7682800292969,
+  217.9387969970703,
+  0.3,
+  0.0,
+  0.0,
+  270.03460693359375
+ ],
+ "episode_file": "/home/aw/baseline/results/raw/sm_S1c_C90emu2/episode.json"
+}

@@ -1,7 +1,9 @@
 # Archived scripts (superseded, kept for traceability)
 
 Not used by the current queue. They import `cc` / `scenarios` from `carla_checks/`, so run them from there if ever needed
-(`cd carla_checks; python archive/<script>.py`).
+(`cd carla_checks; python archive/<script>.py`). They are kept exactly as they were run: some still use the
+pre-merge location `D:/Uni/Node_Placement_Study` (the study moved into the Thesis2627 repository on 2026-11-23), so
+adjust that path, or use `paths.py` / `paths.sh` from `carla_checks/`, before reusing one.
 
 | Script | Was used for |
 |---|---|

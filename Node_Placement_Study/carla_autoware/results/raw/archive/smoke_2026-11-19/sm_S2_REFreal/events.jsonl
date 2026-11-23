@@ -1,0 +1,5 @@
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 47.600000709, "x": 338.3, "y": -138.5, "route_completion": 0.2343}
+{"actor": "target", "ego_speed": 7.24, "ego_front_to_conflict": 13.22, "type": "episode_trigger", "sim_time": 69.2, "x": 224.05, "y": -129.47, "route_completion": 0.5657}
+{"other_type": "vehicle.diamondback.century", "other_id": 216, "impulse": 8903.3, "type": "collision", "sim_time": 71.0, "x": 211.01, "y": -129.48, "route_completion": 0.6057}
+{"other_type": "vehicle.diamondback.century", "other_id": 216, "impulse": 20.5, "type": "collision", "sim_time": 71.2, "x": 210.13, "y": -129.47, "route_completion": 0.6057}
+{"other_type": "vehicle.diamondback.century", "other_id": 216, "impulse": 38.9, "type": "collision", "sim_time": 71.25, "x": 210.18, "y": -129.47, "route_completion": 0.6057}

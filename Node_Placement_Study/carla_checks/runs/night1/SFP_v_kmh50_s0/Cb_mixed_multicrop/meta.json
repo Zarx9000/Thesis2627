@@ -1,0 +1,531 @@
+{
+ "scenario": "SFP",
+ "params": {
+  "v_kmh": 50,
+  "lateral_m": 9.0,
+  "child": false,
+  "seed": 0
+ },
+ "seed": 0,
+ "arm": "Cb_mixed_multicrop",
+ "arm_variant": "Cb_mixed_multicrop",
+ "layout_sha256": "95a5dcf6332f",
+ "git_commit": "518bf7e",
+ "carla_quality": "Low",
+ "weather": "ClearNoon",
+ "tick_s": 0.016666666666666666,
+ "ticks": 802,
+ "duration_s": 13.36,
+ "requirement_m": 24.408436213991774,
+ "targets": [
+  "target"
+ ],
+ "target_carla_ids": {
+  "target": 198
+ },
+ "first_frame": 25,
+ "cameras": [
+  {
+   "name": "Cb_ws_m00_c0",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_ws",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 10.0,
+   "pose_ego": [
+    1.9911,
+    0.053,
+    1.3409,
+    0.0,
+    0.0,
+    30.018
+   ]
+  },
+  {
+   "name": "Cb_ws_m00_c1",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_ws",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 10.0,
+   "pose_ego": [
+    1.9911,
+    0.053,
+    1.3409,
+    0.0,
+    0.0,
+    18.0108
+   ]
+  },
+  {
+   "name": "Cb_ws_m00_c2",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_ws",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 10.0,
+   "pose_ego": [
+    1.9911,
+    0.053,
+    1.3409,
+    0.0,
+    0.0,
+    6.0036
+   ]
+  },
+  {
+   "name": "Cb_ws_m01_c0",
+   "tier": "wide_full",
+   "mode": "full",
+   "pod": "Cb_ws",
+   "fov": 120.3,
+   "net": [
+    256,
+    144
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    1.9911,
+    0.0,
+    1.3409,
+    0.0,
+    -15.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cb_ws_m02_c0",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_ws",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 10.0,
+   "pose_ego": [
+    1.9911,
+    -0.053,
+    1.3409,
+    0.0,
+    0.0,
+    -6.0036
+   ]
+  },
+  {
+   "name": "Cb_ws_m02_c1",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_ws",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 10.0,
+   "pose_ego": [
+    1.9911,
+    -0.053,
+    1.3409,
+    0.0,
+    0.0,
+    -18.0108
+   ]
+  },
+  {
+   "name": "Cb_ws_m02_c2",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_ws",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 10.0,
+   "pose_ego": [
+    1.9911,
+    -0.053,
+    1.3409,
+    0.0,
+    0.0,
+    -30.018
+   ]
+  },
+  {
+   "name": "Cb_fcl_m00_c0",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_fcl",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 10.0,
+   "pose_ego": [
+    3.4985,
+    0.8477,
+    0.5854,
+    0.0,
+    0.0,
+    92.0072
+   ]
+  },
+  {
+   "name": "Cb_fcl_m00_c1",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_fcl",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 10.0,
+   "pose_ego": [
+    3.4985,
+    0.8477,
+    0.5854,
+    0.0,
+    0.0,
+    80.0
+   ]
+  },
+  {
+   "name": "Cb_fcl_m00_c2",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_fcl",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 10.0,
+   "pose_ego": [
+    3.4985,
+    0.8477,
+    0.5854,
+    0.0,
+    0.0,
+    67.9928
+   ]
+  },
+  {
+   "name": "Cb_fcl_m01_c0",
+   "tier": "wide_full",
+   "mode": "full",
+   "pod": "Cb_fcl",
+   "fov": 120.3,
+   "net": [
+    256,
+    144
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    3.5596,
+    0.8369,
+    0.5854,
+    0.0,
+    6.9482,
+    50.0
+   ]
+  },
+  {
+   "name": "Cb_fcr_m00_c0",
+   "tier": "wide_full",
+   "mode": "full",
+   "pod": "Cb_fcr",
+   "fov": 120.3,
+   "net": [
+    256,
+    144
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    3.5592,
+    -0.8366,
+    0.5854,
+    0.0,
+    6.9482,
+    -50.0
+   ]
+  },
+  {
+   "name": "Cb_fcr_m01_c0",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_fcr",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 10.0,
+   "pose_ego": [
+    3.4982,
+    -0.8473,
+    0.5854,
+    0.0,
+    0.0,
+    -67.9928
+   ]
+  },
+  {
+   "name": "Cb_fcr_m01_c1",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_fcr",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 10.0,
+   "pose_ego": [
+    3.4982,
+    -0.8473,
+    0.5854,
+    0.0,
+    0.0,
+    -80.0
+   ]
+  },
+  {
+   "name": "Cb_fcr_m01_c2",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_fcr",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 10.0,
+   "pose_ego": [
+    3.4982,
+    -0.8473,
+    0.5854,
+    0.0,
+    0.0,
+    -92.0072
+   ]
+  },
+  {
+   "name": "Cb_mirl_m00_c0",
+   "tier": "mid",
+   "mode": "square",
+   "pod": "Cb_mirl",
+   "fov": 31.058,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    2.3608,
+    1.0179,
+    0.9736,
+    0.0,
+    -3.0,
+    155.0
+   ]
+  },
+  {
+   "name": "Cb_mirl_m01_c0",
+   "tier": "wide_full",
+   "mode": "full",
+   "pod": "Cb_mirl",
+   "fov": 120.3,
+   "net": [
+    256,
+    144
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    2.3608,
+    1.0179,
+    0.9416,
+    0.0,
+    -1.6005,
+    120.0
+   ]
+  },
+  {
+   "name": "Cb_mirr_m00_c0",
+   "tier": "wide_full",
+   "mode": "full",
+   "pod": "Cb_mirr",
+   "fov": 120.3,
+   "net": [
+    256,
+    144
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    2.3608,
+    -1.0179,
+    0.9739,
+    0.0,
+    -2.3776,
+    -120.0
+   ]
+  },
+  {
+   "name": "Cb_mirr_m01_c0",
+   "tier": "mid",
+   "mode": "square",
+   "pod": "Cb_mirr",
+   "fov": 31.058,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    2.3608,
+    -1.0179,
+    0.9419,
+    0.0,
+    -3.0,
+    -155.0
+   ]
+  },
+  {
+   "name": "Cb_front_m00_c0",
+   "tier": "wide_full",
+   "mode": "full",
+   "pod": "Cb_front",
+   "fov": 120.3,
+   "net": [
+    256,
+    144
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    3.7194,
+    -0.0025,
+    0.557,
+    0.0,
+    7.6261,
+    0.0
+   ]
+  },
+  {
+   "name": "Cb_rear_m00_c0",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_rear",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 15.0,
+   "pose_ego": [
+    -0.8291,
+    -0.0466,
+    1.2291,
+    0.0,
+    0.0,
+    198.0108
+   ]
+  },
+  {
+   "name": "Cb_rear_m00_c1",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_rear",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 15.0,
+   "pose_ego": [
+    -0.8291,
+    -0.0466,
+    1.2291,
+    0.0,
+    0.0,
+    186.0036
+   ]
+  },
+  {
+   "name": "Cb_rear_m01_c0",
+   "tier": "wide_full",
+   "mode": "full",
+   "pod": "Cb_rear",
+   "fov": 120.3,
+   "net": [
+    256,
+    144
+   ],
+   "rate": 30.0,
+   "pose_ego": [
+    -0.8291,
+    -0.0006,
+    1.2291,
+    0.0,
+    -8.4869,
+    180.0
+   ]
+  },
+  {
+   "name": "Cb_rear_m02_c0",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_rear",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 15.0,
+   "pose_ego": [
+    -0.8291,
+    0.0454,
+    1.2291,
+    0.0,
+    0.0,
+    173.9964
+   ]
+  },
+  {
+   "name": "Cb_rear_m02_c1",
+   "tier": "tele",
+   "mode": "bin2",
+   "pod": "Cb_rear",
+   "fov": 15.009,
+   "net": [
+    256,
+    256
+   ],
+   "rate": 15.0,
+   "pose_ego": [
+    -0.8291,
+    0.0454,
+    1.2291,
+    0.0,
+    0.0,
+    161.9892
+   ]
+  }
+ ],
+ "unpaired_images": 0,
+ "wall_s": 120.5
+}

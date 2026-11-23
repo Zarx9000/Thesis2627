@@ -1,0 +1,6 @@
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 50.900000758, "x": 337.85, "y": -136.98, "route_completion": 0.2316}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 51.900000773, "x": 336.29, "y": -134.01, "route_completion": 0.2429}
+{"actor": "target", "ego_speed": 6.36, "ego_front_to_conflict": 10.77, "type": "episode_trigger", "sim_time": 73.3, "x": 216.62, "y": -129.93, "route_completion": 0.5819}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 0.0, "type": "collision", "sim_time": 75.0, "x": 206.04, "y": -130.0, "route_completion": 0.6102}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 109.2, "type": "collision", "sim_time": 75.05, "x": 205.74, "y": -129.99, "route_completion": 0.6102}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 115.4, "type": "collision", "sim_time": 75.2, "x": 204.89, "y": -129.99, "route_completion": 0.6158}

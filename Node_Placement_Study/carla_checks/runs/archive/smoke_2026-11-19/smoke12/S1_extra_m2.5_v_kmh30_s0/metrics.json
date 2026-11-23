@@ -1,0 +1,30 @@
+{
+ "episode": "S1_extra_m2.5_v_kmh30_s0",
+ "first_physical_visibility_t": 14.68255,
+ "arms": {
+  "REF_nuscenes_det1280": {
+   "target": {
+    "first_confirm_t": 14.9,
+    "range_at_confirm_m": 7.85925252354602,
+    "margin_m": -2.9277845134910194,
+    "ttc_s": 0.9165889013150693,
+    "vis_latency_s": 0.21744999999999948,
+    "images_visible": 251,
+    "images_detected": 40
+   },
+   "fp_per_image": 0.050627240143369175
+  },
+  "REF_nuscenes_det1600": {
+   "target": {
+    "first_confirm_t": 14.933333333333334,
+    "range_at_confirm_m": 7.578375086056602,
+    "margin_m": -3.2086619509804377,
+    "ttc_s": 0.8832503780692037,
+    "vis_latency_s": 0.2507833333333327,
+    "images_visible": 251,
+    "images_detected": 48
+   },
+   "fp_per_image": 0.04838709677419355
+  }
+ }
+}

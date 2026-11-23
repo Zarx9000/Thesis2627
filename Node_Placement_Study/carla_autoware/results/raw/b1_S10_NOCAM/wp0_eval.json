@@ -1,0 +1,46 @@
+{
+ "run": "b1_S10_NOCAM",
+ "samples": 176,
+ "false_objects_per_sample": 1.25,
+ "cells": {
+  "vehicle 0-18": {
+   "n": 92,
+   "found": 92,
+   "class_ok": 92,
+   "unknown": 0,
+   "found_rate": 1.0,
+   "class_ok_rate": 1.0,
+   "unknown_rate": 0.0
+  },
+  "vehicle 18-36": {
+   "n": 7,
+   "found": 7,
+   "class_ok": 7,
+   "unknown": 0,
+   "found_rate": 1.0,
+   "class_ok_rate": 1.0,
+   "unknown_rate": 0.0
+  },
+  "vehicle 36-54": {
+   "n": 5,
+   "found": 5,
+   "class_ok": 5,
+   "unknown": 0,
+   "found_rate": 1.0,
+   "class_ok_rate": 1.0,
+   "unknown_rate": 0.0
+  },
+  "vehicle 54-80": {
+   "n": 8,
+   "found": 6,
+   "class_ok": 6,
+   "unknown": 0,
+   "found_rate": 0.75,
+   "class_ok_rate": 0.75,
+   "unknown_rate": 0.0
+  }
+ },
+ "labels": {
+  "vehicle->car": 110
+ }
+}

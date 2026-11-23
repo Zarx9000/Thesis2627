@@ -1,0 +1,43 @@
+{
+ "route": "EP",
+ "mode": "full",
+ "outcome": "target_hit",
+ "route_completion": 0.6441,
+ "route_completion_ref_measured": 0.6441,
+ "infraction_score": 0.125,
+ "driving_score": 0.0805,
+ "infractions": {
+  "mrm": 3,
+  "episode_trigger": 1,
+  "episode_target_hit": 1,
+  "collision_pedestrian": 3,
+  "episode_actor_done": 1,
+  "mrm_requested": 1
+ },
+ "km_driven": 0.229,
+ "sim_duration_s": 56.1,
+ "wall_duration_s": 1600.4,
+ "real_time_factor": 0.035,
+ "vram_peak_mib": 4615.0,
+ "vram_mean_mib": 4572,
+ "scenario": {
+  "seed": 0,
+  "vehicles_spawned": 0,
+  "walkers_spawned": 0,
+  "weather": "ClearNoon",
+  "ego_type": "vehicle.toyota.prius",
+  "map": "Carla/Maps/Town01"
+ },
+ "tick_stats_last": {
+  "sim_time": 79.5,
+  "wall_ms_per_tick": 635.1,
+  "rtf": 0.079,
+  "lockstep_lags": {
+   "/control/command/control_cmd": 0.0,
+   "/perception/object_recognition/objects": 0.1,
+   "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": 0.25,
+   "/planning/trajectory": 0.05
+  },
+  "lockstep_wait_s": 1058.7
+ }
+}

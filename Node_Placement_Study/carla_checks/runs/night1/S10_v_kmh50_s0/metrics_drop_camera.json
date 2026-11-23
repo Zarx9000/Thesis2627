@@ -1,0 +1,87 @@
+{
+ "episode": "S10_v_kmh50_s0",
+ "first_physical_visibility_t": 4.57109,
+ "arms": {
+  "C90_mixed_native_sides": {
+   "target": {
+    "first_confirm_t": 4.633333333333333,
+    "range_at_confirm_m": 97.36880993849758,
+    "margin_m": 72.9603737245058,
+    "ttc_s": 7.010554315386098,
+    "vis_latency_s": 0.062243333333332984,
+    "images_visible": 828,
+    "images_detected": 209
+   },
+   "fp_per_image": 0.027142857142857142,
+   "dropped": [
+    "C90_ws_m04_c0"
+   ],
+   "dropped_unit": "C90_ws_m04_c0"
+  },
+  "C_mixed": {
+   "target": {
+    "first_confirm_t": 4.666666666666667,
+    "range_at_confirm_m": 97.36880993849758,
+    "margin_m": 72.9603737245058,
+    "ttc_s": 7.010554315386098,
+    "vis_latency_s": 0.09557666666666709,
+    "images_visible": 855,
+    "images_detected": 231
+   },
+   "fp_per_image": 0.030307692307692306,
+   "dropped": [
+    "C_ws_m04_c0"
+   ],
+   "dropped_unit": "C_ws_m04_c0"
+  },
+  "Cb_mixed_multicrop": {
+   "target": {
+    "first_confirm_t": 4.766666666666667,
+    "range_at_confirm_m": 95.51690976590102,
+    "margin_m": 71.10847355190924,
+    "ttc_s": 6.877217502976495,
+    "vis_latency_s": 0.19557666666666673,
+    "images_visible": 622,
+    "images_detected": 134
+   },
+   "fp_per_image": 0.021004098360655737,
+   "dropped": [
+    "Cb_ws_m02_c0"
+   ],
+   "dropped_unit": "Cb_ws_m02_c0"
+  },
+  "REF_nuscenes_det1280": {
+   "target": {
+    "first_confirm_t": 12.166666666666666,
+    "range_at_confirm_m": 10.038600787099115,
+    "margin_m": -14.369835426892658,
+    "ttc_s": -0.7227792566676494,
+    "vis_latency_s": 7.595576666666666,
+    "images_visible": 17,
+    "images_detected": 7
+   },
+   "fp_per_image": 0.035256410256410256,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT_m00_c0"
+  },
+  "REF_nuscenes_det1600": {
+   "target": {
+    "first_confirm_t": 12.166666666666666,
+    "range_at_confirm_m": 10.038600787099115,
+    "margin_m": -14.369835426892658,
+    "ttc_s": -0.7227792566676494,
+    "vis_latency_s": 7.595576666666666,
+    "images_visible": 17,
+    "images_detected": 7
+   },
+   "fp_per_image": 0.035256410256410256,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT_m00_c0"
+  }
+ },
+ "drop_best": "camera"
+}

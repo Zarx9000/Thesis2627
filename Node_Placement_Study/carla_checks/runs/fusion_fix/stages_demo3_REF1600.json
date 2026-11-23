@@ -1,0 +1,131 @@
+{
+ "nodes": [
+  "/tensorrt_yolox_0",
+  "/tensorrt_yolox_1",
+  "/tensorrt_yolox_2",
+  "/tensorrt_yolox_3",
+  "/tensorrt_yolox_4",
+  "/tensorrt_yolox_5"
+ ],
+ "topics": {
+  "/perception/object_recognition/detection/centerpoint/objects": {
+   "type": "DetectedObjects",
+   "msgs": 0,
+   "rate_per_sim_s": null,
+   "mean_objects": null,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 0,
+   "rate_per_sim_s": null,
+   "mean_objects": null,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": {
+   "type": "DetectedObjects",
+   "msgs": 0,
+   "rate_per_sim_s": null,
+   "mean_objects": null,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask0": {
+   "type": "Image",
+   "msgs": 24,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask1": {
+   "type": "Image",
+   "msgs": 25,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask2": {
+   "type": "Image",
+   "msgs": 25,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask3": {
+   "type": "Image",
+   "msgs": 24,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask4": {
+   "type": "Image",
+   "msgs": 24,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask5": {
+   "type": "Image",
+   "msgs": 24,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/objects": {
+   "type": "DetectedObjects",
+   "msgs": 0,
+   "rate_per_sim_s": null,
+   "mean_objects": null,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois0": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 24,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois1": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 25,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois2": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 25,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois3": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 24,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois4": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 24,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois5": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 24,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/objects": {
+   "type": "PredictedObjects",
+   "msgs": 0,
+   "rate_per_sim_s": null,
+   "mean_objects": null,
+   "labels": {}
+  }
+ }
+}

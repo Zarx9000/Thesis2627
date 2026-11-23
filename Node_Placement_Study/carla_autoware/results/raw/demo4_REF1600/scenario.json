@@ -1,0 +1,17 @@
+{
+ "route": "EP",
+ "vehicles": 0,
+ "walkers": 0,
+ "seed": 0,
+ "weather": "ClearNoon",
+ "ego_spawn_carla": [
+  280.6184997558594,
+  330.6089172363281,
+  0.3,
+  0.0,
+  0.0,
+  0.006118634715676308
+ ],
+ "episode_file": "/home/aw/baseline/results/raw/demo4_REF1600/episode.json",
+ "carla_log": "D:/Uni/Node_Placement_Study/carla_autoware/results/raw/demo4_REF1600/carla.log"
+}

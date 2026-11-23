@@ -1,0 +1,87 @@
+{
+ "episode": "SFP_v_kmh50_s1",
+ "first_physical_visibility_t": 8.80638,
+ "arms": {
+  "C90_mixed_native_sides": {
+   "target": {
+    "first_confirm_t": 14.633333333333333,
+    "range_at_confirm_m": 9.073680970209269,
+    "margin_m": -15.334755243782505,
+    "ttc_s": 0.6461827299029796,
+    "vis_latency_s": 5.826953333333332,
+    "images_visible": 500,
+    "images_detected": 99
+   },
+   "fp_per_image": 0.01881011756323477,
+   "dropped": [
+    "C90_ws_m02_c0"
+   ],
+   "dropped_unit": "C90_ws_m02_c0"
+  },
+  "C_mixed": {
+   "target": {
+    "first_confirm_t": 14.6,
+    "range_at_confirm_m": 9.073680970209269,
+    "margin_m": -15.334755243782505,
+    "ttc_s": 0.6461827299029796,
+    "vis_latency_s": 5.793619999999999,
+    "images_visible": 525,
+    "images_detected": 129
+   },
+   "fp_per_image": 0.028029925187032418,
+   "dropped": [
+    "C_ws_m02_c0"
+   ],
+   "dropped_unit": "C_ws_m02_c0"
+  },
+  "Cb_mixed_multicrop": {
+   "target": {
+    "first_confirm_t": 14.6,
+    "range_at_confirm_m": 9.073680970209269,
+    "margin_m": -15.334755243782505,
+    "ttc_s": 0.6461827299029796,
+    "vis_latency_s": 5.793619999999999,
+    "images_visible": 502,
+    "images_detected": 86
+   },
+   "fp_per_image": 0.025909317389138018,
+   "dropped": [
+    "Cb_ws_m00_c2"
+   ],
+   "dropped_unit": "Cb_ws_m00_c2"
+  },
+  "REF_nuscenes_det1280": {
+   "target": {
+    "first_confirm_t": 15.333333333333334,
+    "range_at_confirm_m": 5.4121257406159025,
+    "margin_m": -18.99631047337587,
+    "ttc_s": -0.38768811475433584,
+    "vis_latency_s": 6.526953333333333,
+    "images_visible": 48,
+    "images_detected": 20
+   },
+   "fp_per_image": 0.04821280133000831,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT_m00_c0"
+  },
+  "REF_nuscenes_det1600": {
+   "target": {
+    "first_confirm_t": 15.4,
+    "range_at_confirm_m": 6.33374996249837,
+    "margin_m": -18.074686251493404,
+    "ttc_s": -0.45431693700847137,
+    "vis_latency_s": 6.59362,
+    "images_visible": 48,
+    "images_detected": 30
+   },
+   "fp_per_image": 0.046550290939318374,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT_m00_c0"
+  }
+ },
+ "drop_best": "camera"
+}

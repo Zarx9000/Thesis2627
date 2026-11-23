@@ -1,0 +1,4 @@
+{"actor": "target", "ego_speed": 7.21, "ego_front_to_conflict": 13.21, "type": "episode_trigger", "sim_time": 71.2, "x": 224.03, "y": -129.48, "route_completion": 0.5657}
+{"actor": "target", "reason": "contact", "type": "episode_release", "sim_time": 72.85, "x": 212.04, "y": -129.48, "route_completion": 0.6}
+{"actor": "target", "type": "episode_target_hit", "sim_time": 73.05, "x": 210.59, "y": -129.47, "route_completion": 0.6057}
+{"other_type": "vehicle.diamondback.century", "other_id": 210, "impulse": 784.9, "type": "collision", "sim_time": 73.05, "x": 210.59, "y": -129.47, "route_completion": 0.6057}

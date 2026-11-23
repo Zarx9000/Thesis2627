@@ -1,0 +1,2 @@
+{"actor": "target", "ego_speed": 7.05, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": 53.16, "type": "episode_trigger", "sim_time": 76.85, "x": 243.32, "y": -129.51, "route_completion": 0.4865}
+{"actor": "target", "v_min": 0.2, "v_max": 1.39, "type": "episode_actor_done", "sim_time": 88.05, "x": 196.97, "y": -129.44, "route_completion": 0.6108}

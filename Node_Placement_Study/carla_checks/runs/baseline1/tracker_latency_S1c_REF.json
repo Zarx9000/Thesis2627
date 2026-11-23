@@ -1,0 +1,106 @@
+{
+ "note": "latency = sim time at arrival - header stamp [s sim]; interval = sim time between arrivals [s sim]",
+ "centerpoint": {
+  "latency": {
+   "n": 33,
+   "mean": -2.288,
+   "p50": 0.15,
+   "p90": 0.15,
+   "max": 0.15
+  },
+  "interval": {
+   "n": 32,
+   "mean": 1.338,
+   "p50": 0.1,
+   "p90": 0.15,
+   "max": 39.9
+  }
+ },
+ "centerpoint_validated": {
+  "latency": null,
+  "interval": null
+ },
+ "camera_lidar_fusion": {
+  "latency": {
+   "n": 31,
+   "mean": -1.126,
+   "p50": 0.15,
+   "p90": 0.2,
+   "max": 0.2
+  },
+  "interval": {
+   "n": 30,
+   "mean": 1.427,
+   "p50": 0.1,
+   "p90": 0.2,
+   "max": 39.75
+  }
+ },
+ "camera_lidar_fusion_irregular": {
+  "latency": {
+   "n": 33,
+   "mean": -2.276,
+   "p50": 0.15,
+   "p90": 0.15,
+   "max": 0.2
+  },
+  "interval": {
+   "n": 32,
+   "mean": 1.338,
+   "p50": 0.1,
+   "p90": 0.15,
+   "max": 39.95
+  }
+ },
+ "radar_far": {
+  "latency": {
+   "n": 63,
+   "mean": -0.63,
+   "p50": 0.0,
+   "p90": 0.0,
+   "max": 0.0
+  },
+  "interval": {
+   "n": 62,
+   "mean": 0.69,
+   "p50": 0.05,
+   "p90": 0.05,
+   "max": 39.75
+  }
+ },
+ "camera_vru": {
+  "latency": null,
+  "interval": null
+ },
+ "tracker_output_age": null,
+ "tracker_debug_ms": {
+  "input_latency_ms": {
+   "n": 31,
+   "mean": 140.323,
+   "p50": 150.0,
+   "p90": 150.0,
+   "max": 200.0
+  },
+  "pipeline_latency_ms": {
+   "n": 25,
+   "mean": 210.0,
+   "p50": 200.0,
+   "p90": 300.0,
+   "max": 300.0
+  },
+  "meas_to_tracked_object_ms": {
+   "n": 25,
+   "mean": 0.0,
+   "p50": 0.0,
+   "p90": 0.0,
+   "max": 0.0
+  },
+  "processing_latency_ms": {
+   "n": 25,
+   "mean": 82.0,
+   "p50": 50.0,
+   "p90": 200.0,
+   "max": 200.0
+  }
+ }
+}

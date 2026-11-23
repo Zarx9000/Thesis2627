@@ -1,0 +1,88 @@
+{
+ "sources": {
+  "node_ms": 23.84,
+  "node_ms_alt": 29.0,
+  "node_mj": 9.4,
+  "refs": "[2] ST model zoo yolov8n model card; [3] Ultralytics/ST case study (parent report)"
+ },
+ "assumed": {
+  "box_bytes": 16,
+  "header_bytes": 8,
+  "yuv_bytes_per_px": 2
+ },
+ "arms": {
+  "C90_mixed_native_sides": {
+   "cameras": 35,
+   "modules": 35,
+   "images_per_s": 1050.0,
+   "central_gpu_s_per_s": 0.0,
+   "central_gpu_s_per_s_if_central": null,
+   "node_busy_share": 0.72,
+   "nodes_inference_power_W_total": 9.87,
+   "data_MB_per_s": 0.01,
+   "detections_per_image": 0.09706761492475778
+  },
+  "C_mixed": {
+   "cameras": 25,
+   "modules": 25,
+   "images_per_s": 750.0,
+   "central_gpu_s_per_s": 0.0,
+   "central_gpu_s_per_s_if_central": null,
+   "node_busy_share": 0.72,
+   "nodes_inference_power_W_total": 7.05,
+   "data_MB_per_s": 0.0075,
+   "detections_per_image": 0.12833910533910534
+  },
+  "Cb_mixed_multicrop": {
+   "cameras": 25,
+   "modules": 15,
+   "images_per_s": 450.0,
+   "central_gpu_s_per_s": 0.0,
+   "central_gpu_s_per_s_if_central": null,
+   "node_busy_share": 0.72,
+   "nodes_inference_power_W_total": 4.23,
+   "data_MB_per_s": 0.0045,
+   "detections_per_image": 0.13012009349080952
+  },
+  "REF_nuscenes": {
+   "cameras": 6,
+   "images_per_s": 180.0,
+   "central_gpu_s_per_s": null,
+   "data_MB_per_s": 518.4,
+   "detections_per_image": 0.3119708994708995
+  }
+ },
+ "gpu_ms_per_image_measured": {},
+ "scaling": [
+  {
+   "cameras": 6,
+   "data_MB_per_s_central_1600x900": 518.4,
+   "central_gpu_s_per_s_edge": 0.0,
+   "data_MB_per_s_edge_5_boxes": 0.0158
+  },
+  {
+   "cameras": 12,
+   "data_MB_per_s_central_1600x900": 1036.8,
+   "central_gpu_s_per_s_edge": 0.0,
+   "data_MB_per_s_edge_5_boxes": 0.0317
+  },
+  {
+   "cameras": 24,
+   "data_MB_per_s_central_1600x900": 2073.6,
+   "central_gpu_s_per_s_edge": 0.0,
+   "data_MB_per_s_edge_5_boxes": 0.0634
+  },
+  {
+   "cameras": 35,
+   "data_MB_per_s_central_1600x900": 3024.0,
+   "central_gpu_s_per_s_edge": 0.0,
+   "data_MB_per_s_edge_5_boxes": 0.0924
+  },
+  {
+   "cameras": 48,
+   "data_MB_per_s_central_1600x900": 4147.2,
+   "central_gpu_s_per_s_edge": 0.0,
+   "data_MB_per_s_edge_5_boxes": 0.1267
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "S1",
+ "params": {
+  "v_kmh": 30.0,
+  "child": false,
+  "seed": 0,
+  "extra_m": 2.5,
+  "van": false
+ },
+ "seed": 0,
+ "v_ego": 8.333333333333334,
+ "runup_m": 120.0,
+ "conflict": [
+  202.14315795898438,
+  129.45989990234375
+ ],
+ "requirement_m": 10.78703703703704,
+ "targets": [
+  "target"
+ ],
+ "actors": [
+  {
+   "id": "target",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0001",
+   "tf": [
+    202.284,
+    124.46,
+    1.0,
+    0.0,
+    0.0,
+    90.026
+   ],
+   "speed": 1.3888888888888888,
+   "direction": [
+    -0.0004468838160391897,
+    0.9999998807907104
+   ],
+   "walk_s": 8.0,
+   "trigger": {
+    "kind": "ttc",
+    "t_actor": 3.601,
+    "jitter": 0.084
+   }
+  },
+  {
+   "id": "parked0",
+   "kind": "static",
+   "bp": "vehicle.audi.a2",
+   "tf": [
+    215.644,
+    126.966,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "parked1",
+   "kind": "static",
+   "bp": "vehicle.audi.a2",
+   "tf": [
+    198.544,
+    126.958,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "parked2",
+   "kind": "static",
+   "bp": "vehicle.audi.a2",
+   "tf": [
+    192.644,
+    126.956,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  }
+ ],
+ "duration_after_trigger_s": 12.0
+}

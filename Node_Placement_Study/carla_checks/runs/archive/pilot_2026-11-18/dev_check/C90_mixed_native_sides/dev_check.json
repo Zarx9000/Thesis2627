@@ -1,0 +1,23 @@
+{
+ "arm": "C90_mixed_native_sides",
+ "ego_bbox_extent_m": [
+  4.513522624969482,
+  2.006814479827881,
+  1.5248334407806396
+ ],
+ "ego_bbox_location_m": [
+  0.001992187462747097,
+  -0.0003808593610301614,
+  0.724169135093689
+ ],
+ "tick_s_median": 0.0211029052734375,
+ "cameras": 35,
+ "gpu_mib_before": 3412,
+ "gpu_mib_after": 5645,
+ "instance_id_equals_actor_id_share": 1.0,
+ "height_ratio_mask_over_lens_model": [
+  0.7923573868955327,
+  1.0097847850560753
+ ],
+ "centre_offset_px_max": 1.2548495531511321
+}

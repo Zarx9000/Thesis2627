@@ -1,0 +1,12 @@
+{"actor": "oncoming_car", "ego_speed": 0.52, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": null, "type": "episode_trigger", "sim_time": 29.1, "x": 279.3, "y": -330.59, "route_completion": 0.0042}
+{"actor": "oncoming_cyclist", "ego_speed": 0.52, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": null, "type": "episode_trigger", "sim_time": 29.1, "x": 279.3, "y": -330.59, "route_completion": 0.0042}
+{"actor": "oncoming_motorcycle", "ego_speed": 2.78, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": null, "type": "episode_trigger", "sim_time": 33.1, "x": 285.33, "y": -330.61, "route_completion": 0.0167}
+{"actor": "oncoming_car", "reason": "path_end", "v_min": 6.94, "v_max": 6.94, "type": "episode_release", "sim_time": 57.85, "x": 396.6, "y": -310.51, "route_completion": 0.2708}
+{"actor": "target", "ego_speed": 5.44, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": 23.74, "type": "episode_trigger", "sim_time": 59.2, "x": 396.5, "y": -303.57, "route_completion": 0.2875}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 62.500000931, "x": 396.29, "y": -283.91, "route_completion": 0.3292}
+{"type": "mrm", "state": 3, "behavior": 2, "sim_time": 62.900000937, "x": 396.3, "y": -283.28, "route_completion": 0.3292}
+{"actor": "oncoming_motorcycle", "reason": "path_end", "v_min": 8.33, "v_max": 8.33, "type": "episode_release", "sim_time": 63.7, "x": 396.3, "y": -283.36, "route_completion": 0.3292}
+{"actor": "target", "v_min": 0.26, "v_max": 1.39, "type": "episode_actor_done", "sim_time": 67.45, "x": 396.31, "y": -283.43, "route_completion": 0.3292}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 78.000001162, "x": 396.32, "y": -283.43, "route_completion": 0.3292}
+{"type": "mrm", "state": 3, "behavior": 2, "sim_time": 78.100001163, "x": 396.32, "y": -283.43, "route_completion": 0.3292}
+{"actor": "oncoming_cyclist", "reason": "path_end", "v_min": 4.17, "v_max": 4.17, "type": "episode_release", "sim_time": 90.25, "x": 396.32, "y": -283.43, "route_completion": 0.3292}

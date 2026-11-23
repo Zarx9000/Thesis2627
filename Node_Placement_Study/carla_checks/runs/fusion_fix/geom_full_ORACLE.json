@@ -1,0 +1,131 @@
+{
+ "cam3/car": {
+  "rois": 156,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.42,
+   0.52,
+   0.56
+  ],
+  "inside_gate_pass": 0.92,
+  "centre_offset_px_median": [
+   1.7,
+   -3.6
+  ],
+  "width_ratio_cluster_to_roi_median": 0.69,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.208,
+   -0.078,
+   -0.122,
+   -0.171
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 12,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 0.08
+ },
+ "cam3/pedestrian": {
+  "rois": 96,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.06,
+   0.16,
+   0.67
+  ],
+  "inside_gate_pass": 0.0,
+  "centre_offset_px_median": [
+   -1.05,
+   8.85
+  ],
+  "width_ratio_cluster_to_roi_median": 3.2249999999999996,
+  "overflow_share_median_left_top_right_bottom": [
+   1.392,
+   -0.173,
+   0.721,
+   0.223
+  ],
+  "worst_side_counts": {
+   "left": 72,
+   "top": 0,
+   "right": 24,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 0.5,
+  "share_iou_over_0_65": 0.38
+ },
+ "cam4/pedestrian": {
+  "rois": 24,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.7,
+   0.7,
+   0.7
+  ],
+  "inside_gate_pass": 0.5,
+  "centre_offset_px_median": [
+   1.15,
+   -7.800000000000001
+  ],
+  "width_ratio_cluster_to_roi_median": 1.055,
+  "overflow_share_median_left_top_right_bottom": [
+   0.01,
+   -0.054,
+   0.044,
+   -0.128
+  ],
+  "worst_side_counts": {
+   "left": 12,
+   "top": 0,
+   "right": 0,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 1.0
+ },
+ "cam5/pedestrian": {
+  "rois": 12,
+  "no_cluster_in_view": 0,
+  "iou_p25_p50_p75": [
+   0.59,
+   0.59,
+   0.59
+  ],
+  "inside_gate_pass": 0.0,
+  "centre_offset_px_median": [
+   12.7,
+   -8.3
+  ],
+  "width_ratio_cluster_to_roi_median": 1.4,
+  "overflow_share_median_left_top_right_bottom": [
+   -0.003,
+   -0.089,
+   0.401,
+   -0.133
+  ],
+  "worst_side_counts": {
+   "left": 0,
+   "top": 0,
+   "right": 12,
+   "bottom": 0
+  },
+  "share_iou_over_0_2": 1.0,
+  "share_iou_over_0_65": 0.0
+ },
+ "_counts": {
+  "cluster_frames_matched": 12,
+  "camera_infos": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "clusters_buffered": 4,
+  "roi_stamps_buffered": 9
+ }
+}

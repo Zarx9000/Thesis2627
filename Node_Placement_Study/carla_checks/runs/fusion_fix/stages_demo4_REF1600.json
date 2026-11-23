@@ -1,0 +1,271 @@
+{
+ "nodes": [
+  "/perception/object_recognition/detection/centerpoint/lidar_centerpoint",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/detected_object_feature_remover",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/low_intensity_cluster_filter_node",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/roi_cluster_fusion",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/transform_listener_impl_59e389cb4f20",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/transform_listener_impl_62e07d336430",
+  "/perception/object_recognition/detection/clustering/euclidean_cluster",
+  "/perception/object_recognition/detection/clustering/euclidean_cluster_container",
+  "/perception/object_recognition/detection/irregular_object/crop_box_filter",
+  "/perception/object_recognition/detection/irregular_object/detected_object_feature_remover",
+  "/perception/object_recognition/detection/irregular_object/ground_filter",
+  "/perception/object_recognition/detection/irregular_object/roi_pointcloud_fusion",
+  "/perception/object_recognition/detection/irregular_object/transform_listener_impl_6168b95151d0",
+  "/perception/object_recognition/detection/object_lanelet_filter",
+  "/perception/object_recognition/detection/radar/detected_object_sorter",
+  "/perception/object_recognition/detection/radar/object_lanelet_filter",
+  "/perception/object_recognition/detection/voxel_based_compare_map_filter",
+  "/perception/object_recognition/detection/voxel_grid_downsample_filter",
+  "/perception/object_recognition/prediction/map_based_prediction",
+  "/perception/object_recognition/prediction/transform_listener_impl_620df466d280",
+  "/perception/object_recognition/tracking/multi_object_tracker",
+  "/perception/object_recognition/tracking/transform_listener_impl_62334652fca0",
+  "/perception/obstacle_segmentation/common_ground_filter",
+  "/perception/obstacle_segmentation/crop_box_filter",
+  "/perception/obstacle_segmentation/occupancy_grid_based_outlier_filter",
+  "/perception/occupancy_grid_map/occupancy_grid_map_node",
+  "/system/topic_state_monitor_pose_twist_fusion_filter_pose",
+  "/tensorrt_yolox_0",
+  "/tensorrt_yolox_1",
+  "/tensorrt_yolox_2",
+  "/tensorrt_yolox_3",
+  "/tensorrt_yolox_4",
+  "/tensorrt_yolox_5"
+ ],
+ "topics": {
+  "/perception/object_recognition/detection/camera_only/objects": {
+   "type": "DetectedObjects",
+   "msgs": 0,
+   "rate_per_sim_s": null,
+   "mean_objects": null,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/centerpoint/objects": {
+   "type": "DetectedObjects",
+   "msgs": 22,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 19,
+   "rate_per_sim_s": 9.0,
+   "mean_objects": 41.47,
+   "labels": {
+    "unknown": 788
+   }
+  },
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 19,
+   "rate_per_sim_s": 9.0,
+   "mean_objects": 41.47,
+   "labels": {
+    "unknown": 788
+   }
+  },
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": {
+   "type": "DetectedObjects",
+   "msgs": 19,
+   "rate_per_sim_s": 9.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/unfiltered/objects": {
+   "type": "DetectedObjects",
+   "msgs": 19,
+   "rate_per_sim_s": 9.0,
+   "mean_objects": 41.47,
+   "labels": {
+    "unknown": 788
+   }
+  },
+  "/perception/object_recognition/detection/clustering/clusters": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 20,
+   "rate_per_sim_s": 9.05,
+   "mean_objects": 41.45,
+   "labels": {
+    "unknown": 829
+   }
+  },
+  "/perception/object_recognition/detection/irregular_object/clusters": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 22,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/irregular_object/crop_box_filter/crop_box_polygon": {
+   "type": "PolygonStamped",
+   "msgs": 22,
+   "rate_per_sim_s": 8.57,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/irregular_object/cropped_range/pointcloud": {
+   "type": "PointCloud2",
+   "msgs": 22,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/irregular_object/input/concatenation_info": {
+   "type": "ConcatenatedPointCloudInfo",
+   "msgs": 0,
+   "rate_per_sim_s": null,
+   "mean_objects": null,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/irregular_object/objects": {
+   "type": "DetectedObjects",
+   "msgs": 22,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/irregular_object/obstacle_segmentation/pointcloud": {
+   "type": "PointCloud2",
+   "msgs": 22,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask0": {
+   "type": "Image",
+   "msgs": 22,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask1": {
+   "type": "Image",
+   "msgs": 21,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask2": {
+   "type": "Image",
+   "msgs": 21,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask3": {
+   "type": "Image",
+   "msgs": 21,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask4": {
+   "type": "Image",
+   "msgs": 21,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask5": {
+   "type": "Image",
+   "msgs": 21,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/objects": {
+   "type": "DetectedObjects",
+   "msgs": 0,
+   "rate_per_sim_s": null,
+   "mean_objects": null,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/pointcloud_map_filtered/pointcloud": {
+   "type": "PointCloud2",
+   "msgs": 20,
+   "rate_per_sim_s": 9.05,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/radar/far_objects": {
+   "type": "DetectedObjects",
+   "msgs": 44,
+   "rate_per_sim_s": 20.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/radar/sorted_objects": {
+   "type": "DetectedObjects",
+   "msgs": 44,
+   "rate_per_sim_s": 20.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois0": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 22,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois1": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 21,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois2": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 21,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois3": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 21,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois4": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 21,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois5": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 21,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/objects": {
+   "type": "PredictedObjects",
+   "msgs": 17,
+   "rate_per_sim_s": 7.8,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/prediction/maneuver": {
+   "type": "MarkerArray",
+   "msgs": 17,
+   "rate_per_sim_s": null,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/tracking/objects": {
+   "type": "TrackedObjects",
+   "msgs": 17,
+   "rate_per_sim_s": 7.8,
+   "mean_objects": 0.0,
+   "labels": {}
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "_counts": {
+  "cluster_frames_matched": 41,
+  "camera_infos": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "clusters_buffered": 12,
+  "roi_stamps_buffered": 8
+ }
+}

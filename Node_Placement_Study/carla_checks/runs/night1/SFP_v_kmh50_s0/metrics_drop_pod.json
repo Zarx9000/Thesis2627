@@ -1,0 +1,105 @@
+{
+ "episode": "SFP_v_kmh50_s0",
+ "first_physical_visibility_t": 10.01205,
+ "arms": {
+  "C90_mixed_native_sides": {
+   "target": {
+    "first_confirm_t": 14.833333333333334,
+    "range_at_confirm_m": 6.365174961268319,
+    "margin_m": -18.043261252723454,
+    "ttc_s": 0.4501133767514191,
+    "vis_latency_s": 4.821283333333334,
+    "images_visible": 372,
+    "images_detected": 70
+   },
+   "fp_per_image": 0.016245101531884576,
+   "dropped": [
+    "C90_ws_m00_c0",
+    "C90_ws_m01_c0",
+    "C90_ws_m02_c0",
+    "C90_ws_m03_c0",
+    "C90_ws_m04_c0",
+    "C90_ws_m05_c0",
+    "C90_ws_m06_c0"
+   ],
+   "dropped_unit": "C90_ws"
+  },
+  "C_mixed": {
+   "target": {
+    "first_confirm_t": 14.733333333333333,
+    "range_at_confirm_m": 6.365174961268319,
+    "margin_m": -18.043261252723454,
+    "ttc_s": 0.4501133767514191,
+    "vis_latency_s": 4.721283333333332,
+    "images_visible": 405,
+    "images_detected": 97
+   },
+   "fp_per_image": 0.02224438902743142,
+   "dropped": [
+    "C_ws_m00_c0",
+    "C_ws_m01_c0",
+    "C_ws_m02_c0",
+    "C_ws_m03_c0",
+    "C_ws_m04_c0",
+    "C_ws_m05_c0",
+    "C_ws_m06_c0"
+   ],
+   "dropped_unit": "C_ws"
+  },
+  "Cb_mixed_multicrop": {
+   "target": {
+    "first_confirm_t": 14.799999999999999,
+    "range_at_confirm_m": 6.365174961268319,
+    "margin_m": -18.043261252723454,
+    "ttc_s": 0.4501133767514191,
+    "vis_latency_s": 4.787949999999999,
+    "images_visible": 368,
+    "images_detected": 67
+   },
+   "fp_per_image": 0.02192326856003986,
+   "dropped": [
+    "Cb_ws_m00_c0",
+    "Cb_ws_m00_c1",
+    "Cb_ws_m00_c2",
+    "Cb_ws_m01_c0",
+    "Cb_ws_m02_c0",
+    "Cb_ws_m02_c1",
+    "Cb_ws_m02_c2"
+   ],
+   "dropped_unit": "Cb_ws"
+  },
+  "REF_nuscenes_det1280": {
+   "target": {
+    "first_confirm_t": 15.533333333333333,
+    "range_at_confirm_m": 5.423220120930456,
+    "margin_m": -18.985216093061318,
+    "ttc_s": -0.3852426707675373,
+    "vis_latency_s": 5.521283333333333,
+    "images_visible": 49,
+    "images_detected": 28
+   },
+   "fp_per_image": 0.048628428927680795,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT"
+  },
+  "REF_nuscenes_det1600": {
+   "target": {
+    "first_confirm_t": 15.566666666666666,
+    "range_at_confirm_m": 5.879623554208024,
+    "margin_m": -18.52881265978375,
+    "ttc_s": -0.41831240856496105,
+    "vis_latency_s": 5.554616666666666,
+    "images_visible": 49,
+    "images_detected": 37
+   },
+   "fp_per_image": 0.04821280133000831,
+   "dropped": [
+    "CAM_FRONT_m00_c0"
+   ],
+   "dropped_unit": "CAM_FRONT"
+  }
+ },
+ "drop_best": "pod"
+}

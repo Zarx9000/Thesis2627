@@ -1,0 +1,652 @@
+{
+ "run": "ff3_tiny_NOCAM_attn",
+ "samples": 125,
+ "stages": [
+  "/perception/object_recognition/detection/centerpoint/objects",
+  "/perception/object_recognition/detection/clustering/clusters",
+  "/perception/object_recognition/detection/clustering/objects",
+  "/perception/object_recognition/detection/clustering/objects_with_feature",
+  "/perception/object_recognition/detection/radar/far_objects",
+  "/perception/object_recognition/detection/radar/sorted_objects"
+ ],
+ "targets": {
+  "bic_r10": {
+   "samples": 125,
+   "pts_median": 100,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.7,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.94
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.7,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.94
+   }
+  },
+  "bic_r20": {
+   "samples": 125,
+   "pts_median": 38,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.01,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.01,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "bic_r30": {
+   "samples": 125,
+   "pts_median": 21,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.01,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "bic_r40": {
+   "samples": 125,
+   "pts_median": 8,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "car_r5": {
+   "samples": 125,
+   "pts_median": 1460,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "car_r10": {
+   "samples": 125,
+   "pts_median": 363,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "car_r20": {
+   "samples": 125,
+   "pts_median": 180,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "car_r30": {
+   "samples": 125,
+   "pts_median": 55,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "car_r40": {
+   "samples": 125,
+   "pts_median": 32,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "car_r50": {
+   "samples": 125,
+   "pts_median": 19,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "car_r60": {
+   "samples": 125,
+   "pts_median": 8,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "mot_r10": {
+   "samples": 125,
+   "pts_median": 1,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "mot_r20": {
+   "samples": 125,
+   "pts_median": 6,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "mot_r30": {
+   "samples": 125,
+   "pts_median": 2,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "mot_r40": {
+   "samples": 125,
+   "pts_median": 2,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r5_left": {
+   "samples": 125,
+   "pts_median": 202,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r5_right": {
+   "samples": 125,
+   "pts_median": 365,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r10_left": {
+   "samples": 125,
+   "pts_median": 112,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "ped_r10_right": {
+   "samples": 125,
+   "pts_median": 189,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.84,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.97
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.84,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.97
+   }
+  },
+  "ped_r20_left": {
+   "samples": 125,
+   "pts_median": 26,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.01,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.01,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r20_right": {
+   "samples": 125,
+   "pts_median": 59,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r30_left": {
+   "samples": 125,
+   "pts_median": 16,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r30_right": {
+   "samples": 125,
+   "pts_median": 26,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.99,
+    "/perception/object_recognition/detection/clustering/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.99,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.99,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.98
+   }
+  },
+  "ped_r40_left": {
+   "samples": 125,
+   "pts_median": 7,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r40_right": {
+   "samples": 125,
+   "pts_median": 6,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.01,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.01,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r50_left": {
+   "samples": 125,
+   "pts_median": 3,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r50_right": {
+   "samples": 125,
+   "pts_median": 6,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r60_left": {
+   "samples": 125,
+   "pts_median": 2,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  },
+  "ped_r60_right": {
+   "samples": 125,
+   "pts_median": 7,
+   "found": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   },
+   "found_cls": {
+    "/perception/object_recognition/detection/centerpoint/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/clusters": 0.0,
+    "/perception/object_recognition/detection/clustering/objects": 0.0,
+    "/perception/object_recognition/detection/clustering/objects_with_feature": 0.0,
+    "/perception/object_recognition/detection/radar/far_objects": 0.0,
+    "/perception/object_recognition/detection/radar/sorted_objects": 0.0,
+    "final": 0.0
+   }
+  }
+ }
+}

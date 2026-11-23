@@ -1,0 +1,27 @@
+{
+ "scenario": "S10",
+ "params": {
+  "v_kmh": 50,
+  "braking": false,
+  "seed": 0
+ },
+ "seed": 0,
+ "arm": "C90_mixed_native_sides_GT",
+ "layout_sha256": "ffa255e4c44b",
+ "git_commit": "60f4045",
+ "weather": "ClearNoon",
+ "quality": "Low",
+ "collision": false,
+ "impact_speed_kmh": null,
+ "brake_command_t": 5.866666666666666,
+ "brake_onset_t": 6.366666666666666,
+ "min_ttc_s": 1.092,
+ "final_speed_kmh": 0.0,
+ "constants": {
+  "latency_s": 0.5,
+  "decel_ms2": 6.0,
+  "corridor_m": 1.4449999999999998,
+  "assoc_m": 1.5
+ },
+ "wall_s": 5.1
+}

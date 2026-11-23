@@ -1,0 +1,186 @@
+{
+ "seconds": 90.0,
+ "clock_rate_hz": 20.0,
+ "topics": {
+  "lidar_raw": {
+   "n": 150,
+   "rate_hz": 13.36,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 149,
+    "100.0": 1
+   }
+  },
+  "lidar_concat": {
+   "n": 149,
+   "rate_hz": 13.39,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 149
+   }
+  },
+  "clusters": {
+   "n": 149,
+   "rate_hz": 13.39,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 149
+   }
+  },
+  "fusion_out": {
+   "n": 150,
+   "rate_hz": 13.36,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 149,
+    "-100.0": 1
+   }
+  },
+  "rois0": {
+   "n": 129,
+   "rate_hz": 11.58,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 94,
+    "50.0": 24,
+    "-50.0": 10,
+    "100.0": 1
+   }
+  },
+  "caminfo0": {
+   "n": 129,
+   "rate_hz": 11.58,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 94,
+    "50.0": 24,
+    "-50.0": 10,
+    "100.0": 1
+   }
+  },
+  "rois1": {
+   "n": 133,
+   "rate_hz": 11.89,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 78,
+    "50.0": 39,
+    "-50.0": 15,
+    "150.0": 1
+   }
+  },
+  "caminfo1": {
+   "n": 133,
+   "rate_hz": 11.89,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 78,
+    "50.0": 39,
+    "-50.0": 15,
+    "150.0": 1
+   }
+  },
+  "rois2": {
+   "n": 133,
+   "rate_hz": 11.89,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 106,
+    "50.0": 13,
+    "-50.0": 12,
+    "100.0": 1,
+    "150.0": 1
+   }
+  },
+  "caminfo2": {
+   "n": 133,
+   "rate_hz": 11.89,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 106,
+    "50.0": 13,
+    "-50.0": 12,
+    "100.0": 1,
+    "150.0": 1
+   }
+  },
+  "rois3": {
+   "n": 130,
+   "rate_hz": 11.62,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 90,
+    "50.0": 29,
+    "-50.0": 9,
+    "100.0": 1,
+    "150.0": 1
+   }
+  },
+  "caminfo3": {
+   "n": 130,
+   "rate_hz": 11.62,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 90,
+    "50.0": 29,
+    "-50.0": 9,
+    "100.0": 1,
+    "150.0": 1
+   }
+  },
+  "rois4": {
+   "n": 134,
+   "rate_hz": 11.98,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 77,
+    "50.0": 40,
+    "-50.0": 16,
+    "150.0": 1
+   }
+  },
+  "caminfo4": {
+   "n": 134,
+   "rate_hz": 11.98,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 77,
+    "50.0": 40,
+    "-50.0": 16,
+    "150.0": 1
+   }
+  },
+  "rois5": {
+   "n": 134,
+   "rate_hz": 11.98,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 76,
+    "50.0": 40,
+    "-50.0": 17,
+    "150.0": 1
+   }
+  },
+  "caminfo5": {
+   "n": 134,
+   "rate_hz": 11.98,
+   "offset_ms_to_nearest_cluster_stamp": {
+    "0.0": 76,
+    "50.0": 40,
+    "-50.0": 17,
+    "150.0": 1
+   }
+  }
+ },
+ "rois_per_cluster_frame": {
+  "rois0": {
+   "per_cluster_within_10ms": 0.63,
+   "per_cluster_within_50ms": 0.78
+  },
+  "rois1": {
+   "per_cluster_within_10ms": 0.52,
+   "per_cluster_within_50ms": 0.7
+  },
+  "rois2": {
+   "per_cluster_within_10ms": 0.71,
+   "per_cluster_within_50ms": 0.88
+  },
+  "rois3": {
+   "per_cluster_within_10ms": 0.6,
+   "per_cluster_within_50ms": 0.77
+  },
+  "rois4": {
+   "per_cluster_within_10ms": 0.52,
+   "per_cluster_within_50ms": 0.68
+  },
+  "rois5": {
+   "per_cluster_within_10ms": 0.51,
+   "per_cluster_within_50ms": 0.69
+  }
+ }
+}

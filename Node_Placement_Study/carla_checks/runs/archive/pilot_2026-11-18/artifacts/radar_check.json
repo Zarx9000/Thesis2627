@@ -1,0 +1,21 @@
+{
+ "scans": 8995,
+ "returns": 567661,
+ "spurious_moving_share_bridge": 0.9151148308585582,
+ "spurious_moving_share_rigid": 0.9154882931890689,
+ "bridge_share_straight": 0.913572136443634,
+ "bridge_share_turning": 0.9410675039246468,
+ "rigid_share_straight": 0.9135590721355105,
+ "rigid_share_turning": 0.9479434850863422,
+ "scans_turning": 485,
+ "ground_share": 0.1580274142489972,
+ "mean_speed_ms": 7.3034163362510345,
+ "spurious_moving_share_sign_plus_rigid": 0.0005584318809993993,
+ "plus_share_straight": 0.0005916265250246822,
+ "plus_share_turning": 0.0,
+ "share_plus_linear_only": 0.004504448958092946,
+ "share_plus_linear_only_turning": 0.07032967032967033,
+ "share_plus_minus_omega": 0.019030724323143566,
+ "share_plus_minus_omega_turning": 0.3292307692307692,
+ "corr_carla_velocity_vs_u_dot_vego": 0.5224108391364018
+}

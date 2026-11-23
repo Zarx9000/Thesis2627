@@ -1,0 +1,36 @@
+{
+ "route": "EP",
+ "mode": "nocam",
+ "outcome": "target_hit",
+ "route_completion": 0.6114,
+ "route_completion_ref_measured": 0.6114,
+ "infraction_score": 0.6,
+ "driving_score": 0.3669,
+ "infractions": {
+  "episode_trigger": 1,
+  "episode_release": 1,
+  "episode_target_hit": 1,
+  "collision_vehicle": 1
+ },
+ "km_driven": 0.215,
+ "sim_duration_s": 53.0,
+ "wall_duration_s": 265.3,
+ "real_time_factor": 0.2,
+ "vram_peak_mib": 3234.0,
+ "vram_mean_mib": 3197,
+ "scenario": {
+  "seed": 0,
+  "vehicles_spawned": 0,
+  "walkers_spawned": 0,
+  "weather": "ClearNoon",
+  "ego_type": "vehicle.toyota.prius",
+  "map": "Carla/Maps/Town01"
+ },
+ "tick_stats_last": {
+  "sim_time": 81.0,
+  "wall_ms_per_tick": 243.5,
+  "rtf": 0.205,
+  "lockstep_lags": {},
+  "lockstep_wait_s": 0.0
+ }
+}

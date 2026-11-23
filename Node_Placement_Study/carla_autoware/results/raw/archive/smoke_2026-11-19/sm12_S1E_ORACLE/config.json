@@ -1,0 +1,1 @@
+{"id":"sm12_S1E_ORACLE","layout":"REF_nuscenes","oracle":"1","episode":"S1 v_kmh=30 extra_m=2.5","route":"EP","mode":"emu","sensor_mapping":"nuscenes_no_cameras","max_real_delta_s":0.25,"vehicles":0,"walkers":0,"seed":0,"weather":"ClearNoon","lockstep":false,"max_velocity":8.33}

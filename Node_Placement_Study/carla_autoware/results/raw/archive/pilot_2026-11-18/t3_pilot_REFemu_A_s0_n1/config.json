@@ -1,0 +1,1 @@
+{"id":"t3_pilot_REFemu_A_s0_n1","route":"A","mode":"emu","sensor_mapping":"nuscenes_no_cameras","max_real_delta_s":0.25,"vehicles":20,"walkers":10,"seed":0,"weather":"ClearNoon","lockstep":false,"max_velocity":8.33}

@@ -1,0 +1,14 @@
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 56.100000835, "x": 338.25, "y": -138.34, "route_completion": 0.2316}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 57.10000085, "x": 337.05, "y": -135.23, "route_completion": 0.2373}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 66.700000993, "x": 298.05, "y": -129.46, "route_completion": 0.3503}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 68.100001014, "x": 289.11, "y": -129.41, "route_completion": 0.3785}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 77.400001153, "x": 226.61, "y": -129.6, "route_completion": 0.5537}
+{"actor": "target", "ego_speed": 6.19, "ego_front_to_conflict": 10.24, "type": "episode_trigger", "sim_time": 79.1, "x": 216.11, "y": -129.85, "route_completion": 0.5819}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 0.0, "type": "collision", "sim_time": 80.75, "x": 205.89, "y": -130.04, "route_completion": 0.6102}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 47.6, "type": "collision", "sim_time": 80.85, "x": 205.26, "y": -130.05, "route_completion": 0.6158}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 1.6, "type": "collision", "sim_time": 80.9, "x": 204.94, "y": -130.05, "route_completion": 0.6158}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 9.1, "type": "collision", "sim_time": 80.95, "x": 204.62, "y": -130.05, "route_completion": 0.6158}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 1.7, "type": "collision", "sim_time": 81.0, "x": 204.3, "y": -130.05, "route_completion": 0.6158}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 3.5, "type": "collision", "sim_time": 81.2, "x": 203.06, "y": -130.06, "route_completion": 0.6215}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 0.2, "type": "collision", "sim_time": 81.25, "x": 202.75, "y": -130.06, "route_completion": 0.6215}
+{"other_type": "walker.pedestrian.0002", "other_id": 210, "impulse": 1.0, "type": "collision", "sim_time": 81.3, "x": 202.44, "y": -130.06, "route_completion": 0.6215}

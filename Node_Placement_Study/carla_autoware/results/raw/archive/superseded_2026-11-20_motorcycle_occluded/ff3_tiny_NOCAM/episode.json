@@ -1,0 +1,593 @@
+{
+ "id": "SPROBE",
+ "params": {
+  "seed": 0
+ },
+ "seed": 0,
+ "v_ego": 8.333333333333334,
+ "runup_m": 0.0,
+ "conflict": null,
+ "requirement_m": null,
+ "targets": [
+  "ped_r5_right",
+  "ped_r5_left",
+  "car_r5",
+  "ped_r10_right",
+  "ped_r10_left",
+  "car_r10",
+  "ped_r20_right",
+  "ped_r20_left",
+  "car_r20",
+  "ped_r30_right",
+  "ped_r30_left",
+  "car_r30",
+  "ped_r40_right",
+  "ped_r40_left",
+  "car_r40",
+  "ped_r50_right",
+  "ped_r50_left",
+  "car_r50",
+  "ped_r60_right",
+  "ped_r60_left",
+  "car_r60",
+  "bic_r10",
+  "mot_r10",
+  "bic_r20",
+  "mot_r20",
+  "bic_r30",
+  "mot_r30",
+  "bic_r40",
+  "mot_r40"
+ ],
+ "actors": [
+  {
+   "id": "ped_r5_right",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0015",
+   "tf": [
+    292.145,
+    126.0,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r5_left",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0005",
+   "tf": [
+    290.64,
+    136.999,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "car_r5",
+   "kind": "static",
+   "bp": "vehicle.citroen.c3",
+   "tf": [
+    289.141,
+    133.499,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r10_right",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0002",
+   "tf": [
+    287.145,
+    125.598,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r10_left",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0002",
+   "tf": [
+    285.64,
+    136.997,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "car_r10",
+   "kind": "static",
+   "bp": "vehicle.audi.a2",
+   "tf": [
+    284.141,
+    133.497,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r20_right",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0001",
+   "tf": [
+    277.145,
+    125.993,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r20_left",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0001",
+   "tf": [
+    275.64,
+    136.993,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "car_r20",
+   "kind": "static",
+   "bp": "vehicle.audi.a2",
+   "tf": [
+    274.141,
+    133.492,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r30_right",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0015",
+   "tf": [
+    267.145,
+    125.589,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r30_left",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0005",
+   "tf": [
+    265.64,
+    136.988,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "car_r30",
+   "kind": "static",
+   "bp": "vehicle.nissan.micra",
+   "tf": [
+    264.141,
+    133.488,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r40_right",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0005",
+   "tf": [
+    257.145,
+    125.984,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r40_left",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0005",
+   "tf": [
+    255.64,
+    136.984,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "car_r40",
+   "kind": "static",
+   "bp": "vehicle.nissan.micra",
+   "tf": [
+    254.141,
+    133.483,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r50_right",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0005",
+   "tf": [
+    247.145,
+    125.58,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r50_left",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0005",
+   "tf": [
+    245.64,
+    136.979,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "car_r50",
+   "kind": "static",
+   "bp": "vehicle.citroen.c3",
+   "tf": [
+    244.141,
+    133.479,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r60_right",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0005",
+   "tf": [
+    237.145,
+    125.976,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ped_r60_left",
+   "kind": "walker",
+   "bp": "walker.pedestrian.0015",
+   "tf": [
+    235.64,
+    136.975,
+    1.0,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "speed": 0.0,
+   "direction": [
+    0.0,
+    0.0
+   ],
+   "walk_s": 0.0,
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "car_r60",
+   "kind": "static",
+   "bp": "vehicle.toyota.prius",
+   "tf": [
+    234.141,
+    133.474,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "bic_r10",
+   "kind": "static",
+   "bp": "vehicle.gazelle.omafiets",
+   "tf": [
+    282.144,
+    128.096,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "mot_r10",
+   "kind": "static",
+   "bp": "vehicle.yamaha.yzf",
+   "tf": [
+    279.143,
+    129.794,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "bic_r20",
+   "kind": "static",
+   "bp": "vehicle.bh.crossbike",
+   "tf": [
+    272.144,
+    128.091,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "mot_r20",
+   "kind": "static",
+   "bp": "vehicle.kawasaki.ninja",
+   "tf": [
+    269.143,
+    129.79,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "bic_r30",
+   "kind": "static",
+   "bp": "vehicle.gazelle.omafiets",
+   "tf": [
+    262.144,
+    128.087,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "mot_r30",
+   "kind": "static",
+   "bp": "vehicle.yamaha.yzf",
+   "tf": [
+    259.143,
+    129.785,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "bic_r40",
+   "kind": "static",
+   "bp": "vehicle.bh.crossbike",
+   "tf": [
+    252.144,
+    128.082,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "mot_r40",
+   "kind": "static",
+   "bp": "vehicle.vespa.zx125",
+   "tf": [
+    249.143,
+    129.781,
+    0.3,
+    0.0,
+    0.0,
+    180.026
+   ],
+   "trigger": {
+    "kind": "none"
+   }
+  }
+ ],
+ "duration_after_trigger_s": 12.0
+}

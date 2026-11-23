@@ -1,0 +1,33 @@
+{
+ "lidar": {
+  "range": 200,
+  "channels": 128,
+  "points_per_second": 2304000,
+  "upper_fov": 15.0,
+  "lower_fov": -25.0,
+  "rotation_frequency": 20,
+  "sensor_tick": 0.05,
+  "noise_stddev": 0.0
+ },
+ "mount_z_m": 1.84,
+ "results": {
+  "raycast_default_dropoff": {
+   "points_per_sweep": 53407.5,
+   "ped_10m": 56.0,
+   "ped_20m": 21.1,
+   "ped_30m": 10.2,
+   "ped_40m": 5.2,
+   "car_20m": 59.3,
+   "car_40m": 17.1
+  },
+  "raycast_no_dropoff": {
+   "points_per_sweep": 98010.0,
+   "ped_10m": 100.0,
+   "ped_20m": 35.0,
+   "ped_30m": 18.0,
+   "ped_40m": 9.0,
+   "car_20m": 110.0,
+   "car_40m": 33.0
+  }
+ }
+}

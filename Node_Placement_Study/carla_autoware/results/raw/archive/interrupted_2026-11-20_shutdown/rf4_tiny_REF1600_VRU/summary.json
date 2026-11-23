@@ -1,0 +1,16 @@
+{
+ "route": "EP",
+ "mode": "full",
+ "outcome": "observed",
+ "sim_duration_s": 88.7,
+ "wall_duration_s": 2820.3,
+ "real_time_factor": 0.031,
+ "scenario": {
+  "seed": 0,
+  "vehicles_spawned": 0,
+  "walkers_spawned": 0,
+  "weather": "ClearNoon",
+  "ego_type": "vehicle.toyota.prius",
+  "map": "Carla/Maps/Town01"
+ }
+}

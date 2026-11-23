@@ -1,0 +1,66 @@
+{
+ "episode": "S2_farsideTrue_v_kmh50_s0",
+ "first_physical_visibility_t": 9.83076,
+ "arms": {
+  "C90_mixed_native_sides": {
+   "target": {
+    "first_confirm_t": 10.866666666666667,
+    "range_at_confirm_m": 27.361112771294433,
+    "margin_m": 2.9526765573026594,
+    "ttc_s": 1.8799914802810338,
+    "vis_latency_s": 1.0359066666666674,
+    "images_visible": 856,
+    "images_detected": 298
+   },
+   "fp_per_image": 0.03486238532110092
+  },
+  "C_mixed": {
+   "target": {
+    "first_confirm_t": 10.8,
+    "range_at_confirm_m": 27.361112771294433,
+    "margin_m": 2.9526765573026594,
+    "ttc_s": 1.8799914802810338,
+    "vis_latency_s": 0.969240000000001,
+    "images_visible": 841,
+    "images_detected": 289
+   },
+   "fp_per_image": 0.03828746177370031
+  },
+  "Cb_mixed_multicrop": {
+   "target": {
+    "first_confirm_t": 12.2,
+    "range_at_confirm_m": 8.031939496907746,
+    "margin_m": -16.376496717084027,
+    "ttc_s": 0.5466608620861687,
+    "vis_latency_s": 2.3692399999999996,
+    "images_visible": 597,
+    "images_detected": 188
+   },
+   "fp_per_image": 0.025494595145829083
+  },
+  "REF_nuscenes_det1280": {
+   "target": {
+    "first_confirm_t": 9.966666666666667,
+    "range_at_confirm_m": 33.64422013994695,
+    "margin_m": 9.235783925955179,
+    "ttc_s": 2.3133221335633127,
+    "vis_latency_s": 0.13590666666666706,
+    "images_visible": 319,
+    "images_detected": 127
+   },
+   "fp_per_image": 0.03618756371049949
+  },
+  "REF_nuscenes_det1600": {
+   "target": {
+    "first_confirm_t": 9.966666666666667,
+    "range_at_confirm_m": 33.64422013994695,
+    "margin_m": 9.235783925955179,
+    "ttc_s": 2.3133221335633127,
+    "vis_latency_s": 0.13590666666666706,
+    "images_visible": 319,
+    "images_detected": 140
+   },
+   "fp_per_image": 0.05045871559633028
+  }
+ }
+}

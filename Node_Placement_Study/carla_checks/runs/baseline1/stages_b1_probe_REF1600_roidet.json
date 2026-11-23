@@ -1,0 +1,364 @@
+{
+ "nodes": [
+  "/perception/object_recognition/detection/centerpoint/lidar_centerpoint",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/detected_object_feature_remover",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/low_intensity_cluster_filter_node",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/roi_cluster_fusion",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/transform_listener_impl_5e63c54ea430",
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/transform_listener_impl_625550b66f20",
+  "/perception/object_recognition/detection/clustering/euclidean_cluster",
+  "/perception/object_recognition/detection/clustering/euclidean_cluster_container",
+  "/perception/object_recognition/detection/irregular_object/crop_box_filter",
+  "/perception/object_recognition/detection/irregular_object/detected_object_feature_remover",
+  "/perception/object_recognition/detection/irregular_object/ground_filter",
+  "/perception/object_recognition/detection/irregular_object/roi_pointcloud_fusion",
+  "/perception/object_recognition/detection/irregular_object/transform_listener_impl_58e0ab4131d0",
+  "/perception/object_recognition/detection/object_fusion_merger_alpha",
+  "/perception/object_recognition/detection/object_lanelet_filter",
+  "/perception/object_recognition/detection/roi_detected_object_fusion",
+  "/perception/object_recognition/detection/simple_object_merger",
+  "/perception/object_recognition/detection/transform_listener_impl_575a5aa38020",
+  "/perception/object_recognition/detection/transform_listener_impl_5a3544ec1640",
+  "/perception/object_recognition/detection/voxel_based_compare_map_filter",
+  "/perception/object_recognition/detection/voxel_grid_downsample_filter",
+  "/perception/object_recognition/prediction/map_based_prediction",
+  "/perception/object_recognition/prediction/transform_listener_impl_5c7c4b23a760",
+  "/perception/object_recognition/tracking/decorative_tracker_merger",
+  "/perception/object_recognition/tracking/multi_object_tracker",
+  "/perception/object_recognition/tracking/tracked_object_lanelet_filter",
+  "/perception/object_recognition/tracking/tracked_object_sorter",
+  "/perception/object_recognition/tracking/transform_listener_impl_638c330c68c0",
+  "/perception/obstacle_segmentation/common_ground_filter",
+  "/perception/obstacle_segmentation/crop_box_filter",
+  "/perception/obstacle_segmentation/occupancy_grid_based_outlier_filter",
+  "/perception/occupancy_grid_map/occupancy_grid_map_node",
+  "/system/topic_state_monitor_pose_twist_fusion_filter_pose",
+  "/tensorrt_yolox_0",
+  "/tensorrt_yolox_1",
+  "/tensorrt_yolox_2",
+  "/tensorrt_yolox_3",
+  "/tensorrt_yolox_4",
+  "/tensorrt_yolox_5"
+ ],
+ "topics": {
+  "/perception/object_recognition/detection/centerpoint/objects": {
+   "type": "DetectedObjects",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 14.94,
+   "labels": {
+    "car": 217,
+    "bicycle": 142,
+    "pedestrian": 104
+   }
+  },
+  "/perception/object_recognition/detection/centerpoint/roi_fusion/objects": {
+   "type": "DetectedObjects",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 13.81,
+   "labels": {
+    "car": 217,
+    "bicycle": 143,
+    "pedestrian": 68
+   }
+  },
+  "/perception/object_recognition/detection/centerpoint_irregular_object_merger/objects": {
+   "type": "DetectedObjects",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 23.29,
+   "labels": {
+    "pedestrian": 331,
+    "car": 217,
+    "bicycle": 174
+   }
+  },
+  "/perception/object_recognition/detection/centerpoint_roi_cluster_fusion/objects": {
+   "type": "DetectedObjects",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 23.29,
+   "labels": {
+    "pedestrian": 331,
+    "car": 217,
+    "bicycle": 174
+   }
+  },
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/clusters": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 37.1,
+   "labels": {
+    "unknown": 864,
+    "pedestrian": 132,
+    "car": 117,
+    "bicycle": 28,
+    "motorcycle": 9
+   }
+  },
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/filtered/clusters": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 37.1,
+   "labels": {
+    "unknown": 864,
+    "pedestrian": 132,
+    "car": 117,
+    "bicycle": 28,
+    "motorcycle": 9
+   }
+  },
+  "/perception/object_recognition/detection/clustering/camera_lidar_fusion/objects": {
+   "type": "DetectedObjects",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 37.1,
+   "labels": {
+    "unknown": 864,
+    "pedestrian": 132,
+    "car": 117,
+    "bicycle": 28,
+    "motorcycle": 9
+   }
+  },
+  "/perception/object_recognition/detection/clustering/clusters": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 37.1,
+   "labels": {
+    "unknown": 1150
+   }
+  },
+  "/perception/object_recognition/detection/irregular_object/clusters": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 30,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 9.5,
+   "labels": {
+    "pedestrian": 255,
+    "bicycle": 30
+   }
+  },
+  "/perception/object_recognition/detection/irregular_object/crop_box_filter/crop_box_polygon": {
+   "type": "PolygonStamped",
+   "msgs": 31,
+   "rate_per_sim_s": 9.84,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/irregular_object/cropped_range/pointcloud": {
+   "type": "PointCloud2",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/irregular_object/input/concatenation_info": {
+   "type": "ConcatenatedPointCloudInfo",
+   "msgs": 0,
+   "rate_per_sim_s": null,
+   "mean_objects": null,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/irregular_object/objects": {
+   "type": "DetectedObjects",
+   "msgs": 30,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 9.5,
+   "labels": {
+    "pedestrian": 255,
+    "bicycle": 30
+   }
+  },
+  "/perception/object_recognition/detection/irregular_object/obstacle_segmentation/pointcloud": {
+   "type": "PointCloud2",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask0": {
+   "type": "Image",
+   "msgs": 30,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask1": {
+   "type": "Image",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask2": {
+   "type": "Image",
+   "msgs": 30,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask3": {
+   "type": "Image",
+   "msgs": 30,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask4": {
+   "type": "Image",
+   "msgs": 30,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/mask5": {
+   "type": "Image",
+   "msgs": 30,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/objects": {
+   "type": "DetectedObjects",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 23.29,
+   "labels": {
+    "pedestrian": 331,
+    "car": 217,
+    "bicycle": 174
+   }
+  },
+  "/perception/object_recognition/detection/output/other_objects": {
+   "type": "DetectedObjects",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 22.16,
+   "labels": {
+    "unknown": 620,
+    "pedestrian": 67
+   }
+  },
+  "/perception/object_recognition/detection/pointcloud_map_filtered/pointcloud": {
+   "type": "PointCloud2",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois0": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 30,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 18.83,
+   "labels": {
+    "pedestrian": 284,
+    "car": 211,
+    "bicycle": 30,
+    "motorcycle": 30,
+    "truck": 10
+   }
+  },
+  "/perception/object_recognition/detection/rois1": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 31,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 3.0,
+   "labels": {
+    "pedestrian": 62,
+    "car": 31
+   }
+  },
+  "/perception/object_recognition/detection/rois2": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 30,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 1.37,
+   "labels": {
+    "pedestrian": 41
+   }
+  },
+  "/perception/object_recognition/detection/rois3": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 30,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois4": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 30,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/detection/rois5": {
+   "type": "DetectedObjectsWithFeature",
+   "msgs": 30,
+   "rate_per_sim_s": 10.0,
+   "mean_objects": 0.1,
+   "labels": {
+    "truck": 3
+   }
+  },
+  "/perception/object_recognition/objects": {
+   "type": "PredictedObjects",
+   "msgs": 25,
+   "rate_per_sim_s": 8.14,
+   "mean_objects": 14.68,
+   "labels": {
+    "car": 175,
+    "pedestrian": 143,
+    "bicycle": 49
+   }
+  },
+  "/perception/object_recognition/prediction/maneuver": {
+   "type": "MarkerArray",
+   "msgs": 25,
+   "rate_per_sim_s": null,
+   "mean_objects": 0.0,
+   "labels": {}
+  },
+  "/perception/object_recognition/tracking/near_objects": {
+   "type": "TrackedObjects",
+   "msgs": 25,
+   "rate_per_sim_s": 8.14,
+   "mean_objects": 14.4,
+   "labels": {
+    "car": 175,
+    "pedestrian": 136,
+    "bicycle": 49
+   }
+  },
+  "/perception/object_recognition/tracking/objects": {
+   "type": "TrackedObjects",
+   "msgs": 25,
+   "rate_per_sim_s": 8.14,
+   "mean_objects": 14.68,
+   "labels": {
+    "car": 175,
+    "pedestrian": 143,
+    "bicycle": 49
+   }
+  },
+  "/perception/object_recognition/tracking/radar/sorted_tracked_objects": {
+   "type": "TrackedObjects",
+   "msgs": 0,
+   "rate_per_sim_s": null,
+   "mean_objects": null,
+   "labels": {}
+  },
+  "/perception/object_recognition/tracking/radar/tracked_objects": {
+   "type": "TrackedObjects",
+   "msgs": 0,
+   "rate_per_sim_s": null,
+   "mean_objects": null,
+   "labels": {}
+  }
+ }
+}

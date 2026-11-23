@@ -1,0 +1,47 @@
+{
+ "run": "b1_SFP_REFreal",
+ "samples": 174,
+ "false_objects_per_sample": 0.782,
+ "cells": {
+  "walker 0-18": {
+   "n": 35,
+   "found": 32,
+   "class_ok": 32,
+   "unknown": 0,
+   "found_rate": 0.914,
+   "class_ok_rate": 0.914,
+   "unknown_rate": 0.0
+  },
+  "walker 18-36": {
+   "n": 11,
+   "found": 11,
+   "class_ok": 10,
+   "unknown": 1,
+   "found_rate": 1.0,
+   "class_ok_rate": 0.909,
+   "unknown_rate": 0.091
+  },
+  "walker 36-54": {
+   "n": 11,
+   "found": 3,
+   "class_ok": 3,
+   "unknown": 0,
+   "found_rate": 0.273,
+   "class_ok_rate": 0.273,
+   "unknown_rate": 0.0
+  },
+  "walker 54-80": {
+   "n": 15,
+   "found": 0,
+   "class_ok": 0,
+   "unknown": 0,
+   "found_rate": 0.0,
+   "class_ok_rate": 0.0,
+   "unknown_rate": 0.0
+  }
+ },
+ "labels": {
+  "walker->pedestrian": 45,
+  "walker->unknown": 1
+ }
+}
