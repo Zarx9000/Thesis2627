@@ -5,6 +5,12 @@
 Fusion studies done (2026-11-16): the fusion-level testbench (`report.md` Section 9) and the Autoware-complete interface bundles with the computational scaling model (Section 11, web report). Code documented in `fusion/README.md`. Next: discuss with the supervisors (1) whether nodes may send ROIs or masks instead of only objects, (2) whether the node interface must support full Autoware planning. Optional fidelity upgrades: real Autoware perception nodes on the existing bags, a learned LiDAR detector, a modern-sensor dataset, CARLA closed loop (other study).
 Earlier: phases 0 to 3 and review round 1 finished (2026-11-10); `meeting_brief.md` and `report.md` written; quiz pending.
 
+## Setup proposal plan (2026-11-23)
+
+After the promotor's week 7 feedback: Autoware closed loop parked; plan to a concrete setup proposal by 2026-12-04
+(evidence audit, hardware capability table via ST Edge AI Developer Cloud, interface choice A/B/C, proposal text).
+Full context, key data and the reply draft for continuing in Claude Cowork: `HANDOFF_COWORK.md`.
+
 ## Node placement study (started 2026-11-18)
 
 Moved on 2026-11-18 to its own repository; since 2026-11-23 it lives in this repository as `../Node_Placement_Study/` (pointer: `placement_study/README.md`); it imports `common.py`, `sim/` and `results/calibration/` from here read-only. physical layouts of many low-res nodes on the CARLA Prius from real camera modules, literature rigs and pixel-density profiles, shown as dimensioned 3D models before any test. Phase 0 (literature) done.
