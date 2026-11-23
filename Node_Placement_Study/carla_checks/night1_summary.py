@@ -21,7 +21,7 @@ import math
 import os
 import re
 
-ROOT = "D:/Uni/Node_Placement_Study"
+from paths import STUDY as ROOT  # noqa: E402
 RAW = f"{ROOT}/carla_autoware/results/raw"
 RUNS = f"{ROOT}/carla_checks/runs"
 OUT = f"{RUNS}/night1/night1_summary.md"

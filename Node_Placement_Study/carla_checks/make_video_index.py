@@ -12,7 +12,7 @@ import glob
 import os
 import re
 
-ROOT = "D:/Uni/Node_Placement_Study"
+from paths import STUDY as ROOT  # noqa: E402
 OUT = f"{ROOT}/videos"
 SCEN = {"S1": "pedestrian steps out behind a parked van", "S2": "cyclist crossing", "S3": "car crossing at a junction",
         "S10": "stationary car ahead", "SFP": "pedestrian crossing from the far side", "SPROBE": "detection-range probe"}

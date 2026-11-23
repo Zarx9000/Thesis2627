@@ -7,7 +7,7 @@ the centerpoint stage (base_link, transformed with ego_map) and the final output
     python carla_checks/centerpoint_recall.py <run> [<run> ...]
 """
 import json, math, os, sys
-RAW = "D:/Uni/Node_Placement_Study/carla_autoware/results/raw"
+from paths import RAW  # Autoware run folders
 CP = "/perception/object_recognition/detection/centerpoint/objects"
 BANDS = [(0, 18), (18, 36), (36, 54)]
 

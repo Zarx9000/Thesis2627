@@ -24,7 +24,9 @@ d = dict(route=route, vehicles=int(nv), walkers=int(nw), seed=int(seed), weather
 if route == "EP":
     d["episode_file"] = os.path.join(run, "episode.json")
 # CARLA recorder log, written by the Windows CARLA server: the run folder as a Windows path
-d["carla_log"] = run.replace("/home/aw/baseline", "D:/Uni/Node_Placement_Study/carla_autoware") + "/carla.log"
+# (HOST_STACK_WIN is set by carla_checks/wsl/tier3_run.sh; without it the log path stays a container path)
+host = os.environ.get("HOST_STACK_WIN", "/home/aw/baseline")
+d["carla_log"] = run.replace("/home/aw/baseline", host) + "/carla.log"
 json.dump(d, open(out, "w"), indent=1)
 PY
 LAYOUT_NAME=$(basename "${NODE_LAYOUT:-REF_nuscenes.yaml}" .yaml)

@@ -19,7 +19,7 @@ import json
 import os
 import time
 
-WEIGHTS = "D:/Uni/Thesis/Playground_ComputerVison_1/smart_sensor_thesis/weights/yolo11n.pt"
+from paths import YOLO11N as WEIGHTS  # noqa: E402
 KEEP = {0, 1, 2, 3, 5, 7}                                     # person, bicycle, car, motorcycle, bus, truck
 
 

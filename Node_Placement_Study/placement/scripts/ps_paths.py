@@ -1,14 +1,16 @@
 """
-ps_paths.py -- Folder layout of the placement study (D:/Uni/Node_Placement_Study/placement since 2026-11-18). Every script
-reads and writes only inside this folder; the many-nodes study's shared helpers (common.py, sim/, the MEASURED
-recall curves in its results/calibration/) are imported read-only from its own location, never copied.
+ps_paths.py -- Folder layout of the placement study (Node_Placement_Study/placement), derived from this file's
+location. Every script reads and writes only inside this folder; the many-nodes study's shared helpers (common.py,
+sim/, the MEASURED recall curves in its results/calibration/) are imported read-only from ../../many_nodes_study in
+the same repository, never copied. Set MANY_NODES_STUDY to use a different copy.
 """
 import os
 import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # .../Node_Placement_Study/placement
 ROOT = os.path.dirname(HERE)                                          # .../Node_Placement_Study
-STUDY = os.environ.get("MANY_NODES_STUDY", "D:/Uni/Thesis/many_nodes_study")   # parent study, read-only
+REPO = os.path.dirname(ROOT)                                          # repository root (Thesis2627)
+STUDY = os.environ.get("MANY_NODES_STUDY", os.path.join(REPO, "many_nodes_study"))   # parent study, read-only
 CONFIGS = os.path.join(HERE, "configs")
 RESULTS = os.path.join(HERE, "results")
 FIGURES = os.path.join(HERE, "figures")

@@ -14,6 +14,7 @@ ordinary ray-cast LiDAR and counts its points inside the actors' boxes. Expectat
 """
 import json
 import math
+import os
 import queue
 import sys
 
@@ -23,7 +24,8 @@ import yaml
 import cc
 import scenarios as SC
 
-MAP = "D:/Uni/Node_Placement_Study/carla_autoware/ros2_ws/src/nusc_carla_bridge/config/sensor_mapping_nuscenes_no_cameras_lidar128.yaml"
+from paths import RUNS, STACK  # noqa: E402
+MAP = os.path.join(STACK, "ros2_ws/src/nusc_carla_bridge/config/sensor_mapping_nuscenes_no_cameras_lidar128.yaml")
 
 
 def main():
@@ -97,7 +99,7 @@ def main():
     for a in list(actors.values()) + [ego]:
         a.destroy()
     cc.async_off(world)
-    json.dump(dict(lidar=lid, mount_z_m=1.84, results=res), open("D:/Uni/Node_Placement_Study/carla_checks/runs/lidar_count_check.json", "w"), indent=1)
+    json.dump(dict(lidar=lid, mount_z_m=1.84, results=res), open(os.path.join(RUNS, "lidar_count_check.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

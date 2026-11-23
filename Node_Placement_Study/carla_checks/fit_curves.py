@@ -22,7 +22,8 @@ import numpy as np
 import cc
 import metrics as M
 
-sys.path.insert(0, "D:/Uni/Thesis/many_nodes_study")
+from paths import MANY_NODES  # noqa: E402
+sys.path.insert(0, MANY_NODES)
 import common as cm                                            # noqa: E402
 
 

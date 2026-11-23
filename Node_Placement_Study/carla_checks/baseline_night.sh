@@ -4,12 +4,12 @@
 # simulation fixes, lockstep) against NOCAM (LiDAR + radar only) on the Tier 3 test cells, plus the REF probe repeat,
 # the camera VRU detector probe and the demo drive. Priority order (most important first); about 10 h (ESTIMATE).
 # Resumable: finished runs (summary.json) are skipped. Single instance (lock runs/queue.lock). Fresh CARLA per run.
-# Start (PowerShell):
-#   powershell -ExecutionPolicy Bypass -File D:\Uni\Node_Placement_Study\carla_checks\queue_start.ps1 `
-#       -Queue /d/Uni/Node_Placement_Study/carla_checks/baseline_night.sh -Name baseline1
+# Start (PowerShell, repo root):
+#   powershell -ExecutionPolicy Bypass -File Node_Placement_Study\carla_checks\queue_start.ps1 `
+#       -Queue baseline_night.sh -Name baseline1
 # Dry run (Git Bash): DRY=1 bash carla_checks/baseline_night.sh
 set -u
-ROOT=/d/Uni/Node_Placement_Study
+source "$(dirname "${BASH_SOURCE[0]}")/paths.sh"   # ROOT, ROOT_WIN, ROOT_WSL, PY
 cd $ROOT
 NAME=${NAME:-baseline1}
 P=${PREFIX:-b1}
@@ -17,7 +17,6 @@ RAW=$ROOT/carla_autoware/results/raw
 OUT=/home/aw/carla_checks/runs/$NAME
 LOGD=$ROOT/carla_checks/runs/$NAME/logs
 mkdir -p $LOGD
-PY=D:/Uni/Thesis/many_nodes_study/.venv/Scripts/python.exe
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
 LOCK=$ROOT/carla_checks/runs/queue.lock
 if [ "${DRY:-0}" != 1 ]; then

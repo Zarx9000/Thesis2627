@@ -15,12 +15,14 @@ pixels and as a share of the mask box size, and whether the 1.1-scaled mask box 
 """
 import json
 import math
+import os
 import queue
 import sys
 
 import numpy as np
 
-sys.path.insert(0, "D:/Uni/Node_Placement_Study/carla_checks")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import RUNS  # noqa: E402
 import cc  # noqa: E402
 import carla  # noqa: E402
 
@@ -97,7 +99,7 @@ def main():
                                                           if not (0 <= uu < W and 0 <= vv < H and mask[vv, uu]))))
         out.append(row)
         print(json.dumps(row))
-    json.dump(out, open("D:/Uni/Node_Placement_Study/carla_checks/runs/fusion_fix/lidar_silhouette_check.json", "w"), indent=1)
+    json.dump(out, open(os.path.join(RUNS, "fusion_fix", "lidar_silhouette_check.json"), "w"), indent=1)
     lid.stop(); cam.stop(); lid.destroy(); cam.destroy()
     for a, *_ in acts:
         a.destroy()

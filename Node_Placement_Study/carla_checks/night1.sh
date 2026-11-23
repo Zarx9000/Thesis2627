@@ -8,11 +8,10 @@
 #   Block 2  Tier 2 AEB (A8): the same cells x 4 arms x 2 seeds, plus the L3 replication (CPNC-like S1 child at
 #            20 / 40 / 60 km/h, 7.72 m/s^2, seed 0)
 #   Block 3  compute scaling (GPU benchmark, CARLA stopped), probe report, videos, summary
-# Start (PowerShell):  powershell -ExecutionPolicy Bypass -File D:\Uni\Node_Placement_Study\carla_checks\night1_start.ps1
+# Start (PowerShell, repo root):  powershell -ExecutionPolicy Bypass -File Node_Placement_Study\carla_checks\night1_start.ps1
 # Dry run (Git Bash):  DRY=1 bash carla_checks/night1.sh
 set -u
-ROOT=/d/Uni/Node_Placement_Study
-PY=/d/Uni/Thesis/many_nodes_study/.venv/Scripts/python.exe
+source "$(dirname "${BASH_SOURCE[0]}")/paths.sh"   # ROOT, ROOT_WIN, ROOT_WSL, PY
 RUN=night1
 cd $ROOT
 DRY=${DRY:-0}
@@ -51,7 +50,7 @@ guarded() {
     sleep 2; waited=$((waited + 2))
     [ $waited -lt 90 ] && continue
     [ $((waited % 30)) -ne 0 ] && continue
-    if ! powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:/Uni/Node_Placement_Study/carla_autoware/scripts/carla_health.ps1 >/dev/null 2>&1; then
+    if ! powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ROOT_WIN/carla_autoware/scripts/carla_health.ps1 >/dev/null 2>&1; then
       bad=$((bad + 1))
       if [ $bad -ge 2 ] && kill -0 $pid 2>/dev/null; then
         log "watchdog: CARLA dead or frozen, ending this step"

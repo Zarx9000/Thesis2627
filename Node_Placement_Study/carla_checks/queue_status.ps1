@@ -1,16 +1,18 @@
 # queue_status.ps1 -- progress of a study queue and a rough time left (read-only).
-# Usage: powershell -ExecutionPolicy Bypass -File D:\Uni\Node_Placement_Study\carla_checks\queue_status.ps1 [-Name baseline1]
+# Usage (repo root): powershell -ExecutionPolicy Bypass -File Node_Placement_Study\carla_checks\queue_status.ps1 `
+#                        [-Name baseline1] [-Queue baseline_night.sh]
 # Time left = remaining runs x the mean duration of finished runs of the same kind (camera runs vs no-camera runs,
 # from the queue log, MEASURED); probes, demo and diagnostic count as camera runs (ASSUMED). A rough guide only.
 param([string]$Name = "baseline1",
-      [string]$Queue = "D:\Uni\Node_Placement_Study\carla_checks\baseline_night.sh")
-$logd = "D:\Uni\Node_Placement_Study\carla_checks\runs\$Name\logs"
+      [string]$Queue = "baseline_night.sh")     # name in carla_checks/ or a full path
+. (Join-Path $PSScriptRoot "paths.ps1")
+$logd = "$Runs\$Name\logs"
 $qlog = "$logd\$Name.log"
 if (-not (Test-Path $qlog)) { Write-Host "No log yet: $qlog"; exit }
 $lines = Get-Content $qlog
 
 # planned runs, in order, from the dry run of the queue script
-$plan = & "C:\Program Files\Git\bin\bash.exe" -c "DRY=1 bash /d/Uni/Node_Placement_Study/carla_checks/baseline_night.sh 2>/dev/null" |
+$plan = & $GitBash -c "DRY=1 bash $(Resolve-QueuePath $Queue) 2>/dev/null" |
     Select-String -Pattern "\] (\S+) (would run|done, skipped)" | ForEach-Object { $_.Matches[0].Groups[1].Value }
 
 # start and end times per run from the queue log (end = the "<id> end:" line after rendering)
@@ -47,4 +49,4 @@ Write-Host ("`nMean so far: camera run {0:N0} min, no-camera run {1:N0} min" -f 
 Write-Host ("Rough time left: {0:N1} h, finish around {1:HH:mm} (ESTIMATE)" -f ($left / 60), (Get-Date).AddMinutes($left))
 Write-Host "`nSupervisor (restarts, problems):"
 if (Test-Path "$logd\${Name}_supervisor.log") { Get-Content "$logd\${Name}_supervisor.log" -Tail 3 | ForEach-Object { "  $_" } }
-if ($lines -match "$Name done") { Write-Host "`nQueue finished. Summary: D:\Uni\Node_Placement_Study\carla_checks\runs\$Name\${Name}_summary.md" }
+if ($lines -match "$Name done") { Write-Host "`nQueue finished. Summary: $Runs\$Name\${Name}_summary.md" }

@@ -28,7 +28,7 @@ import time
 
 import cc
 
-WEIGHTS = "D:/Uni/Thesis/Playground_ComputerVison_1/smart_sensor_thesis/weights/yolo11n.pt"
+from paths import YOLO11N as WEIGHTS  # noqa: E402
 NODE_MS, NODE_MS_ALT, NODE_MJ = 23.84, 29.0, 9.4          # SOURCED [2], [3]
 BOX_B, HDR_B = 16, 8                                      # ASSUMED
 YUV_B = 2                                                 # ASSUMED (YUV422 8-bit)

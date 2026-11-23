@@ -13,17 +13,19 @@ Output: carla_checks/runs/walker_gallery.png (+ walker_gallery.json with the num
 """
 import json
 import math
+import os
 import queue
 import sys
 
 import cv2
 import numpy as np
 
-sys.path.insert(0, "D:/Uni/Node_Placement_Study/carla_checks")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import RUNS  # noqa: E402
 import cc  # noqa: E402
 import carla  # noqa: E402
 
-OUT = "D:/Uni/Node_Placement_Study/carla_checks/runs/walker_gallery"
+OUT = os.path.join(RUNS, "walker_gallery")
 USED = {"walker.pedestrian.0001", "walker.pedestrian.0002", "walker.pedestrian.0005", "walker.pedestrian.0015"}
 SEM = np.dtype([("x", "<f4"), ("y", "<f4"), ("z", "<f4"), ("cos", "<f4"), ("idx", "<u4"), ("tag", "<u4")])
 CW, CH = 240, 360          # camera panel

@@ -39,7 +39,7 @@ CORRIDOR = 0.945 + 0.5
 ASSOC_M = 1.5
 PRED_WIN_S = 0.3                                              # A8: lateral-velocity fit window (ASSUMED)
 EGO_FRONT_X = 3.658                                           # front bumper in the ego frame (MEASURED)
-WEIGHTS = "D:/Uni/Thesis/Playground_ComputerVison_1/smart_sensor_thesis/weights/yolo11n.pt"
+from paths import YOLO11N as WEIGHTS  # noqa: E402
 
 
 def stopping(v):

@@ -19,7 +19,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import target_stage_trace  # noqa: E402
 
-RAW = "D:/Uni/Node_Placement_Study/carla_autoware/results/raw"
+from paths import RAW  # noqa: E402  Autoware run folders
 OK = {"walker": {7}, "vehicle": {1, 2, 3, 5, 6}}
 FRONT = 3.658                      # ego front bumper ahead of base_link (rear axle), MEASURED (scenarios.py)
 

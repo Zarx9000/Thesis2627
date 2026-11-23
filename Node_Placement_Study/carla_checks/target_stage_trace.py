@@ -17,7 +17,7 @@ import math
 import os
 import sys
 
-RAW = "D:/Uni/Node_Placement_Study/carla_autoware/results/raw"
+from paths import RAW  # noqa: E402  Autoware run folders
 FRONT = 3.658  # ego front ahead of base_link, MEASURED (scenarios.py)
 
 

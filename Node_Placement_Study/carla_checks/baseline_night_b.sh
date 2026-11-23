@@ -6,14 +6,13 @@
 # Same settings as baseline_night.sh (MONITOR_SCALE 30, lockstep, CenterPoint tiny, REF map at dt 0.40).
 # Started after baseline1 by queue_after.ps1 (or by hand with queue_start.ps1 -Name baseline1b). Resumable.
 set -u
-ROOT=/d/Uni/Node_Placement_Study
+source "$(dirname "${BASH_SOURCE[0]}")/paths.sh"   # ROOT, ROOT_WIN, ROOT_WSL, PY
 cd $ROOT
 NAME=${NAME:-baseline1b}
 RAW=$ROOT/carla_autoware/results/raw
 OUT=/home/aw/carla_checks/runs/$NAME
 LOGD=$ROOT/carla_checks/runs/$NAME/logs
 mkdir -p $LOGD
-PY=D:/Uni/Thesis/many_nodes_study/.venv/Scripts/python.exe
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
 LOCK=$ROOT/carla_checks/runs/queue.lock
 if [ "${DRY:-0}" != 1 ]; then
