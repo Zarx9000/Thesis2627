@@ -5,26 +5,35 @@ How to continue: read this file first (the state section right below, then the p
 log) and `PREREGISTRATION.md` (fixed design, amendments A0 to A15). `SETUP_AND_PILOT.md` explains the setup for
 readers. The sections from "Night plan" on were written on 2026-11-19/20 and are kept as the plan of record.
 
-## State at handoff (2026-11-23)
+## State at handoff (2026-11-23, evening; work stopped here)
 
-Source: `FUSION_FIX.md` problem 12 and the 2026-11-23 entry of `PROGRESS.md` (all MEASURED, one run per cell unless
-stated). The REF baseline night (`baseline1`) and its follow-up (`baseline1b`, S1E repeats) ran clean on 2026-11-22/23;
-summaries in `carla_checks/runs/baseline1/`.
+Source: `FUSION_FIX.md` problems 12 and 13 and the 2026-11-23 entries of `PROGRESS.md` (all MEASURED). Three
+baseline queues ran clean: `baseline1`, `baseline1b` (2026-11-22/23) and `baseline1c` (2026-11-23, S1E fixed, 3 runs
+per arm, junction diagnostic with core dumps); summaries in `carla_checks/runs/baseline*/`.
 
-**The REF baseline is not yet accepted.** The acceptance rule of the baseline plan (no Autoware process death outside
-the junction routes, REF at least as good as NOCAM on detection in every cell) is not met on three points, each
-documented in `FUSION_FIX.md` problem 12:
-1. **Junction crash with the camera stack:** behaviour and motion planning abort with `unordered_map::at` on routes
-   through junctions (twice with cameras, never with GT or LiDAR-only perception). Needs a backtrace of the two
-   planning containers. Blocks every route through junctions.
-2. **S1E scenario defect:** the CARLA walker covers about 7 % less than the commanded `walk_s` and ends inside the
-   ego lane; affects both arms. Needs a scenario fix before S1E results count.
-3. **REF confirmation delay:** with cameras the crossing pedestrian reaches Autoware's final output later than
-   without (3 of 3 S1E repeats); it sits between CenterPoint and the tracker output. Prime suspect: duplicate tracks
-   from the camera-LiDAR fusion channel. To trace before the node comparison, since it affects every camera arm.
+**The REF baseline is close to accepted but not yet.** Step 0 of the plan below; done and open:
+1. **S1E scenario defect: fixed and verified** (pedestrian covers 12.0 m in all 6 baseline1c runs, all arrived).
+2. **Junction crash: located, fix not yet applied or tested.** gdb backtraces put it in two planning modules
+   (static obstacle avoidance, obstacle slow-down) looking up per-class parameters for an object labelled 8 or 9
+   (ANIMAL / HAZARD), which YOLOX's stock label remap produces and these modules do not know. Proposed fix: remap
+   those YOLOX classes to UNKNOWN (0) in the study's camera detector launch, then rerun `b2_diag_junction_REF1600`
+   (one camera run). Details and evidence: `FUSION_FIX.md` problem 13.
+3. **False MRMs from localization (new):** every MRM in baseline1c follows an NDT score drop below the 2.3 threshold,
+   including a repeatable false one on the empty S1E road at x about 334 (NOCAM). Affects every arm; check the NDT
+   score along the route and fix the threshold or the point-cloud map there.
+4. **REF confirmation delay, smaller but open:** about 0.27 s later than NOCAM in the final output (3 of 3 runs),
+   after CenterPoint. The tentative tracks needed to explain it are recorded in every b2 run and not yet analysed.
 
-Not adopted (mixed or worse results): the camera VRU detector and the `roi_detected_object_fusion` variant.
-After acceptance, the plan below continues with the fusion survey and the node arms (C90-emu, then real node crops).
+Detection itself favours REF: near pedestrians (0-18 m) found 0.81-0.95 with cameras vs 0.41-0.46 without.
+Not adopted: the camera VRU detector and the `roi_detected_object_fusion` variant.
+
+**Operational warning:** a camera run needs most of the laptop's 44 GB commit limit (28 GB RAM + 16 GB page file).
+Close the browser and VS Code during camera runs, or add a page file on D:. A daytime start with apps open crashed
+the WSL VM (`FUSION_FIX.md` problem 13, memory).
+
+**Where to resume, in order (none needs a new design decision):** (a) junction fix + one test run; (b) tracker trace
+from `trk_tentative.jsonl`; (c) NDT score check on the S1E route; (d) then plan step 1. A handoff deck with the
+results so far is in `reports/` (kept out of git, shared separately).
 
 ## Plan to the node comparison (2026-11-23; supersedes "Next steps (2026-11-20)")
 
@@ -39,7 +48,7 @@ driving stack.
 - Redundancy: one failed REF camera loses crossing VRUs completely, one failed C90 node does not.
 - Compute: REF needs 2.97 GPU-s/s and 518 MB/s of video centrally; the nodes send boxes only.
 
-### Step 0: accept the REF baseline (night of 2026-11-23, queue baseline1c)
+### Step 0: accept the REF baseline (queue baseline1c ran 2026-11-23; status in "State at handoff")
 
 - S1E with the fixed scenario (pedestrian to the far kerb), 3 runs per arm (REF-real, NOCAM).
 - Tracker trace of the REF confirmation delay from the recorded tentative tracks (`trk_tentative.jsonl`).

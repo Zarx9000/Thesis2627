@@ -213,6 +213,44 @@ Camera fusion now adds detections that the LiDAR alone misses, which is the mech
       - Queue `carla_checks/baseline_night_c.sh` (Name baseline1c, ESTIMATE about 4 h): S1E fixed, 3 runs per arm
         (b2_*), then the junction diagnostic with core dumps.
 
+13. **Baseline1c review (2026-11-23, MEASURED, `carla_checks/runs/baseline1c/baseline1c_summary.md`).** Queue
+    17:44-21:48, no restart. Work stopped here (handoff); items marked OPEN are where to resume.
+    - **S1E scenario fix works:** the pedestrian covers 12.03-12.07 m (commanded 12.0) in all 6 runs; every run
+      arrived without collision.
+    - **REF confirmation delay, smaller but still there (OPEN):** final output after the trigger at 10 Hz REF
+      1.20 / 1.30 / 1.25 s vs NOCAM 0.95 / 0.90 / 1.10 s (mean difference about 0.27 s; baseline1: 0.15-0.95 s).
+      CenterPoint alone is the same in both arms (REF 0.45 / -0.25 / 0.40, NOCAM 0.65 / 0.60 / -0.10), so the delay
+      sits after CenterPoint. The tracker's tentative tracks are recorded in every b2 run
+      (`rec/trk_tentative.jsonl`, `rec/trk_confirmed.jsonl`, `rec/stage_irregular.jsonl`) and not yet analysed.
+    - **Near pedestrians:** walker 0-18 m found REF 0.81 / 0.91 / 0.95 vs NOCAM 0.41 / 0.46 / 0.42; false objects per
+      sample REF 0.82-0.90 vs NOCAM 0.97-0.98. REF >= NOCAM on detection holds on S1E.
+    - **MRMs come from localization, not perception (OPEN):** every MRM event (REF 0 / 1 / 1, NOCAM 3 / 2 / 4) follows
+      an NDT score below the 2.3 threshold (1.67-1.78), which sets `/autoware/localization/scan_matching_status` to
+      WARN and makes autonomous mode unavailable for about 0.5 s. At the stop behind the pedestrian (x about 214) in
+      5 of 6 runs, and as a false MRM on the empty road at x about 334 in NOCAM r2 and r3. Affects every arm; to fix
+      before acceptance (NDT score along the S1E route; threshold or point-cloud map at the weak spots).
+    - **Junction crash located (fix OPEN, needs one test run):** reproduced at sim 75.5 s, x 396 / y -290. Cores of
+      both planning containers (`carla_autoware/results/raw/b2_diag_junction_REF1600/cores/`, 390 + 711 MB, script
+      `bt.sh` there; gdb 15.1 installed in the container by hand, not in the image). Backtraces:
+      behavior planning in `autoware::behavior_path_planner::StaticObstacleAvoidanceModule::createObjectData`,
+      motion planning in `autoware::motion_velocity_planner::ObstacleSlowDownModule::filter_slow_down_obstacle_for_predicted_object`,
+      both `std::out_of_range` from `unordered_map::at` on a predicted object. Likely cause (hypothesis): YOLOX's
+      stock `roi_label_remap.csv` (`autoware_tensorrt_yolox/config/`) maps UNKNOWN, HAZARD and DEBRIS to 9 (HAZARD)
+      and ANIMAL to 8; `autoware_perception_msgs/ObjectClassification` defines 8-11, but these planning modules keep
+      per-class parameters for 0-7 only. A camera-LiDAR fusion object carrying label 8 or 9 then crashes them.
+      Supporting: only camera arms crash; the demo recorder died at the same time with an IndexError on a label
+      >= 8 from a fusion stage (its label list also stops at 7); the junction route gives many small label 8/9 ROIs
+      (98 in the first 45 s of recording against 24 in a whole S1E run). Proposed fix for every camera arm: a study
+      copy of the remap with UNKNOWN / ANIMAL / HAZARD / DEBRIS -> 0 (UNKNOWN), passed through `roi_remap_path` in
+      `nusc_carla_bridge/launch/camera_detector.launch.py`; also make the demo recorder tolerate labels >= 8. Then
+      rerun `b2_diag_junction_REF1600` (one camera run, about 50 min). Check that the node ROI emulator never emits
+      labels above 7.
+    - **Memory (operational):** a daytime start at 12:29 failed: Windows ran out of commit memory (28 GB RAM + 16 GB
+      page file = 44 GB; WSL 14.2 GB, CARLA 5.6 GB, desktop apps about 13 GB), the WSL VM panicked
+      (`%LOCALAPPDATA%\Temp\wsl-crashes\kernel-panic-*.txt`) and took the container down. Camera runs need the
+      desktop nearly empty (close browser, VS Code). Committed memory reached the 44 GB limit even in the evening run
+      with VS Code open; it survived, but a larger page file on D: would remove the risk.
+
 ## 6. Tools
 
 | Tool | What it shows |
