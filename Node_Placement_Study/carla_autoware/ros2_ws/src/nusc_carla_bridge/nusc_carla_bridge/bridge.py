@@ -542,14 +542,23 @@ class BridgeExtension:
                 st.setdefault("v_min", vcur)
                 st["v_min"], st["v_max"] = min(st["v_min"], vcur), max(st.get("v_max", vcur), vcur)
             if spec["kind"] == "walker":
-                on = st["walked"] < spec["walk_s"] and not st.get("hit")      # a pedestrian that was hit stops walking
+                # stop on the distance actually covered along the walking direction since the start: the CARLA walker
+                # lags the commanded speed when it starts and when the synchronisation changes it, so the integrated
+                # command overstated the walk by about 7 % and the S1E pedestrian stopped inside the ego lane
+                # (baseline1 review 2026-11-23, FUSION_FIX problem 12). The synchronisation keeps using "walked".
+                loc = x.get_location()
+                st.setdefault("p0", (loc.x, loc.y))
+                covered = (loc.x - st["p0"][0]) * spec["direction"][0] + (loc.y - st["p0"][1]) * spec["direction"][1]
+                st["covered"] = covered
+                on = covered < spec["walk_s"] and not st.get("hit")           # a pedestrian that was hit stops walking
                 x.apply_control(carla.WalkerControl(direction=carla.Vector3D(spec["direction"][0], spec["direction"][1], 0.0),
                                                     speed=vcur if on else 0.0))
                 if on:
                     st["walked"] += vcur * dt
                 elif not st.get("sync_logged"):
                     st["sync_logged"] = True
-                    self.event("episode_actor_done", sim_t, actor=spec["id"], v_min=round(st.get("v_min", vcur), 2), v_max=round(st.get("v_max", vcur), 2))
+                    self.event("episode_actor_done", sim_t, actor=spec["id"], v_min=round(st.get("v_min", vcur), 2), v_max=round(st.get("v_max", vcur), 2),
+                               covered=round(st.get("covered", 0.0), 2))
             elif spec["kind"] == "vehicle" and "path" in spec:
                 # kinematic on its exact path (on the road surface), switched to physics just before contact with
                 # the ego, with its current velocity: the impact is physical instead of an immovable wall (a

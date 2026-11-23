@@ -47,6 +47,9 @@ services:
       - ./overlay/fusion_common.param.yaml:/opt/autoware/autoware_launch/share/autoware_launch/config/perception/object_recognition/detection/image_projection_based_fusion/fusion_common.param.yaml
       # A15: topic-state monitors scaled to the simulation slowdown, rewritten in place per run by tools/make_monitor_params.py
       - ./overlay/component_state_monitor_topics.yaml:/opt/autoware/autoware_launch/share/autoware_launch/config/system/component_state_monitor/topics.yaml
+      # 2026-11-23: stock tracker parameters with publish_tentative_objects true (debug output only, every arm;
+      # FUSION_FIX problem 12: tracing why a crossing pedestrian is confirmed later with the camera channels)
+      - ./overlay/multi_object_tracker_node.param.yaml:/opt/autoware/autoware_launch/share/autoware_launch/config/perception/object_recognition/tracking/multi_object_tracker/multi_object_tracker_node.param.yaml:ro
       - ${CARLA_ROOT_WSL:?set CARLA_ROOT_WSL in .env}/PythonAPI/carla:/home/aw/carla_pythonapi:ro
     working_dir: /home/aw/baseline
     deploy:

@@ -48,6 +48,9 @@ for i in $(seq 1 360); do grep -q "scenario ready" "$RUN/bridge.log" && break; s
 grep -q "scenario ready" "$RUN/bridge.log" || { echo "bridge did not start"; tail -20 "$RUN/bridge.log"; cleanup; }
 echo "bridge up"
 
+# CORES=1: allow core dumps of Autoware's processes (junction crash backtrace, FUSION_FIX problem 12); where they go
+# is set per run by the queue through the kernel core_pattern (WSL-wide), so the default 0 changes nothing
+[ "${CORES:-0}" = 1 ] && { ulimit -c unlimited; echo "core dumps enabled: $(cat /proc/sys/kernel/core_pattern)"; }
 ros2 launch autoware_launch e2e_simulator.launch.xml map_path:=$MAP vehicle_model:=sample_vehicle \
   sensor_model:=nuscenes_sensor_kit simulator_type:=carla launch_simulator_interface:=false \
   use_sim_time:=true rviz:=false perception_mode:=$PERC use_traffic_light_recognition:=false \

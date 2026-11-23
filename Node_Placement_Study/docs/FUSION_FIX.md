@@ -186,6 +186,32 @@ Camera fusion now adds detections that the LiDAR alone misses, which is the mech
       both, REF had the child at 6.3 m, NOCAM never; S10 stuck behind the stationary car in both (correct).
     - Acceptance (plan step 4): no Autoware death outside the junction routes, REF >= NOCAM on detection in every
       cell; not yet met: junction crash, S1E scenario defect, REF confirmation delay explained.
+    - **Follow-up 2026-11-23 (no GPU).**
+      - Confirmation delay, offline trace (b1_S1E_REFreal, 10 Hz, all objects within 5 m of the pedestrian):
+        between CenterPoint's first detection (+0.70 s) and the final output (+1.90 s) CenterPoint has the
+        pedestrian at 0.0-0.1 m in most frames, while the camera-LiDAR fusion channel has only one cluster there:
+        the pedestrian merged with the parked car next to it (centre 1.4 m from the car's CenterPoint centre towards
+        the pedestrian, label unknown / car). Fusion first has the pedestrian as its own object at +1.40 s; the
+        final output follows 0.5 s later. The tracker's confidence rule (tracker_base.cpp isConfident: at least 2
+        measurements, position covariance below 0.28 m^2 or existence above 0.5 with an adaptive bound) and the
+        existence update do not depend on the channel, so a CenterPoint-only track would confirm as fast as in NOCAM
+        (whose tracker has CenterPoint and radar only; REF adds camera_lidar_fusion and irregular). Overlap pruning
+        by the car track is ruled out: its box does not grow (3.9 x 1.8 m in both arms, pedestrian 2.0-2.5 m past
+        its end). Remaining candidate: association of the merged unknown cluster with the new pedestrian track.
+        Needs the tentative tracks, which the tracker does not publish by default.
+      - Prepared: tracker overlay `docker/overlay/multi_object_tracker_node.param.yaml` (stock, only
+        publish_tentative_objects true; debug output, every arm), demo recorder writes trk_confirmed /
+        trk_tentative (track id, covariance, existence) and stage_irregular. Container recreated, overlay active.
+      - S1E scenario fixed: S1 pedestrians walk across both lanes to 1 m past the far edge (walk_s = lateral +
+        3 half lane widths + 1 m, 12.0 m for S1E instead of 8.0); the bridge stops a walker on the distance it
+        actually covered along its direction (the speed synchronisation still uses the commanded distance, so the
+        meeting timing of every cell is unchanged). actor_done events now log the covered distance.
+      - Junction crash: core dumps cannot be written to the D: mount (empty file, tested); to the container's /tmp
+        they can. CORES=1 (t3_episode.sh -> tier3_run.sh -> stack.sh) sets ulimit -c unlimited for Autoware; the
+        queue sets the WSL-wide core_pattern to /tmp/cores for that one run, restores the WSL default and copies the
+        cores into the run folder. gdb is not in the image; install it for the analysis.
+      - Queue `carla_checks/baseline_night_c.sh` (Name baseline1c, ESTIMATE about 4 h): S1E fixed, 3 runs per arm
+        (b2_*), then the junction diagnostic with core dumps.
 
 ## 6. Tools
 

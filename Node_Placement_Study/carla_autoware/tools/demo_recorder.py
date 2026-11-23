@@ -81,8 +81,17 @@ class Recorder(Node):
         D = "/perception/object_recognition/detection"
         for name, topic in (("stage_lidar", f"{D}/centerpoint/objects"),
                             ("stage_fusion", f"{D}/clustering/camera_lidar_fusion/objects"),
-                            ("stage_merged", f"{D}/objects")):
+                            ("stage_merged", f"{D}/objects"),
+                            ("stage_irregular", f"{D}/irregular_object/objects")):
             self.create_subscription(DetectedObjects, topic, lambda m, name=name: self.on_stage(name, m), 10)
+        # tracker internals (2026-11-23, FUSION_FIX problem 12: why a crossing pedestrian is confirmed later with the
+        # camera channels): confirmed tracks with their id, and the tentative (not yet published) tracks, which the
+        # tracker publishes when publish_tentative_objects is true (overlay multi_object_tracker_node.param.yaml)
+        from autoware_perception_msgs.msg import TrackedObjects
+        T = "/perception/object_recognition/tracking"
+        for name, topic in (("trk_confirmed", f"{T}/objects"),
+                            ("trk_tentative", f"{T}/multi_object_tracker/debug/tentative_objects")):
+            self.create_subscription(TrackedObjects, topic, lambda m, name=name: self.on_tracked(name, m), 10)
         (self.out / "front").mkdir(parents=True, exist_ok=True)
         from sensor_msgs.msg import CameraInfo
         from tf2_ros import Buffer, TransformListener
@@ -139,6 +148,18 @@ class Recorder(Node):
             lab = LABELS[max(o.classification, key=lambda c: c.probability).label] if o.classification else "unknown"
             objs.append([round(p.position.x, 2), round(p.position.y, 2), round(yaw_of(p.orientation), 3),
                          round(o.shape.dimensions.x, 2), round(o.shape.dimensions.y, 2), lab])
+        self.write(name, dict(t=ts(m.header.stamp), frame=m.header.frame_id, objects=objs))
+
+    def on_tracked(self, name, m):
+        objs = []
+        for o in m.objects:
+            p = o.kinematics.pose_with_covariance
+            tw = o.kinematics.twist_with_covariance.twist.linear
+            lab = LABELS[max(o.classification, key=lambda c: c.probability).label] if o.classification else "unknown"
+            objs.append(dict(id=bytes(o.object_id.uuid).hex()[:8], x=round(p.pose.position.x, 2),
+                             y=round(p.pose.position.y, 2), cxx=round(p.covariance[0], 3), cyy=round(p.covariance[7], 3),
+                             v=round(math.hypot(tw.x, tw.y), 2), ex=round(float(o.existence_probability), 3),
+                             l=round(o.shape.dimensions.x, 2), w=round(o.shape.dimensions.y, 2), label=lab))
         self.write(name, dict(t=ts(m.header.stamp), frame=m.header.frame_id, objects=objs))
 
     def on_rois(self, i, m):

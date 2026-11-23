@@ -126,7 +126,9 @@ def s1_occluded_pedestrian(cmap, seed=0, v_kmh=50.0, child=False, step_out_m=Non
     parked = [offset(conf, right=park, fwd=dx, up=0.3) for dx in (-13.5, 3.6, 9.5)]   # gap -1.5 .. +1.35 m for the VRU
     bp = rng.choice(WALKERS_CHILD if child else WALKERS_ADULT)
     actors = [dict(id="target", kind="walker", bp=str(bp), tf=ped_start, speed=v_ped, t0=float(t_start),
-                   direction=(-conf.get_right_vector().x, -conf.get_right_vector().y), walk_s=lateral + 3.0)]
+                   direction=(-conf.get_right_vector().x, -conf.get_right_vector().y),
+                   walk_s=lateral + 3 * half + 1.0)]                  # across both lanes to 1 m past the far edge (was
+                   # lateral + 3.0: the pedestrian stopped inside the ego lane and stood there; FUSION_FIX problem 12)
     van_bp = str(rng.choice(VANS))                             # drawn in every case so the random sequence stays the same
     if van:
         actors.append(dict(id="van", kind="static", bp=van_bp, tf=van_tf))
