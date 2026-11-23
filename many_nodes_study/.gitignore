@@ -3,3 +3,6 @@ data/
 results/fusion/gt_records*.csv.gz
 placement_study/research_notes/*/src*/
 placement_study/data/
+
+# Intermediate downloads of reports/capture_sources.py (third-party PDFs; the PNG crops are tracked)
+figures/sources/_*.pdf
