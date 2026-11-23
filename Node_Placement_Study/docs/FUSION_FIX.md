@@ -224,6 +224,16 @@ Camera fusion now adds detections that the LiDAR alone misses, which is the mech
       (`rec/trk_tentative.jsonl`, `rec/trk_confirmed.jsonl`, `rec/stage_irregular.jsonl`) and not yet analysed.
     - **Near pedestrians:** walker 0-18 m found REF 0.81 / 0.91 / 0.95 vs NOCAM 0.41 / 0.46 / 0.42; false objects per
       sample REF 0.82-0.90 vs NOCAM 0.97-0.98. REF >= NOCAM on detection holds on S1E.
+    - **Where that camera gain comes from (added at the handoff, `carla_checks/coverage_by_phase.py`, table in
+      `carla_checks/runs/baseline1c/coverage_by_phase.md`; same 1.5 m gate as wp0, walker within 36 m):** not from the
+      crossing. While the pedestrian walks, both arms have it in the final output equally often (S1E REF 0.85-0.90,
+      NOCAM 0.80-0.90; SFP 1.00 vs 0.94). Once it stands on the far kerb, NOCAM loses it completely (S1E 0/12-0/13 per
+      run ahead of the car, SFP 2/14) and REF keeps it (S1E 8/8, 9/9, 16/16; SFP 15/16), partly also after the car
+      has passed it (S1E 2-6 of 14-15, SFP 12/14). Mechanism, b2 S1E standing phase ahead of the car: CenterPoint
+      (LiDAR only) has the standing pedestrian in 0 of 8-10 samples in both arms; in REF roi_cluster_fusion labels its
+      LiDAR cluster PEDESTRIAN in 7 of 8. So the stock fusion's measured value here is keeping a standing pedestrian
+      that the LiDAR DNN drops, not an earlier crossing detection (that one is 0.27 s later, see above). Video:
+      `carla_checks/render_bev_compare.py` (REF vs NOCAM bird's-eye, live "in output" check).
     - **MRMs come from localization, not perception (OPEN):** every MRM event (REF 0 / 1 / 1, NOCAM 3 / 2 / 4) follows
       an NDT score below the 2.3 threshold (1.67-1.78), which sets `/autoware/localization/scan_matching_status` to
       WARN and makes autonomous mode unavailable for about 0.5 s. At the stop behind the pedestrian (x about 214) in

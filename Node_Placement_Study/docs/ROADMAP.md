@@ -25,6 +25,9 @@ per arm, junction diagnostic with core dumps); summaries in `carla_checks/runs/b
    after CenterPoint. The tentative tracks needed to explain it are recorded in every b2 run and not yet analysed.
 
 Detection itself favours REF: near pedestrians (0-18 m) found 0.81-0.95 with cameras vs 0.41-0.46 without.
+That gain comes from the standing phase, not the crossing (`carla_checks/coverage_by_phase.py`): while walking both
+arms have the pedestrian equally often (S1E 53/60 vs 51/60); standing at the kerb REF 33/33 vs NOCAM 0/38, because
+CenterPoint drops the standing pedestrian and roi_cluster_fusion keeps its cluster as PEDESTRIAN (FUSION_FIX problem 13).
 Not adopted: the camera VRU detector and the `roi_detected_object_fusion` variant.
 
 **Operational warning:** a camera run needs most of the laptop's 44 GB commit limit (28 GB RAM + 16 GB page file).
