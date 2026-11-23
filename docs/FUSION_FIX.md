@@ -150,6 +150,42 @@ Camera fusion now adds detections that the LiDAR alone misses, which is the mech
       validator's limit and became an MRM. Both apply to every arm with cameras; one run per cell cannot separate
       them from chance. Repeats of S1E per arm would.
     - Decision: no change to the pipeline, the baseline night continues.
+12. **Baseline1 + S1E repeats review (2026-11-23, MEASURED, `carla_checks/runs/baseline1/baseline1_summary.md`).**
+    - **Junction crash reproduced with cameras, twice** (b1_demo_REF1600 at sim about 86 s, b1_diag_junction_REF1600
+      at about 47 s): behaviour_planning_container and motion_planning_container both abort with
+      `std::out_of_range: unordered_map::at` within the same second. The ego was driving straight north on the
+      x = 396 road each time (6.4 and 7.7 m/s), 45 m past the left turn in the diagnostic and at y = -40 in the
+      demo, so not at one map spot. A "failed to calculate stop point" traffic light warning (3694, resp. 3645)
+      precedes it by seconds in both. Earlier: no crash with GT or LiDAR-only perception on the same route (jc1,
+      jc2), so it appears only with the camera stack at about 0.04 x real time. The log does not name the module;
+      a backtrace is needed (core dump or gdb prefix on the two containers). Blocks every route through junctions.
+    - **S1E "stuck" in REF r3 is a scenario defect, not perception.** `walk_s` is a commanded distance (bridge
+      integrates the commanded speed); the CARLA walker covers about 7 % less (7.45 m of 8.0; SFP 12.4 of 13.0), and
+      the S1 target stops for good 1.8 m past the ego lane centre, inside the ego lane (identical end point in all
+      six S1E runs, y = 131.8-131.95). Autoware then has to pass a standing pedestrian next to its front wing: in
+      r1 / r2 (both arms) it squeezed past, in REF r3 it stopped beside it (2.2 m ahead of base_link, 1.7 m lateral)
+      and never moved again. The MRM in REF r2 (83.6 s) happened at that same spot. Applies to both arms; SFP ends
+      clear of the lane (4.1 m from the centre) and is not affected.
+    - **S1E repeats, first in final output at 10 Hz (s after trigger / m):** REF 1.90 / 1.20 / 1.65, NOCAM 0.95 /
+      1.05 / 1.05. CenterPoint (LiDAR) first: REF 0.70 / 0.65 / 0.60, NOCAM 0.65 / 0.15 / 0.75. So the REF delay
+      is systematic (3 of 3), 0.15-0.95 s (this corrects the "chance" reading of problem 11), and sits between CenterPoint and the final output, not in the
+      LiDAR detector. Pedestrians 0-18 m in the final output: REF 1.00 / 1.00 / 1.00, NOCAM 0.37 / 0.60 / 0.47.
+      Cameras raise coverage but delay the first confirmed track of a crossing pedestrian; the duplicate-track /
+      polar-association behaviour above is the prime suspect. To trace before the node comparison, since it affects
+      every camera arm.
+    - **NOCAM r3 MRM at 60.2 s** during the left turn before the scenario (x 333.7), cause not yet identified; the
+      run arrived.
+    - **Probe repeatability** (b1_probe_REF1600_rep vs rf4_tiny_REF1600, final found per target): within 0.07 for
+      every target except ped_r20_left (0.47 vs 0.35). Accepted as repeatable at about 0.1.
+    - **Camera VRU detector** (b1_probe_REF1600_VRU): ped_r5_right 0.07 -> 0.98, but ped_r5_left 0.98 -> 0.87,
+      ped_r20_right 0.99 -> 0.86, bic_r30 0.99 -> 0.47; no false objects. Mixed, so not adopted under the rule
+      (raise near pedestrians without losses elsewhere). **roidet variant**: clearly worse (ped_r5_left 0.00,
+      ped_r20_right 0.01); not adopted.
+    - Other cells as expected: SFP arrived in both arms (REF found the pedestrian at 0-36 m 0.91-1.00 vs NOCAM
+      0.36-0.41); S2 cyclist hit in both arms with identical timing (stock Autoware too late at 30 km/h); S1c hit in
+      both, REF had the child at 6.3 m, NOCAM never; S10 stuck behind the stationary car in both (correct).
+    - Acceptance (plan step 4): no Autoware death outside the junction routes, REF >= NOCAM on detection in every
+      cell; not yet met: junction crash, S1E scenario defect, REF confirmation delay explained.
 
 ## 6. Tools
 

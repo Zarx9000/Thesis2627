@@ -69,6 +69,47 @@ disk space). Regenerate with `python carla_checks/make_video_index.py`.
 | `3_autoware_driving/test_runs_2026-11-19/sm_S2_NOCAM_phys2_multiview_C90_mixed_native_sides.mp4` | cyclist crossing (S2); Autoware with LiDAR + radar, no cameras; multi-view replay (C90_mixed_native_sides cameras) |
 | `3_autoware_driving/test_runs_2026-11-19/sm_S2_REFreal_full.mp4` | cyclist crossing (S2); Autoware with REF, 6 real cameras (YOLOX); full |
 | `3_autoware_driving/test_runs_2026-11-19/sm_S2_REFreal_highlight.mp4` | cyclist crossing (S2); Autoware with REF, 6 real cameras (YOLOX); highlight |
+| `3_autoware_driving/test_runs_2026-11-19/demo_REF1600_fusion.mp4` | demo_REF1600 (demo_REF1600); Autoware with ; video_fusion.mp4 |
+| `3_autoware_driving/nights/b1_S10_NOCAM_full.mp4` | b1_S10_NOCAM (b1_S10_NOCAM); Autoware with ; full |
+| `3_autoware_driving/nights/b1_S10_REFreal_full.mp4` | b1_S10_REFreal (b1_S10_REFreal); Autoware with ; full |
+| `3_autoware_driving/nights/b1_S10_REFreal_fusion.mp4` | b1_S10_REFreal (b1_S10_REFreal); Autoware with ; video_fusion.mp4 |
+| `3_autoware_driving/nights/b1_S1E_NOCAM_full.mp4` | b1_S1E_NOCAM (b1_S1E_NOCAM); Autoware with ; full |
+| `3_autoware_driving/nights/b1_S1E_NOCAM_highlight.mp4` | b1_S1E_NOCAM (b1_S1E_NOCAM); Autoware with ; highlight |
+| `3_autoware_driving/nights/b1_S1E_NOCAM_r2_full.mp4` | b1_S1E_NOCAM_r2 (b1_S1E_NOCAM_r2); Autoware with ; full |
+| `3_autoware_driving/nights/b1_S1E_NOCAM_r2_highlight.mp4` | b1_S1E_NOCAM_r2 (b1_S1E_NOCAM_r2); Autoware with ; highlight |
+| `3_autoware_driving/nights/b1_S1E_NOCAM_r3_full.mp4` | b1_S1E_NOCAM_r3 (b1_S1E_NOCAM_r3); Autoware with ; full |
+| `3_autoware_driving/nights/b1_S1E_NOCAM_r3_highlight.mp4` | b1_S1E_NOCAM_r3 (b1_S1E_NOCAM_r3); Autoware with ; highlight |
+| `3_autoware_driving/nights/b1_S1E_REFreal_full.mp4` | b1_S1E_REFreal (b1_S1E_REFreal); Autoware with ; full |
+| `3_autoware_driving/nights/b1_S1E_REFreal_fusion.mp4` | b1_S1E_REFreal (b1_S1E_REFreal); Autoware with ; video_fusion.mp4 |
+| `3_autoware_driving/nights/b1_S1E_REFreal_highlight.mp4` | b1_S1E_REFreal (b1_S1E_REFreal); Autoware with ; highlight |
+| `3_autoware_driving/nights/b1_S1E_REFreal_r2_full.mp4` | b1_S1E_REFreal_r2 (b1_S1E_REFreal_r2); Autoware with ; full |
+| `3_autoware_driving/nights/b1_S1E_REFreal_r2_fusion.mp4` | b1_S1E_REFreal_r2 (b1_S1E_REFreal_r2); Autoware with ; video_fusion.mp4 |
+| `3_autoware_driving/nights/b1_S1E_REFreal_r2_highlight.mp4` | b1_S1E_REFreal_r2 (b1_S1E_REFreal_r2); Autoware with ; highlight |
+| `3_autoware_driving/nights/b1_S1E_REFreal_r3_full.mp4` | b1_S1E_REFreal_r3 (b1_S1E_REFreal_r3); Autoware with ; full |
+| `3_autoware_driving/nights/b1_S1E_REFreal_r3_fusion.mp4` | b1_S1E_REFreal_r3 (b1_S1E_REFreal_r3); Autoware with ; video_fusion.mp4 |
+| `3_autoware_driving/nights/b1_S1E_REFreal_r3_highlight.mp4` | b1_S1E_REFreal_r3 (b1_S1E_REFreal_r3); Autoware with ; highlight |
+| `3_autoware_driving/nights/b1_S1c_NOCAM_full.mp4` | b1_S1c_NOCAM (b1_S1c_NOCAM); Autoware with ; full |
+| `3_autoware_driving/nights/b1_S1c_NOCAM_highlight.mp4` | b1_S1c_NOCAM (b1_S1c_NOCAM); Autoware with ; highlight |
+| `3_autoware_driving/nights/b1_S1c_REFreal_full.mp4` | b1_S1c_REFreal (b1_S1c_REFreal); Autoware with ; full |
+| `3_autoware_driving/nights/b1_S1c_REFreal_fusion.mp4` | b1_S1c_REFreal (b1_S1c_REFreal); Autoware with ; video_fusion.mp4 |
+| `3_autoware_driving/nights/b1_S1c_REFreal_highlight.mp4` | b1_S1c_REFreal (b1_S1c_REFreal); Autoware with ; highlight |
+| `3_autoware_driving/nights/b1_S2_NOCAM_full.mp4` | b1_S2_NOCAM (b1_S2_NOCAM); Autoware with ; full |
+| `3_autoware_driving/nights/b1_S2_NOCAM_highlight.mp4` | b1_S2_NOCAM (b1_S2_NOCAM); Autoware with ; highlight |
+| `3_autoware_driving/nights/b1_S2_REFreal_full.mp4` | b1_S2_REFreal (b1_S2_REFreal); Autoware with ; full |
+| `3_autoware_driving/nights/b1_S2_REFreal_fusion.mp4` | b1_S2_REFreal (b1_S2_REFreal); Autoware with ; video_fusion.mp4 |
+| `3_autoware_driving/nights/b1_S2_REFreal_highlight.mp4` | b1_S2_REFreal (b1_S2_REFreal); Autoware with ; highlight |
+| `3_autoware_driving/nights/b1_SFP_NOCAM_full.mp4` | b1_SFP_NOCAM (b1_SFP_NOCAM); Autoware with ; full |
+| `3_autoware_driving/nights/b1_SFP_NOCAM_highlight.mp4` | b1_SFP_NOCAM (b1_SFP_NOCAM); Autoware with ; highlight |
+| `3_autoware_driving/nights/b1_SFP_REFreal_full.mp4` | b1_SFP_REFreal (b1_SFP_REFreal); Autoware with ; full |
+| `3_autoware_driving/nights/b1_SFP_REFreal_fusion.mp4` | b1_SFP_REFreal (b1_SFP_REFreal); Autoware with ; video_fusion.mp4 |
+| `3_autoware_driving/nights/b1_SFP_REFreal_highlight.mp4` | b1_SFP_REFreal (b1_SFP_REFreal); Autoware with ; highlight |
+| `3_autoware_driving/nights/b1_demo_REF1600_full.mp4` | b1_demo_REF1600 (b1_demo_REF1600); Autoware with ; full |
+| `3_autoware_driving/nights/b1_demo_REF1600_fusion.mp4` | b1_demo_REF1600 (b1_demo_REF1600); Autoware with ; video_fusion.mp4 |
+| `3_autoware_driving/nights/b1_demo_REF1600_highlight.mp4` | b1_demo_REF1600 (b1_demo_REF1600); Autoware with ; highlight |
+| `3_autoware_driving/nights/demo5_REF1600_full.mp4` | demo5_REF1600 (demo5_REF1600); Autoware with ; full |
+| `3_autoware_driving/nights/demo5_REF1600_fusion.mp4` | demo5_REF1600 (demo5_REF1600); Autoware with ; video_fusion.mp4 |
+| `3_autoware_driving/nights/demo5_REF1600_fusion_h264.mp4` | demo5_REF1600 (demo5_REF1600); Autoware with ; video_fusion_h264.mp4 |
+| `3_autoware_driving/nights/demo5_REF1600_highlight.mp4` | demo5_REF1600 (demo5_REF1600); Autoware with ; highlight |
 
 ## 4_pilot_and_tests
 
