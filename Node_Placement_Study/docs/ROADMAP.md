@@ -26,6 +26,89 @@ documented in `FUSION_FIX.md` problem 12:
 Not adopted (mixed or worse results): the camera VRU detector and the `roi_detected_object_fusion` variant.
 After acceptance, the plan below continues with the fusion survey and the node arms (C90-emu, then real node crops).
 
+## Plan to the node comparison (2026-11-23; supersedes "Next steps (2026-11-20)")
+
+Question: do many low-resolution, edge-processed cameras bring an advantage over 6 central high-resolution cameras
+when both feed Autoware and are fused with the same 128-channel LiDAR? Answered on the three axes of the end goal.
+Tiers 1 and 2 (no Autoware) already give a first answer; the Autoware tier has to show whether it holds in a full
+driving stack.
+
+**Starting point from Tiers 1 and 2 (MEASURED, NIGHT1_RESULTS.md, 2 seeds):**
+- Perception: C90 / C match or beat REF on detection range, except the far-side cyclist on the diagonal; occluded
+  pedestrian at 50 km/h (Tier 2): C90 avoided it 4 of 4, REF hit it 4 of 4.
+- Redundancy: one failed REF camera loses crossing VRUs completely, one failed C90 node does not.
+- Compute: REF needs 2.97 GPU-s/s and 518 MB/s of video centrally; the nodes send boxes only.
+
+### Step 0: accept the REF baseline (night of 2026-11-23, queue baseline1c)
+
+- S1E with the fixed scenario (pedestrian to the far kerb), 3 runs per arm (REF-real, NOCAM).
+- Tracker trace of the REF confirmation delay from the recorded tentative tracks (`trk_tentative.jsonl`).
+- Junction crash: backtrace from the core dumps (install gdb in the container for the analysis).
+- Acceptance: no Autoware process death on the test cells, no false MRM, REF at least as good as NOCAM on detection
+  in every cell, the confirmation delay explained. If the delay is stock tracker behaviour (fusion channel merging the
+  pedestrian with a neighbouring object), it is documented and kept: it applies to every camera arm, nodes included,
+  so the comparison stays fair. If it is a simulation artefact, it is fixed first.
+- Junction crash, time-boxed: fixed if the backtrace points to a map defect or our bridge; otherwise junction routes
+  stay out of the comparison and are reported as a limitation for every arm. The test cells have no junctions.
+
+### Step 1: validate the node arms in Autoware (1 night, ESTIMATE)
+
+- Before the night (no GPU): fit the emulator's detection curves on the CARLA Tier 1 data
+  (`carla_checks/fit_curves.py`); they are still the parent study's nuScenes curves (placeholder).
+- Probe runs (SPROBE): ORACLE (perfect visible-silhouette boxes, the camera upper bound), REF-real, C90-emu, NOCAM.
+- Pass: ORACLE labels clusters at least as often as REF-real; C90-emu within the range set by REF-real and ORACLE
+  on the near targets; peak VRAM below 5.8 GB (option A silhouette cameras).
+
+### Step 2: fix the fusion row (same night as step 1)
+
+- The fusion survey shrinks: the camera VRU detector and roi_detected_object_fusion were not adopted (FUSION_FIX
+  problem 12). Remaining: stock roi_cluster_fusion, plus one sensitivity row on roi_scale_factor (documented range
+  1.0-2.0, SOURCED: Autoware documentation), applied identically to every arm.
+
+### Step 3: closed-loop comparison in Autoware (main result)
+
+- Arms: NOCAM (lower bound), REF-real (conventional suite), C90-emu (nodes), ORACLE (upper bound).
+- Cells, first pass: S1E, SFP, S2 (where cameras are expected to matter most; L1: largest camera gain for VRUs and
+  two-wheelers at mid range). Second pass: S1c, S5 (motorcycle, to implement). S10 left out (stuck in both arms in
+  baseline1: no difference between arms to measure).
+- Repeats: at least 3 per cell and arm (single runs proved unreliable on S1E; decision open, see below).
+- Metrics per run: time and distance of the first confirmed track of the target, avoided or not, minimum TTC, MRM
+  events, detection per L1 range band (wp0_perception_eval), false objects per sample. Videos for every camera run.
+- Cost: one camera run about 47 min, one NOCAM run about 12 min (MEASURED, baseline1). First pass: 3 cells x 3 camera
+  arms x 3 repeats = 27 camera runs plus 9 NOCAM runs, about 23 h, so 2 to 3 nights (ESTIMATE). The NOCAM rows of
+  baseline1c can be reused for S1E.
+
+### Step 4: real node crops in the loop
+
+- `node_crop_detector.py`: the bridge crops each node's low-resolution view, YOLO11n ONNX on the CPU, boxes into
+  Autoware in place of C90-emu. Then the C and Cb layouts.
+- Repeats the first-pass cells of step 3 with the real crops; C90-emu against real crops also validates the emulator.
+
+### Step 5: redundancy in the closed loop
+
+- One REF camera down vs one node pod down, on the crossing cells (S1E, SFP, S2), REF-real and the node arm of step 4.
+
+### Compute axis
+
+- No extra Autoware runs needed: the Tier 1/2 benchmark stands (REF 2.97 GPU-s/s and 518 MB/s centrally, nodes boxes
+  only), supplemented by the central load measured in the Autoware runs (gpu.csv per run).
+
+### Decisions open (user)
+
+1. Repeats per cell: 3 everywhere, or 5 on the key cells S1E and SFP (roughly doubles their cost).
+2. Order of steps 3 and 4: emulator matrix first (faster), or real node crops first (stronger thesis evidence, more
+   build time before the next night).
+
+### Order of nights (ESTIMATE, if each night runs clean)
+
+| Night | Content |
+|---|---|
+| 2026-11-23 | Step 0: baseline1c (S1E fixed, junction backtrace) |
+| +1 | Steps 1 and 2: node-arm probes, fusion sensitivity row |
+| +2, +3 | Step 3 first pass: S1E, SFP, S2 x 4 arms x 3 repeats |
+| +4 | Step 3 second pass (S1c, S5) or step 4, by decision 2 |
+| +5 and later | Step 4 / step 5 |
+
 ## End goal
 
 Can **many low-resolution (VGA-level pixel density) cameras, each processed at the edge** (YOLO-nano on an MCU with
@@ -112,7 +195,7 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
 - Known property of stock roi_cluster_fusion at 800x450: its inside gate (all cluster points inside the box + 10 %)
   rejects small objects on 1-2 px of quantisation (MEASURED: LiDAR returns match the silhouette to 1-2.5 px).
 
-## Next steps (2026-11-20)
+## Next steps (2026-11-20; superseded by "Plan to the node comparison")
 
 1. **Option A check:** ORACLE and C90-emu probes with silhouette boxes, VRAM logged (carla_checks/runs/fusion_fix/audit7.sh).
    Pass: ORACLE labels clusters at least as often as REF-real; peak VRAM below 5.8 GB.
