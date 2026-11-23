@@ -1,0 +1,13 @@
+{
+  "_comment": "Baseline matrix. Traffic counts ASSUMED (light / dense for Town01). Pacing per mode set from Phase 2b measurements.",
+  "routes": ["A", "B"],
+  "modes": {
+    "gt":   {"sensor_mapping": "nuscenes_no_cameras", "max_real_delta_s": 0.10},
+    "full": {"sensor_mapping": "nuscenes_800x450",    "max_real_delta_s": 0.40}
+  },
+  "traffic": {"empty": [0, 0], "light": [20, 10], "dense": [60, 40]},
+  "seeds": [0, 1, 2, 3, 4],
+  "weather": "ClearNoon",
+  "lockstep": false,
+  "max_velocity": 0
+}

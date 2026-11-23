@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+docker exec nodeplace bash -c 'D=/opt/autoware/autoware_launch/share/autoware_launch/config/perception/object_recognition/detection/image_projection_based_fusion; ls $D; grep -n -A3 -E "rois_timestamp_offsets|rois_timeout|approximate_camera|point_project_to_unrectified|rois_number" $D/fusion_common.param.yaml; grep -rn "rois_timestamp_offsets\|rois_number" /opt/autoware/autoware_image_projection_based_fusion/share/*/launch/*.xml | head -8'

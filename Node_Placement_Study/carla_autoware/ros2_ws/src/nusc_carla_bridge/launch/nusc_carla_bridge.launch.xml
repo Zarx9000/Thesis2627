@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replaces autoware_carla_interface.launch.xml (start e2e_simulator with
+     launch_simulator_interface:=false). Same bridge node parameters and the same
+     actuation converter; without upstream's 7 image compression nodes and the camera
+     combiner (only used for RViz, they cost CPU on every frame). -->
+<launch>
+  <arg name="map_path"/>
+  <let name="carla_map" value="$(eval &quot;__import__('os').path.basename('$(var map_path)'.strip().rstrip('/')) or 'Town01'&quot;)"/>
+  <arg name="host" default="$(env CARLA_HOST localhost)"/>
+  <arg name="port" default="2000"/>
+  <arg name="timeout" default="60"/>
+  <arg name="fixed_delta_seconds" default="0.05"/>
+  <arg name="max_real_delta_seconds" default="0.05" description="wall-clock pacing per tick; 0.25 = 0.2x real time"/>
+  <arg name="vehicle_type" default="vehicle.toyota.prius"/>
+  <arg name="spawn_point" default="None"/>
+  <arg name="sensor_mapping" default="nuscenes_800x450" description="nuscenes_1600x900 | nuscenes_800x450 | nuscenes_no_cameras"/>
+  <arg name="scenario_file" default=""/>
+  <arg name="publish_gt_objects" default="false"/>
+  <arg name="lockstep" default="false"/>
+  <arg name="lockstep_lag_objects" default="-1.0"/>
+  <arg name="lockstep_lag_trajectory" default="-1.0"/>
+  <arg name="lockstep_lag_control" default="-1.0"/>
+  <arg name="demo_dir" default="" description="demo only: save passenger + chase camera JPEGs here"/>
+  <arg name="spectator" default="none" description="demo only: chase = CARLA window follows the ego (default none: YAML reads 'off' as a boolean)"/>
+
+  <node pkg="nusc_carla_bridge" exec="nusc_carla_bridge" name="autoware_carla_interface" output="screen">
+    <param name="use_sim_time" value="false"/>
+    <param name="host" value="$(var host)"/>
+    <param name="port" value="$(var port)"/>
+    <param name="timeout" value="$(var timeout)"/>
+    <param name="sync_mode" value="True"/>
+    <param name="fixed_delta_seconds" value="$(var fixed_delta_seconds)"/>
+    <param name="carla_map" value="$(var carla_map)"/>
+    <param name="ego_vehicle_role_name" value="ego_vehicle"/>
+    <param name="spawn_point" value="$(var spawn_point)"/>
+    <param name="vehicle_type" value="$(var vehicle_type)"/>
+    <param name="use_traffic_manager" value="False"/>
+    <param name="max_real_delta_seconds" value="$(var max_real_delta_seconds)"/>
+    <param name="sensor_kit_name" value="nuscenes_sensor_kit_description"/>
+    <param name="sensor_mapping_file" value="$(find-pkg-share nusc_carla_bridge)/config/sensor_mapping_$(var sensor_mapping).yaml"/>
+    <param name="traffic_light_id_map" value="$(var map_path)/traffic_light_id_map.json"/>
+    <param name="scenario_file" value="$(var scenario_file)"/>
+    <param name="publish_gt_objects" value="$(var publish_gt_objects)"/>
+    <param name="lockstep" value="$(var lockstep)"/>
+    <param name="lockstep_lag_objects" value="$(var lockstep_lag_objects)"/>
+    <param name="lockstep_lag_trajectory" value="$(var lockstep_lag_trajectory)"/>
+    <param name="lockstep_lag_control" value="$(var lockstep_lag_control)"/>
+    <param name="demo_dir" value="$(var demo_dir)"/>
+    <param name="spectator" value="$(var spectator)"/>
+  </node>
+
+  <node pkg="autoware_raw_vehicle_cmd_converter" exec="autoware_raw_vehicle_cmd_converter_node" name="autoware_raw_vehicle_cmd_converter" output="screen">
+    <param name="use_sim_time" value="true"/>
+    <param from="$(find-pkg-share autoware_carla_interface)/config/raw_vehicle_cmd_converter.param.yaml" allow_substs="true"/>
+    <remap from="~/input/control_cmd" to="/control/command/control_cmd"/>
+    <remap from="~/input/odometry" to="/localization/kinematic_state"/>
+    <remap from="~/input/steering" to="/vehicle/status/steering_status"/>
+    <remap from="~/output/actuation_cmd" to="/control/command/actuation_cmd"/>
+  </node>
+</launch>

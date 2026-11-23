@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>nuscenes_sensor_kit_launch</name>
+  <version>0.1.0</version>
+  <description>Sensing launch for the nuScenes sensor kit in CARLA (reuses carla_sensor_kit_launch for LiDAR and IMU)</description>
+  <maintainer email="thesis@example.com">thesis</maintainer>
+  <license>Apache License 2.0</license>
+  <buildtool_depend>ament_cmake_auto</buildtool_depend>
+  <exec_depend>carla_sensor_kit_launch</exec_depend>
+  <exec_depend>autoware_vehicle_velocity_converter</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

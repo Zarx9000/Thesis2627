@@ -1,0 +1,37 @@
+{
+ "source": "parent study nuScenes curves (MEASURED, results/calibration/detect_model_nuscenes.json); placeholder until carla_checks/fit_curves.py fits the CARLA Tier 1 data",
+ "box_sigma_frac": 0.05,
+ "box_sigma_label": "ASSUMED until fitted on CARLA residuals",
+ "node": {
+  "person": {
+   "a": -14.702859916870072,
+   "b": 4.142394373231488,
+   "pmax": 0.722619723262846,
+   "h50": 34.791136683386576,
+   "h90": 59.132841536117105
+  },
+  "vehicle": {
+   "a": -7.746777469513912,
+   "b": 3.2684710702725255,
+   "pmax": 0.7564232655423405,
+   "h50": 10.699032242647371,
+   "h90": 20.955512379718122
+  }
+ },
+ "conv": {
+  "person": {
+   "a": -13.478251203234233,
+   "b": 3.492248801832612,
+   "pmax": 0.7519222427641097,
+   "h50": 47.44049645299047,
+   "h90": 89.00103970561727
+  },
+  "vehicle": {
+   "a": -11.317887857461567,
+   "b": 3.975143037039511,
+   "pmax": 0.771509301095085,
+   "h50": 17.238839225889393,
+   "h90": 29.96128183822615
+  }
+ }
+}

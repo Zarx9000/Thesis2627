@@ -1,0 +1,22 @@
+# Machine-specific settings (template: .env.example)
+.env
+
+# Downloaded or generated large content (scripts/container.sh assets / engines)
+data/
+maps/*/pointcloud_map.pcd
+maps/*/*.osm.orig
+
+# Run outputs (results/summary.csv and results/results.md may be committed)
+results/raw/
+results/demo/
+results/*.mp4
+
+# Build artefacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+__pycache__/
+.pytest_cache/
+
+# Local read-only copy of the installed upstream bridge, for reading only
+_upstream_ref/

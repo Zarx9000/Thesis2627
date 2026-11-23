@@ -1,0 +1,238 @@
+# GENERATED-BY-HAND sensor mapping: nuScenes suite in CARLA (see README deviations table).
+# Rates are set with CARLA sensor_tick (CARLA renders only the frames that are used);
+# frequency_hz is set high so the upstream software throttle never drops frames.
+# SOURCED rates [nuScenes, CVPR 2020]: cameras 12 Hz, LIDAR_TOP 20 Hz, radars 13 Hz.
+# Topics: camera0..5 = FRONT, FRONT_LEFT, FRONT_RIGHT, BACK, BACK_LEFT, BACK_RIGHT (Autoware perception input names).
+# Camera resolution here: 1600x900 (nuScenes native 1600x900).
+default_sensor_kit_name: nuscenes_sensor_kit_description
+vehicle_config:
+  wheelbase: 2.85  # Prius, upstream default
+
+sensor_mappings:
+  velodyne_top_base_link:
+    carla_type: sensor.lidar.ray_cast
+    id: top
+    ros_config:
+      frame_id: velodyne_top
+      topic_base: /sensing/lidar/top
+      topic_suffix: /pointcloud_before_sync
+      frequency_hz: 1000
+      qos_profile: best_effort
+    parameters:
+      # HDL-32E: 32 beams, +10.67/-30.67 deg, 70 m usable [Velodyne datasheet]; single return
+      range: 70
+      channels: 32
+      points_per_second: 700000
+      upper_fov: 10.67
+      lower_fov: -30.67
+      rotation_frequency: 20
+      sensor_tick: 0.05
+      noise_stddev: 0.0
+  CAM_FRONT/camera_link:
+    carla_type: sensor.camera.rgb
+    id: CAM_FRONT
+    ros_config:
+      frame_id: CAM_FRONT/camera_optical_link
+      topic_image: /sensing/camera/camera0/image_raw
+      topic_info: /sensing/camera/camera0/camera_info
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      image_size_x: 1600
+      image_size_y: 900
+      fov: 64.6
+      sensor_tick: 0.0833
+  CAM_FRONT_LEFT/camera_link:
+    carla_type: sensor.camera.rgb
+    id: CAM_FRONT_LEFT
+    ros_config:
+      frame_id: CAM_FRONT_LEFT/camera_optical_link
+      topic_image: /sensing/camera/camera1/image_raw
+      topic_info: /sensing/camera/camera1/camera_info
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      image_size_x: 1600
+      image_size_y: 900
+      fov: 64.3
+      sensor_tick: 0.0833
+  CAM_FRONT_RIGHT/camera_link:
+    carla_type: sensor.camera.rgb
+    id: CAM_FRONT_RIGHT
+    ros_config:
+      frame_id: CAM_FRONT_RIGHT/camera_optical_link
+      topic_image: /sensing/camera/camera2/image_raw
+      topic_info: /sensing/camera/camera2/camera_info
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      image_size_x: 1600
+      image_size_y: 900
+      fov: 64.8
+      sensor_tick: 0.0833
+  CAM_BACK/camera_link:
+    carla_type: sensor.camera.rgb
+    id: CAM_BACK
+    ros_config:
+      frame_id: CAM_BACK/camera_optical_link
+      topic_image: /sensing/camera/camera3/image_raw
+      topic_info: /sensing/camera/camera3/camera_info
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      image_size_x: 1600
+      image_size_y: 900
+      fov: 89.3
+      sensor_tick: 0.0833
+  CAM_BACK_LEFT/camera_link:
+    carla_type: sensor.camera.rgb
+    id: CAM_BACK_LEFT
+    ros_config:
+      frame_id: CAM_BACK_LEFT/camera_optical_link
+      topic_image: /sensing/camera/camera4/image_raw
+      topic_info: /sensing/camera/camera4/camera_info
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      image_size_x: 1600
+      image_size_y: 900
+      fov: 65.0
+      sensor_tick: 0.0833
+  CAM_BACK_RIGHT/camera_link:
+    carla_type: sensor.camera.rgb
+    id: CAM_BACK_RIGHT
+    ros_config:
+      frame_id: CAM_BACK_RIGHT/camera_optical_link
+      topic_image: /sensing/camera/camera5/image_raw
+      topic_info: /sensing/camera/camera5/camera_info
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      image_size_x: 1600
+      image_size_y: 900
+      fov: 64.8
+      sensor_tick: 0.0833
+  RADAR_FRONT/radar_link:
+    carla_type: sensor.other.radar
+    id: RADAR_FRONT
+    ros_config:
+      frame_id: RADAR_FRONT/radar_link
+      topic: /sensing/radar/RADAR_FRONT/unused
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      # ARS408-21: near range +-60 deg to 70 m, far range +-9 deg to 250 m [Continental].
+      # CARLA radar has one cone: +-45 deg, 100 m (ASSUMED compromise).
+      horizontal_fov: 90
+      vertical_fov: 10
+      range: 100
+      points_per_second: 1500
+      sensor_tick: 0.05   # 20 Hz: CARLA radar velocity is only correct when the radar fires every world tick (MEASURED, carla_checks/radar_check.py)
+  RADAR_FRONT_LEFT/radar_link:
+    carla_type: sensor.other.radar
+    id: RADAR_FRONT_LEFT
+    ros_config:
+      frame_id: RADAR_FRONT_LEFT/radar_link
+      topic: /sensing/radar/RADAR_FRONT_LEFT/unused
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      # ARS408-21: near range +-60 deg to 70 m, far range +-9 deg to 250 m [Continental].
+      # CARLA radar has one cone: +-45 deg, 100 m (ASSUMED compromise).
+      horizontal_fov: 90
+      vertical_fov: 10
+      range: 100
+      points_per_second: 1500
+      sensor_tick: 0.05   # 20 Hz: CARLA radar velocity is only correct when the radar fires every world tick (MEASURED, carla_checks/radar_check.py)
+  RADAR_FRONT_RIGHT/radar_link:
+    carla_type: sensor.other.radar
+    id: RADAR_FRONT_RIGHT
+    ros_config:
+      frame_id: RADAR_FRONT_RIGHT/radar_link
+      topic: /sensing/radar/RADAR_FRONT_RIGHT/unused
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      # ARS408-21: near range +-60 deg to 70 m, far range +-9 deg to 250 m [Continental].
+      # CARLA radar has one cone: +-45 deg, 100 m (ASSUMED compromise).
+      horizontal_fov: 90
+      vertical_fov: 10
+      range: 100
+      points_per_second: 1500
+      sensor_tick: 0.05   # 20 Hz: CARLA radar velocity is only correct when the radar fires every world tick (MEASURED, carla_checks/radar_check.py)
+  RADAR_BACK_LEFT/radar_link:
+    carla_type: sensor.other.radar
+    id: RADAR_BACK_LEFT
+    ros_config:
+      frame_id: RADAR_BACK_LEFT/radar_link
+      topic: /sensing/radar/RADAR_BACK_LEFT/unused
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      # ARS408-21: near range +-60 deg to 70 m, far range +-9 deg to 250 m [Continental].
+      # CARLA radar has one cone: +-45 deg, 100 m (ASSUMED compromise).
+      horizontal_fov: 90
+      vertical_fov: 10
+      range: 100
+      points_per_second: 1500
+      sensor_tick: 0.05   # 20 Hz: CARLA radar velocity is only correct when the radar fires every world tick (MEASURED, carla_checks/radar_check.py)
+  RADAR_BACK_RIGHT/radar_link:
+    carla_type: sensor.other.radar
+    id: RADAR_BACK_RIGHT
+    ros_config:
+      frame_id: RADAR_BACK_RIGHT/radar_link
+      topic: /sensing/radar/RADAR_BACK_RIGHT/unused
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      # ARS408-21: near range +-60 deg to 70 m, far range +-9 deg to 250 m [Continental].
+      # CARLA radar has one cone: +-45 deg, 100 m (ASSUMED compromise).
+      horizontal_fov: 90
+      vertical_fov: 10
+      range: 100
+      points_per_second: 1500
+      sensor_tick: 0.05   # 20 Hz: CARLA radar velocity is only correct when the radar fires every world tick (MEASURED, carla_checks/radar_check.py)
+  tamagawa/imu_link:
+    carla_type: sensor.other.imu
+    id: imu
+    ros_config:
+      frame_id: tamagawa/imu_link
+      topic: /sensing/imu/tamagawa/imu_raw
+      frequency_hz: 50
+      qos_profile: reliable
+    parameters: {}
+  gnss_link:
+    carla_type: sensor.other.gnss
+    id: gnss
+    ros_config:
+      frame_id: map
+      topic: /sensing/gnss/pose_with_covariance
+      frequency_hz: 2
+      qos_profile: reliable
+    parameters: {}
+    covariance:
+      position_variance: 0.01
+      orientation_variance: 1.0
+
+normalization:
+  strip_suffixes:
+    - _base_link
+    - _link
+    - /camera_link
+    - /radar_link
+
+enabled_sensors:
+  - velodyne_top_base_link
+  - CAM_FRONT/camera_link
+  - CAM_FRONT_LEFT/camera_link
+  - CAM_FRONT_RIGHT/camera_link
+  - CAM_BACK/camera_link
+  - CAM_BACK_LEFT/camera_link
+  - CAM_BACK_RIGHT/camera_link
+  - RADAR_FRONT/radar_link
+  - RADAR_FRONT_LEFT/radar_link
+  - RADAR_FRONT_RIGHT/radar_link
+  - RADAR_BACK_LEFT/radar_link
+  - RADAR_BACK_RIGHT/radar_link
+  - tamagawa/imu_link
+  - gnss_link

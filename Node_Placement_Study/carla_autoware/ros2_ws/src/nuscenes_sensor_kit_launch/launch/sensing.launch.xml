@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sensing for the nuScenes kit in CARLA.
+     LiDAR + IMU + velocity: identical to carla_sensor_kit_launch (included, not copied):
+       /sensing/lidar/top/pointcloud_before_sync -> crop self/mirror -> /sensing/lidar/concatenated/pointcloud
+     Cameras: published directly by the bridge on /sensing/camera/CAM_*/image_raw (+camera_info).
+     Radars: the bridge clusters CARLA radar returns of the 5 radars into
+       /sensing/radar/detected_objects (Autoware's radar input for *_radar_fusion modes). -->
+<launch>
+  <arg name="launch_driver" default="true"/>
+  <arg name="vehicle_mirror_param_file"/>
+  <arg name="pointcloud_container_name" default="pointcloud_container"/>
+  <include file="$(find-pkg-share carla_sensor_kit_launch)/launch/sensing.launch.xml">
+    <arg name="vehicle_mirror_param_file" value="$(var vehicle_mirror_param_file)"/>
+    <arg name="pointcloud_container_name" value="$(var pointcloud_container_name)"/>
+  </include>
+</launch>

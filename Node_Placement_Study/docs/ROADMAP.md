@@ -1,0 +1,147 @@
+# CARLA node-layout study: roadmap (state 2026-11-19 evening)
+
+How to continue: read this file first, then the latest results (`NIGHT1_RESULTS.md`), `PROGRESS.md`
+(dated log) and `PREREGISTRATION.md` (fixed design, amendments A0 to A13). `SETUP_AND_PILOT.md` explains the
+setup for readers.
+
+## End goal
+
+Can **many low-resolution (VGA-level pixel density) cameras, each processed at the edge** (YOLO-nano on an MCU with
+NPU, STM32N6 class) bring an advantage over the **conventional suite of 6 high-resolution cameras processed centrally**
+with YOLO? In both cases the boxes feed **Autoware and are fused with the LiDAR**. Three axes:
+
+1. **Perception:** detection range, occlusion, near field, two-wheelers.
+2. **Redundancy:** what is lost when one camera, node or pod fails.
+3. **Central compute scaling:** central GPU load and data rate against the number of cameras.
+
+**Fixed scope decisions (user):**
+- **Fusion:** camera-LiDAR fusion is tested now. Radar stays stock Autoware in every arm; LiDAR-radar fusion is a
+  later study.
+- **LiDAR:** a modern 128-channel unit for every arm. A cheap or low-resolution LiDAR is a later, separate study.
+- **Fusion method:** prefer existing, tested methods, ideally Autoware's, applied identically to REF and the nodes.
+  A new method only if none works.
+
+## Literature anchors (SOURCED, details in SETUP_AND_PILOT.md section 11)
+
+- **L1** SemanticBEVFusion (nuScenes, our REF placement): camera on top of LiDAR is worth +1.0 mAP at 0-18 m, +5.5
+  at 18-36 m and +5.8 at 36-54 m; pedestrian +2.0, bicycle +8.8, motorcycle +7.7 AP.
+- **L2** PointPainting: +6.3 mAP.
+- **L3** CarlaNCAP (CARLA, Euro NCAP): vehicle-only avoidance CPNC-50 65.6 %, CBNA about 33 %.
+- **L4** Resolution vs range: 8K to 2K cut the person range from 40 m to 10 m.
+- **L5** CARE: a camera cue moves the first detection of an occluded pedestrian from 11.9 m to about 15 m.
+
+No published evaluation of Autoware's own camera-LiDAR fusion was found.
+
+## Where we stand (MEASURED, mostly single runs)
+
+**Tier 1 / Tier 2** (rendered images, real YOLO11n, shared AEB) work for REF, C90, C and Cb. Videos exist for both.
+
+**Autoware tier:**
+- **On the old 32-beam LiDAR, Autoware detected 0 % of pedestrians at every range**, with and without cameras.
+- **With the 128-channel LiDAR** (probe sm16, no cameras):
+  - cars are detected to 40 m (98 %);
+  - LiDAR clusters exist on pedestrians at 5-20 m, but CenterPoint does not classify them, and Autoware's lanelet
+    filter drops UNKNOWN objects off the road;
+  - so a camera label on those clusters (roi_cluster_fusion) is the concrete place where cameras can add value in
+    stock Autoware.
+- **Pedestrian LiDAR point counts** were halved by CARLA's default LiDAR drop-off (about 45 % of points removed); drop-off disabled for every arm (MEASURED with lidar_count_check.py).
+
+**Scenario episodes in Autoware:**
+- position-triggered, ego-synchronised actors;
+- physical impacts;
+- Autoware MRM after a hit;
+- traffic lights frozen green;
+- 30 km/h (Autoware does not reach 50 km/h in Town01).
+
+**Infrastructure:**
+- offline episode builder (no extra CARLA client);
+- watchdog for a dead or frozen CARLA;
+- supervisor with auto-restart;
+- multi-view replays with every camera of a layout.
+
+## Night plan
+
+| Night | Content | Decides |
+|---|---|---|
+| 1 (2026-11-19) | Probe matrix with the 128-channel LiDAR: CenterPoint tiny / full x NOCAM / REF-real / ORACLE-CAM / C90-emu, plus the camera VRU detector. Tier 1 and Tier 2: 7 cells x 4 arms x 2 seeds, L3 replication (S1 child at 20/40/60 km/h, 7.72 m/s^2). Redundancy rescoring. Compute benchmark. Videos | CenterPoint variant (A13 rule: pedestrians >= 80 % to 30 m, cars to 50 m); first node-vs-REF numbers in Autoware |
+| 2 | Fusion survey F2 with the chosen variant: each camera-agnostic Autoware method on its own (roi_cluster_fusion stock, roi_detected_object_fusion, near_range_camera_vru_detector, camera_lidar_merger priority modes, then the best combination), arms NOCAM / ORACLE-CAM / REF-real, cells probe / S1E / SFP. PointPainting if its download is approved | Fusion row(s) for the node comparison |
+| 3 | Tier 3 WP0 with the chosen fusion: NOCAM / ORACLE-CAM / REF-real / C90-emu on S1E, SFP, S2, S10, S5 (motorcycle, to implement), with Autoware videos and multi-view replays | Camera value in Autoware, REF vs nodes |
+| 4+ | Real node crops in the loop (node_crop_detector.py: crop cameras in the bridge, YOLO11n ONNX on the CPU) replacing C90-emu; C and Cb arms; redundancy cells in the closed loop (one pod down vs one REF camera down) | The main closed-loop result |
+
+## Night 1 outcome (2026-11-20, details in NIGHT1_RESULTS.md)
+
+- Tiers 1 and 2 and the compute analysis favour C90 / C over REF; Cb is limited by its crop rate.
+- Redundancy: a single REF camera failure loses crossing VRUs completely.
+- Autoware: no CenterPoint variant meets the A13 rule, and the stock roi_cluster_fusion almost never labels clusters
+  (also with perfect boxes). **New first open item: diagnose the camera-fusion matching** (collector timestamps,
+  IoU geometry) before night 2.
+
+## Simulation fidelity fixes (2026-11-20/22, amendments A14-A15; full account in FUSION_FIX.md)
+
+- Camera-LiDAR fusion timing fixed (capture-tick stamps, no dropped LiDAR sweeps, 10 Hz synchronised sensors,
+  simulator fusion windows): REF-real's real camera boxes now label clusters (e.g. a pedestrian at 20 m that the
+  LiDAR alone never classifies: 0.89 in the final output vs 0.00 without cameras).
+- CenterPoint tiny: cars to 50 m, motorcycles to 30 m and bicycles to 20 m with the right class, pedestrians to 30 m
+  depending on the CARLA walker model; walker.pedestrian.0005 never detected -> left out of the scenarios (user,
+  pending a visual inspection: carla_checks/walker_gallery.py). CenterPoint does not use intensity.
+- Emulated boxes (ORACLE, C90-emu) changed from the projected 3D box to the visible silhouette (bridge-rendered
+  instance-segmentation cameras); first version (800x450 every tick) ran CARLA out of VRAM; option A (400x225 on
+  the LiDAR ticks, VRAM guard) under test.
+- Known property of stock roi_cluster_fusion at 800x450: its inside gate (all cluster points inside the box + 10 %)
+  rejects small objects on 1-2 px of quantisation (MEASURED: LiDAR returns match the silhouette to 1-2.5 px).
+
+## Next steps (2026-11-20)
+
+1. **Option A check:** ORACLE and C90-emu probes with silhouette boxes, VRAM logged (carla_checks/runs/fusion_fix/audit7.sh).
+   Pass: ORACLE labels clusters at least as often as REF-real; peak VRAM below 5.8 GB.
+2. **Choose the CenterPoint variant** (A13 rule not met strictly by either; tiny reaches cars to 50 m and riders,
+   full only cars to 30 m): proposal tiny, user decision.
+3. **Fit the emulator's detection model on CARLA Tier 1 data** (carla_checks/fit_curves.py): it still uses the parent
+   study's nuScenes curves (placeholder), which matters as soon as C90-emu is compared with REF-real in Autoware.
+4. **Night 2 = fusion survey on the fixed setup:** arms NOCAM / ORACLE / REF-real / C90-emu; methods
+   roi_cluster_fusion (stock, plus roi_scale_factor sensitivity), roi_detected_object_fusion, camera VRU detector,
+   merger priority modes; cells probe, S1E, SFP, S2 (riders), with videos. Decides the fusion row(s) for WP0.
+5. **Night 3 = WP0 again in Autoware** with the chosen fusion (night 1's Tier 3 rows predate A14 and are superseded;
+   Tiers 1 and 2 are unaffected).
+6. **Night 4+ = real node crops in the loop.**
+
+## Open items (in order)
+
+1. **Read night 1:**
+   - `carla_checks/runs/night1/night1_summary.md`, `.../night1/night1_probe.md`, `.../night1/compute_scaling.md`;
+   - the `metrics_drop_*.json` files.
+   - Choose the CenterPoint variant by the A13 rule.
+2. **(Done 2026-11-19: drop-off disabled.) Re-check pedestrian points in the night-1 probes:**
+   - the recorder's box test vs a direct count in CARLA (semantic LiDAR or ray count);
+   - Autoware's sensing preprocessing (crop box, ring outlier filter, distortion corrector).
+3. **Probe the fusion switches by hand once each** before night 2 (launch arguments in
+   `tier4_perception_component.launch.xml`: `use_camera_vru_detector`, `camera_vru_detector_rois_ids`,
+   `ml_camera_lidar_merger_priority_mode`, `use_roi_detected_object_validator`, `lidar_detection_model`).
+4. **PointPainting model:** check the size (`image_projection_based_fusion` in Autoware's artifacts) and ask the
+   user before any download over 2 GB.
+5. **Implement S5** (motorcycle: L1's largest camera gain) and the CBNA occluded-cyclist cell for the L3
+   replication.
+6. **Real node crops in the Autoware loop** (night 4+).
+7. **Known limitations to keep reporting:**
+   - CARLA domain gap and the CARLA intensity channel (attenuation);
+   - MRM watchdog stalls at RTF 0.2 (lockstep mode untested);
+   - 0.4 deg LiDAR horizontal resolution (simulation cost);
+   - no crosswalks in the Town01 map.
+
+## How to run a night
+
+**Start:** `powershell -ExecutionPolicy Bypass -File D:\Uni\Node_Placement_Study\carla_checks\night1_start.ps1`
+(or the night's own start script).
+
+**Unattended:**
+- VS Code and Claude Code can be closed.
+- The laptop must stay **on mains power and logged in**: locking is fine, but logging off or a Windows Update
+  restart stops it.
+- The supervisor restarts the queue up to 3 times, and finished steps are skipped.
+
+**Logs:** `carla_checks/runs/night1/logs/night1.log` (steps) and `night1_supervisor.log` (restarts). **Videos:** `videos/` (rebuild the index with `python carla_checks/make_video_index.py` after a night).
+
+**Since 2026-11-22 (baseline night and later):** start any queue with
+`powershell -ExecutionPolicy Bypass -File D:\Uni\Node_Placement_Study\carla_checks\queue_start.ps1 -Queue /d/Uni/Node_Placement_Study/carla_checks/baseline_night.sh -Name baseline1`.
+The supervisor keeps the PC awake, starts Docker Desktop and the container if needed, and restarts the queue after a
+stop. Logs: `carla_checks/runs/baseline1/logs/`. Summary after the night: `carla_checks/runs/baseline1/baseline1_summary.md`.

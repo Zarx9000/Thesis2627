@@ -1,0 +1,249 @@
+# GENERATED-BY-HAND sensor mapping (128-channel LiDAR variant): nuScenes suite in CARLA (see README deviations table).
+# Rates are set with CARLA sensor_tick (CARLA renders only the frames that are used);
+# frequency_hz is set high so the upstream software throttle never drops frames.
+# SOURCED rates [nuScenes, CVPR 2020]: cameras 12 Hz, LIDAR_TOP 20 Hz, radars 13 Hz.
+# Topics: camera0..5 = FRONT, FRONT_LEFT, FRONT_RIGHT, BACK, BACK_LEFT, BACK_RIGHT (Autoware perception input names).
+# Camera resolution here: 800x450 (nuScenes native 1600x900).
+default_sensor_kit_name: nuscenes_sensor_kit_description
+vehicle_config:
+  wheelbase: 2.85  # Prius, upstream default
+
+sensor_mappings:
+  velodyne_top_base_link:
+    carla_type: sensor.lidar.ray_cast
+    id: top
+    ros_config:
+      frame_id: velodyne_top
+      topic_base: /sensing/lidar/top
+      topic_suffix: /pointcloud_before_sync
+      frequency_hz: 1000
+      qos_profile: best_effort
+    parameters:
+      # 128-channel LiDAR, Hesai Pandar128 values [Hesai Pandar128 product page, hesaitech.com/en/Pandar128, accessed
+      # 2026-11-19]: 128 channels, 360 x 40 deg FOV, 0.1 x 0.125 deg resolution, 200 m @10 % reflectivity,
+      # 3.46 M pts/s single return (SOURCED); the split of the 40 deg into +15 / -25 deg is ASSUMED (not on that page);
+      # Simulation deviations (ASSUMED, documented; amendment A14): 10 Hz with one full 360 deg sweep per measurement
+      # (rotation_frequency 20 x the 0.05 s world tick = one turn, fired every second tick by sensor_tick 0.1; MEASURED:
+      # 211k points per sweep, azimuth -180..180, every other tick), 0.2 deg horizontal resolution (datasheet: 0.1 deg
+      # at 10 Hz); points_per_second counts as if fired every tick (128 x 1800 / 0.05 s = 4.608 M). Cameras run at
+      # 10 Hz on the same ticks (LiDAR-triggered cameras), so camera boxes carry the LiDAR frame's stamp.
+      # User decision 2026-11-19: modern 128-channel LiDAR for every arm; lower-resolution LiDARs are a later study.
+      range: 200
+      channels: 128
+      points_per_second: 4608000
+      upper_fov: 15.0
+      lower_fov: -25.0
+      rotation_frequency: 20
+      sensor_tick: 0.1
+      noise_stddev: 0.0
+      # A14: intensity from the surface class (sensor.lidar.ray_cast_semantic + per-class reflectivity table,
+      # nusc_carla_bridge/semantic_lidar.py) instead of CARLA attenuation (about 243 of 255 for every point, MEASURED)
+      intensity_model: semantic
+      # CARLA's default random drop-off removes about 45 % of all points (53.4k vs 98.0k points per sweep; a pedestrian
+      # at 20 m: 21 vs 35 points; MEASURED, carla_checks/lidar_count_check.py) -- a simulator default, not a property of
+      # the Pandar128 -> disabled for every arm
+      dropoff_general_rate: 0.0
+      dropoff_intensity_limit: 1.0
+      dropoff_zero_intensity: 0.0
+  CAM_FRONT/camera_link:
+    carla_type: sensor.camera.rgb
+    id: CAM_FRONT
+    ros_config:
+      frame_id: CAM_FRONT/camera_optical_link
+      topic_image: /sensing/camera/camera0/image_raw
+      topic_info: /sensing/camera/camera0/camera_info
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      image_size_x: 800
+      image_size_y: 450
+      fov: 64.6
+      sensor_tick: 0.1
+  CAM_FRONT_LEFT/camera_link:
+    carla_type: sensor.camera.rgb
+    id: CAM_FRONT_LEFT
+    ros_config:
+      frame_id: CAM_FRONT_LEFT/camera_optical_link
+      topic_image: /sensing/camera/camera1/image_raw
+      topic_info: /sensing/camera/camera1/camera_info
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      image_size_x: 800
+      image_size_y: 450
+      fov: 64.3
+      sensor_tick: 0.1
+  CAM_FRONT_RIGHT/camera_link:
+    carla_type: sensor.camera.rgb
+    id: CAM_FRONT_RIGHT
+    ros_config:
+      frame_id: CAM_FRONT_RIGHT/camera_optical_link
+      topic_image: /sensing/camera/camera2/image_raw
+      topic_info: /sensing/camera/camera2/camera_info
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      image_size_x: 800
+      image_size_y: 450
+      fov: 64.8
+      sensor_tick: 0.1
+  CAM_BACK/camera_link:
+    carla_type: sensor.camera.rgb
+    id: CAM_BACK
+    ros_config:
+      frame_id: CAM_BACK/camera_optical_link
+      topic_image: /sensing/camera/camera3/image_raw
+      topic_info: /sensing/camera/camera3/camera_info
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      image_size_x: 800
+      image_size_y: 450
+      fov: 89.3
+      sensor_tick: 0.1
+  CAM_BACK_LEFT/camera_link:
+    carla_type: sensor.camera.rgb
+    id: CAM_BACK_LEFT
+    ros_config:
+      frame_id: CAM_BACK_LEFT/camera_optical_link
+      topic_image: /sensing/camera/camera4/image_raw
+      topic_info: /sensing/camera/camera4/camera_info
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      image_size_x: 800
+      image_size_y: 450
+      fov: 65.0
+      sensor_tick: 0.1
+  CAM_BACK_RIGHT/camera_link:
+    carla_type: sensor.camera.rgb
+    id: CAM_BACK_RIGHT
+    ros_config:
+      frame_id: CAM_BACK_RIGHT/camera_optical_link
+      topic_image: /sensing/camera/camera5/image_raw
+      topic_info: /sensing/camera/camera5/camera_info
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      image_size_x: 800
+      image_size_y: 450
+      fov: 64.8
+      sensor_tick: 0.1
+  RADAR_FRONT/radar_link:
+    carla_type: sensor.other.radar
+    id: RADAR_FRONT
+    ros_config:
+      frame_id: RADAR_FRONT/radar_link
+      topic: /sensing/radar/RADAR_FRONT/unused
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      # ARS408-21: near range +-60 deg to 70 m, far range +-9 deg to 250 m [Continental].
+      # CARLA radar has one cone: +-45 deg, 100 m (ASSUMED compromise).
+      horizontal_fov: 90
+      vertical_fov: 10
+      range: 100
+      points_per_second: 1500
+      sensor_tick: 0.05   # 20 Hz: CARLA radar velocity is only correct when the radar fires every world tick (MEASURED, carla_checks/radar_check.py)
+  RADAR_FRONT_LEFT/radar_link:
+    carla_type: sensor.other.radar
+    id: RADAR_FRONT_LEFT
+    ros_config:
+      frame_id: RADAR_FRONT_LEFT/radar_link
+      topic: /sensing/radar/RADAR_FRONT_LEFT/unused
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      # ARS408-21: near range +-60 deg to 70 m, far range +-9 deg to 250 m [Continental].
+      # CARLA radar has one cone: +-45 deg, 100 m (ASSUMED compromise).
+      horizontal_fov: 90
+      vertical_fov: 10
+      range: 100
+      points_per_second: 1500
+      sensor_tick: 0.05   # 20 Hz: CARLA radar velocity is only correct when the radar fires every world tick (MEASURED, carla_checks/radar_check.py)
+  RADAR_FRONT_RIGHT/radar_link:
+    carla_type: sensor.other.radar
+    id: RADAR_FRONT_RIGHT
+    ros_config:
+      frame_id: RADAR_FRONT_RIGHT/radar_link
+      topic: /sensing/radar/RADAR_FRONT_RIGHT/unused
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      # ARS408-21: near range +-60 deg to 70 m, far range +-9 deg to 250 m [Continental].
+      # CARLA radar has one cone: +-45 deg, 100 m (ASSUMED compromise).
+      horizontal_fov: 90
+      vertical_fov: 10
+      range: 100
+      points_per_second: 1500
+      sensor_tick: 0.05   # 20 Hz: CARLA radar velocity is only correct when the radar fires every world tick (MEASURED, carla_checks/radar_check.py)
+  RADAR_BACK_LEFT/radar_link:
+    carla_type: sensor.other.radar
+    id: RADAR_BACK_LEFT
+    ros_config:
+      frame_id: RADAR_BACK_LEFT/radar_link
+      topic: /sensing/radar/RADAR_BACK_LEFT/unused
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      # ARS408-21: near range +-60 deg to 70 m, far range +-9 deg to 250 m [Continental].
+      # CARLA radar has one cone: +-45 deg, 100 m (ASSUMED compromise).
+      horizontal_fov: 90
+      vertical_fov: 10
+      range: 100
+      points_per_second: 1500
+      sensor_tick: 0.05   # 20 Hz: CARLA radar velocity is only correct when the radar fires every world tick (MEASURED, carla_checks/radar_check.py)
+  RADAR_BACK_RIGHT/radar_link:
+    carla_type: sensor.other.radar
+    id: RADAR_BACK_RIGHT
+    ros_config:
+      frame_id: RADAR_BACK_RIGHT/radar_link
+      topic: /sensing/radar/RADAR_BACK_RIGHT/unused
+      frequency_hz: 1000
+      qos_profile: reliable
+    parameters:
+      # ARS408-21: near range +-60 deg to 70 m, far range +-9 deg to 250 m [Continental].
+      # CARLA radar has one cone: +-45 deg, 100 m (ASSUMED compromise).
+      horizontal_fov: 90
+      vertical_fov: 10
+      range: 100
+      points_per_second: 1500
+      sensor_tick: 0.05   # 20 Hz: CARLA radar velocity is only correct when the radar fires every world tick (MEASURED, carla_checks/radar_check.py)
+  tamagawa/imu_link:
+    carla_type: sensor.other.imu
+    id: imu
+    ros_config:
+      frame_id: tamagawa/imu_link
+      topic: /sensing/imu/tamagawa/imu_raw
+      frequency_hz: 50
+      qos_profile: reliable
+    parameters: {}
+  gnss_link:
+    carla_type: sensor.other.gnss
+    id: gnss
+    ros_config:
+      frame_id: map
+      topic: /sensing/gnss/pose_with_covariance
+      frequency_hz: 2
+      qos_profile: reliable
+    parameters: {}
+    covariance:
+      position_variance: 0.01
+      orientation_variance: 1.0
+
+normalization:
+  strip_suffixes:
+    - _base_link
+    - _link
+    - /camera_link
+    - /radar_link
+
+enabled_sensors:
+  - velodyne_top_base_link
+  - RADAR_FRONT/radar_link
+  - RADAR_FRONT_LEFT/radar_link
+  - RADAR_FRONT_RIGHT/radar_link
+  - RADAR_BACK_LEFT/radar_link
+  - RADAR_BACK_RIGHT/radar_link
+  - tamagawa/imu_link
+  - gnss_link
