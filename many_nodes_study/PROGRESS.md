@@ -7,7 +7,7 @@ Earlier: phases 0 to 3 and review round 1 finished (2026-11-10); `meeting_brief.
 
 ## Node placement study (started 2026-11-18)
 
-Moved on 2026-11-18 to its own repository `D:/Uni/Node_Placement_Study/` (pointer: `placement_study/README.md`); it imports `common.py`, `sim/` and `results/calibration/` from here read-only. physical layouts of many low-res nodes on the CARLA Prius from real camera modules, literature rigs and pixel-density profiles, shown as dimensioned 3D models before any test. Phase 0 (literature) done.
+Moved on 2026-11-18 to its own repository; since 2026-11-23 it lives in this repository as `../Node_Placement_Study/` (pointer: `placement_study/README.md`); it imports `common.py`, `sim/` and `results/calibration/` from here read-only. physical layouts of many low-res nodes on the CARLA Prius from real camera modules, literature rigs and pixel-density profiles, shown as dimensioned 3D models before any test. Phase 0 (literature) done.
 
 ## Copromotor meeting prep (2026-11-18)
 

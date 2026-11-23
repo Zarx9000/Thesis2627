@@ -1,20 +1,53 @@
 # Placement study: where to put many low-resolution camera nodes on the car
 
-Sub-study of the many-nodes study. Question: which physical layout of many 256x256 camera nodes (real, purchasable modules) around the CARLA Toyota Prius gives enough pixels per degree, which overlap, and which pixel-density distribution, so that it can later be compared in CARLA against the nuScenes 6-camera rig (LiDAR and radar unchanged).
+Part of the Node Placement Study (`../README.md`). Question: which physical layout of many 256x256 camera nodes (real,
+purchasable modules) around the CARLA Toyota Prius gives enough pixels per degree, which overlap, and which
+pixel-density distribution, so that it can be compared in CARLA against the nuScenes 6-camera rig (LiDAR and radar
+unchanged).
 
-Everything of this study lives in this folder. It imports `../common.py` and reuses analytic results of the parent study, but never writes outside this folder. It is independent of `CARLA_Autoware_Baseline/` (only the car choice, vehicle.toyota.prius, is shared).
+Everything of this part lives in this folder. It imports `../../many_nodes_study/common.py`, `sim/` and the MEASURED
+recall curves read-only and never writes outside this folder. Its output for the simulation tests is
+`layouts/*.yaml` (read by `../carla_checks/` and, read-only, by the Autoware container).
 
-Progress log: `PROGRESS.md` (this folder). Plan phases: 0 literature, 1 camera catalogue / car mesh / requirements, 2 proposals and pixel-density profiles, 3 geometric checks on the car mesh, 4 dimensioned 3D models and a review gate. No simulation test runs before the 3D models are reviewed.
+Progress log: `PROGRESS.md`. Plan phases: 0 literature, 1 camera catalogue / car mesh / requirements, 2 proposals and
+pixel-density profiles, 3 geometric checks on the car mesh and Monte Carlo, 4 dimensioned 3D models and a review gate.
+Design decisions with reasons: `reports/design_decisions.md`.
+
+## Folders
 
 | Folder | Content |
 |---|---|
-| `configs/` | SOURCED inputs: `literature_rigs.yaml` (published rigs), camera catalogue, requirements |
-| `scripts/` | analysis scripts; `ps_paths.py` holds the folder layout |
+| `configs/` | SOURCED inputs: published rigs (`literature_rigs.yaml`), camera catalogue, requirements |
+| `scripts/` | analysis scripts (table below); `ps_paths.py` holds the folder layout |
 | `results/` | CSV outputs |
 | `figures/` | PNG figures |
-| `reports/` | write-ups (`camera_layouts_literature.md`) |
+| `reports/` | write-ups: literature rigs, camera catalogue, car model, requirements, proposals, Monte Carlo, design decisions |
+| `layouts/` | the chosen layouts in a simulator-neutral format (`export_layout.py`, loaded with `layout_io.py`) |
+| `models_3d/` | dimensioned 3D models of every proposal (`.glb`) |
+| `viewer/` | interactive 3D viewer of all proposals (it loads `viewer_data.json`, so serve it: `python -m http.server -d Node_Placement_Study/placement/viewer`, then open `http://localhost:8000/placement_viewer.html`) |
 | `research_notes/` | source notes; downloaded PDFs in `*/src*/` are git-ignored |
-| `data/` | large local assets such as the extracted car mesh (git-ignored) |
-| `models_3d/` | 3D models of the proposals (later) |
+| `data/` | large local assets (git-ignored): the Prius mesh exported from the CARLA install with UE Viewer (steps in the `car_model.py` header) and the ego-frame mesh `car_model.py` makes from it |
 
-Run from the repository root, e.g. `many_nodes_study/.venv/Scripts/python.exe many_nodes_study/placement_study/scripts/literature_rigs.py`.
+## Scripts (in pipeline order)
+
+| Script | Role |
+|---|---|
+| `literature_rigs.py` | published multi-camera rigs as precedents |
+| `camera_catalogue.py` | SOURCED module catalogue to node operating modes |
+| `car_model.py` | the CARLA Prius mesh as the geometric reference (ego frame, measured dimensions) |
+| `requirements.py` | one requirement envelope for the whole ODD (town and intercity) |
+| `placement.py` | geometry core: mount zones on the mesh, pods, camera poses |
+| `proposals.py` | the layout proposals, built on the real Prius body |
+| `density_profiles.py` | equal-budget pixel-density profiles |
+| `placement_check.py` | geometric validation of every proposal on the mesh (uses `gpu_ray.py`, a torch ray caster) |
+| `mc_sim.py` | Monte Carlo street scenes for the layouts, always against the baseline |
+| `model_3d.py` | dimensioned 3D models and drawings |
+| `viewer_data.py` | data file of the 3D viewer |
+| `export_layout.py` | write `layouts/*.yaml` (round-trip checked) |
+| `layout_io.py` | load a layout; ego frame to CARLA frame |
+
+Run from the repository root with the many-nodes venv, for example:
+
+```
+many_nodes_study/.venv/Scripts/python.exe Node_Placement_Study/placement/scripts/export_layout.py
+```

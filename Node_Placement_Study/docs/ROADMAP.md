@@ -1,8 +1,30 @@
-# CARLA node-layout study: roadmap (state 2026-11-19 evening)
+# CARLA node-layout study: roadmap
 
-How to continue: read this file first, then the latest results (`NIGHT1_RESULTS.md`), `PROGRESS.md`
-(dated log) and `PREREGISTRATION.md` (fixed design, amendments A0 to A13). `SETUP_AND_PILOT.md` explains the
-setup for readers.
+How to continue: read this file first (the state section right below, then the plan), then the latest results
+(`FUSION_FIX.md` for the REF baseline and the fusion, `NIGHT1_RESULTS.md` for Tiers 1 and 2), `PROGRESS.md` (dated
+log) and `PREREGISTRATION.md` (fixed design, amendments A0 to A15). `SETUP_AND_PILOT.md` explains the setup for
+readers. The sections from "Night plan" on were written on 2026-11-19/20 and are kept as the plan of record.
+
+## State at handoff (2026-11-23)
+
+Source: `FUSION_FIX.md` problem 12 and the 2026-11-23 entry of `PROGRESS.md` (all MEASURED, one run per cell unless
+stated). The REF baseline night (`baseline1`) and its follow-up (`baseline1b`, S1E repeats) ran clean on 2026-11-22/23;
+summaries in `carla_checks/runs/baseline1/`.
+
+**The REF baseline is not yet accepted.** The acceptance rule of the baseline plan (no Autoware process death outside
+the junction routes, REF at least as good as NOCAM on detection in every cell) is not met on three points, each
+documented in `FUSION_FIX.md` problem 12:
+1. **Junction crash with the camera stack:** behaviour and motion planning abort with `unordered_map::at` on routes
+   through junctions (twice with cameras, never with GT or LiDAR-only perception). Needs a backtrace of the two
+   planning containers. Blocks every route through junctions.
+2. **S1E scenario defect:** the CARLA walker covers about 7 % less than the commanded `walk_s` and ends inside the
+   ego lane; affects both arms. Needs a scenario fix before S1E results count.
+3. **REF confirmation delay:** with cameras the crossing pedestrian reaches Autoware's final output later than
+   without (3 of 3 S1E repeats); it sits between CenterPoint and the tracker output. Prime suspect: duplicate tracks
+   from the camera-LiDAR fusion channel. To trace before the node comparison, since it affects every camera arm.
+
+Not adopted (mixed or worse results): the camera VRU detector and the `roi_detected_object_fusion` variant.
+After acceptance, the plan below continues with the fusion survey and the node arms (C90-emu, then real node crops).
 
 ## End goal
 

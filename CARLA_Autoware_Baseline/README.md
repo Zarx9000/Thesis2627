@@ -1,5 +1,10 @@
 # CARLA + Autoware baseline (nuScenes sensor suite)
 
+> **Frozen original (state 2026-11-17).** Development continued in the adapted copy
+> [`../Node_Placement_Study/carla_autoware/`](../Node_Placement_Study/carla_autoware/) (node layouts, fusion timing
+> fixes, 128-channel LiDAR, unattended night queues); see `../Node_Placement_Study/COPIED_FROM.md`. This folder is
+> kept unchanged as the reference implementation.
+
 Closed-loop driving tests of **Autoware 0.52** in **CARLA 0.9.16** (Town01), with the car
 seeing the world through the **nuScenes sensor suite**: 6 cameras, 1 roof LiDAR, 5 radars,
 mounted at the real nuScenes positions. It measures how often a conventional AD stack fails

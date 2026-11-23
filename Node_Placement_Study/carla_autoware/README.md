@@ -1,5 +1,13 @@
 # CARLA + Autoware baseline (nuScenes sensor suite)
 
+> **This is the Node Placement Study's adapted copy** of `../../CARLA_Autoware_Baseline/` (provenance in
+> `../COPIED_FROM.md`). The text below is the original README of 2026-11-17 and still describes setup and tooling
+> correctly. Differences in this copy: container `nodeplace` and ROS domain 44 (`.env`), camera rigs from the node
+> layouts (`../placement/layouts/`), the node ROI emulator (`tools/node_roi_emulator.py`), 128-channel LiDAR mappings,
+> the camera-LiDAR fusion timing fixes (A14/A15, `../docs/FUSION_FIX.md`) and the speed-cap / fusion / monitor
+> overlays in `docker/overlay/`. Runs are started through `../carla_checks/` (see its README), not `run_matrix`.
+> Its "Status" section is the original baseline's; the study's state is in `../docs/ROADMAP.md`.
+
 Closed-loop driving tests of **Autoware 0.52** in **CARLA 0.9.16** (Town01), with the car
 seeing the world through the **nuScenes sensor suite**: 6 cameras, 1 roof LiDAR, 5 radars,
 mounted at the real nuScenes positions. It measures how often a conventional AD stack fails
