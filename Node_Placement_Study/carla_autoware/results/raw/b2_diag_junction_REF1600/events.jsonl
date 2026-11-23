@@ -1,0 +1,34 @@
+{"actor": "oncoming_car", "ego_speed": 0.5, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": null, "type": "episode_trigger", "sim_time": 28.0, "x": 279.28, "y": -330.59, "route_completion": 0.0042}
+{"actor": "oncoming_cyclist", "ego_speed": 0.5, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": null, "type": "episode_trigger", "sim_time": 28.0, "x": 279.28, "y": -330.59, "route_completion": 0.0042}
+{"actor": "oncoming_motorcycle", "ego_speed": 2.76, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": null, "type": "episode_trigger", "sim_time": 32.0, "x": 285.25, "y": -330.61, "route_completion": 0.0167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 47.100000701, "x": 372.13, "y": -330.66, "route_completion": 0.1958}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 48.100000716, "x": 377.43, "y": -330.7, "route_completion": 0.2083}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 49.100000731, "x": 381.82, "y": -330.67, "route_completion": 0.2167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 50.100000746, "x": 385.85, "y": -330.34, "route_completion": 0.225}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 51.100000761, "x": 389.47, "y": -329.33, "route_completion": 0.2292}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 53.000000789, "x": 394.43, "y": -325.3, "route_completion": 0.2417}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 55.100000821, "x": 396.49, "y": -318.22, "route_completion": 0.2583}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 56.100000835, "x": 396.6, "y": -313.72, "route_completion": 0.2667}
+{"actor": "oncoming_car", "reason": "path_end", "v_min": 6.94, "v_max": 6.94, "type": "episode_release", "sim_time": 56.75, "x": 396.58, "y": -310.67, "route_completion": 0.2708}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 57.10000085, "x": 396.56, "y": -308.93, "route_completion": 0.275}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 58.100000865, "x": 396.5, "y": -303.79, "route_completion": 0.2875}
+{"actor": "target", "ego_speed": 5.34, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": 23.95, "type": "episode_trigger", "sim_time": 58.1, "x": 396.5, "y": -303.79, "route_completion": 0.2875}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 59.10000088, "x": 396.42, "y": -298.23, "route_completion": 0.3}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 60.100000895, "x": 396.37, "y": -292.28, "route_completion": 0.3125}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 61.10000091, "x": 396.36, "y": -289.37, "route_completion": 0.3167}
+{"actor": "oncoming_motorcycle", "reason": "path_end", "v_min": 8.33, "v_max": 8.33, "type": "episode_release", "sim_time": 62.6, "x": 396.36, "y": -289.48, "route_completion": 0.3167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 63.10000094, "x": 396.36, "y": -289.49, "route_completion": 0.3167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 64.100000955, "x": 396.36, "y": -289.51, "route_completion": 0.3167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 65.10000097, "x": 396.36, "y": -289.52, "route_completion": 0.3167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 66.100000984, "x": 396.36, "y": -289.53, "route_completion": 0.3167}
+{"actor": "target", "v_min": 0.31, "v_max": 1.39, "covered": 10.05, "type": "episode_actor_done", "sim_time": 66.6, "x": 396.36, "y": -289.53, "route_completion": 0.3167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 67.100000999, "x": 396.36, "y": -289.53, "route_completion": 0.3167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 68.100001014, "x": 396.36, "y": -289.53, "route_completion": 0.3167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 69.100001029, "x": 396.36, "y": -289.53, "route_completion": 0.3167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 70.100001044, "x": 396.36, "y": -289.53, "route_completion": 0.3167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 73.100001089, "x": 396.36, "y": -289.53, "route_completion": 0.3167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 74.100001104, "x": 396.35, "y": -289.53, "route_completion": 0.3167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 75.100001119, "x": 396.35, "y": -289.53, "route_completion": 0.3167}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 75.400001123, "x": 396.35, "y": -289.53, "route_completion": 0.3167}
+{"type": "mrm", "state": 3, "behavior": 2, "sim_time": 75.500001125, "x": 396.35, "y": -289.53, "route_completion": 0.3167}
+{"actor": "oncoming_cyclist", "reason": "path_end", "v_min": 4.17, "v_max": 4.17, "type": "episode_release", "sim_time": 89.15, "x": 396.35, "y": -289.53, "route_completion": 0.3167}

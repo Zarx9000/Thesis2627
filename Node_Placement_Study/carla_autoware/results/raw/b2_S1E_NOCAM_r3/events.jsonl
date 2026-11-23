@@ -1,0 +1,6 @@
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 60.4000009, "x": 333.88, "y": -131.67, "route_completion": 0.2486}
+{"actor": "target", "ego_speed": 6.69, "ego_set_speed": 8.333333333333334, "ego_front_to_conflict": 29.03, "type": "episode_trigger", "sim_time": 79.55, "x": 234.85, "y": -129.88, "route_completion": 0.5311}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 82.800001233, "x": 213.24, "y": -130.06, "route_completion": 0.5932}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 83.000001236, "x": 213.16, "y": -130.06, "route_completion": 0.5932}
+{"type": "mrm", "state": 2, "behavior": 2, "sim_time": 83.300001241, "x": 213.25, "y": -130.06, "route_completion": 0.5932}
+{"actor": "target", "v_min": 0.34, "v_max": 1.39, "covered": 12.03, "type": "episode_actor_done", "sim_time": 89.3, "x": 213.63, "y": -130.05, "route_completion": 0.5932}
