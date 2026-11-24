@@ -10,6 +10,14 @@ Earlier: phases 0 to 3 and review round 1 finished (2026-11-10); `meeting_brief.
 After the promotor's week 7 feedback: Autoware closed loop parked; plan to a concrete setup proposal by 2026-12-04
 (evidence audit, hardware capability table via ST Edge AI Developer Cloud, interface choice A/B/C, proposal text).
 Full context, key data and the reply draft for continuing in Claude Cowork: `HANDOFF_COWORK.md`.
+2026-11-24: first draft of the official thesis proposal for promotor and copromotor written as a Claude Doc
+"Thesis proposal: smart camera nodes for Autoware" (https://claude.ai/artifact/5nRkJMhKr21eBQLPSbqMxj, private).
+Main RQ: at a fixed per-node pixel budget P, how many nodes, which FOV per sector and which interface keep the
+class-aware detection range of the central 6-camera Autoware baseline; RQ1 hardware, RQ2 geometry (px/deg vs FOV),
+RQ3 interface, RQ4 system; hypotheses H1 to H4 with numbers; evidence table per RQ (existing results only, no new
+runs); architecture and roadmap diagrams; 9 decisions for the supervisors. Deviation from the original thesis
+definition stated (bandwidth is a consequence, not the question; detection instead of depth; ring instead of one
+node). References [11], [12], [20], [21] still to verify against the source.
 
 ## Node placement study (started 2026-11-18)
 
