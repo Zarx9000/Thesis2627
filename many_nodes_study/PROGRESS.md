@@ -18,6 +18,14 @@ RQ3 interface, RQ4 system; hypotheses H1 to H4 with numbers; evidence table per 
 runs); architecture and roadmap diagrams; 9 decisions for the supervisors. Deviation from the original thesis
 definition stated (bandwidth is a consequence, not the question; detection instead of depth; ring instead of one
 node). References [11], [12], [20], [21] still to verify against the source.
+Same day, traffic lights added to the proposal: boxes-only is not enough when traffic lights are in scope, so the
+interface becomes A on all nodes + C (central ROI requests) on forward nodes. Options T0 dedicated streaming camera
+(about 17 Mbit/s, DERIVED), T1 crop on request (about 3.9 Mbit/s for 4 lights, 64x64 RGB, 10 Hz, ASSUMED sizes,
+DERIVED), T2 state on request (under 0.01 Mbit/s, preferred), T3 map on node. Key points: crops come from the full
+sensor frame, so lights set a requirement on sensor native px/deg, not on P; ROIs can be sent ahead from the predicted
+pose (lights are static), so the request is off the critical path; overlap of at least 0.34 deg keeps a light whole in
+one node; multi-node results merge in traffic_light_multi_camera_fusion. New H5, evidence row (analytic
+`fusion/traffic_lights.py`), risk row (CARLA-Autoware uses ground-truth light states), architecture diagram redrawn.
 
 ## Node placement study (started 2026-11-18)
 
