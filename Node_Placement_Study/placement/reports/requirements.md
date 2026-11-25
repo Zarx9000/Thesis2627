@@ -1,42 +1,108 @@
 # Perception requirements: one setup for town and intercity driving up to 50 km/h
 
-Phase 1.3 of the placement study (18 Nov 2026). Config `configs/requirements.yaml`, script `scripts/requirements.py`, outputs `results/requirement_points.csv` (target points in the ego frame for the layout checks), `results/requirement_envelope.csv`, `figures/requirement_envelope.png`.
+Phase 1.3 of the placement study, rebuilt on 25 Nov 2026 on European test protocols. Config
+`configs/requirements.yaml`, script `scripts/requirements.py`, outputs `results/requirement_points.csv` (target
+points in the ego frame for the layout checks), `results/requirement_points_t0.csv`,
+`results/requirement_envelope.csv`, `results/requirement_envelope_t0.csv`, `figures/requirement_envelope.png`.
+
+## What changed on 25 Nov 2026 and why
+
+The first version (18 Nov) took its largest numbers from US road design: AASHTO intersection sight distance, quoted
+by TxDOT (crossing traffic 104 m away at a junction, 21.8 px/deg; oncoming traffic 79 m away at a left turn). Its
+only Euro NCAP input was two VRU speeds from a secondary source. User decision (25 Nov): use only the Euro NCAP 2026
+crash avoidance protocols [E1, E2] and ISO 17387 [R4]. Use every Euro NCAP grid cell whose ego speed lies inside
+the ODD (at most 50 km/h), with the target speeds Euro NCAP pairs with it. AASHTO is removed from the placement
+study.
 
 ## Approach
 
-There is one sensor setup for all driving cases (user decision). No standard or paper gives a single "safe" side or rear range for an urban ODD, so each scenario that standards or test protocols define is turned into target points around the MEASURED body of the CARLA Prius. The requirement at each direction is the most demanding scenario there (an envelope), per object class. The earlier values of 20 m sides and 15 m rear (ASSUMED in the parent study) are replaced.
+There is one sensor setup for all driving cases. Each Euro NCAP test cell is turned into target points around the
+MEASURED body of the CARLA Prius. The requirement in each direction is the most demanding cell there (an envelope),
+per detection class. All geometry comes from the protocol tables and figures, read from the official PDFs:
+lanes 1.75 m from the centre marking, the clothoid-arc-clothoid turning paths of E1 1.2.4, and the start distances
+of the VRU targets.
 
-| Scenario | Parameters | Label |
+**When must a target be seen?** Euro NCAP gives positions at the start of each test, not a detection distance. Two
+rules are used:
+
+- **Braking point (main envelope, used by the layout checks).** The ego drives at constant speed. The target must
+  be seen when the ego is one stopping distance from the conflict point: 0.5 s latency, 6 m/s^2 braking and
+  3 confirmation frames at 30 Hz (all ASSUMED, parent study), which is 24.4 m at 50 km/h. For a target ahead in the
+  same direction, the gap is the stopping distance at the relative speed. For start-from-stop cells, it is the
+  latest moment the ego, pulling away at 2.0 m/s^2 (ASSUMED), can still stop before the conflict point.
+- **Protocol T0 (second, stricter curve).** The target is where the protocol starts it: steady-state start
+  distance, TTC 4 s (E1 1.5.1), or 3.5 s TTC for crossing cars and motorcycles. For CCCscp the protocol calls this
+  the moment the target "has arrived in the field of vision of the VUT" (E1 3.1.3.1).
+
+| Family | Euro NCAP cells (ego <= 50 km/h) | Source |
 |---|---|---|
-| Object in the ego path | stopping distance at 20 to 50 km/h: 0.5 s latency, 6 m/s^2, 3 confirmation frames at 30 Hz -> 24.4 m at 50 km/h | ASSUMED (parent study constants) |
-| Crossing pedestrian or cyclist | 5 km/h and 15 km/h, ego 20 to 60 km/h in the tests | SOURCED, Euro NCAP AEB VRU via [R3] (secondary) |
-| Junction departure from a stop | critical gap 7.5 s (left turn, Case B1) and 6.5 s (right turn, B2), passenger car | SOURCED, AASHTO via TxDOT [R1] |
-| Left turn across oncoming traffic | critical gap 5.5 s (Case F) | SOURCED, AASHTO via TxDOT [R2] |
-| Speed of other traffic | 50 km/h (the ODD limit); 70 km/h as sensitivity | ASSUMED |
-| Lane geometry | lane centres 2.0 and 5.5 m beyond the stop line, oncoming lane 3.5 m to the left | ASSUMED |
-| Rear adjacent lane (closing vehicle) | ISO 17387:2026 Table 2 / Table 4: SAV 10 m/s at TTC 2.5 s, MAV 15 m/s at 3.0 s, FAV 20 m/s at 3.5 s; SAV used (ODD worst closing speed 8.3 m/s), so 25 m behind the trailing edge; zone from line B (3 m behind) and between lines F and G (0.5 to 3.0 m outside the body, mirrors excluded), 5.2.1 / Figure 11 | SOURCED [R4]; SAV choice ASSUMED |
-| Blind spot (adjacent zone) | ISO 17387 5.2.3: from line C (0.85 m behind the driver eye point) to line B, 0.5 to 3.0 m outside the body | SOURCED [R4]; eye point x = 1.2 m ASSUMED |
-| Minimum target in the rear and blind-spot zones | 'highway-legal motorcycle with a rider' (5.2.2); scored with the MEASURED person curve, height 1.4 m | SOURCED [R4]; height and curve ASSUMED |
-| Near field | standing person fully in view 2 m from the body | ASSUMED (parent study) |
+| Car or motorcycle ahead | CCRs, CCRm, CCRb, CMRs, CMRb (impact -25 to 125 % / 10 to 90 % of the width) | E1 3.1.1 |
+| Oncoming in own lane | CCFhos, CCFhol, ego 30 to 50 vs 50 km/h | E1 3.1.1.2 |
+| Left turn across oncoming traffic | CCFtap, CMFtap: ego 10 to 25, target 30 / 45 / 60 / 80 km/h; T0 at 3.5 s (car) and 4.0 s (motorcycle); start-from-stop variants | E1 3.1.2, 1.2.1, 1.2.4; E2 3.1.3, 3.1.4 |
+| Straight crossing at a junction | CCCscp, CMCscp from both sides: ego 20 / 30 with targets 20 to 80 km/h, ego 40 / 50 with targets 20 to 60 km/h (70 and 80 are N/A); start-from-stop variants (farside, 2.9 m to impact) | E1 3.1.3; E2 3.1.1, 3.1.2 |
+| Pedestrian or cyclist ahead | CPLA 5 km/h; CBLA 15 km/h (FCW cell 20 km/h) | E1 3.2.1 |
+| Pedestrian or cyclist crossing | CPNA 5 km/h right (start 4.0 m), CPFA 8 km/h left (6.0 m), CPNCO child 5 km/h right (4.0 m), CBNA 15 km/h right (17.0 m), CBNAO 10 km/h right (4.5 m), CBFA 20 km/h left (22.0 m) | E1 3.2.3, Fig. 3-22 to 3-27 |
+| Pedestrian or cyclist at a turn | CPTA (crossing 9.5 m from the centre marking, start 9.5 / 6.0 m), CBTA (cycle paths 2.75 / 5.00 m), ego 10 to 25 km/h | E1 3.2.2 |
+| Low speed | CBNAO from stop; reversing toward a walking (CPMRCm) or standing (CPMRCs) child; child ahead of a creeping car (CPMFC); cyclist passing an opening door (CBDA) | E2 3.2 |
+| Rear adjacent lane, blind spot | ISO 17387 SAV class, motorcycle with rider, zones B to A and F to G (unchanged) | R4 |
+| Near field | standing person fully in view 2 m from the body | ASSUMED (study requirement) |
+
+Targets: car (GVT) 1.75 m and adult (EPTa) 1.75 m are the parent study's MEASURED priors; child (EPTc) 1.15 m,
+cyclist (EBT) 1.75 m and motorcycle with rider (EMT) 1.4 m are ASSUMED. The protocols give only plan views of the
+targets [E1 1.4.1]; their heights are in ISO 19206-2 to -5, which have not been read. Cyclists and riders are scored
+with the MEASURED person recall curve, as before. The driver-door position for CBDA (x = 1.5 m) is ASSUMED.
+
+Self-check (DERIVED): the turning paths reproduce the VUT start distances of E1 table 1.2.1 within 0.15 m (CCFtap)
+and 0.45 m (CMFtap). They end on the target lane (x = +-1.75 m) at +-90.0 deg.
 
 ## Result (DERIVED; px/deg for a sensor at the body centre, MEASURED node thresholds h50 / h90)
 
-| Scenario | Class | Directions (from the body centre) | Max range | px/deg for 50 % / 90 % of plateau recall |
-|---|---|---|---|---|
-| Junction departure | vehicle | +-75 to 88 deg (both sides) | 104.5 m | 11.1 / 21.8 |
-| Turn across path | vehicle | 2 to 57 deg left | 78.7 m | 8.4 / 16.5 |
-| Crossing VRU | person | +-33 deg | 27.9 m | 9.7 / 16.5 |
-| In-path stopping | person | +-7 deg | 26.7 m | 9.3 / 15.7 |
-| In-path stopping | vehicle | +-7 deg | 26.7 m | 2.8 / 5.6 |
-| Rear adjacent lane (ISO 17387 SAV) | motorcycle with rider | 158 to 180 deg | 27.5 m | 11.9 / 20.3 |
-| Blind spot (ISO 17387) | motorcycle with rider | alongside, 0.5 to 3.0 m from the body | coverage | n/a |
+Maximum per sector and class, braking point (main) and T0:
 
-Sensitivity: with other traffic at 70 km/h the junction range becomes 145.8 m and the turn-across-path range 106.9 m; the rear range becomes 45 m (MAV) or 70 m (FAV) if faster closing traffic is in scope.
+| Sector | Class | Braking point: h50 / h90 px/deg, range, driving cell | T0: h90 px/deg, range |
+|---|---|---|---|
+| Front +-30 deg | motorcycle | 15.6 / 26.6, 36 m, CMFtap and CMRs | 87.2, 118 m |
+| | person | 14.2 / 24.1, 27 m, child CPNCO | 38.1, 43 m |
+| | car | 5.5 / 10.7, 51 m, oncoming CCFhos/hol | 23.7, 113 m |
+| Front diagonals (about +-45 deg) | motorcycle | 17.4 / 29.5, 40 m, crossing CMCscp | 61.7, 84 m (at +-67 deg) |
+| | car | 4.2 / 8.3, 40 m, crossing CCCscp | 17.5, 84 m |
+| Sides (+-60 to 120 deg) | person | 5.7 / 9.8, 11 m, reversing child CPMRCm (right) | 24.8, 42 m (left, CBFA) |
+| Rear (150 to 210 deg) | motorcycle | 11.9 / 20.3, 27.5 m, ISO 17387 | unchanged |
+
+Comparison with the 18 Nov (AASHTO) envelope, braking point, 90 % criterion:
+
+| | 18 Nov | 25 Nov |
+|---|---|---|
+| Hardest direction | sides, +-75 to 88 deg: car at 104 m, 21.8 px/deg | front diagonals, about +-45 deg: motorcycle at 40 m, 29.5 px/deg |
+| Front | 16.5 px/deg (VRU at 28 m) | 26.6 px/deg (motorcycle), 24.1 (child) |
+| Rear | 20.3 px/deg | 20.3 px/deg (unchanged) |
+| Left/right asymmetry | left-turn spike at +2.5 deg (AASHTO) | small: farside VRUs faster (CPFA 8, CBFA 20 km/h), reversing child on the right |
 
 ## What this means for the layouts
 
-- **The sides, not the front, need the most pixels for vehicles.** Seeing crossing traffic 104 m away at a junction needs about 22 px/deg (90 % criterion) around +-80 to 90 deg. A 60 deg automotive module in 2x2 binning plus crop gives 17.0 px/deg (Phase 1.1), so the sides need native crops or the 50 % criterion with several frames.
-- **The front needs a band of about +-35 deg for VRUs at 16.5 px/deg** plus a narrow band to 79 m for oncoming traffic.
-- **The rear is demanding too**, because ISO 17387 sets the minimum target to a motorcycle with rider: 20.3 px/deg (90 % criterion) within about 20 deg of straight back, out to 27.5 m.
-- **Only the diagonals need little.** This envelope is the "requirement-driven" pixel-density profile of Phase 2.5: high to the sides and the rear, a +-35 deg band forward, low on the diagonals. It differs from the nearly uniform nuScenes profile.
-- Caveats: the junction gaps are US design values (AASHTO) quoted by a state DOT, the Euro NCAP speeds come from a secondary source, and the time gaps assume a human-like manoeuvre time for the ego vehicle.
+- **The crossing motorcycle sets the requirement, not the far car.** Without AASHTO, no car has to be seen beyond
+  51 m at the braking point. A motorcycle with rider crossing at a junction (CMCscp) is the hardest target at
+  29.5 px/deg. That number rests on two ASSUMED inputs: the person curve for a rider and a 1.4 m height.
+- **The diagonals are no longer "little".** Crossing traffic at the braking point appears at about +-45 deg, not
+  +-80 deg. The C-family layouts gave the diagonals only wide nodes. They lose there: crossing car 0.67 at h90 vs
+  1.00 for the nuScenes ring (`results/check_summary.csv`).
+- **The gap to the nuScenes reference shrinks.** Over all range-driven cells the nuScenes rig meets 84 % of the points
+  at h90 (66 % on 18 Nov); C meets 89 % (94 %). Most Euro NCAP cells are short-range and in front, where every
+  layout succeeds. The cells that separate layouts are CMCscp, CMFtap, CPNCO, ISO 17387 and the near field.
+- **The T0 curve is much stricter** (87 px/deg for an oncoming motorcycle at 118 m). Euro NCAP starts its tests early
+  for repeatability, not as a perception requirement. It is a bound, not the design target.
+- Caveats: target heights and the cyclist/rider curve are ASSUMED; start-from-stop cells depend on the ASSUMED
+  pull-away acceleration; the occluding parked cars of CPNCO, CBNA, CBNAO and CCCscp are not part of the requirement
+  (occlusion is checked per layout); the preregistered CARLA tests S3 / S4 (`docs/PREREGISTRATION.md`) still use the
+  AASHTO values and were not changed.
+
+## References
+
+[E1] Euro NCAP, "Crash Avoidance Frontal Collisions Protocol," Version 1.1, Oct. 2025. [Online]. Available:
+https://cdn.euroncap.com/cars/assets/euro_ncap_protocol_crash_avoidance_frontal_collisions_v11_bc661b4bdc.pdf
+
+[E2] Euro NCAP, "Crash Avoidance Low Speed Collisions Protocol," Version 1.1, Oct. 2025. [Online]. Available:
+https://cdn.euroncap.com/cars/assets/euro_ncap_protocol_crash_avoidance_low_speed_collisions_v11_7cd824b0b5.pdf
+
+[R4] Intelligent transport systems: Lane change decision aid systems (LCDAS): Performance requirements and test
+procedures, ISO 17387:2026.

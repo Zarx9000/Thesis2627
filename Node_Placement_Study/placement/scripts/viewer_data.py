@@ -45,9 +45,24 @@ PROFILE_TEXT = {"uniform": "same px/deg in every sector", "front_weighted": "mor
                 "rear_weighted": "more pixels to the rear", "requirement_driven": "px/deg shaped by the requirement envelope (90 %)",
                 "nuscenes_like": "px/deg shaped like the nuScenes rig"}
 
-SCEN_LABEL = {"forward_stopping": "Object in path", "vru_crossing": "Crossing pedestrian / cyclist", "junction_departure": "Junction, crossing traffic",
-              "turn_across_path": "Turn across oncoming", "rear_adjacent_lane": "Rear adjacent lane", "blind_spot": "Blind spot",
-              "near_field": "Person fully seen at 2 m"}
+SCEN_LABEL = {   # Euro NCAP 2026 scenario codes (requirements.yaml) and ISO 17387
+    "CCRs": "Car ahead, stationary (CCRs)", "CCRm": "Car ahead, slower (CCRm)", "CCRb": "Car ahead, braking (CCRb)",
+    "CMRs": "Motorcycle ahead, stationary (CMRs)", "CMRb": "Motorcycle ahead, braking (CMRb)",
+    "CPLA": "Pedestrian ahead, walking (CPLA)", "CBLA": "Cyclist ahead (CBLA)",
+    "CCFhos": "Oncoming car in own lane (CCFhos)", "CCFhol": "Oncoming car changing lane (CCFhol)",
+    "CCFtap": "Left turn, oncoming car (CCFtap)", "CMFtap": "Left turn, oncoming motorcycle (CMFtap)",
+    "CCFtap_SfS": "Left turn from stop, oncoming car", "CMFtap_SfS": "Left turn from stop, oncoming motorcycle",
+    "CCCscp": "Junction, crossing car (CCCscp)", "CMCscp": "Junction, crossing motorcycle (CMCscp)",
+    "CCCscp_SfS": "Junction from stop, crossing car", "CMCscp_SfS": "Junction from stop, crossing motorcycle",
+    "CPNA": "Pedestrian crossing from right (CPNA)", "CPFA": "Pedestrian running from left (CPFA)",
+    "CPNCO": "Child from behind parked cars (CPNCO)", "CBNA": "Cyclist crossing from right (CBNA)",
+    "CBNAO": "Cyclist from behind obstruction (CBNAO)", "CBFA": "Cyclist crossing from left (CBFA)",
+    "CPTA": "Pedestrian at a turn (CPTA)", "CBTA": "Cyclist at a turn (CBTA)",
+    "CBNAO_SfS": "Cyclist from obstruction, from stop", "CPMRCm": "Reversing, child walking (CPMRCm)",
+    "CPMRCs": "Reversing, child standing (CPMRCs)", "CPMFC": "Child ahead of a creeping car (CPMFC)",
+    "CBDA": "Cyclist passing an opening door (CBDA)",
+    "rear_adjacent_lane": "Rear adjacent lane (ISO 17387)", "blind_spot": "Blind spot (ISO 17387)",
+    "near_field": "Person fully seen at 2 m"}
 
 
 def b64(a):

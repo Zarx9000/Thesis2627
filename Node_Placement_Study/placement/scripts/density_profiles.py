@@ -163,8 +163,8 @@ def main():
     for c in cols + ["mean_h50", "mean_h90"]:
         S[f"d_{c}"] = S[c] - S.loc["REF_nuscenes", c]
     S.round(3).to_csv(pp.out("density_summary.csv"))
-    show = ["nodes", "mean_h50", "d_mean_h50", "mean_h90", "d_mean_h90", "junction_departure|vehicle|h90", "rear_adjacent_lane|motorcycle|h90",
-            "vru_crossing|person|h90", "turn_across_path|vehicle|h90", "near_field|person|h50"]
+    show = ["nodes", "mean_h50", "d_mean_h50", "mean_h90", "d_mean_h90", "CCCscp|vehicle|h90", "CMCscp|motorcycle|h90",
+            "CMFtap|motorcycle|h90", "CPNCO|person|h90", "rear_adjacent_lane|motorcycle|h90", "near_field|person|h50"]
     pd.set_option("display.width", 250)
     print(S[show].round(2).to_string())
 

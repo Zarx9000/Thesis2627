@@ -145,7 +145,7 @@ def visibility(car, n, pts, H):
 def evaluate(name, pods, car, req, models, surf_pts):
     nodes = [n for p in pods for n in p.nodes]
     pts = req[["x_m", "y_m"]].to_numpy()
-    H = req.cls.map(HEIGHTS).to_numpy()
+    H = (req.height_m if "height_m" in req else req.cls.map(HEIGHTS)).to_numpy()   # per-target height (requirements.yaml)
     seen = np.zeros((len(nodes), len(req)), bool)
     full = np.zeros_like(seen)
     px = np.zeros(seen.shape)

@@ -1,51 +1,114 @@
 # Perception requirements for ONE sensor setup covering the whole ODD (user decision 2026-11-18):
 # town and intercity driving, ego speed up to 50 km/h. The requirement at each azimuth is the maximum
 # over all scenarios below (envelope), per object class. Used by scripts/requirements.py.
-# Every parameter carries SOURCED [ref] or ASSUMED. Refs R1.. listed at the bottom.
+#
+# Sources (user decision 2026-11-25): Euro NCAP 2026 crash avoidance protocols [E1, E2] and ISO 17387 [R4] only.
+# Every Euro NCAP grid cell with ego speed <= the ODD maximum is used, with the target speeds Euro NCAP pairs with
+# it (N/A cells excluded). Every parameter carries SOURCED [ref, section] or ASSUMED. Refs at the bottom.
+#
+# Frame: Euro NCAP uses ISO 8855 with y positive to the left [E2 1.1.1]; nearside = right, farside = left for a
+# left-hand-drive car (right-hand traffic). This is the ego frame of the study (x forward, y left).
+#
+# Timing (user decision 2026-11-25):
+#   brake  target position when the ego, at constant speed, is one stopping distance (along its own path) from the
+#          conflict point; for targets ahead in the same direction, the gap that lets the ego shed the relative
+#          speed. This is the main envelope (requirement_points.csv). Start-from-stop (SfS) cells: the latest moment
+#          the ego, pulling away at launch_accel_ms2, can still stop before the conflict point.
+#   t0     target position at the protocol test start (steady state of the target, or the TTC the protocol names).
+#          Second, stricter curve (requirement_points_t0.csv).
 
 odd:
   ego_speed_max_kmh: {value: 50, label: ASSUMED, note: "ODD definition by the author: town + intercity up to 50 km/h"}
-  ego_speed_min_kmh: {value: 20, label: ASSUMED, note: "lowest speed of the Euro NCAP VRU crossing tests [R3]"}
-  other_traffic_speed_kmh: {value: 50, label: ASSUMED, note: "other vehicles on the same roads drive at most the ODD limit; sensitivity at 70 km/h is reported"}
 
 stopping:
   latency_s: {value: 0.5, label: ASSUMED, note: "parent study constant system_latency_s"}
   decel_ms2: {value: 6.0, label: ASSUMED, note: "parent study constant decel_ms2"}
   confirm_frames: {value: 3, label: ASSUMED, note: "parent study constant; frames at node_fps before a track is trusted"}
+  launch_accel_ms2: {value: 2.0, label: ASSUMED, note: "start-from-stop cells: ego pull-away acceleration (Euro NCAP TB CA 102 pedal profile not read); brake rule = latest moment the accelerating ego can still stop before the conflict point"}
 
-classes:
-  person:
-    height_m: {value: 1.75, label: MEASURED, note: "parent study ped_height_m"}
-    note: "pedestrians and cyclists (a rider is detected as a person by the YOLO classes)"
-  vehicle:
-    height_m: {value: 1.75, label: MEASURED, note: "parent study car_height_m (size prior)"}
-  motorcycle:
-    height_m: {value: 1.4, label: ASSUMED, note: "ISO 17387 5.2.2 minimum target = highway-legal motorcycle with rider; size not given in the standard"}
-    detect_as: person
-    note: "rider silhouette scored with the MEASURED person recall curve (motorcycle class not measured)"
+# Targets: class = detection curve used (MEASURED recall curves of the parent study), height = size prior.
+# Euro NCAP gives only the plan view of each target [E1 1.4.1]; heights are not in the protocols.
+targets:
+  GVT:  {cls: vehicle,    height_m: {value: 1.75, label: MEASURED, note: "parent study car_height_m (size prior); GVT height (ISO 19206-3) not read"}}
+  EPTa: {cls: person,     height_m: {value: 1.75, label: MEASURED, note: "parent study ped_height_m; EPTa height (ISO 19206-2) not read"}}
+  EPTc: {cls: person,     height_m: {value: 1.15, label: ASSUMED, note: "child target; ISO 19206-2 child height not read, value to be checked by the user"}}
+  EBT:  {cls: person,     height_m: {value: 1.75, label: ASSUMED, note: "rider detected as a person (YOLO classes); ISO 19206-4 height not read"}}
+  EMT:  {cls: motorcycle, height_m: {value: 1.4,  label: ASSUMED, note: "motorcycle with rider, scored with the MEASURED person curve; ISO 19206-5 height not read"}}
+
+classes:              # detection curve per class (requirements.py, placement_check.py)
+  person:     {detect_as: person}
+  vehicle:    {detect_as: vehicle}
+  motorcycle: {detect_as: person, note: "rider silhouette scored with the MEASURED person curve (motorcycle class not measured)"}
+
+geometry:
+  lane_half_width_m: {value: 1.75, label: SOURCED, ref: E1, note: "3.1.2.1 / Fig. 3-5: paths 1.75 m from the centre dashed marking; used for the CCCscp lanes too (same junction drawing, Fig. 3-10, not dimensioned there: ASSUMED)"}
+  turn_paths:         # E1 1.2.4: clothoid (R 1500 m -> R2, angle a), arc (R2, angle b), clothoid (R2 -> 1500 m, angle a)
+    farside_10: {R2: 9.00,  alpha_deg: 20.62, beta_deg: 48.75}
+    farside_15: {R2: 11.75, alpha_deg: 20.93, beta_deg: 48.14}
+    farside_20: {R2: 14.75, alpha_deg: 21.79, beta_deg: 46.42, note: "also used for 25 km/h [E1 1.2.4]"}
+    nearside_10: {R2: 8.00, alpha_deg: 22.85, beta_deg: 44.30}
+  door_rear_edge_x_m: {value: 1.5, label: ASSUMED, note: "most rearward point of the closed driver door (CBDA reference) in the ego frame; not measured on the CARLA Prius"}
 
 scenarios:
-  forward_stopping:
-    classes: [person, vehicle]
-    text: "stationary or slow object in the ego path: detect at the stopping distance (latency + braking + confirmation)"
-  vru_crossing:
-    classes: [person]
-    pedestrian_speed_kmh: {value: 5, label: SOURCED, ref: R3, note: "Euro NCAP CPNC-50 / CPLA, secondary source"}
-    cyclist_speed_kmh: {value: 15, label: SOURCED, ref: R3, note: "Euro NCAP CBNA / CBLA, secondary source"}
-    text: "VRU crossing the ego path: at detection (ego at stopping distance from the conflict point) the VRU is still v_vru * t_arrive to the side"
-  junction_departure:
-    classes: [vehicle]
-    gap_left_turn_s: {value: 7.5, label: SOURCED, ref: R1, note: "AASHTO Case B1, passenger car, via TxDOT"}
-    gap_right_turn_s: {value: 6.5, label: SOURCED, ref: R1, note: "AASHTO Case B2"}
-    stopline_to_lane_centre_m: {values: [2.0, 5.5], label: ASSUMED, note: "near lane and far lane of a two-lane crossroad, lane width 3.5 m"}
-    text: "ego stopped at a minor-road stop line; crossing traffic on both sides must be seen gap * v_other away along the crossroad"
-  turn_across_path:
-    classes: [vehicle]
-    gap_s: {value: 5.5, label: SOURCED, ref: R2, note: "AASHTO Case F, left turn from the major road, passenger car, two-lane undivided, via TxDOT"}
-    oncoming_lateral_offset_m: {value: 3.5, label: ASSUMED, note: "oncoming lane centre one lane width to the left"}
-    text: "ego turning left across oncoming traffic: oncoming vehicle seen gap * v_other ahead"
+  # ---------------- Car and PTW, Frontal Collisions protocol [E1 3.1] ----------------
+  CCRs:   {ref: "E1 3.1.1.1", target: GVT, ego_kmh: [10, 20, 30, 40, 50], target_kmh: 0, impact_pct: [-25, 125]}
+  CCRm:   {ref: "E1 3.1.1.1", target: GVT, ego_kmh: [30, 40, 50], target_kmh: 20, impact_pct: [-25, 125]}
+  CCRb:   {ref: "E1 3.1.1.1", target: GVT, ego_kmh: [30, 40, 50], headway_s: 1.0, target_decel_ms2: 4.0, impact_pct: [-25, 125],
+           note: "lead at the ego speed, 1.0 s headway, brakes at -4 m/s^2: in view from the start (both timings)"}
+  CCFhos: {ref: "E1 3.1.1.2", target: GVT, ego_kmh: [30, 40, 50], target_kmh: 50, impact_pct: [25, 100], note: "oncoming in the ego lane"}
+  CCFhol: {ref: "E1 3.1.1.2", target: GVT, ego_kmh: [30, 40, 50], target_kmh: 50, impact_pct: [25, 100], lane_change_offset_m: 3.5,
+           lane_change_length_m: 44, ttc_end_of_lane_change_s: 1.5, note: "oncoming car changes from the adjacent lane into the ego lane (50 km/h row)"}
+  CMRs:   {ref: "E1 3.1.1.3", target: EMT, ego_kmh: [10, 20, 30, 40, 50], target_kmh: 0, impact_pct: [10, 90]}
+  CMRb:   {ref: "E1 3.1.1.3", target: EMT, ego_kmh: [30, 40, 50], headway_s: 1.0, target_decel_ms2: 4.0, impact_pct: [10, 90]}
+  CCFtap: {ref: "E1 3.1.2.1, 1.2.1.1", target: GVT, ego_kmh: [10, 15, 20, 25], target_kmh: [30, 45, 60, 80], t0_s: 3.5,
+           note: "farside (left) turn across the oncoming lane; T0 target distance XGVT = v x 3.5 s (table 1.2.1.1; 80 km/h has no table value, same rule)"}
+  CMFtap: {ref: "E1 3.1.2.2, 1.2.1.2", target: EMT, ego_kmh: [10, 15, 20, 25], target_kmh: [30, 45, 60, 80], t0_s: 4.0,
+           note: "as CCFtap with the EMT; XEMT = v x 4.0 s (table 1.2.1.2)"}
+  CCCscp: {ref: "E1 3.1.3.1", target: GVT, t0_s: 3.5, sides: [nearside, farside],
+           cells: {20: [20, 30, 40, 50, 60, 70, 80], 30: [20, 30, 40, 50, 60, 70, 80], 40: [20, 30, 40, 50, 60], 50: [20, 30, 40, 50, 60]},
+           note: "ego km/h: target km/h; 70/80 are N/A for ego 40 to 60; target 'in the field of vision of the VUT' at 3.5 s TTC"}
+  CMCscp: {ref: "E1 3.1.3.2", target: EMT, t0_s: 3.5, sides: [nearside, farside],
+           cells: {20: [20, 30, 40, 50, 60, 70, 80], 30: [20, 30, 40, 50, 60, 70, 80], 40: [20, 30, 40, 50, 60], 50: [20, 30, 40, 50, 60]}}
+  # ---------------- Car and PTW, Low Speed Collisions protocol, start from stop [E2 3.1] ----------------
+  CCCscp_SfS: {ref: "E2 3.1.1", target: GVT, target_kmh: [20, 30, 40, 50, 60], side: farside, ego_front_to_impact_m: 2.9, t0_s: 3.5}
+  CMCscp_SfS: {ref: "E2 3.1.2", target: EMT, target_kmh: [20, 30, 40, 50, 60, 70, 80], side: farside, ego_front_to_impact_m: 2.9, t0_s: 3.5}
+  CCFtap_SfS: {ref: "E2 3.1.3", target: GVT, target_kmh: [30, 45, 60], t0_s: 3.5,
+               note: "ego stopped on the 10 km/h farside path where its front farside corner reaches the virtual centre marking; t0 as CCFtap"}
+  CMFtap_SfS: {ref: "E2 3.1.4", target: EMT, target_kmh: [30, 45, 60, 80], t0_s: 4.0}
+  # ---------------- Pedestrian and cyclist [E1 3.2] ----------------
+  CPLA:   {ref: "E1 3.2.1.1", target: EPTa, ego_kmh: [10, 20, 30, 40, 50], target_kmh: 5, impact_pct: [10, 75], note: "walking ahead in the same direction"}
+  CBLA:   {ref: "E1 3.2.1.2", target: EBT, cells: {20: 15, 30: 15, 40: 15, 50: 15}, fcw_cells: {50: 20}, impact_pct: [10, 75], steady_state_m: 28.0}
+  CPNA:   {ref: "E1 3.2.3.1, Fig. 3-22", target: EPTa, ego_kmh: [10, 20, 30, 40, 50], target_kmh: 5, side: nearside, start_m: 4.0, impact_pct: [10, 90]}
+  CPFA:   {ref: "E1 3.2.3.1, Fig. 3-23", target: EPTa, ego_kmh: [10, 20, 30, 40, 50], target_kmh: 8, side: farside, start_m: 6.0, impact_pct: [10, 90]}
+  CPNCO:  {ref: "E1 3.2.3.1, Fig. 3-24", target: EPTc, ego_kmh: [10, 20, 30, 40, 50], target_kmh: 5, side: nearside, start_m: 4.0, impact_pct: [25, 75],
+           note: "running child from behind parked cars (occlusion is a layout question, not part of the requirement)"}
+  CBNA:   {ref: "E1 3.2.3.2, Fig. 3-25", target: EBT, ego_kmh: [10, 20, 30, 40, 50], target_kmh: 15, side: nearside, start_m: 17.0, impact_pct: [10, 90]}
+  CBNAO:  {ref: "E1 3.2.3.2, Fig. 3-26", target: EBT, ego_kmh: [10, 20, 30, 40, 50], target_kmh: 10, side: nearside, start_m: 4.5, impact_pct: [10, 90]}
+  CBFA:   {ref: "E1 3.2.3.2, Fig. 3-27", target: EBT, ego_kmh: [10, 20, 30, 40, 50], target_kmh: 20, side: farside, start_m: 22.0, impact_pct: [10, 90]}
+  CPTA:   {ref: "E1 3.2.2.1, Fig. 3-17 to 3-20", target: EPTa, target_kmh: 5, crossing_offset_m: 9.5,
+           cases: {"fs": {turn: farside, ego_kmh: [10, 15, 20, 25], start_m: 9.5, from: minus_x},
+                   "fo": {turn: farside, ego_kmh: [10, 15, 20, 25], start_m: 6.0, from: plus_x},
+                   "ns": {turn: nearside, ego_kmh: [10], start_m: 6.0, from: minus_x},
+                   "no": {turn: nearside, ego_kmh: [10], start_m: 9.5, from: plus_x}},
+           note: "pedestrian crosses the road the ego turns into, on a line 9.5 m from the main-road centre marking"}
+  CBTA:   {ref: "E1 3.2.2.2, Fig. 3-21", target: EBT, target_kmh: 15, t0_s: 4.0,
+           cases: {"fs": {turn: farside, ego_kmh: [10, 15, 20, 25], line_y_m: 5.00, from: minus_x},
+                   "fo": {turn: farside, ego_kmh: [10, 15, 20, 25], line_y_m: 2.75, from: plus_x},
+                   "ns": {turn: nearside, ego_kmh: [10], line_y_m: -5.00, from: minus_x},
+                   "no": {turn: nearside, ego_kmh: [10], line_y_m: -5.00, from: plus_x}},
+           note: "bicycle paths 2.75 m (fo) and 5.00 m from the centre marking; steady state from 4 s TTC"}
+  # ---------------- Pedestrian and cyclist, Low Speed Collisions protocol [E2 3.2] ----------------
+  CBNAO_SfS: {ref: "E2 3.2.1.1", target: EBT, target_kmh: [10, 15, 20], d_m: [1.5, 2.5], side: nearside, t0_s: 4.0,
+              note: "ego stationary 1 m beside a full obstruction, d = front to the cyclist path; steady state at 4 s TTC"}
+  CPMRCm: {ref: "E2 3.2.2.1, Fig. 3-10", target: EPTc, rear_gap_m: [1.0, 1.5, 2.0], lateral_start_m: 10.0, side: nearside,
+           note: "reversing; child walks 5 or 8 km/h from 10 m beside the path into it; the whole walk is a requirement (reverse speed not in the protocol)"}
+  CPMRCs: {ref: "E2 3.2.2.2, Fig. 3-11", target: EPTc, ego_kmh: [4, 8], ttc_s: 2.0, impact_pct: [25, 75], note: "standing child behind, at 2 s TTC"}
+  CPMFC:  {ref: "E2 3.2.2.3, Fig. 3-12", target: EPTc, distance_m: [1.5, 2.0], impact_pct: [25, 75], note: "standing child ahead, 1.5 + [0.5] m from the front at TACC"}
+  CBDA:   {ref: "E2 3.2.3, Fig. 3-13", target: EBT, side: farside, path_offset_m: 1.0, door_operation_m: [5.5, 8.0, 11.0],
+           note: "cyclist passes 1 m beside the driver side; door operated when the cyclist front is 5.5 / 8 / 11 m (10 / 15 / 20 km/h) behind the door"}
+  # ---------------- ISO 17387 lane change decision aid [R4] (unchanged) ----------------
   rear_adjacent_lane:
-    classes: [motorcycle]
+    target: EMT
     text: "closing vehicle in the adjacent lane (ISO 17387 5.2.4): behind line B, between lines F and G; warning at time to collision <= TTC, so detection at closing speed * TTC behind the trailing edge"
     iso_classes:          # ISO 17387:2026 Table 2 (4.2) and Table 4 (5.2.4.1.2): max closing speed (m/s), time to collision (s)
       SAV: {closing_speed_ms: 10, ttc_s: 2.5, label: SOURCED, ref: R4}
@@ -56,16 +119,16 @@ scenarios:
     line_A_behind_trailing_edge_m: {value: 30.0, label: SOURCED, ref: R4, note: "5.2.1; zone limit used in the warning conditions"}
     lines_F_G_outside_body_m: {values: [0.5, 3.0], label: SOURCED, ref: R4, note: "5.2.1; outermost body edge excluding mirrors"}
   blind_spot:
-    classes: [motorcycle]
+    target: EMT
     text: "ISO 17387 5.2.3: target in the adjacent zone between line C and line B, lines F to G"
     line_C_behind_eye_point_m: {value: 0.85, label: SOURCED, ref: R4, note: "5.2.1"}
     driver_eye_x_ego_m: {value: 1.2, label: ASSUMED, note: "driver eye point of the CARLA Prius not measured; about mid-door"}
+  # ---------------- Study requirement (no standard) ----------------
   near_field:
-    classes: [person]
+    target: EPTa
     full_body_from_m: {value: 2.0, label: ASSUMED, note: "parent study near_min: a standing person fully in view from 2 m around the body"}
 
 references:
-  R1: 'Texas Department of Transportation, "Roadway Design Manual, 13.5.2 Case B: Intersections with stop control on the minor road," citing AASHTO, A Policy on Geometric Design of Highways and Streets. [Online]. Available: https://www.txdot.gov/manuals/des/rdw/chapter-13--intersections/13-5-intersection-sight-distance/13-5-2-case-b-intersections-with-stop-control-on-t.html (accessed Nov. 18, 2026).'
-  R2: 'Texas Department of Transportation, "Roadway Design Manual, 13.5.6 Case F: Left turns from the major road." [Online]. Available: https://www.txdot.gov/manuals/des/rdw/chapter-13--intersections/13-5-intersection-sight-distance/13-5-6-case-f-left-turns-from-the-major-road.html (accessed Nov. 18, 2026).'
-  R3: 'J. Gamerdinger, S. Teufel, S. Roller, and O. Bringmann, "CarlaNCAP: A framework for quantifying the safety of vulnerable road users in infrastructure-assisted collective perception using EuroNCAP scenarios," arXiv:2512.11551, 2025 (Table of Euro NCAP VRU scenario speeds; secondary source for the Euro NCAP AEB VRU protocol).'
+  E1: 'Euro NCAP, "Crash Avoidance Frontal Collisions Protocol," Version 1.1, Oct. 2025 (implementation Jan. 2026). [Online]. Available: https://cdn.euroncap.com/cars/assets/euro_ncap_protocol_crash_avoidance_frontal_collisions_v11_bc661b4bdc.pdf (accessed Nov. 25, 2026).'
+  E2: 'Euro NCAP, "Crash Avoidance Low Speed Collisions Protocol," Version 1.1, Oct. 2025 (implementation Jan. 2026). [Online]. Available: https://cdn.euroncap.com/cars/assets/euro_ncap_protocol_crash_avoidance_low_speed_collisions_v11_7cd824b0b5.pdf (accessed Nov. 25, 2026).'
   R4: 'Intelligent transport systems: Lane change decision aid systems (LCDAS): Performance requirements and test procedures, ISO 17387:2026. Values read by the author from the standard (clauses 4.1, 4.2, 5.2.3, 5.2.4), Nov. 18, 2026.'

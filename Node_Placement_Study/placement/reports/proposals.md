@@ -1,5 +1,26 @@
 # Node placement proposals on the CARLA Prius: design, geometric checks and 3D models
 
+> **Update 25 Nov 2026: requirements rebuilt on Euro NCAP 2026 + ISO 17387 (`requirements.md`).** The tables below
+> are the 18 Nov results against the AASHTO-based requirement (104 m junction) and are superseded for the
+> requirement columns. Geometry, pods and nodes are unchanged. New checks (`results/check_summary.csv`, DERIVED,
+> fraction of points met at h90, braking-point requirement):
+>
+> | Proposal | Nodes | Mean over range cells | Crossing car CCCscp | Crossing motorcycle CMCscp | Left turn, motorcycle CMFtap | Child from parked cars CPNCO | Reversing, child CPMRCm | Rear lane (ISO 17387) | Near field (h50) |
+> |---|---|---|---|---|---|---|---|---|---|
+> | REF nuScenes | 6 | 0.84 | 1.00 | 0.17 | 0.19 | 0.60 | 0.92 | 0.26 | 0.13 |
+> | A nuScenes-position pods | 44 | 0.85 | 1.00 | 0.46 | 0.62 | 0.40 | 0.49 | 0.83 | 1.00 |
+> | B body shell | 27 | 0.91 | 0.79 | 0.38 | 0.69 | 0.80 | 0.27 | 0.87 | 0.99 |
+> | C mixed | 25 | 0.89 (+5) | 0.67 | 0.29 | 0.62 | 0.73 | 0.49 | 0.85 | 1.00 |
+> | C90 native sides | 35 | 0.88 (+4) | 0.67 | 0.46 | 0.62 | 0.73 | 0.49 | 0.94 | 1.00 |
+> | C320 | 23 | 0.90 (+6) | 0.71 | 0.33 | 0.62 | 0.80 | 0.49 | 0.84 | 1.00 |
+>
+> What changes: C90's native side crops were sized for the 104 m AASHTO junction, which no longer exists. The
+> hardest cells are now a crossing motorcycle at about +-45 deg (40 m) and the left-turn motorcycle in front, and
+> the C family has only wide nodes on the diagonals. The lead over the nuScenes ring drops from about +27 to +5
+> points at h90. The equal-budget sweep (`results/density_summary.csv`) now favours the requirement-driven and
+> front-weighted profiles at 28 nodes (0.93, +9 vs REF). A redesign of the proposals for the new envelope is a
+> separate step.
+
 Phases 2 to 4 of the placement study (18 Nov 2026). Code: `scripts/placement.py` (mount zones, pods, node optics), `scripts/proposals.py` (the proposals), `scripts/placement_check.py` (checks), `scripts/model_3d.py` (models and drawings). Outputs: `models_3d/<proposal>.glb`, `figures/layout_<proposal>.png`, `results/mounts_<proposal>.csv`, `results/check_*.csv`. CPU only, no simulation. **Review gate: nothing here has been tested in CARLA.**
 
 ## How the proposals are built
