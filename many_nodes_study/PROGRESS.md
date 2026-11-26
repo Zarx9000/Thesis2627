@@ -27,6 +27,21 @@ pose (lights are static), so the request is off the critical path; overlap of at
 one node; multi-node results merge in traffic_light_multi_camera_fusion. New H5, evidence row (analytic
 `fusion/traffic_lights.py`), risk row (CARLA-Autoware uses ground-truth light states), architecture diagram redrawn.
 
+## Interim report plan (2026-11-26)
+
+Promotor emails: complete first draft of the interim report to Rusci + Nadalini by Thu 17 Dec 2026 07:00, Toledo
+upload Mon 4 Jan 2027, slides for review Fri 22 Jan 07:00, presentation Fri 29 Jan; sections problem/background,
+RQ + state of the art, methodology + semester-2 timeline, preliminary results; at most half the final length; code must
+be explainable, reproducible from the repository with READMEs, results from executable code, AI use disclosed.
+Plan written in Notion under Thesis: "Interim report + presentation plan (Dec 2026 to Jan 2027)"
+(https://app.notion.com/p/424874cd3ac08130a453e06ee34e545c) with a task board (38 tasks), a per-section outline with
+word budget (about 4,750 words), a keep/rework/drop audit of every existing result plus tests P1 to P6, and a code
+cleanup page with an evidence register (claim -> script -> result file -> label; 19 rows pre-filled). Absorbs the
+"setup proposal by 4 Dec" plan. Main accuracy items found: every relative recall uses YOLO11n at 1280 px as the
+reference while the RQ baseline is Autoware's YOLOX at 960 px (P4; its ONNX is on disk); fusion parameters tuned on
+the evaluation frames (P5); node curves from YOLO11n, not a deployable model (P2). ST community post of 8 Nov 2026
+reports the STM32N6570-DK missing from the Developer Cloud board list: check before P1, ask EAVISE for a board.
+
 ## Node placement study (started 2026-11-18)
 
 Moved on 2026-11-18 to its own repository; since 2026-11-23 it lives in this repository as `../Node_Placement_Study/` (pointer: `placement_study/README.md`); it imports `common.py`, `sim/` and `results/calibration/` from here read-only. physical layouts of many low-res nodes on the CARLA Prius from real camera modules, literature rigs and pixel-density profiles, shown as dimensioned 3D models before any test. Phase 0 (literature) done.
