@@ -23,6 +23,10 @@ the S2 and SFP episodes were rescored. Raw detections and renders were unchanged
 - **C90 and C match or beat REF** at long range (stationary car +2 to +10 m, far-side pedestrian +2 to +7 m),
   equal it in the occluded and nearside cells, and trail it in the farside-cyclist diagonal (-2 to -6 m).
 - **Cb is clearly worse in every crossing cell**, because of its 10 Hz crop rate.
+- **Correction 2026-11-27:** most of this Cb gap is a scoring artefact. `metrics.py` uses 30 Hz slots for Cb (its wide
+  nodes), so wide-node misses reset the count between Cb's 10 Hz crop frames. Scored at its own crop rate, Cb trails C
+  by a median 2.2 m (worst 13.0 m). Tier 2's Cb collisions likewise come mostly from the AEB tracker (ego-frame
+  association without ego-motion compensation). See `carla_checks/runs/night1/multicrop_rate_check.md`.
 
 ## 2. Redundancy, Tier 1 rescored with the unit that detects the target most often removed
 

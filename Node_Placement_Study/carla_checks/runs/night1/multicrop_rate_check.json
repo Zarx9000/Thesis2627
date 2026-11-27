@@ -1,0 +1,884 @@
+{
+ "S10_v_kmh50_s0": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 4.666666666666667,
+     "range_m": 97.4
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 4.666666666666667,
+     "range_m": 97.4
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 4.766666666666667,
+     "range_m": 95.5
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 4.7,
+     "range_m": 95.5
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 4.633333333333333,
+     "range_m": 97.4
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 4.633333333333333,
+     "range_m": 97.4
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 5.933333333333334,
+    "ego": 5.933,
+    "ego_tracks_born": 44,
+    "world": 5.933,
+    "world_tracks_born": 39
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 6.0,
+    "ego": 6.7,
+    "ego_tracks_born": 48,
+    "world": 5.95,
+    "world_tracks_born": 26
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 5.933333333333334,
+    "ego": 5.933,
+    "ego_tracks_born": 45,
+    "world": 5.933,
+    "world_tracks_born": 37
+   }
+  }
+ },
+ "S10_v_kmh50_s1": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 4.8,
+     "range_m": 95.3
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 4.8,
+     "range_m": 95.3
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 4.8,
+     "range_m": 95.3
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 4.800000000000001,
+     "range_m": 95.3
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 4.6,
+     "range_m": 96.7
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 4.6,
+     "range_m": 96.7
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 6.066666666666666,
+    "ego": 6.033,
+    "ego_tracks_born": 44,
+    "world": 6.033,
+    "world_tracks_born": 39
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 7.0,
+    "ego": 6.9,
+    "ego_tracks_born": 55,
+    "world": 6.05,
+    "world_tracks_born": 24
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 6.066666666666666,
+    "ego": 6.033,
+    "ego_tracks_born": 43,
+    "world": 6.033,
+    "world_tracks_born": 34
+   }
+  }
+ },
+ "S1_childTrue_v_kmh50_s0": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.4,
+     "range_m": 11.7
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 12.4,
+     "range_m": 11.7
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.8,
+     "range_m": 5.7
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 12.5,
+     "range_m": 9.9
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.2,
+     "range_m": 11.7
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 12.2,
+     "range_m": 11.7
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 7.866666666666666,
+    "ego": 7.833,
+    "ego_tracks_born": 122,
+    "world": 7.533,
+    "world_tracks_born": 109
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 8.816666666666666,
+    "ego": 8.0,
+    "ego_tracks_born": 80,
+    "world": 7.7,
+    "world_tracks_born": 64
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 7.666666666666667,
+    "ego": 8.133,
+    "ego_tracks_born": 133,
+    "world": 7.833,
+    "world_tracks_born": 121
+   }
+  }
+ },
+ "S1_childTrue_v_kmh50_s1": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.4,
+     "range_m": 13.1
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 12.4,
+     "range_m": 13.1
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.966666666666667,
+     "range_m": 5.2
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 12.600000000000001,
+     "range_m": 10.3
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.433333333333334,
+     "range_m": 13.1
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 12.433333333333334,
+     "range_m": 13.1
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 7.333333333333333,
+    "ego": 7.333,
+    "ego_tracks_born": 60,
+    "world": 7.333,
+    "world_tracks_born": 59
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 8.816666666666666,
+    "ego": 8.8,
+    "ego_tracks_born": 97,
+    "world": 7.4,
+    "world_tracks_born": 37
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 7.333333333333333,
+    "ego": 7.633,
+    "ego_tracks_born": 66,
+    "world": 7.633,
+    "world_tracks_born": 58
+   }
+  }
+ },
+ "S1_extra_m2.5_v_kmh30_vanFalse_s0": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.933333333333334,
+     "range_m": 19.7
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 12.933333333333334,
+     "range_m": 19.7
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 13.766666666666666,
+     "range_m": 11.2
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 13.0,
+     "range_m": 17.7
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.9,
+     "range_m": 19.7
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 12.9,
+     "range_m": 19.7
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 8.733333333333333,
+    "ego": 8.833,
+    "ego_tracks_born": 186,
+    "world": 8.833,
+    "world_tracks_born": 189
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 9.433333333333334,
+    "ego": 9.7,
+    "ego_tracks_born": 139,
+    "world": 8.75,
+    "world_tracks_born": 94
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 8.733333333333333,
+    "ego": 8.833,
+    "ego_tracks_born": 204,
+    "world": 8.833,
+    "world_tracks_born": 199
+   }
+  }
+ },
+ "S1_extra_m2.5_v_kmh30_vanFalse_s1": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.866666666666667,
+     "range_m": 20.9
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 12.866666666666667,
+     "range_m": 20.9
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 13.766666666666666,
+     "range_m": 11.6
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 12.8,
+     "range_m": 19.8
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.733333333333333,
+     "range_m": 20.9
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 12.733333333333333,
+     "range_m": 20.9
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 8.866666666666667,
+    "ego": 10.533,
+    "ego_tracks_born": 208,
+    "world": 8.733,
+    "world_tracks_born": 138
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 9.216666666666667,
+    "ego": 10.233,
+    "ego_tracks_born": 121,
+    "world": 8.783,
+    "world_tracks_born": 69
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 8.866666666666667,
+    "ego": 8.733,
+    "ego_tracks_born": 153,
+    "world": 8.733,
+    "world_tracks_born": 143
+   }
+  }
+ },
+ "S1_v_kmh50_s0": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.2,
+     "range_m": 11.7
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 12.2,
+     "range_m": 11.7
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.366666666666667,
+     "range_m": 9.9
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 12.5,
+     "range_m": 8.0
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.5,
+     "range_m": 11.7
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 12.5,
+     "range_m": 11.7
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 7.733333333333333,
+    "ego": 8.133,
+    "ego_tracks_born": 124,
+    "world": 7.833,
+    "world_tracks_born": 114
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 8.233333333333333,
+    "ego": 8.0,
+    "ego_tracks_born": 87,
+    "world": 7.9,
+    "world_tracks_born": 76
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 7.733333333333333,
+    "ego": 8.133,
+    "ego_tracks_born": 124,
+    "world": 7.533,
+    "world_tracks_born": 100
+   }
+  }
+ },
+ "S1_v_kmh50_s1": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.366666666666667,
+     "range_m": 12.6
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 12.366666666666667,
+     "range_m": 12.6
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.766666666666666,
+     "range_m": 7.5
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 12.600000000000001,
+     "range_m": 9.8
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.466666666666667,
+     "range_m": 12.6
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 12.466666666666667,
+     "range_m": 12.6
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 7.466666666666667,
+    "ego": 7.633,
+    "ego_tracks_born": 63,
+    "world": 7.633,
+    "world_tracks_born": 61
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 8.933333333333334,
+    "ego": 8.8,
+    "ego_tracks_born": 101,
+    "world": 7.4,
+    "world_tracks_born": 42
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 7.466666666666667,
+    "ego": 7.633,
+    "ego_tracks_born": 66,
+    "world": 7.633,
+    "world_tracks_born": 68
+   }
+  }
+ },
+ "S2_farsideTrue_v_kmh50_s0": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 10.8,
+     "range_m": 27.4
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 10.8,
+     "range_m": 27.4
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.2,
+     "range_m": 8.0
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 10.600000000000001,
+     "range_m": 31.2
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 10.866666666666667,
+     "range_m": 27.4
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 10.866666666666667,
+     "range_m": 27.4
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 7.933333333333334,
+    "ego": 8.033,
+    "ego_tracks_born": 84,
+    "world": 7.933,
+    "world_tracks_born": 85
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 8.4,
+    "ego": 8.733,
+    "ego_tracks_born": 89,
+    "world": 8.0,
+    "world_tracks_born": 55
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 7.933333333333334,
+    "ego": 8.033,
+    "ego_tracks_born": 93,
+    "world": 7.933,
+    "world_tracks_born": 92
+   }
+  }
+ },
+ "S2_farsideTrue_v_kmh50_s1": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 10.566666666666666,
+     "range_m": 31.6
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 10.566666666666666,
+     "range_m": 31.6
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.2,
+     "range_m": 7.9
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 11.200000000000001,
+     "range_m": 22.4
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 10.5,
+     "range_m": 31.6
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 10.5,
+     "range_m": 31.6
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 7.866666666666666,
+    "ego": 7.833,
+    "ego_tracks_born": 54,
+    "world": 7.733,
+    "world_tracks_born": 53
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 8.633333333333333,
+    "ego": 8.567,
+    "ego_tracks_born": 54,
+    "world": 7.8,
+    "world_tracks_born": 33
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 7.866666666666666,
+    "ego": 7.833,
+    "ego_tracks_born": 59,
+    "world": 7.733,
+    "world_tracks_born": 56
+   }
+  }
+ },
+ "S2_v_kmh50_s0": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 10.933333333333334,
+     "range_m": 24.5
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 10.933333333333334,
+     "range_m": 24.5
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 11.766666666666666,
+     "range_m": 13.3
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 11.200000000000001,
+     "range_m": 21.6
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 10.966666666666667,
+     "range_m": 24.5
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 10.966666666666667,
+     "range_m": 24.5
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 7.666666666666667,
+    "ego": 7.633,
+    "ego_tracks_born": 98,
+    "world": 7.633,
+    "world_tracks_born": 98
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 8.566666666666666,
+    "ego": 8.733,
+    "ego_tracks_born": 83,
+    "world": 7.6,
+    "world_tracks_born": 49
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 7.666666666666667,
+    "ego": 7.633,
+    "ego_tracks_born": 107,
+    "world": 7.633,
+    "world_tracks_born": 99
+   }
+  }
+ },
+ "S2_v_kmh50_s1": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 11.0,
+     "range_m": 25.3
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 11.0,
+     "range_m": 25.3
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.533333333333333,
+     "range_m": 3.6
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 11.200000000000001,
+     "range_m": 22.9
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 11.1,
+     "range_m": 25.3
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 11.1,
+     "range_m": 25.3
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 7.666666666666667,
+    "ego": 7.633,
+    "ego_tracks_born": 68,
+    "world": 7.633,
+    "world_tracks_born": 68
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 8.566666666666666,
+    "ego": 8.633,
+    "ego_tracks_born": 60,
+    "world": 7.6,
+    "world_tracks_born": 40
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 7.666666666666667,
+    "ego": 7.633,
+    "ego_tracks_born": 80,
+    "world": 7.633,
+    "world_tracks_born": 78
+   }
+  }
+ },
+ "SFP_v_kmh50_s0": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 10.8,
+     "range_m": 61.2
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 10.8,
+     "range_m": 61.2
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 12.1,
+     "range_m": 44.0
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 11.8,
+     "range_m": 48.2
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 10.9,
+     "range_m": 61.2
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 10.9,
+     "range_m": 61.2
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 9.666666666666666,
+    "ego": 9.633,
+    "ego_tracks_born": 51,
+    "world": 9.55,
+    "world_tracks_born": 46
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 9.816666666666666,
+    "ego": 9.8,
+    "ego_tracks_born": 26,
+    "world": 9.583,
+    "world_tracks_born": 21
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 9.666666666666666,
+    "ego": 9.633,
+    "ego_tracks_born": 54,
+    "world": 9.55,
+    "world_tracks_born": 49
+   }
+  }
+ },
+ "SFP_v_kmh50_s1": {
+  "tier1": {
+   "C_mixed": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 10.533333333333333,
+     "range_m": 65.8
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 10.533333333333333,
+     "range_m": 65.8
+    }
+   },
+   "Cb_mixed_multicrop": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 14.6,
+     "range_m": 9.1
+    },
+    "slow_slot": {
+     "rate_hz": 10.0,
+     "t": 10.600000000000001,
+     "range_m": 64.9
+    }
+   },
+   "C90_mixed_native_sides": {
+    "fast_slot": {
+     "rate_hz": 30.0,
+     "t": 10.566666666666666,
+     "range_m": 65.8
+    },
+    "slow_slot": {
+     "rate_hz": 30.0,
+     "t": 10.566666666666666,
+     "range_m": 65.8
+    }
+   }
+  },
+  "brake": {
+   "C_mixed": {
+    "tier2_real": 9.666666666666666,
+    "ego": 9.633,
+    "ego_tracks_born": 48,
+    "world": 9.633,
+    "world_tracks_born": 41
+   },
+   "Cb_mixed_multicrop": {
+    "tier2_real": 9.816666666666666,
+    "ego": 10.1,
+    "ego_tracks_born": 26,
+    "world": 9.633,
+    "world_tracks_born": 17
+   },
+   "C90_mixed_native_sides": {
+    "tier2_real": 9.666666666666666,
+    "ego": 9.633,
+    "ego_tracks_born": 54,
+    "world": 9.633,
+    "world_tracks_born": 47
+   }
+  }
+ }
+}
