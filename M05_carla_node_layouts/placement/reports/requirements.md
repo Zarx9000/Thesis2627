@@ -106,3 +106,9 @@ https://cdn.euroncap.com/cars/assets/euro_ncap_protocol_crash_avoidance_low_spee
 
 [R4] Intelligent transport systems: Lane change decision aid systems (LCDAS): Performance requirements and test
 procedures, ISO 17387:2026.
+
+## Log entries
+
+Moved here verbatim from [`../PROGRESS.md`](../PROGRESS.md) on 2026-11-29 to keep the log short.
+
+- 2026-11-25, Phase 1.3 redone on European protocols (user decision: Euro NCAP 2026 + ISO 17387 only, AASHTO removed; every Euro NCAP grid cell with ego <= 50 km/h; main envelope = braking point, protocol T0 as second curve). Euro NCAP Crash Avoidance Frontal Collisions v1.1 and Low Speed Collisions v1.1 read from the official PDFs (tables, Fig. 3-5 to 3-27 dimensions, E1 1.2.4 turning paths). `configs/requirements.yaml` and `scripts/requirements.py` rewritten (32 scenario families incl. CCFtap/CMFtap with clothoid paths, CCCscp/CMCscp, CPNA/CPFA/CPNCO, CBNA/CBNAO/CBFA, CPTA/CBTA, start-from-stop, reverse child, dooring; per-point target height; new `results/requirement_points_t0.csv`, `requirement_envelope_t0.csv`). Self-check: turning paths reproduce E1 table 1.2.1 within 0.45 m. DERIVED, braking point, h90: crossing motorcycle (CMCscp) 29.5 px/deg at about +-45 deg / 40 m, front 26.6 (motorcycle) / 24.1 (child CPNCO), cars at most 10.7 px/deg (51 m, head-on), rear unchanged 20.3 (ISO 17387); T0 curve up to 87 px/deg. Reran placement_check / density_profiles / viewer_data: mean h90 REF 0.84 (was 0.66), C 0.89 (was 0.94), C90 0.88 (was 0.99); the C family loses crossing cars on the diagonals (0.67). New ASSUMED values: child 1.15 m, cyclist 1.75 m, launch acceleration 2.0 m/s^2, driver door x 1.5 m. Preregistered CARLA S3/S4 (AASHTO) unchanged. Write-up `reports/requirements.md`; update notes in `reports/proposals.md`, `reports/design_decisions.md`.

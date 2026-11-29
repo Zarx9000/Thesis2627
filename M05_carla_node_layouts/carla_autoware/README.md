@@ -116,6 +116,7 @@ autoware_carla_interface and sensor kit, reference only) and is not listed.
 | `tests/test_geometry.py` | unit tests for the coordinate conventions (`scripts/container.sh test`) |
 | `ros2_ws/src/nusc_carla_bridge/nusc_carla_bridge/bridge.py` | nuScenes CARLA bridge: upstream interface plus patches applied at import |
 | `.../semantic_lidar.py` | LiDAR intensity from surface material instead of CARLA's attenuation value (A14) |
+| `ros2_ws/src/nusc_carla_bridge/setup.py`, `.../__init__.py` | ROS 2 package boilerplate (no logic) |
 | `.../silhouettes.py` | instance-segmentation cameras giving the emulator the visible box of every road user (A14) |
 
 ## Conventions

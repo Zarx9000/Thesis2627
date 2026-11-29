@@ -20,7 +20,7 @@ history (merge commit 21ff2c3; the study's own commits are reachable through its
 | I want to... | Go to |
 |---|---|
 | **Read the plan, state and next steps** | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
-| **Read the latest results** | [`docs/FUSION_FIX.md`](docs/FUSION_FIX.md) (REF baseline and camera-LiDAR fusion, up to 2026-11-23), [`docs/NIGHT1_RESULTS.md`](docs/NIGHT1_RESULTS.md) (Tier 1/2 and probes), night summaries in `carla_checks/runs/<night>/<night>_summary.md` |
+| **Read the latest results** | [`docs/FUSION_FIX.md`](docs/FUSION_FIX.md) (REF baseline and camera-LiDAR fusion, up to 2026-11-23), [`docs/NIGHT1_RESULTS.md`](docs/NIGHT1_RESULTS.md) (section 6: the 2026-11-27 re-examination, the Cb penalty is mostly an evaluation artefact) (Tier 1/2 and probes), night summaries in `carla_checks/runs/<night>/<night>_summary.md` |
 | **Understand the setup** (tiers, arms, scenarios, literature anchors) | [`docs/SETUP_AND_PILOT.md`](docs/SETUP_AND_PILOT.md) |
 | **See the fixed test design** (metrics, rules, amendments A0 to A15) | [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md) |
 | **Look up what happened when** (dated log of every step, bug and fix) | [`docs/PROGRESS.md`](docs/PROGRESS.md) |
@@ -39,6 +39,8 @@ history (merge commit 21ff2c3; the study's own commits are reachable through its
 | `carla_checks/` | Test code for all three tiers, night queues, analysis and video scripts (own README) |
 | `carla_checks/runs/` | Tier 1/2 outputs and night logs; only summaries, metrics and configs are in git |
 | [`carla_autoware/`](carla_autoware/README.md) ([PROGRESS](carla_autoware/PROGRESS.md)) | CARLA 0.9.16 + Autoware 0.52 closed-loop stack, adapted from `../M04_carla_autoware_baseline/` (provenance in `COPIED_FROM.md`): bridge (`ros2_ws/`), run tools (`tools/`), container (`docker/`, `scripts/`), maps. Autoware run folders in `results/raw/` |
+| `reports/` | Generated slide decks (git-ignored, shared outside git) |
+| [`COPIED_FROM.md`](COPIED_FROM.md) | Provenance of the copied code: source folder and commit of every copy |
 | `videos/` | Every video sorted by test type (hard links to the files next to their data; rebuild with `carla_checks/make_video_index.py`) |
 
 ## Environment

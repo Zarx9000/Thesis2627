@@ -254,6 +254,13 @@ live anywhere on a path without spaces.
 The supervisor keeps the PC awake, starts Docker Desktop and the container if needed, and restarts the queue after a
 stop. Logs: `carla_checks/runs/baseline1/logs/`. Summary after the night: `carla_checks/runs/baseline1/baseline1_summary.md`.
 
+## Decks
+
+Slide decks are git-ignored (`../reports/`, shared outside git). Log entries moved here verbatim from
+[`PROGRESS.md`](PROGRESS.md) on 2026-11-29:
+
+- 2026-11-25 progress-meeting deck for the copromotor: `reports/Node_Placement_Study_progress_2026-11-25.pptx` (git-ignored, 15 slides, 5.4 MB), cut from the handoff deck v2. Kept only SOURCED facts and results that hold in every run or seed: requirement basis rebuilt on Euro NCAP 2026 + ISO 17387 (new table), geometry columns that are identical under the 18 Nov and 25 Nov requirement (near field, blind spot, ISO rear lane), Tier 1 redundancy (checked per seed in `runs/night1/*/metrics_drop_*.json`: REF never confirms in either seed in 5 of 7 cells, C90 confirms in both seeds in all 7), the Autoware pipeline and fusion-method survey, the four simulator fixes, and the standing-pedestrian result (33/33 vs 0/38) with the S1E video. Left out: Tier 1 ranges, Tier 2 braking, Monte Carlo, density sweep, compute, the superseded AASHTO-based layout scores, and the open Autoware problems (listed on a final "still open" slide). Validated; rendered through PowerPoint for visual QA.
+
 ## Archive
 
 Superseded sections, kept verbatim (moved here 2026-11-29).
