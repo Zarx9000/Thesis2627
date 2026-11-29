@@ -12,7 +12,7 @@ still feed Autoware planning, and what happens to central compute? See `fusion/R
 Start with `meeting_brief.md`, then `report.md` (methods, all numbers, references; Sections 9 and 11
 cover the fusion studies). The fusion results also exist as an interactive web report (link in
 `fusion/README.md`).
-`PROGRESS.md` is the running log, `INVENTORY.md` lists the earlier work this study builds on.
+[`PROGRESS.md`](PROGRESS.md) is the running log (current phase first; results up to 2026-11-16 in [`PROGRESS_ARCHIVE.md`](PROGRESS_ARCHIVE.md)), [`INVENTORY.md`](INVENTORY.md) lists the earlier work this study builds on.
 
 ## Layout
 
