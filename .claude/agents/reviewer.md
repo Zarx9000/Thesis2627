@@ -24,7 +24,7 @@ Bash is for read-only commands: `git diff`, `git log`, `git show`, `ls`, `wc`. N
    not SOURCED; a value computed from ASSUMED inputs is DERIVED, not MEASURED.
 3. **Claim strength.** The conclusion matches the evidence: one seed, pilot or development run, emulated or real
    detector, ground-truth perception. Flag "shows", "proves", "always" on thin evidence.
-4. **Known accuracy issues** (`many_nodes_study/PROGRESS.md`, "Interim report plan"): reference detector YOLO11n at
+4. **Known accuracy issues** (`study1_offline/PROGRESS.md`, "Interim report plan"): reference detector YOLO11n at
    1280 px vs the Autoware YOLOX 960 px baseline (P4); fusion parameters tuned on evaluation frames (P5); node curves
    not from a deployable model (P2). Flag any claim that depends on one of these without saying so.
 5. **References.** IEEE style; every cited [n] exists in the reference list. A reference not found in

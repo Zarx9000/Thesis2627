@@ -18,7 +18,7 @@ anything. Fewer, clearer documents beat more documents.
 - Tier 3: detail documents (one experiment, decision or fix each), linked from tier 2.
 - A fact lives in one place; other documents link to it.
 
-Active areas: `many_nodes_study/`, `Node_Placement_Study/`, `MCU_Selection/`, `tools/`, root documents. Frozen
+Active areas: `study1_offline/`, `study2_carla/`, `MCU_Selection/`, `tools/`, root documents. Frozen
 folders (listed in `CLAUDE.md`) are only checked for broken links pointing into them; never propose edits there.
 Skip `.venv`, `data`, `runs`, `results/raw`, `videos` and `__pycache__`.
 

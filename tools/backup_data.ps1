@@ -19,11 +19,11 @@ $repo = Split-Path -Parent $PSScriptRoot
 
 # DATA.md section 1: produced by our own runs, irreplaceable
 $folders = @(
-    "Node_Placement_Study\carla_checks\runs",
-    "Node_Placement_Study\carla_autoware\results\raw",
+    "study2_carla\carla_checks\runs",
+    "study2_carla\carla_autoware\results\raw",
     "CARLA_Autoware_Baseline\results",
-    "many_nodes_study\data",
-    "Node_Placement_Study\placement\data"
+    "study1_offline\data",
+    "study2_carla\placement\data"
 )
 # DATA.md section 2: downloadable or regenerable
 if ($IncludeDatasets) {

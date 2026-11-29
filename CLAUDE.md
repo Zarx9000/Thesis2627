@@ -17,8 +17,8 @@ Documentation has three tiers. Any detail is reachable from `README.md` in at mo
 1. **Map:** `README.md` (repository map), `DATA.md` (data outside git), `SUPERVISOR_FEEDBACK.md` (what the
    supervisors said, dated).
 2. **Per study:** a README (what is here, scripts by role), a plan or report (why, results, next) and a dated PROGRESS log.
-   - `many_nodes_study/`: `PROGRESS.md`, `INVENTORY.md`, `report.md`.
-   - `Node_Placement_Study/`: `docs/ROADMAP.md` (start at "State at handoff"), `docs/PROGRESS.md`,
+   - Study 1, offline analysis (formerly "many-nodes study"), `study1_offline/`: `PROGRESS.md`, `INVENTORY.md`, `report.md`.
+   - Study 2, CARLA simulation (formerly "Node Placement Study"), `study2_carla/`: `docs/ROADMAP.md` (start at "State at handoff"), `docs/PROGRESS.md`,
      `docs/PREREGISTRATION.md`.
 3. **Detail:** one document per experiment, decision or fix, linked from its tier 2 parent.
 
@@ -43,14 +43,14 @@ it. A PROGRESS entry is a few lines with a pointer to the detail document.
 - Machine: RTX 3060 Laptop (6 GB VRAM), WSL about 12 GB RAM, C: nearly full (data and downloads go on D:). Estimate
   VRAM and runtime before any GPU job. CARLA runs alone on the GPU.
 - Ask before installing anything over 2 GB.
-- Autoware: never in `many_nodes_study/`. In `Node_Placement_Study/` it runs only in the `nodeplace` container, and
+- Autoware: never in `study1_offline/`. In `study2_carla/` it runs only in the `nodeplace` container, and
   test runs or nights start only on the user's explicit go.
 - Never edit a shell script while a run executes it (bash reads scripts incrementally): check for running processes
   first, or write a new file and swap it in afterwards.
 
 **Code**
 - Every script starts with a header: purpose, inputs, outputs, usage.
-- Paths: derive them from the script location (`Node_Placement_Study/carla_checks/paths.*`,
+- Paths: derive them from the script location (`study2_carla/carla_checks/paths.*`,
   `placement/scripts/ps_paths.py`); no absolute `D:/...` paths in code.
 
 **Parallel sessions and logging**
