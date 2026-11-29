@@ -16,7 +16,7 @@ The STM32N6 is a candidate node device (promotor's request), not the chosen node
 | `scripts/onnx_profile.py` | params and MACs from an ONNX graph, split per output branch (e.g. detection vs segmentation head) |
 | `scripts/make_bridge_onnx.py` | Autoware YOLOX-s+ cut to detection only, input set to 256 / 320 px, checked with onnxruntime |
 | `results/onnx_profile.csv` | output of `onnx_profile.py` (MEASURED graph counts) |
-| `results/st_yoloxn_readme_excerpt_1423c78.md` | verbatim rows of the ST `st_yoloxn` README behind the "checked" zoo values |
+| `results/st_yoloxn_readme_excerpt_1423c78.md`, `results/yolov11n_readme_excerpt_1423c78.md`, `results/yolov8n_readme_excerpt_1423c78.md` | verbatim rows of the ST model zoo READMEs (commit 1423c78) behind the "checked" zoo values |
 | `models/` | generated ONNX files (git-ignored; rebuild with `make_bridge_onnx.py`) |
 | `models/downloaded/` | third-party models for profiling (git-ignored): Autoware `yolox-tiny.onnx` (URL and sha256 in Autoware `ansible/roles/artifacts/tasks/main.yaml`), ST `st_yoloxn_d033_w025_256` int8 TFLite and W4A8 QDQ ONNX (zoo commit 1423c78) |
 
@@ -28,12 +28,17 @@ python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
     M02_autoware_nuscenes_replay/data/ml_models/tensorrt_yolox/yolox-sPlus-opt-pseudoV2-T4-960x960-T4-seg16cls.onnx \
     --size 960 --csv M03_offline_analysis/model_comparison/results/onnx_profile.csv
 python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
-    M03_offline_analysis/model_comparison/models/downloaded/yolox-tiny.onnx [--size 256] \
+    M03_offline_analysis/model_comparison/models/downloaded/yolox-tiny.onnx [--size 256 | 224 | 192] \
     --csv M03_offline_analysis/model_comparison/results/onnx_profile.csv
 python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
     M03_offline_analysis/model_comparison/models/downloaded/st_yoloxn_d033_w025_256_qdq.onnx \
     --csv M03_offline_analysis/model_comparison/results/onnx_profile.csv
+python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
+    M03_offline_analysis/data/weights/yolo11n.onnx --size 256 \
+    --csv M03_offline_analysis/model_comparison/results/onnx_profile.csv
 ```
+
+The YOLO11n counter check uses the same command with `--size 640`.
 
 ## Status (2026-11-29)
 
@@ -65,7 +70,7 @@ python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
   288 GMAC/s = 12.6 ms, assumes 100 % NPU utilisation (ASSUMED; 288 MAC/cycle at 1 GHz [5]) and is not realistic.
   Two zoo models give the same N6 efficiency: YOLO11n 0.52 GMACs in 26.39 ms (19.7 GMAC/s) and YOLOX-nano d033 0.196
   GMACs in 9.42 ms (20.8 GMAC/s), about 7 % of peak (DERIVED). At that efficiency the bridge needs about 175 to 185 ms
-  at 256 px, and YOLOX-tiny about 58 to 61 ms at 256 px and 33 to 34 ms at 192 px, which is borderline (DERIVED,
+  at 256 px, and YOLOX-tiny about 58 to 61 ms at 256 px and 33 to 34 ms at 192 px, which is at best borderline (DERIVED,
   rough). These estimates do not use the clock or peak figures of [5] and [9]; they are optimistic for large weights
   (the bridge's 14.13 MiB read every frame would be about 424 MiB/s at 30 fps, DERIVED). The real figures must come
   from Developer Cloud.

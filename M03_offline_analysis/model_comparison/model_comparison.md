@@ -2,7 +2,7 @@
 
 **Message (preliminary).** Nothing Autoware runs today fits the 33.3 ms frame budget on the STM32N6: its default
 detector, even cut to 256 px, is about 5x over budget, and its smaller YOLOX-tiny is nearly 2x over at 256 px and
-only borderline at 192 px (all estimates, DERIVED, not measured on the board).
+at best borderline at 192 px (all estimates, DERIVED, not measured on the board).
 
 The numbers behind this: the zoo detectors that fit need about 100x to 260x fewer MACs than the detection part of
 Autoware's default detector (0.20 and 0.52 vs 51.07 GMACs for the two zoo models profiled, MEASURED). Both zoo
@@ -34,12 +34,12 @@ note i.
 | YOLOX-s+ opt, det only | this study | TIER IV data (8) | 256 | 4.0 | 14.82 MEASURED | 3.63 MEASURED | STM32N6570-DK, int8 | about 175 to 185 DERIVED (note c) | not measured / 14,468 DERIVED (note d) | no (DERIVED) |
 | YOLOX-tiny | this study (Autoware weights) | not checked (model card) | 256 | 4.0 | 5.21 MEASURED | 1.20 MEASURED (note h) | STM32N6570-DK, int8 | about 58 to 61 DERIVED (note c) | not measured / 5,084 DERIVED (note d) | no (DERIVED) |
 | YOLOX-tiny | this study (Autoware weights) | not checked (model card) | 224 | 3.5 | 5.21 MEASURED | 0.92 MEASURED (note h) | STM32N6570-DK, int8 | about 44 to 47 DERIVED (note c) | not measured / 5,084 DERIVED (note d) | no (DERIVED) |
-| YOLOX-tiny | this study (Autoware weights) | not checked (model card) | 192 | 3.0 | 5.21 MEASURED | 0.68 MEASURED (note h) | STM32N6570-DK, int8 | about 33 to 34 DERIVED (note c) | not measured / 5,084 DERIVED (note d) | borderline (DERIVED) |
+| YOLOX-tiny | this study (Autoware weights) | not checked (model card) | 192 | 3.0 | 5.21 MEASURED | 0.68 MEASURED (note h) | STM32N6570-DK, int8 | about 33 to 34 DERIVED (note c) | not measured / 5,084 DERIVED (note d) | at best borderline (DERIVED) |
 | **STM32N6 side (ST model zoo, note e)** | | | | | | | | | | |
-| YOLO11n (node detector) | Ultralytics, ST zoo | COCO (zoo: person) | 256 | 4.0 | 2.62 MEASURED (note a) | 0.52 MEASURED (note a) | STM32N6570-DK, int8 | 26.39 SOURCED, checked | 656 / 2535.83 SOURCED, checked | yes |
+| YOLO11n (node detector) | Ultralytics, ST zoo | COCO (zoo: person) | 256 | 4.0 | 2.62 MEASURED (note a) | 0.52 MEASURED (note a) | STM32N6570-DK, int8 | 26.39 SOURCED, checked | 656 / 2535.83 SOURCED, checked (unit not stated in the README; assumed KiB) | yes |
 | YOLOv8n | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | not profiled | not profiled | STM32N6570-DK, int8 | 16.33 / 23.83 / 29.93 / 54.67 SOURCED, checked | 270 / 624 / 758.31 / 2067.88 RAM; 2936.52 to 2972.00 flash SOURCED, checked | yes / yes / marginal / no |
 | YOLO26n | ST zoo | COCO person | 256 | 4.0 | not profiled | not profiled | STM32N6570-DK, int8 | 20.99 SOURCED | 722 / 2341 SOURCED | yes |
-| ST YOLOX-nano d033_w025 | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | 0.92 MEASURED at 256 | 0.196 MEASURED at 256 | STM32N6570-DK, int8 | 6.63 / 9.42 / 13.29 / 21.30 SOURCED, checked | 333 / 624 / 1125 / 2676 RAM; 877.66 to 904.03 flash SOURCED, checked | yes (all) |
+| ST YOLOX-nano d033_w025 | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | 0.92 MEASURED at 256 | 0.196 MEASURED at 256 | STM32N6570-DK, int8 | 6.63 / 9.42 / 13.29 / 21.30 SOURCED, checked | 333 / 624 / 1125 / 2676.12 RAM; 877.66 to 904.03 flash SOURCED, checked | yes (all) |
 | ST YOLOX-nano d050_w040 | ST zoo | COCO person | 256 | 4.0 | not profiled | not profiled | STM32N6570-DK, int8 | 20.12 SOURCED, checked | 833 / 2414.64 SOURCED, checked | yes |
 | ST YOLO-LC v1 | ST zoo | COCO person | 192 / 224 / 256 | 3.0 / 3.5 / 4.0 | not profiled | not profiled | STM32N6570-DK, int8 | 1.90 / 2.26 / 2.90 SOURCED | not extracted | yes |
 
@@ -107,7 +107,7 @@ FLOPs); one model checked. YOLOX-nano was profiled from ST's W4A8 QDQ export of 
   unknown because the model was trained at 960 px. At the N6 rate of the zoo models it would take about 175 to 185 ms
   (DERIVED, optimistic, note c), and it has 16x the weights of YOLOX-nano in flash (note d).
 - Autoware's smaller YOLOX-tiny is the closest Autoware model: about 58 to 61 ms at 256 px and 33 to 34 ms at 192 px
-  (DERIVED, note c), so at 192 px (3.0 px/deg with one node per camera) it is borderline rather than ruled out; its
+  (DERIVED, note c), so at 192 px (3.0 px/deg with one node per camera) it is at best borderline rather than ruled out (the estimate is optimistic for its 4.96 MiB of weights, note c); its
   accuracy at that size is unknown (note h). Latencies of all bridge rows: not measured (Developer Cloud).
 - Reference caveat (interim plan test P4): the Autoware baseline is YOLOX at 960 px (14.9 px/deg), while the node tile
   test used YOLO11n at 1280 px as its reference.
@@ -115,9 +115,11 @@ FLOPs); one model checked. YOLOX-nano was profiled from ST's W4A8 QDQ export of 
   fine-tuned on driving data (BDD100K or nuImages, Autoware's road-user classes), reach Autoware-level recall for cars
   and pedestrians at the px/deg a node layout gives it? This table shows only that a model of this size is what fits.
   Related evidence: with one 256 px node per camera (4.0 px/deg) pedestrian recall falls to 0.00 beyond 20 m, while 6
-  nodes per camera (23.8 px/deg) match or beat YOLO11n on the full image at 1280 px, both scored on the same nuScenes
-  labels (MEASURED, `../PROGRESS_ARCHIVE.md`, "Findings so far", H1; YOLO11n in an onnxruntime node emulation, not a
-  deployable node model: interim tests P2 and P4). This suggests that the answer depends on narrow node FOVs, that is,
+  nodes per camera (23.8 px/deg) match or beat YOLO11n on the full image at 1280 px at 20 to 40 m, both scored on the
+  same nuScenes labels (MEASURED, `../PROGRESS_ARCHIVE.md`, "Findings so far", H1; YOLO11n in an onnxruntime node
+  emulation, not a deployable node model: interim tests P2 and P4). The same section shows the cost: narrow nodes miss
+  near objects (vehicle recall 0.29 at 0 to 10 m, 0.97 with an added wide node), and matching the conventional 24.8
+  px/deg over 360 deg takes 32 nodes for one ring, 63 with 2x overlap (DERIVED, analytic h1). This suggests that the answer depends on narrow node FOVs, that is,
   on many nodes.
 
 ## References
