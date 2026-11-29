@@ -18,8 +18,11 @@ anything. Fewer, clearer documents beat more documents.
 - Tier 3: detail documents (one experiment, decision or fix each), linked from tier 2.
 - A fact lives in one place; other documents link to it.
 
-Active areas: `study1_offline/`, `study2_carla/`, `MCU_Selection/`, `tools/`, root documents. Frozen
-folders (listed in `CLAUDE.md`) are only checked for broken links pointing into them; never propose edits there.
+Active areas: the current user's active studies (see the "Studies" table in `README.md`; today `M03_offline_analysis/`
+and `M05_carla_node_layouts/`), `MCU_Selection/`, `tools/`, root documents. Also check that every root study folder
+follows the naming `<M|K><two digits>_<name>/`, has a README and a PROGRESS log, and has a row in the "Studies" table.
+Frozen folders (listed in `CLAUDE.md`) and the other author's studies are only checked for broken links pointing into
+them; never propose edits there.
 Skip `.venv`, `data`, `runs`, `results/raw`, `videos` and `__pycache__`.
 
 Bash is for read-only commands: `git log`, `git status`, `git diff`, `ls`, `wc`, `find`.

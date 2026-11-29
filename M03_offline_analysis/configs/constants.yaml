@@ -1,0 +1,129 @@
+# Every constant used by the study, with its provenance.
+#   label: MEASURED (own run, file named in note) | SOURCED (ref = number in `references`) | ASSUMED
+#   low / high: range used for sensitivity. ASSUMED values are placeholders, not facts.
+
+constants:
+  # ---------- node (STM32N6 class) ----------
+  node_infer_ms_256:      {value: 23.84, low: 23.84, high: 29.0, unit: ms, label: SOURCED, ref: 2, note: "YOLOv8n int8 256x256 on STM32N6570-DK, NPU/MCU; high = 29 ms from [3]"}
+  node_infer_ms_192:      {value: 16.25, unit: ms, label: SOURCED, ref: 2, note: "YOLOv8n int8 192x192 on STM32N6570-DK"}
+  node_infer_ms_320:      {value: 32.26, unit: ms, label: SOURCED, ref: 2, note: "YOLOv8n int8 320x320 on STM32N6570-DK"}
+  node_energy_mj_256:     {value: 9.4, unit: mJ, label: SOURCED, ref: 3, note: "energy per YOLOv8n 256x256 inference on STM32N6"}
+  node_power_w:           {value: 1.0, low: 0.8, high: 1.2, unit: W, label: SOURCED, ref: 4, note: "STM32N6 published power, as recorded in MCU_Selection_Matrix.xlsx [S2]; not re-verified here"}
+  node_sensor_power_w:    {value: 0.15, low: 0.05, high: 0.3, unit: W, label: ASSUMED, note: "small VGA image sensor plus PHY"}
+  node_cost_usd:          {value: 50, low: 25, high: 80, unit: USD, label: ASSUMED, note: "supervisor target: under about 50 USD per node; treated as the design point, not a quote"}
+  node_bytes_objects:     {value: 52, low: 28, high: 108, unit: B, label: MEASURED, note: "object list bytes per frame, det256 / det160 / det640 in sweep_summary.csv"}
+  node_bytes_budget:      {value: 2000, low: 500, high: 6500, unit: B, label: ASSUMED, note: "'a few KB per frame' budget; high = objects + 2-bit grid (6,483 B MEASURED in sweep_summary.csv)"}
+  node_fps:               {value: 30, low: 12, high: 30, unit: Hz, label: ASSUMED, note: "exploratory target from supervisors"}
+  node_exposure_ms:       {value: 10, low: 1, high: 33, unit: ms, label: ASSUMED}
+  node_pre_post_ms:       {value: 5, low: 2, high: 15, unit: ms, label: ASSUMED, note: "ISP, resize, NMS on the Cortex-M55; to be measured on the board"}
+
+  # ---------- conventional rig (nuScenes) ----------
+  nusc_cam_fps:           {value: 12, unit: Hz, label: SOURCED, ref: 1}
+  nusc_cam_raw_bytes:     {value: 4320000, unit: B, label: MEASURED, note: "1600 x 900 x 3 bytes RGB888"}
+  nusc_raw_rgb_mb_s:      {value: 294, unit: MB/s, label: MEASURED, note: "6 cameras raw RGB, M02_autoware_nuscenes_replay/README.md"}
+  nusc_jpeg_mb_s:         {value: 10.4, unit: MB/s, label: MEASURED, note: "6 cameras JPEG, M02_autoware_nuscenes_replay/README.md"}
+  nusc_gpu_util:          {value: 0.55, unit: "-", label: MEASURED, note: "RTX 3060 utilisation for 6 INT8 YOLOX engines at 11.5 Hz, M02_autoware_nuscenes_replay/README.md"}
+  nusc_yolox_latency_ms:  {value: 27, unit: ms, label: MEASURED, note: "capture to 2D boxes, M02_autoware_nuscenes_replay/README.md"}
+  lidar_fps:              {value: 20, unit: Hz, label: SOURCED, ref: 1}
+  lidar_range_m:          {value: 70, low: 50, high: 100, unit: m, label: SOURCED, ref: 1, note: "usable returns of the HDL-32E as reported for nuScenes"}
+  lidar_power_w:          {value: 12, unit: W, label: SOURCED, ref: 5}
+  lidar_points_per_frame: {value: 34000, unit: points, label: SOURCED, ref: 10}
+  lidar_bytes_per_point:  {value: 16, low: 12, high: 20, unit: B, label: ASSUMED, note: "x, y, z, intensity as float32"}
+  radar_fps:              {value: 13, unit: Hz, label: SOURCED, ref: 1}
+  radar_range_m:          {value: 250, low: 150, high: 250, unit: m, label: SOURCED, ref: 1}
+  radar_hfov_deg:         {value: 60, low: 18, high: 120, unit: deg, label: ASSUMED, note: "wide near beam narrows at long range; low = far beam"}
+  radar_power_w:          {value: 6.6, low: 4, high: 10, unit: W, label: ASSUMED}
+  radar_bytes_per_frame:  {value: 2000, low: 500, high: 4000, unit: B, label: ASSUMED, note: "about 125 targets x 16 B"}
+  cam_power_w:            {value: 1.5, low: 1.0, high: 3.0, unit: W, label: ASSUMED, note: "automotive camera module with serializer"}
+
+  # ---------- cost (all weak; results are given as break-even formulas) ----------
+  cam_cost_usd:           {value: 60, low: 30, high: 150, unit: USD, label: ASSUMED, note: "production camera module with serializer"}
+  lidar_cost_usd:         {value: 700, low: 500, high: 1000, unit: USD, label: SOURCED, ref: 9, note: "secondary source, low reliability; production-class unit, not the research HDL-32E"}
+  radar_cost_usd:         {value: 100, low: 50, high: 200, unit: USD, label: ASSUMED}
+  central_gpu_cost_usd:   {value: 500, low: 300, high: 1500, unit: USD, label: ASSUMED, note: "GPU/NPU-class central computer for raw-camera perception"}
+  central_cpu_cost_usd:   {value: 100, low: 50, high: 300, unit: USD, label: ASSUMED, note: "CPU-class central unit for object-level fusion"}
+  central_gpu_power_w:    {value: 60, low: 30, high: 150, unit: W, label: ASSUMED}
+  central_cpu_power_w:    {value: 10, low: 5, high: 25, unit: W, label: ASSUMED}
+  cable_highspeed_usd_m:  {value: 2.0, low: 1.0, high: 4.0, unit: USD/m, label: ASSUMED, note: "coax or shielded pair for GMSL/FPD-Link class links"}
+  cable_t1s_usd_m:        {value: 0.5, low: 0.2, high: 1.0, unit: USD/m, label: ASSUMED, note: "unshielded single twisted pair"}
+  link_serdes_usd:        {value: 10, low: 5, high: 20, unit: USD, label: ASSUMED, note: "serializer + deserializer port per camera"}
+  link_t1s_phy_usd:       {value: 1.5, low: 1.0, high: 4.0, unit: USD, label: ASSUMED}
+
+  # ---------- links ----------
+  t1s_bitrate:            {value: 10.0e+6, unit: bit/s, label: SOURCED, ref: 7}
+  t1s_max_nodes:          {value: 8, unit: nodes, label: SOURCED, ref: 8, note: "per multidrop segment, as reported by secondary sources"}
+  t1s_max_len_m:          {value: 25, unit: m, label: SOURCED, ref: 8}
+  eth_overhead_bytes:     {value: 46, unit: B, label: ASSUMED, note: "Ethernet header 14 + FCS 4 + preamble 8 + IPG 12 + UDP/IP-less app header 8"}
+  uart_bitrate:           {value: 1.0e+6, low: 115200, high: 4.0e+6, unit: bit/s, label: ASSUMED, note: "10 bits on the wire per byte"}
+  spi_bitrate:            {value: 50.0e+6, unit: bit/s, label: MEASURED, note: "preset 'spi-50' in smart_sensor_thesis/metrics/links.py (a placeholder there too)"}
+  gmsl2_bitrate:          {value: 6.0e+9, unit: bit/s, label: MEASURED, note: "preset 'gmsl2' in smart_sensor_thesis/metrics/links.py (a placeholder there too)"}
+
+  # ---------- driving ----------
+  system_latency_s:       {value: 0.5, low: 0.2, high: 1.0, unit: s, label: ASSUMED, note: "perception + planning + actuation delay before braking starts"}
+  decel_ms2:              {value: 6.0, low: 4.0, high: 8.0, unit: m/s^2, label: ASSUMED, note: "dry-road emergency braking"}
+  confirm_frames:         {value: 3, low: 1, high: 5, unit: frames, label: ASSUMED, note: "detections needed before a track is trusted"}
+  ped_height_m:           {value: 1.75, unit: m, label: MEASURED, note: "size prior in M02_autoware_nuscenes_replay/.../config/cameras.yaml (rounded nuScenes class mean)"}
+  car_height_m:           {value: 1.75, unit: m, label: MEASURED, note: "same file"}
+  car_width_m:            {value: 1.95, unit: m, label: MEASURED, note: "same file"}
+
+  # ---------- reliability and calibration ----------
+  fit_node:               {value: 500, low: 100, high: 2000, unit: FIT, label: ASSUMED, note: "sensor + MCU + PHY + connector; 1 FIT = 1 failure per 1e9 h"}
+  fit_camera:             {value: 500, low: 100, high: 2000, unit: FIT, label: ASSUMED}
+  fit_lidar:              {value: 2000, low: 500, high: 5000, unit: FIT, label: ASSUMED}
+  fit_radar:              {value: 300, low: 100, high: 1000, unit: FIT, label: ASSUMED}
+  pmhf_asil_b_fit:        {value: 100, unit: FIT, label: SOURCED, ref: 11}
+  pmhf_asil_d_fit:        {value: 10, unit: FIT, label: SOURCED, ref: 11}
+  sync_error_ms:          {value: 1.0, low: 0.01, high: 33, unit: ms, label: ASSUMED, note: "low = hardware PTP class, high = free-running 30 Hz nodes"}
+  extrinsic_error_deg:    {value: 0.2, low: 0.05, high: 1.0, unit: deg, label: ASSUMED}
+  disparity_error_px:     {value: 0.5, low: 0.25, high: 1.0, unit: px, label: ASSUMED, note: "matching error at node resolution"}
+
+  # ---------- vehicle ----------
+  body_x_min:             {value: -0.66, unit: m, label: ASSUMED, note: "rear bumper in the nuScenes ego frame (origin at rear axle)"}
+  body_x_max:             {value: 3.42, unit: m, label: MEASURED, note: "front radar mount x in calibrated_sensor.json"}
+  body_half_width:        {value: 0.87, unit: m, label: ASSUMED}
+
+  # ---------- fusion testbench (fusion/) ----------
+  msg_header_bytes:       {value: 16, low: 8, high: 32, unit: B, label: ASSUMED, note: "timestamp, sensor id, count per message"}
+  roi_bytes:              {value: 12, low: 8, high: 16, unit: B, label: ASSUMED, note: "2D ROI: 4 x uint16 box, class, score, 2 B camera/node id"}
+  obj3d_bytes:            {value: 16, low: 12, high: 32, unit: B, label: ASSUMED, note: "3D object: x, y, z int16 cm; l, w, h uint8 dm; yaw int8; class, score; 2 B sigma; 2 B velocity"}
+  cluster_header_bytes:   {value: 8, unit: B, label: ASSUMED, note: "per LiDAR cluster when clusters are sent as point sets"}
+  radar_point_bytes:      {value: 16, low: 8, high: 43, unit: B, label: ASSUMED, note: "x, y, vx, vy, rcs packed; high = nuScenes PCD record (43 B MEASURED from the header)"}
+  yolo11n_gflops_256:     {value: 1.04, unit: GFLOPs, label: MEASURED, note: "per 256x256 inference, scaled from MEASURED GFLOPs (results/analytic/h3_bandwidth_compute.log)"}
+  yolo11n_gflops_1280:    {value: 14.96, unit: GFLOPs, label: MEASURED, note: "per 1600x900 image at 1280 px: 1076.82 GFLOPs/s / (6 cameras x 12 Hz), h3_bandwidth_compute.log"}
+
+  # ---------- computational scaling (fusion/scaling.py) ----------
+  orin_int8_tops:         {value: 275, unit: TOPS, label: SOURCED, ref: 18, note: "Jetson AGX Orin 64GB, INT8 (reported as sparse by third parties)"}
+  orin_mem_bw_gb_s:       {value: 204.8, unit: GB/s, label: SOURCED, ref: 18}
+  dnn_utilisation:        {value: 0.3, low: 0.15, high: 0.5, unit: "-", label: ASSUMED, note: "share of peak TOPS a detector reaches in practice"}
+  modern_cameras:         {value: 14, unit: cameras, label: SOURCED, ref: 19, note: "NVIDIA DRIVE Hyperion 9 (2022 announcement)"}
+  modern_radars:          {value: 9, unit: radars, label: SOURCED, ref: 19}
+  modern_lidars:          {value: 3, low: 1, high: 3, unit: lidars, label: SOURCED, ref: 19, note: "later NVIDIA pages list 1"}
+  modern_cam_mpx:         {value: 8, low: 2, high: 8, unit: Mpx, label: ASSUMED, note: "typical current automotive camera"}
+  modern_cam_fps:         {value: 30, low: 20, high: 30, unit: Hz, label: ASSUMED}
+  modern_lidar_points:    {value: 240000, low: 100000, high: 500000, unit: points, label: ASSUMED, note: "128-beam class sweep"}
+  modern_lidar_fps:       {value: 10, unit: Hz, label: ASSUMED}
+  tl_head_width_m:        {value: 0.3, low: 0.2, high: 0.35, unit: m, label: ASSUMED, note: "traffic light housing width"}
+  tl_height_above_cam_m:  {value: 3.5, low: 2.5, high: 5.0, unit: m, label: ASSUMED, note: "signal head about 5 m high, camera at 1.5 m"}
+  tl_min_px:              {value: 10, low: 5, high: 15, unit: px, label: ASSUMED, note: "housing width needed to classify the colour"}
+  tl_crop_bytes:          {value: 4000, low: 2000, high: 12000, unit: B, label: ASSUMED, note: "JPEG crop of one signal head on request"}
+
+references:
+  1: 'H. Caesar et al., "nuScenes: A multimodal dataset for autonomous driving," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2020. arXiv:1903.11027.'
+  2: 'STMicroelectronics, "Yolov8n object detection quantized," STM32 model zoo model card. [Online]. Available: https://huggingface.co/STMicroelectronics/yolov8n (accessed Nov. 9, 2026).'
+  3: 'Ultralytics, "STMicroelectronics runs Ultralytics YOLO on an MCU at just 9.4 mJ per inference," Jun. 23, 2025. [Online]. Available: https://www.ultralytics.com/customers/embedded-vision-ai-with-ultralytics-yolo-and-stmicroelectronics-mcu (accessed Nov. 9, 2026).'
+  4: 'L. Capogrosso, P. Bonazzi, and M. Magno, "Performance analysis of edge and in-sensor AI processors: A comparative review," arXiv:2603.08725, 2026.'
+  5: 'Velodyne LiDAR, "HDL-32E datasheet." [Online]. Available: https://platformselect.autonomoustuff.com/wp-content/uploads/2019/05/HDL-32E_Datasheet_whitelabel.pdf (accessed Nov. 9, 2026).'
+  6: 'STMicroelectronics, "STM32N6: Our very own NPU in the most powerful STM32 to inaugurate a new era of computing," ST blog. [Online]. Available: https://blog.st.com/stm32n6/ (accessed Nov. 9, 2026).'
+  7: 'IEEE Standard for Ethernet, Amendment 5: Physical Layers Specifications and Management Parameters for 10 Mb/s Operation and Associated Power Delivery over a Single Balanced Pair of Conductors, IEEE Std 802.3cg-2019, 2019.'
+  8: 'Granite River Labs, "Next-gen 10BASE-T1S automotive Ethernet," technical blog, Feb. 27, 2025. [Online]. Available: https://www.graniteriverlabs.com/en-us/technical-blog/next-gen-10base-t1s-automotive-ethernet (accessed Nov. 9, 2026).'
+  9: 'Thunder Said Energy, "LiDAR: costs and deflation," research note. [Online]. Available: https://thundersaidenergy.com/?p=71772 (accessed Nov. 9, 2026).'
+  10: 'NVIDIA, "nuScenes dataset," NCore conversion notes. [Online]. Available: https://nvidia.github.io/ncore/conversions/nuscenes/nuscenes.html (accessed Nov. 9, 2026).'
+  11: 'Road vehicles: Functional safety, Part 5: Product development at the hardware level, ISO 26262-5:2018, 2018.'
+  12: 'A. Geiger, P. Lenz, C. Stiller, and R. Urtasun, "Vision meets robotics: The KITTI dataset," Int. J. Robot. Res., vol. 32, no. 11, pp. 1231-1237, 2013.'
+  13: 'Autoware Foundation, "Autoware Universe documentation: perception packages (image_projection_based_fusion, euclidean_cluster, shape_estimation, object_merger, radar_fusion_to_detected_object)." [Online]. Available: https://autowarefoundation.github.io/autoware_universe/main/ (accessed Nov. 16, 2026).'
+  14: 'X. Zhang, W. Xu, C. Dong, and J. M. Dolan, "Efficient L-shape fitting for vehicle detection using laser scanners," in Proc. IEEE Intell. Veh. Symp. (IV), 2017, pp. 54-59.'
+  15: 'S. Vora, A. H. Lang, B. Helou, and O. Beijbom, "PointPainting: Sequential fusion for 3D object detection," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2020, pp. 4604-4612.'
+  16: 'R. Nabati and H. Qi, "CenterFusion: Center-based radar and camera fusion for 3D object detection," in Proc. IEEE/CVF Winter Conf. Appl. Comput. Vis. (WACV), 2021, pp. 1527-1536.'
+  17: 'T. Yin, X. Zhou, and P. Krähenbühl, "Center-based 3D object detection and tracking," in Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), 2021, pp. 11784-11793.'
+  18: 'NVIDIA, "Jetson AGX Orin series: technical specifications," product page and technical brief. [Online]. Available: https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf (accessed Nov. 16, 2026).'
+  19: 'NVIDIA, "Introducing NVIDIA DRIVE Hyperion 9: Next-generation platform for software-defined autonomous vehicle fleets," NVIDIA blog, Mar. 22, 2022. [Online]. Available: https://blogs.nvidia.com/blog/2022/03/22/drive-hyperion-9-thor/ (accessed Nov. 16, 2026).'

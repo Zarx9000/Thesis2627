@@ -10,15 +10,15 @@ Produced by our own runs; cannot be downloaded again and would take nights of co
 
 | Path | Size | Content |
 |---|---|---|
-| `study2_carla/carla_checks/runs/` | 42,305 MB, about 1.08 M files | Tier 1/2 renders (`img/`, `sem/`), detections, per-frame streams, night logs |
-| `study2_carla/carla_autoware/results/raw/` | 27,349 MB, about 217 k files | Autoware run folders: video frames, ground truth and pose streams, perception records, logs |
-| `CARLA_Autoware_Baseline/results/` | 1,725 MB | runs of the original baseline harness (2026-11-17) |
-| `study1_offline/data/` | 91 MB | KITTI tracklet labels, detection and mask caches of the many-nodes study |
-| `study2_carla/placement/data/` | 31 MB | Prius mesh exported from the CARLA install (manual UE Viewer step, see `car_model.py`) |
+| `M05_carla_node_layouts/carla_checks/runs/` | 42,305 MB, about 1.08 M files | Tier 1/2 renders (`img/`, `sem/`), detections, per-frame streams, night logs |
+| `M05_carla_node_layouts/carla_autoware/results/raw/` | 27,349 MB, about 217 k files | Autoware run folders: video frames, ground truth and pose streams, perception records, logs |
+| `M04_carla_autoware_baseline/results/` | 1,725 MB | runs of the original baseline harness (2026-11-17) |
+| `M03_offline_analysis/data/` | 91 MB | KITTI tracklet labels, detection and mask caches of the many-nodes study |
+| `M05_carla_node_layouts/placement/data/` | 31 MB | Prius mesh exported from the CARLA install (manual UE Viewer step, see `car_model.py`) |
 
-`study2_carla/videos/` (3,661 MB) holds hard links to videos inside the two run folders above: no extra disk
+`M05_carla_node_layouts/videos/` (3,661 MB) holds hard links to videos inside the two run folders above: no extra disk
 space and no separate backup needed. Rebuild it after a restore with
-`study1_offline/.venv/Scripts/python.exe study2_carla/carla_checks/make_video_index.py`.
+`M03_offline_analysis/.venv/Scripts/python.exe M05_carla_node_layouts/carla_checks/make_video_index.py`.
 
 **Backup:** `tools/backup_data.ps1 -Target <folder on an external drive>` copies section 1 with robocopy (additive,
 re-run it to update; it never deletes anything at the target). About 72 GB; plan for a drive with at least 100 GB
@@ -28,12 +28,12 @@ free. `-IncludeDatasets` also copies section 2.
 
 | Path | Size | How to get it back |
 |---|---|---|
-| `Playground_Autoware_2/data/` | about 8.4 GB | nuScenes v1.0-mini (5.1 GB, nuscenes.org, own license), ROS 2 bags made from it by `nuscenes_to_bag`, Autoware YOLOX model; see `Playground_Autoware_2/README.md` |
-| `Playground_ComputerVison_1/data/` | about 2.5 GB | KITTI raw drive 2011_09_26_0005 and the KITTI depth selection set (cvlibs.net, own license); see `Playground_ComputerVison_1/README.md` |
-| `Playground_ComputerVison_1/smart_sensor_thesis/weights/` | 115 MB | YOLO11n / YOLO11x weights (Ultralytics, downloaded on first use) |
-| `study2_carla/carla_autoware/data/ml_models/` | 141 MB | Autoware models: `scripts/container.sh assets` (WSL) |
-| `CARLA_Autoware_Baseline/data/`, `*/maps/*/pointcloud_map.pcd` | 130 MB, 182 MB | same, `scripts/container.sh assets` |
-| `study1_offline/.venv/` | 5,290 MB | Python environment: recreate with the commands in `study1_offline/README.md` |
+| `M02_autoware_nuscenes_replay/data/` | about 8.4 GB | nuScenes v1.0-mini (5.1 GB, nuscenes.org, own license), ROS 2 bags made from it by `nuscenes_to_bag`, Autoware YOLOX model; see `M02_autoware_nuscenes_replay/README.md` |
+| `M01_cv_kitti_playground/data/` | about 2.5 GB | KITTI raw drive 2011_09_26_0005 and the KITTI depth selection set (cvlibs.net, own license); see `M01_cv_kitti_playground/README.md` |
+| `M01_cv_kitti_playground/smart_sensor_thesis/weights/` | 115 MB | YOLO11n / YOLO11x weights (Ultralytics, downloaded on first use) |
+| `M05_carla_node_layouts/carla_autoware/data/ml_models/` | 141 MB | Autoware models: `scripts/container.sh assets` (WSL) |
+| `M04_carla_autoware_baseline/data/`, `*/maps/*/pointcloud_map.pcd` | 130 MB, 182 MB | same, `scripts/container.sh assets` |
+| `M03_offline_analysis/.venv/` | 5,290 MB | Python environment: recreate with the commands in `M03_offline_analysis/README.md` |
 | `*/ros2_ws/build`, `install`, `log` | small | `scripts/container.sh ws` (WSL) |
 
 ## 3. Outside the repository
@@ -42,5 +42,5 @@ free. `-IncludeDatasets` also copies section 2.
 |---|---|---|
 | CARLA 0.9.16 | `D:\Sim\CARLA_0.9.16` | carla.org release package; set its folder in `*/carla_autoware/.env` |
 | Docker image `carla-autoware-baseline:jazzy-cuda` | Docker Desktop (WSL), on D: | `scripts/container.sh build` (pulls the Autoware base image, about 28 GB) |
-| Docker image `nusc-perception-sim:jazzy-cuda` | Docker Desktop (WSL) | `Playground_Autoware_2/README.md` |
+| Docker image `nusc-perception-sim:jazzy-cuda` | Docker Desktop (WSL) | `M02_autoware_nuscenes_replay/README.md` |
 | Git bundle of the Node Placement Study before the merge | `D:\Uni\_backups\Node_Placement_Study_2026-11-23.bundle` | not needed: its history is in this repository |

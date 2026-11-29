@@ -1,5 +1,5 @@
 # Datasets: too large for GitHub and not ours to redistribute.
-# Download instructions: Playground_ComputerVison_1/README.md
+# Download instructions: M01_cv_kitti_playground/README.md
 data/
 **/smart_sensor_thesis/datasets/*
 !**/smart_sensor_thesis/datasets/README.md
