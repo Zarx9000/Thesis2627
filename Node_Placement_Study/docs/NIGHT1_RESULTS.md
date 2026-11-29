@@ -126,3 +126,15 @@ argument for edge processing of many small images.
    not match (timestamp collector, IoU geometry), offline on the recorded data where possible. Then rerun the
    probes and choose the CenterPoint variant.
 3. **Then the fusion survey (night 2) and the Autoware WP0 comparison (night 3)**, as in ROADMAP.md.
+
+## 6. Detail moved from PROGRESS.md
+
+Long progress-log entries moved here verbatim on 2026-11-29; PROGRESS.md keeps a short summary of each.
+
+### 2026-11-20 (entry moved verbatim from PROGRESS.md, 2026-11-29)
+
+- 2026-11-20 night-1 review: clean run (21:46-07:01, no restart). Results in NIGHT1_RESULTS.md. Scoring bug fixed (metrics.py mapped SFP and S2 targets to the vehicle group; now person / rider per the pre-registered groups; S2 and SFP rescored). Headlines (2 seeds, MEASURED): C90/C match or beat REF on range except the farside-cyclist diagonal; one failed REF camera loses crossing VRUs completely, one failed C90 node does not; Tier 2 occluded pedestrian at 50 km/h: C90 avoided 4/4 where REF hit 4/4; compute: REF 2.97 GPU-s/s + 518 MB/s centrally vs boxes only for nodes (C90 crops centrally would be about 14 GPU-s/s). Autoware probes: neither CenterPoint variant meets the A13 rule; stock roi_cluster_fusion almost never labels clusters (perfect boxes included; collector timestamp warnings) -> next: fusion diagnosis before night 2.
+
+### 2026-11-27 (entry moved verbatim from PROGRESS.md, 2026-11-29)
+
+- 2026-11-27 Cb (crops taken in turn, 10 to 15 Hz) vs C (same fixed crops, 30 Hz) re-examined: the night-1 Cb penalty is mostly an evaluation artefact (MEASURED, offline, `carla_checks/multicrop_rate_check.py`, output `runs/night1/multicrop_rate_check.{md,json,png}`; figure from `plot_multicrop_rate_check.py`, png git-ignored). (1) Tier 1: `metrics.py` confirms on slots at the arm's fastest rate (30 Hz from Cb's wide nodes), so wide-node misses reset Cb's count between its 10 Hz crop frames; with slots at Cb's crop rate the Cb minus C range gap drops from median -8.9 m (worst -56.7) to -2.2 m (worst -13.0; Cb behind in 12/14 cells, i.e. about the 0.2 s extra for 3 frames at 10 Hz). (2) Tier 2: `run_aeb.py` associates in the ego frame without ego-motion compensation (1.5 m gate vs 1.39 m ego travel per 10 Hz frame at 50 km/h), so Cb tracks fragment. An offline replay of the tracker and brake rule on the Tier 1 detections reproduces the real Cb minus C brake delay (median +0.75 s vs +0.73 s real; C replay within 0.1 s of the real brake time in 11/14 cells); with ego motion removed before association the delay is +0.02 s median (-0.23 to +0.17). Night-1 Cb collision outcomes are therefore not evidence against time-multiplexed crops; a Tier 2 rerun with a motion-compensated tracker (CARLA, needs the user's go) would give the corrected outcomes. Correction note added to NIGHT1_RESULTS.md.

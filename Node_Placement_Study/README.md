@@ -38,7 +38,7 @@ history (merge commit 21ff2c3; the study's own commits are reachable through its
 | `placement/` | Layout design study (own README and PROGRESS); `layouts/` is the interface to the simulation tests |
 | `carla_checks/` | Test code for all three tiers, night queues, analysis and video scripts (own README) |
 | `carla_checks/runs/` | Tier 1/2 outputs and night logs; only summaries, metrics and configs are in git |
-| `carla_autoware/` | CARLA 0.9.16 + Autoware 0.52 closed-loop stack, adapted from `../CARLA_Autoware_Baseline/` (provenance in `COPIED_FROM.md`): bridge (`ros2_ws/`), run tools (`tools/`), container (`docker/`, `scripts/`), maps. Autoware run folders in `results/raw/` |
+| [`carla_autoware/`](carla_autoware/README.md) ([PROGRESS](carla_autoware/PROGRESS.md)) | CARLA 0.9.16 + Autoware 0.52 closed-loop stack, adapted from `../CARLA_Autoware_Baseline/` (provenance in `COPIED_FROM.md`): bridge (`ros2_ws/`), run tools (`tools/`), container (`docker/`, `scripts/`), maps. Autoware run folders in `results/raw/` |
 | `videos/` | Every video sorted by test type (hard links to the files next to their data; rebuild with `carla_checks/make_video_index.py`) |
 
 ## Environment

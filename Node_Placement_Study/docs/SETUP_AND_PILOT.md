@@ -299,3 +299,11 @@ centrally with YOLO? In both cases the boxes feed Autoware and are fused with Li
 [A3] J. Gamerdinger, S. Teufel, S. Roller, and O. Bringmann, "CarlaNCAP: A framework for quantifying the safety of vulnerable road users in infrastructure-assisted collective perception using EuroNCAP scenarios," arXiv:2512.11551, 2025.
 [A4] P. Radecki, M. Campbell, and K. Matzen, "All weather perception: Joint data association, tracking, and classification for autonomous ground vehicles," arXiv:1605.02196, 2016.
 [A5] J. Gong, Y. Li, E. Javanmardi, W. Mao, and M. Tsukada, "CARE: Camera-residual reserves for first sightings in adaptive LiDAR sensing," arXiv:2608.24282, 2026.
+
+## 12. Detail moved from PROGRESS.md
+
+Long progress-log entries moved here verbatim on 2026-11-29; PROGRESS.md keeps a short summary of each.
+
+### 2026-11-19 (entry moved verbatim from PROGRESS.md, 2026-11-29)
+
+- 2026-11-19 night: three night_pilot.sh copies had run in parallel (stopping the calling shell does not stop the script) and restarted CARLA under each other; their outputs (S1 AEB, S0 Low, determinism) were deleted, a single-instance lock added, one clean queue started at about 01:35. Fusion check on the running C90-emu run (tier3_fusion_probe.py, MEASURED): ROIs and LiDAR clusters share stamps exactly and the pod geometry is right (cluster x-extent 717 to 1119 px vs ROI 670 to 1116 px in pod 5), but every fused object stays UNKNOWN: Autoware's roi_cluster_fusion labels a car only at IoU >= 0.65 (stock roi_cluster_fusion.param.yaml) and the roof-LiDAR cluster of a car 2 m behind covers only a thin vertical band (y 508 to 575 vs ROI 421 to 788, IoU 0.16). A full-silhouette detector box (real YOLOX) meets the same rule, so this is a property of the stock stack, not of the emulator; the emulator's box (projected 3D box) is still larger than a silhouette box and must be calibrated against Tier 1 mask boxes before Tier 3 claims. Night sampler wsl/label_sampler.sh records fused labels per run in runs/night_fusion_labels.tsv (REF-real shows how often real YOLOX boxes pass).

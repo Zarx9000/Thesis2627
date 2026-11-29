@@ -45,8 +45,10 @@ spaces). Python: the venv of the many-nodes study, `../../many_nodes_study/.venv
 | `wp0_perception_eval.py` | Autoware's object output against CARLA ground truth per range band |
 | `stage_trace.py`, `target_stage_trace.py` | when a road user or the scenario target appears in each perception stage |
 | `stage_rates.py`, `topic_clock_rate.py`, `roi_latency.py`, `stamp_audit.py`, `tracker_channel_latency.py` | live audits of rates, stamps and latencies in the running stack |
+| `coverage_by_phase.py` | is the scenario pedestrian in Autoware's final output, split by walking / standing ahead / standing behind (MEASURED) |
 | `centerpoint_recall.py` | LiDAR-only detector recall per arm (is the LiDAR path equal in both arms?) |
 | `fusion_geometry_check.py`, `lidar_silhouette_check.py`, `lidar_count_check.py`, `conv_equiv_test.py` | checks behind the camera-LiDAR fusion fixes (`../docs/FUSION_FIX.md`) |
+| `multicrop_rate_check.py`, `plot_multicrop_rate_check.py` | is the Cb (multi-crop) penalty a rate effect or a scoring and tracker artefact? Offline rescoring of the night-1 recordings, and its figure |
 | `tier3_emu_selftest.py`, `tier3_fusion_probe.py`, `tier3_motion_probe.py` | emulator and stack self-tests and live diagnosis |
 | `walker_gallery.py`, `dump_spawn_points.py` | one picture per CARLA walker model; Town01 spawn points |
 
@@ -58,6 +60,7 @@ spaces). Python: the venv of the many-nodes study, `../../many_nodes_study/.venv
 | `queue_status.ps1` | progress of a queue and a rough time left |
 | `queue_after.ps1` | start a queue once another one has finished |
 | `baseline_night.sh`, `baseline_night_b.sh` | REF baseline night and its follow-up (2026-11-22) |
+| `baseline_night_c.sh` | third baseline queue (2026-11-23): S1E with the fixed scenario, junction diagnostic with core dumps; about 4 h (ESTIMATE) |
 | `night1.sh`, `night1_start.ps1`, `night1_supervisor.ps1` | night 1 (2026-11-19), with its own older supervisor |
 | `night1_summary.py`, `baseline_summary.py` | night summaries (Markdown) from the run folders |
 
@@ -67,12 +70,16 @@ spaces). Python: the venv of the many-nodes study, `../../many_nodes_study/.venv
 |---|---|
 | `render_scenario_video.py`, `render_aeb_video.py` | Tier 1 and Tier 2 side-by-side videos |
 | `render_episode_video.py`, `render_fusion_video.py`, `replay_multiview.py` | Tier 3 driving, fusion and multi-camera videos |
+| `render_bev_compare.py` | side-by-side bird's-eye video of two Tier 3 runs of the same cell (e.g. REF vs NOCAM), aligned on the scenario trigger |
 | `make_video_index.py` | hard links of every video into `../videos/` and `../videos/INDEX.md` |
 
 **Container helpers** (`wsl/`, run from WSL): `recreate.sh` (container up), `rebuild.sh` (rebuild the bridge and test),
 `setup_check.sh` (build, tests, mounts and imports after a fresh clone), `emu_selftest.sh`, `tier3_run.sh`.
 
-`archive/` and `wsl/archive/` hold superseded one-off scripts, each listed in its own README.
+`archive/` and `wsl/archive/` hold superseded one-off scripts, each listed in its own README:
+
+- [archive/README.md](archive/README.md): superseded one-off scripts of `carla_checks/`.
+- [wsl/archive/README.md](wsl/archive/README.md): superseded one-off scripts of `wsl/`.
 
 ## Outputs
 

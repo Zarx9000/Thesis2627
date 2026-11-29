@@ -85,6 +85,39 @@ What to run next: **[docs/RUNNING.md](docs/RUNNING.md)**. How it works:
 | `PROGRESS.md` | Dated lab notebook: every measurement and decision |
 | `data/`, `results/` | Models and run outputs (not in git) |
 
+## Scripts
+
+Purposes are taken from each script's own header. `_upstream_ref/` is vendored third-party code (upstream
+autoware_carla_interface and sensor kit, reference only) and is not listed.
+
+| Script | Purpose |
+|---|---|
+| `scripts/container.sh` | manage the Autoware container from WSL (build, up, assets, ws, engines, test, exec) |
+| `scripts/start_carla.ps1` | start the CARLA 0.9.16 server on Windows and wait for port 2000 |
+| `scripts/carla_fresh.ps1` | stop any CARLA, wait until port 2000 is free, start a fresh one |
+| `scripts/carla_health.ps1` | exit 0 when CARLA runs normally, 1 when gone or frozen behind the MSVC dialog |
+| `scripts/run_matrix.ps1` | run a scenario matrix from Windows, CARLA restarted before every run |
+| `tools/stack.sh`, `tools/stop_stack.sh` | start / stop bridge + Autoware in the container |
+| `tools/run_one.sh` | one complete closed-loop run in the container |
+| `tools/run_scenario.py` | drive one scenario through Autoware's AD API and record what happens |
+| `tools/run_matrix.py` | run the baseline test matrix, resumable |
+| `tools/make_episode.py` | turn a pre-registered scenario (`carla_checks/scenarios.py`) into an Autoware episode |
+| `tools/make_fusion_params.py` | write `fusion_common.param.yaml` for the number of ROI inputs of a run |
+| `tools/make_monitor_params.py` | scale Autoware's topic-state monitors to a slower-than-real-time simulation (A15) |
+| `tools/node_roi_emulator.py` | Tier 3 camera ROIs from CARLA ground truth through a calibrated perception model, per node |
+| `tools/perception_eval_recorder.py` | object-level record of Autoware perception next to CARLA ground truth |
+| `tools/analyse.py` | collect run summaries into `results/summary.csv` and `results/results.md` |
+| `tools/demo.sh`, `tools/demo_recorder.py`, `tools/render_demo.py` | demo drive, per-stage recording, demo video |
+| `tools/setup_assets.sh` | download and verify what is not in git (maps, models) |
+| `tools/offline/add_traffic_lights.py` | add traffic-light regulatory elements to the Town01 Lanelet2 map |
+| `tools/offline/make_routes.py` | sample the fixed test routes once and store them in ROS map coordinates |
+| `tools/offline/nuscenes_extrinsics.py` | nuScenes calibrated_sensor records to an Autoware `sensor_kit_calibration.yaml` |
+| `tools/offline/carla_smoke.py`, `tools/offline/sensor_load_test.py` | synchronous-mode smoke test; cost of the sensor suite per tick |
+| `tests/test_geometry.py` | unit tests for the coordinate conventions (`scripts/container.sh test`) |
+| `ros2_ws/src/nusc_carla_bridge/nusc_carla_bridge/bridge.py` | nuScenes CARLA bridge: upstream interface plus patches applied at import |
+| `.../semantic_lidar.py` | LiDAR intensity from surface material instead of CARLA's attenuation value (A14) |
+| `.../silhouettes.py` | instance-segmentation cameras giving the emulator the visible box of every road user (A14) |
+
 ## Conventions
 
 Numbers in docs and results are labelled **MEASURED** (this setup), **SOURCED** [ref] or

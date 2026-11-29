@@ -188,6 +188,7 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
 ## Night 1 outcome (2026-11-20, details in NIGHT1_RESULTS.md)
 
 - Tiers 1 and 2 and the compute analysis favour C90 / C over REF; Cb is limited by its crop rate.
+  - Note 2026-11-27: the Cb penalty is mostly an evaluation artefact (Tier 1 slot rule and Tier 2 ego-frame tracker); see the 2026-11-27 entry in [PROGRESS.md](PROGRESS.md) and the correction in [NIGHT1_RESULTS.md](NIGHT1_RESULTS.md). The original result text above is unchanged.
 - Redundancy: a single REF camera failure loses crossing VRUs completely.
 - Autoware: no CenterPoint variant meets the A13 rule, and the stock roi_cluster_fusion almost never labels clusters
   (also with perfect boxes). **New first open item: diagnose the camera-fusion matching** (collector timestamps,
@@ -206,21 +207,6 @@ No published evaluation of Autoware's own camera-LiDAR fusion was found.
   the LiDAR ticks, VRAM guard) under test.
 - Known property of stock roi_cluster_fusion at 800x450: its inside gate (all cluster points inside the box + 10 %)
   rejects small objects on 1-2 px of quantisation (MEASURED: LiDAR returns match the silhouette to 1-2.5 px).
-
-## Next steps (2026-11-20; superseded by "Plan to the node comparison")
-
-1. **Option A check:** ORACLE and C90-emu probes with silhouette boxes, VRAM logged (carla_checks/runs/fusion_fix/audit7.sh).
-   Pass: ORACLE labels clusters at least as often as REF-real; peak VRAM below 5.8 GB.
-2. **Choose the CenterPoint variant** (A13 rule not met strictly by either; tiny reaches cars to 50 m and riders,
-   full only cars to 30 m): proposal tiny, user decision.
-3. **Fit the emulator's detection model on CARLA Tier 1 data** (carla_checks/fit_curves.py): it still uses the parent
-   study's nuScenes curves (placeholder), which matters as soon as C90-emu is compared with REF-real in Autoware.
-4. **Night 2 = fusion survey on the fixed setup:** arms NOCAM / ORACLE / REF-real / C90-emu; methods
-   roi_cluster_fusion (stock, plus roi_scale_factor sensitivity), roi_detected_object_fusion, camera VRU detector,
-   merger priority modes; cells probe, S1E, SFP, S2 (riders), with videos. Decides the fusion row(s) for WP0.
-5. **Night 3 = WP0 again in Autoware** with the chosen fusion (night 1's Tier 3 rows predate A14 and are superseded;
-   Tiers 1 and 2 are unaffected).
-6. **Night 4+ = real node crops in the loop.**
 
 ## Open items (in order)
 
@@ -267,3 +253,22 @@ live anywhere on a path without spaces.
 `powershell -ExecutionPolicy Bypass -File Node_Placement_Study\carla_checks\queue_status.ps1 -Name baseline1`.
 The supervisor keeps the PC awake, starts Docker Desktop and the container if needed, and restarts the queue after a
 stop. Logs: `carla_checks/runs/baseline1/logs/`. Summary after the night: `carla_checks/runs/baseline1/baseline1_summary.md`.
+
+## Archive
+
+Superseded sections, kept verbatim (moved here 2026-11-29).
+
+### Next steps (2026-11-20; superseded by "Plan to the node comparison")
+
+1. **Option A check:** ORACLE and C90-emu probes with silhouette boxes, VRAM logged (carla_checks/runs/fusion_fix/audit7.sh).
+   Pass: ORACLE labels clusters at least as often as REF-real; peak VRAM below 5.8 GB.
+2. **Choose the CenterPoint variant** (A13 rule not met strictly by either; tiny reaches cars to 50 m and riders,
+   full only cars to 30 m): proposal tiny, user decision.
+3. **Fit the emulator's detection model on CARLA Tier 1 data** (carla_checks/fit_curves.py): it still uses the parent
+   study's nuScenes curves (placeholder), which matters as soon as C90-emu is compared with REF-real in Autoware.
+4. **Night 2 = fusion survey on the fixed setup:** arms NOCAM / ORACLE / REF-real / C90-emu; methods
+   roi_cluster_fusion (stock, plus roi_scale_factor sensitivity), roi_detected_object_fusion, camera VRU detector,
+   merger priority modes; cells probe, S1E, SFP, S2 (riders), with videos. Decides the fusion row(s) for WP0.
+5. **Night 3 = WP0 again in Autoware** with the chosen fusion (night 1's Tier 3 rows predate A14 and are superseded;
+   Tiers 1 and 2 are unaffected).
+6. **Night 4+ = real node crops in the loop.**
