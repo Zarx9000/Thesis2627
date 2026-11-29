@@ -1,4 +1,12 @@
-"""A14 check: the bridge's vectorised LiDAR conversion gives the same PointCloud2 bytes as upstream."""
+"""conv_equiv_test.py -- A14 check: the bridge's vectorised LiDAR conversion gives the same PointCloud2 bytes as upstream.
+
+Purpose: proves bridge patch 10 (docs/FUSION_FIX.md, problem 4) changes only the speed, not the output.
+Inputs:  none; a seeded random sweep (8 channels, up to 300 points each) is fed to both the unpatched upstream
+         conversion (autoware_carla_interface.carla_ros) and the bridge's _fast_lidar.
+Outputs: one printed line: point counts, point_step, "bytes equal" and "fields equal" (both must be True).
+Usage:   python3 conv_equiv_test.py, in a shell where nusc_carla_bridge and autoware_carla_interface import
+         (the nodeplace container with the ROS 2 workspace sourced). No CARLA server needed.
+"""
 import numpy as np
 from types import SimpleNamespace as NS
 from nusc_carla_bridge import bridge as b
