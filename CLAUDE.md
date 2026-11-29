@@ -2,7 +2,7 @@
 
 ## Context
 
-Master's thesis at KU Leuven EAVISE (promotor Manuele Rusci). Track 1 builds a smart camera sensor node (MCU or MPU
+Master's thesis at KU Leuven EAVISE (promotor Manuele Rusci; copromotor and daily supervisor Zijie Ning). Track 1 builds a smart camera sensor node (MCU or MPU
 with NPU; target device not chosen yet, see `MCU_Selection/`). Study question: can many cheap low-resolution smart
 sensor nodes replace a conventional SDV sensor suite without losing perception or end-to-end driving performance?
 
@@ -45,6 +45,9 @@ it. A PROGRESS entry is a few lines with a pointer to the detail document.
   ASSUMED. Never invent numbers or references.
 - Device-neutral wording: a number tied to a specific MCU/MPU is an assumed candidate, not the chosen part.
 - Never use em dashes.
+- Text that goes to the supervisors (emails, logbook, report, slides) is written by the author. Claude supplies data,
+  checks, numbers with sources and notes, not finished prose to send, and every claim in it carries a number or a
+  source.
 
 **Compute and runs**
 - Machine: RTX 3060 Laptop (6 GB VRAM), WSL about 12 GB RAM, C: nearly full (data and downloads go on D:). Estimate

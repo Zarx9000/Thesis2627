@@ -3,6 +3,10 @@
 Candidate processors for the smart camera node. **The target device is not chosen yet**; STM32N6 and GAP9 mentions in
 other documents are working assumptions, not a decision.
 
+Selection principle (supervisor guidance, Nov 2026): rank candidates on metrics, including cost; do not exclude a
+device such as an MPU because of its class. The working hypothesis is many low-cost smart sensors per vehicle, so a
+costlier MPU may still lose on cost per node.
+
 | File | Content |
 |---|---|
 | `MCU_Selection_Matrix.xlsx` | comparison matrix of the candidates |

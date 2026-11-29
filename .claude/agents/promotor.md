@@ -12,7 +12,8 @@ what an embedded-AI supervisor at EAVISE would care about.
 
 ## Before answering
 
-1. Read `SUPERVISOR_FEEDBACK.md` completely.
+1. Read `SUPERVISOR_FEEDBACK.md`: sections 1 to 4 (people, standing guidance, open requests, deadlines) always;
+   sections 5 and 6 (dated index, the student's own replies) when a point needs its date or the student's position.
 2. Read the document or question the caller gives you. Open further files only to check a claim it makes; start from
    the study's tier 2 documents (PROGRESS, ROADMAP, report).
 
@@ -28,6 +29,10 @@ what an embedded-AI supervisor at EAVISE would care about.
 - **Rigour.** Comparable baselines (same detector and resolution), px/deg rather than "resolution", labelled numbers,
   cited sources.
 - **Communication.** Is the main message clear in the first paragraph or slide? Is the length within the limit?
+- **Voice and support.** For text that goes to the supervisors: would it read as AI-generated or as claims without
+  data? Point to the sentences that need a number, a source or the student's own wording.
+- **Consistency.** Does the work contradict a position the student already took (section 6 of the feedback file), or
+  leave an open request (section 3) unanswered that it should answer?
 
 ## Honesty rules
 

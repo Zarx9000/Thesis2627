@@ -16,21 +16,35 @@ YOLO11n 1280 px), P5 (fusion tuning on held-out frames), P2 (node curves from a 
 
 Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
-## Open questions for supervisors (from 2026-11-16, still open)
+## Open questions for supervisors (from 2026-11-16, updated 2026-11-29)
 
 - Is 30 Hz a requirement or a target? At 256x256 the STM32N6 has about 4 ms of margin.
 - Is highway driving in scope? If yes, a long-range radar (or tele nodes) is unavoidable.
 - May nodes sit behind the windscreen or on the roof, or only in the body shell? Low mounting is exposed to dirt.
-- Which bus: 10BASE-T1S (8 nodes per segment) or UART/SPI point to point?
+- Which bus: an SDV bus (CAN FD/XL, 10BASE-T1S, 100BASE-T1; author's preference) or SPI/UART point to point (suggested
+  for an MCU node)?
+- Is end-to-end mission testing part of track 1, or does track 1 end at perception (track 2 closes the loop)?
 - May the nodes send ROIs or coarse masks (a few hundred bytes) instead of only objects? In the fusion testbench this changes mAP by a factor of 2 to 3.
 - Must the node interface support full Autoware planning (free space, unknown obstacles, traffic lights), or only object-level tasks?
 
 ## Next steps
 
 - The "Now" and "Then" items of the current phase.
+- Replies owed to the supervisors (details in the local `../SUPERVISOR_FEEDBACK.md`, section 3): a numbers-backed
+  answer on what the central unit needs (which Autoware parts need a GPU, CPU-only feasibility); the week-8 CARLA
+  results explained (configurations, cameras, mission, LiDAR change); the model deployment pipeline; why weights
+  would be read from external memory; a block diagram of the software system; the MCU ranking spreadsheet; check
+  whether the 24 Nov proposal draft is the promised methodology overhaul.
 - After the supervisor meeting: if ROIs or masks are allowed, size the node message and the per-node compute (YOLO + SegFormer) against the STM32N6 budget; feed `results/fusion/fusion_model.json` into `sim/`; hand the bundle definitions to the CARLA study. (from 2026-11-16)
 
 ## Log
+
+### 2026-11-29: supervisor exchanges sorted
+
+The logbook emails and comment threads of 19 Oct to 29 Nov were sorted into the local `../SUPERVISOR_FEEDBACK.md`
+(standing guidance, open requests, dated index, author positions), read by the promotor agent. New rule in
+`../CLAUDE.md`: text for the supervisors is written by the author, every claim with a number or a source. Open
+questions and owed replies updated above; the author's Developer Cloud runs cited in the model comparison.
 
 ### 2026-11-29: repository rename and Claude Code setup
 

@@ -60,7 +60,13 @@ Notes:
   SOURCED [4] value, unit assumed KiB; converted, DERIVED) of weights and reach the same rate, while the bridge has 14.13 MiB, 5.7x the larger anchor (DERIVED); if those
   weights are read from flash every frame that is about 424 MiB/s at 30 fps (DERIVED), so the bridge may be limited
   by memory bandwidth and slower than estimated. YOLOX-tiny (4.96 MiB) is 2x the larger anchor, so this caveat is
-  weaker for it than for the bridge. Only a Developer Cloud run gives the real figure.
+  weaker for it than for the bridge. Only a Developer Cloud run gives the real figure. The author's own Developer
+  Cloud runs of the zoo models (week-8 logbook; reports not yet in the repository) gave 9.70 ms (d033_w025, 256 px),
+  20.13 ms (d050_w040, 256 px) and 13.51 ms (d033_w025, 320 px), within 3 % of the zoo values, and ST's report states
+  29 to 34 GMAC/s NPU throughput, about 10 % of the 600 GOPS peak. That rate is higher than the 20 GMAC/s derived here,
+  probably because ST counts MACs differently or times only the NPU part (the two Resize layers run on the CPU and
+  take 16 to 24 % of the time); to check against the reports. At 34 GMAC/s the bridge would still need about 107 ms at
+  256 px (DERIVED), so the conclusion does not change.
 - (d) Params x 1 byte, int8 (DERIVED; ignores quantisation scales and biases): bridge 14,468 KiB = 14.13 MiB, YOLOX-tiny
   5,084 KiB = 4.96 MiB (1.7x the 2,959.08 KiB of YOLOv8n at 256 px [4]). The zoo READMEs report the weights in flash
   separately from internal RAM, with external RAM 0 [4], so the zoo models do not hold their weights in the 4.2 MB
