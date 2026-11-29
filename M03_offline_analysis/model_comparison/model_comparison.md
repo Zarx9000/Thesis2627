@@ -20,6 +20,10 @@ data: `model_comparison.csv`. Memory in KiB / MiB (2^10 / 2^20 bytes) unless a v
 
 ## Table 1. Camera 2D detectors
 
+Report-ready versions (PNG and PDF, built by `scripts/make_figures.py` from `model_comparison.csv`):
+[`figures/table1_model_comparison.png`](figures/table1_model_comparison.png) and the chart
+[`figures/fig_gmacs_vs_latency.png`](figures/fig_gmacs_vs_latency.png) (compute per frame vs N6 latency, 33.3 ms budget).
+
 All N6 latencies are for the network only; the Autoware GPU latency is end to end (note b). Sources per group in
 note i.
 
