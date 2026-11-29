@@ -1,6 +1,6 @@
 # STM32N6 vs Autoware camera detectors: preliminary comparison (DRAFT, 2026-11-29)
 
-**Message (preliminary).** Nothing Autoware runs today fits the 33.3 ms frame budget on the STM32N6: its default
+**Message (preliminary).** Nothing Autoware ships fits the 33.3 ms frame budget on the STM32N6: its default
 detector, even cut to 256 px, is about 5x over budget, and its smaller YOLOX-tiny is nearly 2x over at 256 px and
 at best borderline at 192 px (all estimates, DERIVED, not measured on the board).
 
@@ -56,9 +56,11 @@ Notes:
   MEASURED GMACs divided by these two rates (ASSUMED to carry over), so it does not depend on the clock or peak
   figures of [5] and [9]. Those figures enter only the compute floor at 100 % utilisation (ASSUMED), 3.63 GMAC / 288
   GMAC/s = 12.6 ms at 256 px, the "about 7 % of peak" of the zoo models, and the 4.2 MB SRAM. The estimates are
-  optimistic for the larger models: the two anchors have under 1 MiB of weights, while the bridge has 14.13 MiB; if
-  those weights are read from flash every frame that is about 424 MiB/s at 30 fps (DERIVED), so the bridge may be
-  limited by memory bandwidth and slower than estimated. Only a Developer Cloud run gives the real figure.
+  optimistic for the larger models: the anchors have 0.86 MiB (YOLOX-nano d033) and 2.48 MiB (YOLO11n) of weights
+  (SOURCED [4]) and reach the same rate, while the bridge has 14.13 MiB, 5.7x the larger anchor (DERIVED); if those
+  weights are read from flash every frame that is about 424 MiB/s at 30 fps (DERIVED), so the bridge may be limited
+  by memory bandwidth and slower than estimated. YOLOX-tiny (4.96 MiB) is 2x the larger anchor, so this caveat is
+  weaker for it than for the bridge. Only a Developer Cloud run gives the real figure.
 - (d) Params x 1 byte, int8 (DERIVED; ignores quantisation scales and biases): bridge 14,468 KiB = 14.13 MiB, YOLOX-tiny
   5,084 KiB = 4.96 MiB (1.7x the 2,959.08 KiB of YOLOv8n at 256 px [4]). The zoo READMEs report the weights in flash
   separately from internal RAM, with external RAM 0 [4], so the zoo models do not hold their weights in the 4.2 MB
@@ -107,8 +109,9 @@ FLOPs); one model checked. YOLOX-nano was profiled from ST's W4A8 QDQ export of 
   unknown because the model was trained at 960 px. At the N6 rate of the zoo models it would take about 175 to 185 ms
   (DERIVED, optimistic, note c), and it has 16x the weights of YOLOX-nano in flash (note d).
 - Autoware's smaller YOLOX-tiny is the closest Autoware model: about 58 to 61 ms at 256 px and 33 to 34 ms at 192 px
-  (DERIVED, note c), so at 192 px (3.0 px/deg with one node per camera) it is at best borderline rather than ruled out (the estimate is optimistic for its 4.96 MiB of weights, note c); its
-  accuracy at that size is unknown (note h). Latencies of all bridge rows: not measured (Developer Cloud).
+  (DERIVED, note c), so at 192 px (3.0 px/deg with one node per camera) it is at best borderline rather than ruled out. Its 4.96 MiB of weights are 2x those of
+  YOLO11n, so the estimate is only mildly optimistic, less so than for the bridge (note c); its accuracy at that size
+  is unknown (note h). Latencies of all bridge rows: not measured (Developer Cloud).
 - Reference caveat (interim plan test P4): the Autoware baseline is YOLOX at 960 px (14.9 px/deg), while the node tile
   test used YOLO11n at 1280 px as its reference.
 - Research question for semester 2 (a hypothesis, not a result of this table): can a zoo-sized int8 detector at 256 px,
