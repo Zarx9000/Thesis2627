@@ -14,6 +14,8 @@ The STM32N6 is a candidate node device (promotor's request), not the chosen node
 | `model_comparison.csv` | raw data, one row per model / input size / device; every number carries a label column |
 | `model_comparison.md` | formatted table, conclusion bullets, IEEE references (draft) |
 | `scripts/onnx_profile.py` | params and MACs from an ONNX graph, split per output branch (e.g. detection vs segmentation head) |
+| `scripts/ort_cpu_timing.py` | Autoware's YOLOX and CenterPoint (and two small detectors) timed on the CPU with onnxruntime; writes `results/ort_cpu_timing.csv` |
+| `results/autoware_cuda_packages_2026-11-29.txt` | Autoware Universe packages that declare a CUDA / TensorRT dependency, with the search command |
 | `scripts/make_bridge_onnx.py` | Autoware YOLOX-s+ cut to detection only, input set to 256 / 320 px, checked with onnxruntime |
 | `results/onnx_profile.csv` | output of `onnx_profile.py` (MEASURED graph counts) |
 | `results/st_yoloxn_readme_excerpt_1423c78.md`, `results/yolov11n_readme_excerpt_1423c78.md`, `results/yolov8n_readme_excerpt_1423c78.md` | verbatim rows of the ST model zoo READMEs (commit 1423c78) behind the "checked" zoo values |

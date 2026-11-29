@@ -1,0 +1,7 @@
+date,model,input,provider,ort_version,logical_cpus,cpu,runs,median_ms,p90_ms,label
+2026-11-29,YOLOX-s+ opt seg16cls (Autoware camera default),1x3x960x960,onnxruntime CPU (FP32),1.31.1,16,"AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",10,568.6,611.7,MEASURED
+2026-11-29,YOLOX-s+ det-only 256 px (bridge),1x3x256x256,onnxruntime CPU (FP32),1.31.1,16,"AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",10,19.4,22.5,MEASURED
+2026-11-29,YOLO11n 256 px (zoo-size node detector),1x3x256x256,onnxruntime CPU (FP32),1.31.1,16,"AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",10,5.4,5.7,MEASURED
+2026-11-29,"CenterPoint voxel encoder (40,000 voxels)",40000x32x9,onnxruntime CPU (FP32),1.31.1,16,"AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",10,486.0,497.1,MEASURED
+2026-11-29,CenterPoint backbone + neck + head,1x32x480x480,onnxruntime CPU (FP32),1.31.1,16,"AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",10,1313.9,1345.0,MEASURED
+2026-11-29,CenterPoint tiny backbone + neck + head,1x32x480x480,onnxruntime CPU (FP32),1.31.1,16,"AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",10,304.9,328.6,MEASURED

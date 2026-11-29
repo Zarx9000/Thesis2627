@@ -39,6 +39,13 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
 ## Log
 
+### 2026-11-29: central unit, what needs a GPU (fact sheet)
+
+For the owed answer to the promotor: [`research_notes/Central unit requirements/central_unit_facts.md`](research_notes/Central%20unit%20requirements/central_unit_facts.md).
+Autoware runs CPU-only without its neural perception (SOURCED, Autoware docs); on this laptop's CPU (FP32,
+onnxruntime) YOLOX-s+ 960 px takes 568.6 ms and CenterPoint 1.80 s per sweep (MEASURED, `model_comparison/scripts/ort_cpu_timing.py`),
+34x and 18x over real time at 10 Hz (DERIVED). The reply itself is for the author to write.
+
 ### 2026-11-29: supervisor exchanges sorted
 
 The logbook emails and comment threads of 19 Oct to 29 Nov were sorted into the local `../SUPERVISOR_FEEDBACK.md`

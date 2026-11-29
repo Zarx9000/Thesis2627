@@ -1,0 +1,33 @@
+# Autoware Universe packages whose package.xml declares a CUDA / TensorRT build dependency
+# Fetched 2026-11-29 with the GitHub code search (default branch of autowarefoundation/autoware_universe):
+#   gh search code <dep> --repo autowarefoundation/autoware_universe --filename package.xml --limit 60
+# A declared dependency does not show whether the package also has a CPU path (not checked per package).
+
+[tensorrt_cmake_module]
+perception/autoware_bytetrack
+perception/autoware_shape_estimation
+perception/autoware_simpl_prediction
+perception/autoware_tensorrt_classifier
+perception/autoware_tensorrt_plugins
+perception/autoware_tensorrt_yolox
+
+[cuda_utils]
+perception/autoware_bevfusion
+perception/autoware_bytetrack
+perception/autoware_camera_streampetr
+perception/autoware_ground_segmentation_cuda
+perception/autoware_lidar_apollo_instance_segmentation
+perception/autoware_lidar_centerpoint
+perception/autoware_lidar_frnet
+perception/autoware_probabilistic_occupancy_grid_map
+perception/autoware_ptv3
+perception/autoware_shape_estimation
+perception/autoware_simpl_prediction
+perception/autoware_tensorrt_classifier
+perception/autoware_tensorrt_plugins
+perception/autoware_tensorrt_yolox
+perception/autoware_traffic_light_classifier
+perception/autoware_traffic_light_pipeline
+planning/autoware_diffusion_planner
+sensing/autoware_calibration_status_classifier
+sensing/autoware_cuda_pointcloud_preprocessor
