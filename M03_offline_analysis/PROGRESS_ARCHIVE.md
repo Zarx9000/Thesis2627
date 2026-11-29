@@ -4,6 +4,9 @@ Moved here verbatim from [`PROGRESS.md`](PROGRESS.md) on 2026-11-29 to keep the 
 Contents: the full text of the 2026-11-18 to 2026-11-29 entries that PROGRESS.md now summarises, then the log and
 findings up to 2026-11-16, then the settled next steps and questions.
 
+Correction (2026-11-29, author): Nadalini is not part of this thesis. The "Rusci + Nadalini" recipients in the
+interim report plan entry below are wrong; the draft goes to the supervisors.
+
 ## Current phase, as written on 2026-11-16
 
 Fusion studies done (2026-11-16): the fusion-level testbench (`report.md` Section 9) and the Autoware-complete interface bundles with the computational scaling model (Section 11, web report). Code documented in `fusion/README.md`. Next: discuss with the supervisors (1) whether nodes may send ROIs or masks instead of only objects, (2) whether the node interface must support full Autoware planning. Optional fidelity upgrades: real Autoware perception nodes on the existing bags, a learned LiDAR detector, a modern-sensor dataset, CARLA closed loop (other study).

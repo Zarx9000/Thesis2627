@@ -5,7 +5,7 @@ below: [`PROGRESS_ARCHIVE.md`](PROGRESS_ARCHIVE.md). Write-up of the results: [`
 
 ## Current phase (updated 2026-11-29)
 
-Interim milestone: first draft of the interim report to Rusci + Nadalini due Thu 17 Dec 07:00 (plan, task board and
+Interim milestone: first draft of the interim report to the supervisors due Thu 17 Dec 07:00 (plan, task board and
 evidence register in Notion, see the 2026-11-26 entry).
 
 Now: model comparison, STM32N6 detectors vs Autoware's YOLOX (int8, 960 px), for the 4 Dec report
