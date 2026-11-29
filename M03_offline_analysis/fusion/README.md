@@ -121,6 +121,8 @@ flowchart LR
 | `bundles.py` | Autoware-complete designs B0 to B3: every planning input scored, tracking at 12 Hz, costs. |
 | `traffic_lights.py` | Analytic traffic-light visibility per camera option. |
 | `scaling.py` | Central compute, memory traffic, links and node count against the sensor set. |
+| `gating_check.py` | Check A: stage-1 gate (YOLO11n int8 ROIs) plus full-resolution crops with YOLO11n at 256 px; measures coverage, recall and central cost against the 1280 px reference. |
+| `visualize_scenarios.py` | One nuScenes keyframe through every setup: scenario input, node outputs and central BEV pictures. |
 | `export_model.py` | Per-architecture detection and error tables for the Monte Carlo simulator (`../sim/`). |
 | `figures.py`, `build_report.py`, `report_template.html` | Static figures and the web report (all numbers read from the result files). |
 

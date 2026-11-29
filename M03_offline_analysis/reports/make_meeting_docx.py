@@ -1,4 +1,14 @@
-"""Build the copromotor meeting brief as a Word document (figures + docx)."""
+"""Build the copromotor meeting brief as a Word document (figures + docx).
+
+Purpose: make the 9-page Word version of the copromotor meeting prep. Numbers are typed in this script
+(copied from existing results) or taken from existing figures; nothing is measured here.
+Inputs: argv[1] = path of M03_offline_analysis (required). Reads existing figures in
+    figures/ (nuscenes_relative_recall.png, fusion_pareto.png, ...).
+Outputs: figures/meeting_n6_model_times.png, figures/meeting_layout_recall.png (drawn here with
+    matplotlib) and reports/meeting_prep_copromotor.docx.
+Usage (repository root):
+    M03_offline_analysis/.venv/Scripts/python.exe M03_offline_analysis/reports/make_meeting_docx.py M03_offline_analysis
+"""
 import sys
 from pathlib import Path
 

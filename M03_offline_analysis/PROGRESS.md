@@ -9,7 +9,7 @@ Earlier: phases 0 to 3 and review round 1 finished (2026-11-10); `meeting_brief.
 
 After the promotor's week 7 feedback: Autoware closed loop parked; plan to a concrete setup proposal by 2026-12-04
 (evidence audit, hardware capability table via ST Edge AI Developer Cloud, interface choice A/B/C, proposal text).
-Full context, key data and the reply draft for continuing in Claude Cowork: `HANDOFF_COWORK.md`.
+Full context, key data and the reply draft for continuing in Claude Cowork: [`HANDOFF_COWORK.md`](HANDOFF_COWORK.md).
 2026-11-24: first draft of the official thesis proposal for promotor and copromotor written as a Claude Doc
 "Thesis proposal: smart camera nodes for Autoware" (https://claude.ai/artifact/5nRkJMhKr21eBQLPSbqMxj, private).
 Main RQ: at a fixed per-node pixel budget P, how many nodes, which FOV per sector and which interface keep the
@@ -45,7 +45,7 @@ reports the STM32N6570-DK missing from the Developer Cloud board list: check bef
 ## Model comparison STM32N6 vs Autoware (started 2026-11-29)
 
 Rusci's remark of 29 Nov: table of STM32N6 detectors vs Autoware's, due in the 4 Dec report. New folder
-`model_comparison/` (README, CSV, draft table, scripts). Done: default Autoware detector traced in source
+[`model_comparison/`](model_comparison/README.md) (README, CSV, draft table, scripts). Done: default Autoware detector traced in source
 (autoware_launch `object_recognition_camera_lidar_radar.launch.xml` -> `camera_2d_detector.launch.xml` ->
 `yolox.launch.xml` -> `yolox_s_plus_opt.param.yaml`); it runs **int8** in TensorRT (Entropy), not FP16; 960x960
 letterbox confirmed in `tensorrt_yolox.cpp`. `scripts/onnx_profile.py` (validated on YOLO11n 640: 3.27 GMACs vs
@@ -64,7 +64,7 @@ Later the same day all study folders were numbered per author in start order (M0
 
 ## Node placement study (started 2026-11-18)
 
-Moved on 2026-11-18 to its own repository; since 2026-11-23 it lives in this repository as `../M05_carla_node_layouts/` (pointer: `placement_study/README.md`); it imports `common.py`, `sim/` and `results/calibration/` from here read-only. physical layouts of many low-res nodes on the CARLA Prius from real camera modules, literature rigs and pixel-density profiles, shown as dimensioned 3D models before any test. Phase 0 (literature) done.
+Moved on 2026-11-18 to its own repository; since 2026-11-23 it lives in this repository as `../M05_carla_node_layouts/`; it imports `common.py`, `sim/` and `results/calibration/` from here read-only. physical layouts of many low-res nodes on the CARLA Prius from real camera modules, literature rigs and pixel-density profiles, shown as dimensioned 3D models before any test. Phase 0 (literature) done.
 
 ## Copromotor meeting prep (2026-11-18)
 
