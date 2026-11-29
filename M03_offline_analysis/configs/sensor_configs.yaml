@@ -70,7 +70,7 @@ sensor_types:
 
 configurations:
   nuscenes_rig:
-    description: "Baseline: 6 cameras 1600x900, 1 LiDAR, 5 radars (poses MEASURED from calibrated_sensor.json)"
+    description: "Baseline: 6 cameras 1600x900, 1 LiDAR, 5 radars (poses SOURCED from nuScenes calibrated_sensor.json)"
     central: gpu
     sensors:
       - {type: cam_nusc,      name: CAM_FRONT,       pose: [1.70,  0.02, 1.51,    0]}
