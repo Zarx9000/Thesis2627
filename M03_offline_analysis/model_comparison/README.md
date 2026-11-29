@@ -16,6 +16,7 @@ The STM32N6 is a candidate node device (promotor's request), not the chosen node
 | `scripts/onnx_profile.py` | params and MACs from an ONNX graph, split per output branch (e.g. detection vs segmentation head) |
 | `scripts/make_bridge_onnx.py` | Autoware YOLOX-s+ cut to detection only, input set to 256 / 320 px, checked with onnxruntime |
 | `results/onnx_profile.csv` | output of `onnx_profile.py` (MEASURED graph counts) |
+| `results/st_yoloxn_readme_excerpt_1423c78.md` | verbatim rows of the ST `st_yoloxn` README behind the "checked" zoo values |
 | `models/` | generated ONNX files (git-ignored; rebuild with `make_bridge_onnx.py`) |
 | `models/downloaded/` | third-party models for profiling (git-ignored): Autoware `yolox-tiny.onnx` (URL and sha256 in Autoware `ansible/roles/artifacts/tasks/main.yaml`), ST `st_yoloxn_d033_w025_256` int8 TFLite and W4A8 QDQ ONNX (zoo commit 1423c78) |
 
@@ -26,8 +27,12 @@ python M03_offline_analysis/model_comparison/scripts/make_bridge_onnx.py --sizes
 python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
     M02_autoware_nuscenes_replay/data/ml_models/tensorrt_yolox/yolox-sPlus-opt-pseudoV2-T4-960x960-T4-seg16cls.onnx \
     --size 960 --csv M03_offline_analysis/model_comparison/results/onnx_profile.csv
-python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \n    M03_offline_analysis/model_comparison/models/downloaded/yolox-tiny.onnx [--size 256] \n    --csv M03_offline_analysis/model_comparison/results/onnx_profile.csv
-python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \n    M03_offline_analysis/model_comparison/models/downloaded/st_yoloxn_d033_w025_256_qdq.onnx \n    --csv M03_offline_analysis/model_comparison/results/onnx_profile.csv
+python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
+    M03_offline_analysis/model_comparison/models/downloaded/yolox-tiny.onnx [--size 256] \
+    --csv M03_offline_analysis/model_comparison/results/onnx_profile.csv
+python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
+    M03_offline_analysis/model_comparison/models/downloaded/st_yoloxn_d033_w025_256_qdq.onnx \
+    --csv M03_offline_analysis/model_comparison/results/onnx_profile.csv
 ```
 
 ## Status (2026-11-29)
@@ -35,7 +40,7 @@ python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \n    M03_o
 | Step | State |
 |---|---|
 | 1. Autoware numbers | default model, launch chain, precision and preprocessing verified in source; params/MACs MEASURED at 960/640/320/256. `yolox-tiny.onnx` downloaded (sha256 verified) and profiled: fixed input 960x608, 5.21 M params, 10.73 GMACs; 1.20 GMACs at 256 px (graph count only). TODO: `yolox-sPlus-T4-960x960-pseudo-finetune.onnx`; YOLOX-tiny training data from its model card |
-| 2. ST numbers | ST YOLOX-nano rows (d033 192 to 416 px, d050 256 px) checked against the `st_yoloxn` README at zoo commit 1423c78 (ST Edge AI Core 4.0.0, 2026-11-29): all values match; d033 256 profiled (0.92 M params, 0.196 GMACs). Other zoo rows transcribed from `../research_notes/Node device throughput/node_device_throughput.md` (SOURCED via that note, still to re-check against each README, with zoo commit, ST Edge AI version and board clock); the note's 23.83 ms for YOLOD v2 Tiny person 192 px may be a transcription slip; GMACs of the other zoo models not yet computed; own Dev Cloud results not found in the repo, to be added |
+| 2. ST numbers | ST YOLOX-nano rows (d033 192 to 416 px, d050 256 px) checked against the `st_yoloxn` README at zoo commit 1423c78 (ST Edge AI Core 4.0.0, 2026-11-29): all values match; README rows saved in `results/st_yoloxn_readme_excerpt_1423c78.md`; d033 256 profiled (0.92 M params, 0.196 GMACs). Other zoo rows transcribed from `../research_notes/Node device throughput/node_device_throughput.md` (SOURCED via that note, still to re-check against each README, with zoo commit, ST Edge AI version and board clock); the note's 23.83 ms for YOLOD v2 Tiny person 192 px may be a transcription slip; GMACs of the other zoo models not yet computed; own Dev Cloud results not found in the repo, to be added |
 | 3. Bridge test | FP32 ONNX at 256 and 320 px built and verified. TODO: int8 quantization (nuScenes calibration frames), operator check and benchmark in ST Edge AI Developer Cloud |
 | 4. Same-data accuracy | postponed to semester 2 (promotor-style review 2026-11-29: experiments now only to justify the research question) |
 | 5. Write-up | draft in `model_comparison.md` |

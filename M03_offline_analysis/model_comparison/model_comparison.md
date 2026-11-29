@@ -2,7 +2,8 @@
 
 **Message (preliminary).** The zoo detectors that fit the 33.3 ms frame budget on the STM32N6 need about 100x to
 260x fewer MACs than the detection part of Autoware's default camera detector (0.20 and 0.52 vs 51.07 GMACs for the
-two zoo models profiled so far, MEASURED). Autoware's own weights cut to 256 px still need 3.63 GMACs and 14.13 MiB
+two zoo models profiled so far, MEASURED; the 0.20 is counted on ST's W4A8 export, the timed model is the int8
+export of the same network). Autoware's own weights cut to 256 px still need 3.63 GMACs and 14.13 MiB
 of int8 weights; at the NPU efficiency both profiled zoo models show (about 20 GMAC/s, DERIVED) that is about 175 to
 185 ms per frame, not 33 ms. A node therefore runs a zoo-sized model, and the open question is whether such a model
 detects road users well enough at the angular resolution (px/deg) the node layout gives it. Reference caveat:
@@ -24,7 +25,7 @@ Memory in KiB / MiB (2^10 / 2^20 bytes) unless a vendor figure is quoted as stat
 | same, detection part only | | 8 classes | 960 | 14.9 | 14.82 MEASURED | 51.07 MEASURED | GPU, int8 | | | | | [1] |
 | YOLOX-tiny | Autoware `tensorrt_yolox` | TODO (model card) | 960 x 608 | 14.9 | 5.21 MEASURED | 10.73 MEASURED | GPU, fp16 | | | | | [1], [3] |
 | **Bridge (Autoware weights on the node)** | | | | | | | | | | | | |
-| YOLOX-s+ opt, det only | this study | TIER IV data (8) | 320 | 5.0 | 14.82 MEASURED | 5.67 MEASURED | STM32N6570-DK, int8 | TODO Dev Cloud; about 275 to 290 DERIVED (note c) | network only | TODO / 14,468 DERIVED (note d) | unlikely (DERIVED) | this study, [5] |
+| YOLOX-s+ opt, det only | this study | TIER IV data (8) | 320 | 5.0 | 14.82 MEASURED | 5.67 MEASURED | STM32N6570-DK, int8 | TODO Dev Cloud; about 270 to 290 DERIVED (note c) | network only | TODO / 14,468 DERIVED (note d) | unlikely (DERIVED) | this study, [5] |
 | YOLOX-s+ opt, det only | this study | TIER IV data (8) | 256 | 4.0 | 14.82 MEASURED | 3.63 MEASURED | STM32N6570-DK, int8 | TODO Dev Cloud; about 175 to 185 DERIVED (note c) | network only | TODO / 14,468 DERIVED (note d) | unlikely (DERIVED) | this study, [5] |
 | YOLOX-tiny | this study (Autoware weights) | TODO (model card) | 256 | 4.0 | 5.21 MEASURED | 1.20 MEASURED (note h) | STM32N6570-DK, int8 | TODO Dev Cloud; about 60 DERIVED (note c) | network only | TODO / 5,084 DERIVED (note d) | unlikely (DERIVED) | this study |
 | **STM32N6 side (ST model zoo, note e)** | | | | | | | | | | | | |
@@ -44,8 +45,9 @@ Notes:
   nodes), while every N6 row is network only. The two latency columns are therefore not ranked against each other.
 - (c) The compute floor at 100 % NPU utilisation (ASSUMED) is 3.63 GMAC / 288 GMAC/s = 12.6 ms at 256 px (DERIVED; 288
   MAC/cycle at 1 GHz [5]). The zoo models do not come close to it: YOLO11n runs 0.52 GMACs in 26.39 ms (19.7 GMAC/s)
-  and YOLOX-nano d033 runs 0.196 GMACs in 9.42 ms (20.8 GMAC/s), both about 7 % of peak (DERIVED). At that efficiency
-  (ASSUMED to carry over) the bridge needs about 175 to 185 ms at 256 px, about 275 to 290 ms at 320 px, and YOLOX-tiny
+  and YOLOX-nano d033 runs 0.196 GMACs in 9.42 ms (20.8 GMAC/s; MACs counted on the W4A8 QDQ export, time SOURCED for
+  the int8 export of the same network), both about 7 % of peak (DERIVED). At that efficiency
+  (ASSUMED to carry over) the bridge needs about 175 to 185 ms at 256 px, about 270 to 290 ms at 320 px, and YOLOX-tiny
   about 60 ms at 256 px (DERIVED). Rough estimates: the efficiency of a much larger model may differ, and only the
   Developer Cloud run gives the real figure.
 - (d) Params x 1 byte, int8 (DERIVED; ignores quantisation scales and biases): bridge 14,468 KiB = 14.13 MiB, YOLOX-tiny
@@ -55,16 +57,17 @@ Notes:
   flash; how the NPU reads them (memory-mapped or copied, per frame or not) is still to be sourced. Its activation RAM
   is TODO (Developer Cloud).
 - (e) Zoo values are SOURCED [4]. Rows marked "checked" were compared with the `st_yoloxn` README at zoo commit 1423c78
-  (ST Edge AI Core 4.0.0) on 2026-11-29; the other rows come via the research note [8] and are still to be checked
+  (ST Edge AI Core 4.0.0) on 2026-11-29; the README rows used are saved verbatim in
+  [`results/st_yoloxn_readme_excerpt_1423c78.md`](results/st_yoloxn_readme_excerpt_1423c78.md); the other rows come via the research note [8] and are still to be checked
   against their READMEs. Cut from this table because they do not fit and add nothing to the message (still in
   `model_comparison.csv`): ST YOLOX-nano d100_w025 480 px, ST YOLOD v2 Tiny, SSD MobileNetV2.
 - (f) Accuracy, indicative only (moved out of the table): COCO-person AP SOURCED [4]: YOLOv8n 53.58 % at 192 px, ST
   YOLOX-nano d033 38.16 % at 192 px, ST YOLO-LC v1 33.94 / 34.99 / 36.87 % (W4A8) at 192 / 224 / 256 px. Zoo models
   detect 1 class (person), Autoware's model 8 classes, and no mAP was found for Autoware's model (2026-11-29). Not
   comparable until a same-data test (step 4, postponed to semester 2).
-- (g) px/deg = input width / 64.6 deg, the horizontal FOV of the nuScenes front camera (MEASURED from
-  `calibrated_sensor.json`, `../configs/sensor_configs.yaml`), i.e. one node covering one camera (DERIVED). A node with a
-  narrower lens gets more: a 256 px node reaches Autoware's 14.9 px/deg at a 17.2 deg FOV, about 3.7 nodes per camera
+- (g) px/deg = input width / 64.6 deg, the horizontal FOV of the nuScenes front camera (DERIVED from the SOURCED nuScenes
+  intrinsics in `calibrated_sensor.json`, fx = 1266 px; `../configs/sensor_configs.yaml`), i.e. one node covering one camera (DERIVED). A node with a
+  narrower lens gets more: a 256 px node reaches Autoware's 14.9 px/deg at a 17.2 deg FOV, about 3.8 nodes per camera
   (DERIVED). Autoware letterboxes the 1600 x 900 image to 960 x 540 [1], so its width keeps 960 px.
 - (h) YOLOX-tiny at 256 px: graph count at an overridden input size (`onnx_profile.py --size 256`); the model has not
   been run at 256 px.
@@ -76,7 +79,7 @@ calibration [1]), so the comparison is int8 NPU vs int8 GPU, not int8 vs FP16. O
 MACs: `scripts/onnx_profile.py` counts Conv, ConvTranspose, MatMul and Gemm only. Its YOLO11n count at 640 px (3.27
 GMACs, MEASURED) is consistent with Ultralytics' 6.5 GFLOPs [7], which is 3.25 GMACs (DERIVED, assuming 1 MAC = 2
 FLOPs); one model checked. YOLOX-nano was profiled from ST's W4A8 QDQ export of the same network; its 0.92 M params
-agree with the 884.91 KiB weights flash of the int8 version [4].
+(about 899 KiB at 1 byte per param) are consistent within 2 % with the 884.91 KiB weights flash of the int8 version [4].
 
 ## Conclusions (provisional, to finish after the bridge test)
 
@@ -96,7 +99,8 @@ agree with the 884.91 KiB weights flash of the int8 version [4].
   and pedestrians at the px/deg a node layout gives it? This table shows only that such a model is what fits. Related
   evidence: with one 256 px node per camera (4.0 px/deg) pedestrian recall falls to 0.00 beyond 20 m, while 6 nodes
   per camera (23.8 px/deg) match or beat the 1280 px reference (MEASURED, `../PROGRESS_ARCHIVE.md`, "Findings so
-  far", H1). So the answer depends on narrow node FOVs, that is, on many nodes.
+  far", H1; YOLO11n in an onnxruntime node emulation, scored against YOLO11n at 1280 px, not a deployable node model:
+  interim tests P2 and P4). This suggests that the answer depends on narrow node FOVs, that is, on many nodes.
 
 ## References
 
@@ -112,7 +116,7 @@ agree with the 884.91 KiB weights flash of the int8 version [4].
     (accessed Nov. 29, 2026).
 [4] STMicroelectronics, "STM32 model zoo," `object_detection/{yolov8n, yolov11n, yolo26n, st_yoloxn, st_yololcv1}/README.md`,
     GitHub, commit 1423c78, Apr. 21, 2026. [Online]. Available: https://github.com/STMicroelectronics/stm32ai-modelzoo
-    (`st_yoloxn` README and model checked Nov. 29, 2026; other values transcribed Nov. 2026 via [8], to re-check).
+    (`st_yoloxn` README and model checked Nov. 29, 2026, excerpt in `results/st_yoloxn_readme_excerpt_1423c78.md`; other values transcribed Nov. 2026 via [8], to re-check).
 [5] STMicroelectronics, "STM32N657 product page" (Neural-ART NPU, 600 GOPS, 288 MAC/cycle, up to 1 GHz). [Online].
     Available: https://www.st.com/en/microcontrollers-microprocessors/stm32n657i0.html (accessed Nov. 2026, read via a
     search snippet; exact access date not recorded; to verify against datasheet DS14791 Rev 1).
