@@ -42,6 +42,18 @@ reference while the RQ baseline is Autoware's YOLOX at 960 px (P4; its ONNX is o
 the evaluation frames (P5); node curves from YOLO11n, not a deployable model (P2). ST community post of 8 Nov 2026
 reports the STM32N6570-DK missing from the Developer Cloud board list: check before P1, ask EAVISE for a board.
 
+## Model comparison STM32N6 vs Autoware (started 2026-11-29)
+
+Rusci's remark of 29 Nov: table of STM32N6 detectors vs Autoware's, due in the 4 Dec report. New folder
+`model_comparison/` (README, CSV, draft table, scripts). Done: default Autoware detector traced in source
+(autoware_launch `object_recognition_camera_lidar_radar.launch.xml` -> `camera_2d_detector.launch.xml` ->
+`yolox.launch.xml` -> `yolox_s_plus_opt.param.yaml`); it runs **int8** in TensorRT (Entropy), not FP16; 960x960
+letterbox confirmed in `tensorrt_yolox.cpp`. `scripts/onnx_profile.py` (validated on YOLO11n 640: 3.27 GMACs vs
+3.25 published): YOLOX-s+ seg16cls 960 px 15.52 M params / 60.60 GMACs, detection part 14.82 M / 51.07 GMACs
+(MEASURED). The graph is resolution-agnostic; `scripts/make_bridge_onnx.py` builds detection-only ONNX at 256 px
+(3.63 GMACs) and 320 px (5.68 GMACs), verified with onnxruntime. Risk: about 14.5 MB int8 weights (DERIVED) vs 4.2 MB
+SRAM. Next: profile yolox-tiny, GMACs of zoo models, re-check zoo READMEs, int8 quantization + Developer Cloud run.
+
 ## Node placement study (started 2026-11-18)
 
 Moved on 2026-11-18 to its own repository; since 2026-11-23 it lives in this repository as `../Node_Placement_Study/` (pointer: `placement_study/README.md`); it imports `common.py`, `sim/` and `results/calibration/` from here read-only. physical layouts of many low-res nodes on the CARLA Prius from real camera modules, literature rigs and pixel-density profiles, shown as dimensioned 3D models before any test. Phase 0 (literature) done.

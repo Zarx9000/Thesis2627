@@ -6,3 +6,6 @@ placement_study/data/
 
 # Intermediate downloads of reports/capture_sources.py (third-party PDFs; the PNG crops are tracked)
 figures/sources/_*.pdf
+
+# Generated ONNX models of model_comparison/ (rebuild with scripts/make_bridge_onnx.py)
+model_comparison/models/
