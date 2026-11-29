@@ -2,25 +2,74 @@
 
 ## Context
 
-Master's thesis at KU Leuven EAVISE (promotor Manuele Rusci). Track 1 builds a smart camera
-sensor node (MCU or MPU with NPU; target device not chosen yet, see `MCU_Selection/`). Study question: can many cheap
-low-resolution smart sensor nodes replace a conventional SDV sensor suite without losing perception or end-to-end
-driving performance?
+Master's thesis at KU Leuven EAVISE (promotor Manuele Rusci). Track 1 builds a smart camera sensor node (MCU or MPU
+with NPU; target device not chosen yet, see `MCU_Selection/`). Study question: can many cheap low-resolution smart
+sensor nodes replace a conventional SDV sensor suite without losing perception or end-to-end driving performance?
 
-The root `README.md` maps the whole repository; `DATA.md` lists the data outside git.
+The author must be able to explain and reproduce every script and every result (promotor requirement, see
+`SUPERVISOR_FEEDBACK.md`). So: prefer simple code over clever code, explain changes in plain terms, and keep the
+repository navigable by hand.
 
-- Many-nodes study: `many_nodes_study/`. Start from `many_nodes_study/PROGRESS.md` and `many_nodes_study/INVENTORY.md`.
-- Node Placement Study (layout design + CARLA/Autoware tests): `Node_Placement_Study/`. Start from
-  `Node_Placement_Study/docs/ROADMAP.md`, then `docs/PROGRESS.md`. Merged into this repository on 2026-11-23.
+## Where things are
+
+Documentation has three tiers. Any detail is reachable from `README.md` in at most three links.
+
+1. **Map:** `README.md` (repository map), `DATA.md` (data outside git), `SUPERVISOR_FEEDBACK.md` (what the
+   supervisors said, dated).
+2. **Per study:** a README (what is here, scripts by role), a plan or report (why, results, next) and a dated PROGRESS log.
+   - `many_nodes_study/`: `PROGRESS.md`, `INVENTORY.md`, `report.md`.
+   - `Node_Placement_Study/`: `docs/ROADMAP.md` (start at "State at handoff"), `docs/PROGRESS.md`,
+     `docs/PREREGISTRATION.md`.
+3. **Detail:** one document per experiment, decision or fix, linked from its tier 2 parent.
+
+A new document gets its link from the parent in the same commit. A fact lives in one place; other documents link to
+it. A PROGRESS entry is a few lines with a pointer to the detail document.
 
 ## Standing rules
 
-- Existing files outside `many_nodes_study/` and `Node_Placement_Study/` are read-only. Import or reference them, never copy or edit them.
-- Label every number MEASURED, SOURCED [ref] or ASSUMED. Never invent numbers or references. Cite in IEEE style.
+**Editing scope**
+- Frozen, read-only (import or reference, never edit): `CARLA_Autoware_Baseline/`, `Playground_Autoware_2/`,
+  `Playground_ComputerVison_1/`, `CARLA_Sims/`, `Research_docs/`, `Research_graphics/`. Copy from them only with the
+  user's approval, recorded in the study's `COPIED_FROM.md`.
+- Editable: both studies, `MCU_Selection/`, `tools/`, `.claude/` and the root documents.
+
+**Numbers and writing**
+- Label every number MEASURED (our runs), SOURCED [n] (IEEE reference), DERIVED (computed from labelled inputs) or
+  ASSUMED. Never invent numbers or references.
+- Device-neutral wording: a number tied to a specific MCU/MPU is an assumed candidate, not the chosen part.
 - Never use em dashes.
-- Compute budget: RTX 3060 Laptop with 6 GB VRAM. Don't run CARLA alongside other GPU jobs. Only small models with inputs of 256x256 or smaller. Estimate VRAM and runtime before any GPU job.
-- Autoware: never in `many_nodes_study/`. In `Node_Placement_Study/` it runs only in the `nodeplace` container, and test runs or nights start only on the user's explicit go.
-- Paths: derive them from the script location (`Node_Placement_Study/carla_checks/paths.*`, `placement/scripts/ps_paths.py`); no absolute `D:/...` paths in code.
+
+**Compute and runs**
+- Machine: RTX 3060 Laptop (6 GB VRAM), WSL about 12 GB RAM, C: nearly full (data and downloads go on D:). Estimate
+  VRAM and runtime before any GPU job. CARLA runs alone on the GPU.
 - Ask before installing anything over 2 GB.
-- Don't spawn subagents. If one is unavoidable, use Sonnet.
-- After every finished script or phase, update the study's PROGRESS log (`many_nodes_study/PROGRESS.md` or `Node_Placement_Study/docs/PROGRESS.md`) and make a small git commit.
+- Autoware: never in `many_nodes_study/`. In `Node_Placement_Study/` it runs only in the `nodeplace` container, and
+  test runs or nights start only on the user's explicit go.
+- Never edit a shell script while a run executes it (bash reads scripts incrementally): check for running processes
+  first, or write a new file and swap it in afterwards.
+
+**Code**
+- Every script starts with a header: purpose, inputs, outputs, usage.
+- Paths: derive them from the script location (`Node_Placement_Study/carla_checks/paths.*`,
+  `placement/scripts/ps_paths.py`); no absolute `D:/...` paths in code.
+
+**Parallel sessions and logging**
+- Other Claude sessions may work in this repository at the same time. Before overwriting a shared or generated file,
+  check `git status`, `git log` and its modification time; merge, never regenerate blindly. Stage and commit only
+  your own files.
+- After every finished script or phase, update the study's PROGRESS log and make a small git commit.
+
+## Agents and review
+
+Subagents run only from the definitions in `.claude/agents/`, when the user asks or at the triggers below. Give each
+a narrow scope (files, a diff or a commit range), never "the whole repository". Agents report; the main session
+decides what to apply and commits.
+
+| When | Use | Model, effort |
+|---|---|---|
+| After a finished phase; before a number goes into a report, deck or email | `reviewer` | Sonnet, medium |
+| Before a supervisor meeting, report draft, slides or the presentation | `promotor` | Opus, high |
+| Weekly, after a large phase, or when the user asks to tidy up or catch up | `housekeeper` | Sonnet, medium |
+| After code changes, before committing a script | built-in `/code-review low` (`medium` for runners and queues) | session model |
+
+Everything else stays in the main session.

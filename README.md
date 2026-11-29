@@ -17,6 +17,7 @@ software-defined-vehicle sensor suite without losing perception or end-to-end dr
 | See where the cameras go on the car | [`Node_Placement_Study/placement/README.md`](Node_Placement_Study/placement/README.md) (3D viewer, proposals, layouts) |
 | Find any script | the README of its project (tables of scripts by role) |
 | Know what data exists outside git, and back it up | [`DATA.md`](DATA.md) |
+| Know what the supervisors said and asked for | [`SUPERVISOR_FEEDBACK.md`](SUPERVISOR_FEEDBACK.md) |
 | Reproduce something | "Environments" below, then the project README |
 
 ## Projects
@@ -67,11 +68,14 @@ Datasets, run outputs and models are not in the repository: see [`DATA.md`](DATA
 
 ## Conventions
 
-- Every number in the documents is labelled **MEASURED** (our runs), **SOURCED [n]** (IEEE reference) or **ASSUMED**.
+- Every number in the documents is labelled **MEASURED** (our runs), **SOURCED [n]** (IEEE reference), **DERIVED**
+  (computed from labelled inputs) or **ASSUMED**.
 - Each study keeps a dated `PROGRESS.md` log; decisions and fixed test designs are written down before the runs
   (`Node_Placement_Study/docs/PREREGISTRATION.md`).
 - Every script starts with a docstring or header comment (purpose, inputs, outputs, usage) and finds its folders
   relative to its own location.
+- Claude Code works under the rules in [`CLAUDE.md`](CLAUDE.md); its reviewer, promotor and housekeeper agents are
+  defined in [`.claude/agents/`](.claude/agents/).
 - Code outside the active study is not edited; it is imported or referenced. Copies are recorded with their source
   commit (`Node_Placement_Study/COPIED_FROM.md`).
 

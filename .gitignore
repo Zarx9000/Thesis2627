@@ -26,3 +26,6 @@ venv/
 Thumbs.db
 *~lock~
 desktop.ini
+
+# Supervisor feedback: private, kept local only
+SUPERVISOR_FEEDBACK.md
