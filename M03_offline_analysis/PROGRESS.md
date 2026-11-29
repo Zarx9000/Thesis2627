@@ -50,8 +50,9 @@ at 320 px (MEASURED). Risks: 14.13 MiB int8 weights (DERIVED) vs 4.2 MB SRAM, an
 efficiency of YOLO11n (DERIVED, rough; reviewer check 2026-11-29). Same day, after a promotor-style review: message
 paragraph and px/deg column added, semester-2 bullet rewritten as a research question, three non-fitting rows cut;
 YOLOX-nano d033 256 px profiled (0.196 GMACs, 20.8 GMAC/s on the N6, same efficiency as YOLO11n, DERIVED) and
-checked against its README; YOLOX-tiny profiled (10.73 GMACs at 960x608, about 60 ms at 256 px DERIVED). Next: other
-zoo READMEs and GMACs, int8 quantization + Developer Cloud run. Full entry: archive.
+checked against its README; YOLOX-tiny profiled (10.73 GMACs at 960x608, about 60 ms at 256 px DERIVED). Second promotor-style pass: YOLO11n and YOLOv8n checked
+against their READMEs (all match); YOLOX-tiny about 33 to 34 ms at 192 px (DERIVED), borderline rather than ruled
+out. Next: AI-use line (author), int8 quantization + Developer Cloud run. Full entry: archive.
 
 ### 2026-11-26: interim report plan
 

@@ -32,3 +32,7 @@ date,model,input_hw,branch,params_M,GMACs,label
 2026-11-29,st_yoloxn_d033_w025_256_qdq.onnx,256x256,TOTAL,0.9205,0.1964,MEASURED (ONNX graph count)
 2026-11-29,yolox-tiny.onnx,256x256,shared,5.2058,1.2049,MEASURED (ONNX graph count)
 2026-11-29,yolox-tiny.onnx,256x256,TOTAL,5.2058,1.2049,MEASURED (ONNX graph count)
+2026-11-29,yolox-tiny.onnx,224x224,shared,5.2058,0.9225,MEASURED (ONNX graph count)
+2026-11-29,yolox-tiny.onnx,224x224,TOTAL,5.2058,0.9225,MEASURED (ONNX graph count)
+2026-11-29,yolox-tiny.onnx,192x192,shared,5.2058,0.6778,MEASURED (ONNX graph count)
+2026-11-29,yolox-tiny.onnx,192x192,TOTAL,5.2058,0.6778,MEASURED (ONNX graph count)
