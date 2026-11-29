@@ -14,7 +14,7 @@ sensor_types:
   cam_nusc:
     kind: camera
     res: [1600, 900]
-    hfov: 64.6            # MEASURED from calibrated_sensor.json (fx = 1266 px)
+    hfov: 64.6            # DERIVED from the SOURCED nuScenes intrinsics in calibrated_sensor.json (fx = 1266 px)
     fps: "@nusc_cam_fps"
     bytes: "@nusc_cam_raw_bytes"
     cost: "@cam_cost_usd"
@@ -24,7 +24,7 @@ sensor_types:
   cam_nusc_back:
     kind: camera
     res: [1600, 900]
-    hfov: 89.3            # MEASURED from calibrated_sensor.json (fx = 809 px)
+    hfov: 89.3            # DERIVED from the SOURCED nuScenes intrinsics in calibrated_sensor.json (fx = 809 px)
     fps: "@nusc_cam_fps"
     bytes: "@nusc_cam_raw_bytes"
     cost: "@cam_cost_usd"
