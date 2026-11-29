@@ -13,7 +13,7 @@ The open question is therefore whether a model of zoo size detects road users we
 camera (DERIVED), while the node tile results so far used YOLO11n at 1280 px as reference (interim plan test P4).
 
 Question asked (promotor, 29 Nov 2026): how big is the gap between what fits on the STM32N6 at 30 fps (33.3 ms per
-frame) and the 2D detector Autoware runs today? The STM32N6 is a candidate node device, used here because the
+frame) and the default 2D detector Autoware ships? The STM32N6 is a candidate node device, used here because the
 promotor asked for it; the node MCU/MPU is not chosen. Labels: MEASURED (own runs), SOURCED [n], DERIVED (own
 arithmetic from labelled inputs), ASSUMED. "Not profiled" and "not measured" mark cells left open on purpose. Raw
 data: `model_comparison.csv`. Memory in KiB / MiB (2^10 / 2^20 bytes) unless a vendor figure is quoted as stated.
@@ -56,8 +56,8 @@ Notes:
   MEASURED GMACs divided by these two rates (ASSUMED to carry over), so it does not depend on the clock or peak
   figures of [5] and [9]. Those figures enter only the compute floor at 100 % utilisation (ASSUMED), 3.63 GMAC / 288
   GMAC/s = 12.6 ms at 256 px, the "about 7 % of peak" of the zoo models, and the 4.2 MB SRAM. The estimates are
-  optimistic for the larger models: the anchors have 0.86 MiB (YOLOX-nano d033) and 2.48 MiB (YOLO11n) of weights
-  (SOURCED [4]) and reach the same rate, while the bridge has 14.13 MiB, 5.7x the larger anchor (DERIVED); if those
+  optimistic for the larger models: the anchors have 0.86 MiB (YOLOX-nano d033, SOURCED [4]) and 2.48 MiB (YOLO11n,
+  SOURCED [4] value, unit assumed KiB; converted, DERIVED) of weights and reach the same rate, while the bridge has 14.13 MiB, 5.7x the larger anchor (DERIVED); if those
   weights are read from flash every frame that is about 424 MiB/s at 30 fps (DERIVED), so the bridge may be limited
   by memory bandwidth and slower than estimated. YOLOX-tiny (4.96 MiB) is 2x the larger anchor, so this caveat is
   weaker for it than for the bridge. Only a Developer Cloud run gives the real figure.
