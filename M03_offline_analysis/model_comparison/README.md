@@ -4,7 +4,8 @@ Answers the supervisor remark of 29 Nov 2026 (M. Rusci): "a table of models test
 run with Autoware so to have a preliminary assessment". Scope: camera 2D object detectors (the part an edge node
 replaces). Deadline: progress report of Fri 4 Dec 2026. Frame budget 33.3 ms (30 fps).
 
-Part of the many-nodes study (hardware capability table, interim report tests P1 and P4). Log: `../PROGRESS.md`.
+Part of M03, the offline analysis (hardware capability table, interim report tests P1 and P4). Log: `../PROGRESS.md`.
+The STM32N6 is a candidate node device (promotor's request), not the chosen node MCU/MPU.
 
 ## Files
 
@@ -31,7 +32,7 @@ python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
 | Step | State |
 |---|---|
 | 1. Autoware numbers | default model, launch chain, precision and preprocessing verified in source; params/MACs MEASURED at 960/640/320/256. TODO: download and profile `yolox-tiny.onnx` and `yolox-sPlus-T4-960x960-pseudo-finetune.onnx` (URLs in Autoware `ansible/roles/artifacts/tasks/main.yaml`) |
-| 2. ST numbers | zoo rows transcribed from `../research_notes/Node device throughput/node_device_throughput.md` (SOURCED, still to re-check against each README); GMACs of zoo models not yet computed; own Dev Cloud results not found in the repo, to be added |
+| 2. ST numbers | zoo rows transcribed from `../research_notes/Node device throughput/node_device_throughput.md` (SOURCED via that note, still to re-check against each README, with zoo commit, ST Edge AI version and board clock); the note's 23.83 ms for YOLOD v2 Tiny person 192 px may be a transcription slip; GMACs of zoo models not yet computed; own Dev Cloud results not found in the repo, to be added |
 | 3. Bridge test | FP32 ONNX at 256 and 320 px built and verified. TODO: int8 quantization (nuScenes calibration frames), operator check and benchmark in ST Edge AI Developer Cloud |
 | 4. Same-data accuracy | not started (optional) |
 | 5. Write-up | draft in `model_comparison.md` |
@@ -50,17 +51,28 @@ python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
   60.60 GMACs; detection part only: 14.82 M params, 51.07 GMACs (MEASURED, `onnx_profile.py`).
 - The graph is resolution-agnostic (all Resize ops use scale factors, Reshapes use -1, the grid decode is in C++), so
   the same weights run at 256 or 320 px without retraining. Ops: Conv, Relu, Add, Concat, Resize (nearest),
-  Reshape, Transpose, Sigmoid. Detection-only at 256 px: 3.63 GMACs; at 320 px: 5.68 GMACs (MEASURED).
-- Weights are the problem, not the op set: 14.82 M params = about 14.5 MB at int8 (DERIVED), 5x the YOLOv8n zoo model
-  (2959 KiB weights flash [4]) and above the 4.2 MB on-chip SRAM, so weights would stream from external flash.
-  Compute floor at 256 px: 3.63 GMAC / 288 GMAC/s = 12.6 ms (ESTIMATED, 100 % NPU utilisation, 288 MAC/cycle at
-  1 GHz [5]); the real figure must come from Developer Cloud.
-- Counter check: YOLO11n at 640 px gives 2.616 M params and 3.27 GMACs (MEASURED) vs 2.6 M and 6.5 GFLOPs = 3.25 GMACs
-  published by Ultralytics [7].
+  Reshape, Transpose, Sigmoid. Detection-only at 256 px: 3.63 GMACs; at 320 px: 5.67 GMACs (MEASURED on the built
+  ONNX files, `results/onnx_profile.csv`). Checked in FP32 with onnxruntime only; accuracy at 256 px is unknown.
+- Memory and latency, not the op set, are the obstacles. Memory: 14.82 M params x 1 byte = 14,468 KiB = 14.13 MiB of
+  int8 weights (DERIVED, ignores scales and biases), 4.9x the YOLOv8n zoo model (2,959 KiB weights flash [4]) and
+  above the 4.2 MB on-chip SRAM (as stated by ST [9]), so weights would stream from external flash. Latency: the
+  compute floor at 256 px, 3.63 GMAC / 288 GMAC/s = 12.6 ms, assumes 100 % NPU utilisation (ASSUMED; 288 MAC/cycle at
+  1 GHz [5]) and is not realistic. YOLO11n on the N6 reaches about 20 GMAC/s (0.52 GMACs in 26.39 ms [4], about 7 % of
+  peak, DERIVED); at that efficiency the bridge needs about 185 ms at 256 px (DERIVED, rough). The real figure must
+  come from Developer Cloud.
+- Counter check: YOLO11n at 640 px gives 2.616 M params and 3.27 GMACs (MEASURED), consistent with Ultralytics' 2.6 M
+  and 6.5 GFLOPs [7], i.e. 3.25 GMACs (DERIVED, assuming 1 MAC = 2 FLOPs); one model checked. The profiler counts
+  Conv, ConvTranspose, MatMul and Gemm only.
+- Comparison scope: the Autoware 27 ms [6] is end to end in a replay pipeline (6 cameras sharing one RTX 3060 Laptop);
+  the N6 latencies are network only. Zoo models are COCO-person (1 class), Autoware's model detects 8 classes.
 
 ## Open points
 
 - Developer Cloud board list: a ST community post (8 Nov 2026) reported the STM32N6570-DK missing; check first.
+- Sources to verify before the table goes out: each zoo README [4]; the STM32N6 clock and MAC figures against
+  datasheet DS14791 and the 4.2 MB SRAM against data brief DB5351 (both read only via search snippets so far).
+- Traceability of the Autoware source claims (int8 Entropy, 960 letterbox, launch chain): quote the relevant lines
+  in `model_comparison.md` or a small result file, because the cited Autoware clones are not in this repository.
 - Accuracy of Autoware's weights at 256 px is unknown (trained at 960 px); step 4 or a quick nuScenes check needed
   before the bridge row says anything about accuracy.
 - 960 vs 1280 inconsistency: the tile test reference is YOLO11n at 1280 px, the Autoware baseline is YOLOX at 960 px

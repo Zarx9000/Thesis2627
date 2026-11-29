@@ -44,9 +44,10 @@ Later the same day all study folders were numbered per author in start order (M0
 
 Rusci's remark of 29 Nov: table of STM32N6 detectors vs Autoware's, due in the 4 Dec report; work in
 [`model_comparison/`](model_comparison/README.md). Autoware's default 2D detector is YOLOX-s+ in TensorRT **int8**
-at a 960x960 letterbox (traced in source). `scripts/onnx_profile.py` (validated on YOLO11n 640: 3.27 GMACs vs 3.25
-published): detection part 14.82 M params / 51.07 GMACs at 960 px; detection-only ONNX 3.63 GMACs at 256 px and 5.68
-at 320 px (MEASURED). Risk: about 14.5 MB int8 weights (DERIVED) vs 4.2 MB SRAM. Next: yolox-tiny, GMACs of zoo
+at a 960x960 letterbox (traced in source). `scripts/onnx_profile.py` (consistent on YOLO11n 640: 3.27 GMACs vs 3.25
+DERIVED from the published GFLOPs): detection part 14.82 M params / 51.07 GMACs at 960 px; detection-only ONNX 3.63 GMACs at 256 px and 5.67
+at 320 px (MEASURED). Risks: 14.13 MiB int8 weights (DERIVED) vs 4.2 MB SRAM, and about 185 ms at 256 px at the N6
+efficiency of YOLO11n (DERIVED, rough; reviewer check 2026-11-29). Next: yolox-tiny, GMACs of zoo
 models, int8 quantization + Developer Cloud run. Full entry: archive.
 
 ### 2026-11-26: interim report plan
