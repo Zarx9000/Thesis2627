@@ -47,8 +47,11 @@ Rusci's remark of 29 Nov: table of STM32N6 detectors vs Autoware's, due in the 4
 at a 960x960 letterbox (traced in source). `scripts/onnx_profile.py` (consistent on YOLO11n 640: 3.27 GMACs vs 3.25
 DERIVED from the published GFLOPs): detection part 14.82 M params / 51.07 GMACs at 960 px; detection-only ONNX 3.63 GMACs at 256 px and 5.67
 at 320 px (MEASURED). Risks: 14.13 MiB int8 weights (DERIVED) vs 4.2 MB SRAM, and about 185 ms at 256 px at the N6
-efficiency of YOLO11n (DERIVED, rough; reviewer check 2026-11-29). Next: yolox-tiny, GMACs of zoo
-models, int8 quantization + Developer Cloud run. Full entry: archive.
+efficiency of YOLO11n (DERIVED, rough; reviewer check 2026-11-29). Same day, after a promotor-style review: message
+paragraph and px/deg column added, semester-2 bullet rewritten as a research question, three non-fitting rows cut;
+YOLOX-nano d033 256 px profiled (0.196 GMACs, 20.8 GMAC/s on the N6, same efficiency as YOLO11n, DERIVED) and
+checked against its README; YOLOX-tiny profiled (10.73 GMACs at 960x608, about 60 ms at 256 px DERIVED). Next: other
+zoo READMEs and GMACs, int8 quantization + Developer Cloud run. Full entry: archive.
 
 ### 2026-11-26: interim report plan
 

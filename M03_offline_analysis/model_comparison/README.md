@@ -17,6 +17,7 @@ The STM32N6 is a candidate node device (promotor's request), not the chosen node
 | `scripts/make_bridge_onnx.py` | Autoware YOLOX-s+ cut to detection only, input set to 256 / 320 px, checked with onnxruntime |
 | `results/onnx_profile.csv` | output of `onnx_profile.py` (MEASURED graph counts) |
 | `models/` | generated ONNX files (git-ignored; rebuild with `make_bridge_onnx.py`) |
+| `models/downloaded/` | third-party models for profiling (git-ignored): Autoware `yolox-tiny.onnx` (URL and sha256 in Autoware `ansible/roles/artifacts/tasks/main.yaml`), ST `st_yoloxn_d033_w025_256` int8 TFLite and W4A8 QDQ ONNX (zoo commit 1423c78) |
 
 Reproduce (repository root, `M03_offline_analysis/.venv`, CPU only, under 1 min):
 
@@ -25,16 +26,18 @@ python M03_offline_analysis/model_comparison/scripts/make_bridge_onnx.py --sizes
 python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
     M02_autoware_nuscenes_replay/data/ml_models/tensorrt_yolox/yolox-sPlus-opt-pseudoV2-T4-960x960-T4-seg16cls.onnx \
     --size 960 --csv M03_offline_analysis/model_comparison/results/onnx_profile.csv
+python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \n    M03_offline_analysis/model_comparison/models/downloaded/yolox-tiny.onnx [--size 256] \n    --csv M03_offline_analysis/model_comparison/results/onnx_profile.csv
+python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \n    M03_offline_analysis/model_comparison/models/downloaded/st_yoloxn_d033_w025_256_qdq.onnx \n    --csv M03_offline_analysis/model_comparison/results/onnx_profile.csv
 ```
 
 ## Status (2026-11-29)
 
 | Step | State |
 |---|---|
-| 1. Autoware numbers | default model, launch chain, precision and preprocessing verified in source; params/MACs MEASURED at 960/640/320/256. TODO: download and profile `yolox-tiny.onnx` and `yolox-sPlus-T4-960x960-pseudo-finetune.onnx` (URLs in Autoware `ansible/roles/artifacts/tasks/main.yaml`) |
-| 2. ST numbers | zoo rows transcribed from `../research_notes/Node device throughput/node_device_throughput.md` (SOURCED via that note, still to re-check against each README, with zoo commit, ST Edge AI version and board clock); the note's 23.83 ms for YOLOD v2 Tiny person 192 px may be a transcription slip; GMACs of zoo models not yet computed; own Dev Cloud results not found in the repo, to be added |
+| 1. Autoware numbers | default model, launch chain, precision and preprocessing verified in source; params/MACs MEASURED at 960/640/320/256. `yolox-tiny.onnx` downloaded (sha256 verified) and profiled: fixed input 960x608, 5.21 M params, 10.73 GMACs; 1.20 GMACs at 256 px (graph count only). TODO: `yolox-sPlus-T4-960x960-pseudo-finetune.onnx`; YOLOX-tiny training data from its model card |
+| 2. ST numbers | ST YOLOX-nano rows (d033 192 to 416 px, d050 256 px) checked against the `st_yoloxn` README at zoo commit 1423c78 (ST Edge AI Core 4.0.0, 2026-11-29): all values match; d033 256 profiled (0.92 M params, 0.196 GMACs). Other zoo rows transcribed from `../research_notes/Node device throughput/node_device_throughput.md` (SOURCED via that note, still to re-check against each README, with zoo commit, ST Edge AI version and board clock); the note's 23.83 ms for YOLOD v2 Tiny person 192 px may be a transcription slip; GMACs of the other zoo models not yet computed; own Dev Cloud results not found in the repo, to be added |
 | 3. Bridge test | FP32 ONNX at 256 and 320 px built and verified. TODO: int8 quantization (nuScenes calibration frames), operator check and benchmark in ST Edge AI Developer Cloud |
-| 4. Same-data accuracy | not started (optional) |
+| 4. Same-data accuracy | postponed to semester 2 (promotor-style review 2026-11-29: experiments now only to justify the research question) |
 | 5. Write-up | draft in `model_comparison.md` |
 
 ## Findings so far
@@ -53,13 +56,15 @@ python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
   the same weights run at 256 or 320 px without retraining. Ops: Conv, Relu, Add, Concat, Resize (nearest),
   Reshape, Transpose, Sigmoid. Detection-only at 256 px: 3.63 GMACs; at 320 px: 5.67 GMACs (MEASURED on the built
   ONNX files, `results/onnx_profile.csv`). Checked in FP32 with onnxruntime only; accuracy at 256 px is unknown.
-- Memory and latency, not the op set, are the obstacles. Memory: 14.82 M params x 1 byte = 14,468 KiB = 14.13 MiB of
-  int8 weights (DERIVED, ignores scales and biases), 4.9x the YOLOv8n zoo model (2,959 KiB weights flash [4]) and
-  above the 4.2 MB on-chip SRAM (as stated by ST [9]), so weights would stream from external flash. Latency: the
-  compute floor at 256 px, 3.63 GMAC / 288 GMAC/s = 12.6 ms, assumes 100 % NPU utilisation (ASSUMED; 288 MAC/cycle at
-  1 GHz [5]) and is not realistic. YOLO11n on the N6 reaches about 20 GMAC/s (0.52 GMACs in 26.39 ms [4], about 7 % of
-  peak, DERIVED); at that efficiency the bridge needs about 185 ms at 256 px (DERIVED, rough). The real figure must
-  come from Developer Cloud.
+- Latency and weight size, not the op set, are the obstacles. Latency: the compute floor at 256 px, 3.63 GMAC /
+  288 GMAC/s = 12.6 ms, assumes 100 % NPU utilisation (ASSUMED; 288 MAC/cycle at 1 GHz [5]) and is not realistic.
+  Two zoo models give the same N6 efficiency: YOLO11n 0.52 GMACs in 26.39 ms (19.7 GMAC/s) and YOLOX-nano d033 0.196
+  GMACs in 9.42 ms (20.8 GMAC/s), about 7 % of peak (DERIVED). At that efficiency the bridge needs about 175 to 185 ms
+  at 256 px and YOLOX-tiny about 60 ms (DERIVED, rough). The real figures must come from Developer Cloud.
+  Weights: 14.82 M params x 1 byte = 14,468 KiB = 14.13 MiB of int8 weights (DERIVED, ignores scales and biases). The
+  zoo README lists weights in flash separately from internal RAM, with external RAM 0 for YOLOX-nano [4], so the zoo
+  models do not hold their weights in the 4.2 MB on-chip SRAM [9] either; the bridge simply has 16x the weights of
+  YOLOX-nano d033 (884.91 KiB) in flash. How the NPU reads them is still to be sourced (open points).
 - Counter check: YOLO11n at 640 px gives 2.616 M params and 3.27 GMACs (MEASURED), consistent with Ultralytics' 2.6 M
   and 6.5 GFLOPs [7], i.e. 3.25 GMACs (DERIVED, assuming 1 MAC = 2 FLOPs); one model checked. The profiler counts
   Conv, ConvTranspose, MatMul and Gemm only.
@@ -76,7 +81,10 @@ python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
 - Accuracy of Autoware's weights at 256 px is unknown (trained at 960 px); step 4 or a quick nuScenes check needed
   before the bridge row says anything about accuracy.
 - 960 vs 1280 inconsistency: the tile test reference is YOLO11n at 1280 px, the Autoware baseline is YOLOX at 960 px
-  (interim plan test P4). State this in the write-up.
+  (interim plan test P4). Now stated in the message paragraph of `model_comparison.md`.
+- AI-use disclosure for these scripts and this table (promotor requirement of 2026-11-26): to be written by the author.
+- Where exactly the NPU reads weights from on the DK (internal vs external flash, memory-mapped or copied) is not
+  yet sourced: check the ST Edge AI documentation before claiming per-frame flash reads.
 
 ## References
 
