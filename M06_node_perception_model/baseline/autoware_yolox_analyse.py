@@ -235,13 +235,38 @@ def main():
     conf.to_csv(os.path.join(RES, "baseline_confusion.csv"))
     print("\nC. Per Autoware class, 0 to 100 m, IoU 0.3, visibility >= 2 (TRAILER may be matched by TRUCK):")
     print(C.drop(columns="cls").round(2).to_string(index=False))
-    print("\nConfusion (rows: nuScenes class mapped to Autoware; columns: class of the best-overlapping detection > 0.35):")
+    print("\nConfusion (rows: nuScenes class mapped to Autoware; columns: class of the best-overlapping detection > 0.35).")
+    print("Best overlap per object, not one-to-one matching, so a row does not equal the class-aware recall above:")
     print(conf.to_string())
+    # trailer check: for each trailer label, the best-overlapping detection (> 0.35, IoU >= 0.3): does that same
+    # detection overlap a truck label (the tractor) even more? Then one box covers tractor and trailer.
+    d35 = det[det.score > SCORE_AUTOWARE]
+    tr_n, tr_shared, tr_pos = 0, 0, set()
+    for r in v[v.cls == lab.TRAILER].itertuples():
+        tr_n += 1
+        tr_pos.add((round(r.x, -1), round(r.y, -1)))
+        p, g = d35[d35.img == r.img], gt[gt.img == r.img]
+        if not len(p):
+            continue
+        iou = box_iou(p[["x", "y", "w", "h"]].to_numpy(), np.array([[r.x, r.y, r.w, r.h]]))[:, 0]
+        i = int(iou.argmax())
+        if iou[i] < 0.3:
+            continue
+        io2 = box_iou(p.iloc[[i]][["x", "y", "w", "h"]].to_numpy(), g[["x", "y", "w", "h"]].to_numpy())[0]
+        if g.cls.iloc[int(io2.argmax())] == lab.TRUCK:
+            tr_shared += 1
+    trailer_check = dict(trailers=tr_n, best_detection_overlaps_a_truck_label_more=tr_shared,
+                         distinct_image_positions_10px=len(tr_pos))
+    print(f"Trailer labels whose best detection overlaps a truck label more than the trailer: {tr_shared} of {tr_n} "
+          f"({len(tr_pos)} distinct image positions at 10 px: few physical trailers)")
 
     # ---- D: precision and AP ----
     prec, ndet = precision(gt, det)
     ap = {f"{GNAME[g]}_iou{thr}": average_precision(gt, det, g, thr) for g in (0, 1) for thr in IOUS}
     summary = dict(run=log, precision_at_035_iou03_lower_bound=prec, detections_at_035=ndet, ap=ap,
+                   trailer_check=trailer_check,
+                   gt_boxes=dict(all_classes=int(len(gt)), person_vehicle=int((gt.group >= 0).sum()),
+                                 person_vehicle_vis2=int(((gt.group >= 0) & (gt.vis >= 2)).sum())),
                    images=int(log["images"]), images_with_labels=int(gt.img.nunique()),
                    note="FP32 onnxruntime; Autoware deploys TensorRT int8 (not measured)")
     with open(os.path.join(RES, "baseline_summary.json"), "w") as f:
@@ -272,8 +297,10 @@ def main():
     axs[1].legend(fontsize=7, frameon=False, loc="upper right")
     fig.suptitle("nuScenes mini, same 2,424 images and labels: Autoware's detector vs the M03 reference and nodes (MEASURED)",
                  fontsize=9, x=0.01, ha="left")
-    fig.text(0.01, 0.01, "Autoware: FP32 onnxruntime at score > 0.35 (deploys TensorRT int8). M03 detectors at 0.25. "
-             "Source: M06 baseline/autoware_yolox_analyse.py", fontsize=6.5, color="#666666")
+    fig.text(0.01, 0.01, "Autoware: FP32 onnxruntime at score > 0.35, NMS 0.7 (deploys TensorRT int8). M03 detectors at 0.25, "
+             f"NMS 0.5. Projected 3D labels, visibility >= 2. Person 70 to 100 m bin: n = "
+             f"{int(a3[(a3.group == 'person')].n.iloc[-1])}, not interpreted. "
+             "Source: M06 baseline/autoware_yolox_analyse.py", fontsize=6.2, color="#666666")
     fig.tight_layout(rect=(0, 0.04, 1, 0.95))
     os.makedirs(FIG, exist_ok=True)
     fig.savefig(os.path.join(FIG, "baseline_recall_vs_distance.png"), dpi=200)

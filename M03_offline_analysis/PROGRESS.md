@@ -41,9 +41,10 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
 ### 2026-11-30: P4 done in M06 (Autoware YOLOX-s+ as reference)
 
-Autoware's detector on the same nuScenes images and labels: recall (0 to 50 m, IoU 0.3) person 0.67, vehicle 0.88
-vs YOLO11n 1280 px 0.51 / 0.74 (MEASURED). Node recall relative to Autoware: t116 int8 0.80 / 0.70, n1 int8 0.23 /
-0.59. Relative recalls against YOLO11n in this log and in `report.md` overstate the nodes. Detail:
+Autoware's detector on the same nuScenes images and labels: recall (0 to 50 m, IoU 0.3, visibility >= 2) person
+0.67, vehicle 0.88 vs YOLO11n 1280 px 0.51 / 0.74 (MEASURED; Autoware at score 0.35, YOLO11n at 0.25). Node recall
+relative to Autoware: t116 int8 0.80 / 0.70, n1 int8 0.23 / 0.59. Relative recalls against YOLO11n in this log and in
+`report.md` (now with a note in section 5.2) overstate the nodes. FP32 run; Autoware's training data unknown. Detail:
 [`../M06_node_perception_model/PROGRESS.md`](../M06_node_perception_model/PROGRESS.md).
 
 ### 2026-11-30: node model study design (draft)

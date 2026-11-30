@@ -12,15 +12,25 @@ D3 head comparison before step 4.
 ### 2026-11-30: step 1, Autoware YOLOX-s+ baseline on nuScenes mini (P4)
 
 Autoware's default detector (960 px, FP32 onnxruntime, score > 0.35, class-agnostic NMS 0.7) on the same 2,424 images
-and projected labels as the M03 tile test; ground truth matches M03's exactly (15,276 person / vehicle boxes).
-Input check: BGR, 0 to 255, sigmoid in the graph (recall 0.85 vs 0.80 RGB on 20 images; /255 gives no detections).
+and projected 3D labels as the M03 tile test. Ground truth matches M03's exactly: 15,276 person / vehicle boxes
+(16,057 with motorcycle and bicycle); recall uses the 10,388 with visibility >= 2.
+Input format: values 0 to 255 (scaled to 0 to 1 the model detects nothing) and sigmoid in the graph (output range
+check); BGR chosen over RGB on weak evidence, recall 0.85 vs 0.80 on 20 evaluation images with 75 boxes (MEASURED,
+`results/baseline_input_check.csv`).
 Results (MEASURED, IoU 0.3, visibility >= 2, 0 to 50 m): recall person 0.67, vehicle 0.88; YOLO11n at 1280 px 0.51 /
-0.74, so Autoware is the stronger reference, mostly beyond 20 m (person 30 to 40 m: 0.58 vs 0.29). Relative to
-Autoware, 11.6 deg nodes (t116 int8) reach 0.80 (person) and 0.70 (vehicle), 1 node per camera (n1 int8) 0.23 and
-0.59. AP person / vehicle 0.65 / 0.73 (IoU 0.3). Weak classes: trailer 0.00 (one truck box covers tractor and
-trailer), motorcycle 0.16, bicycle 0.37 class-aware. Precision is a lower bound (unlabelled far objects).
+0.74. The gap grows with distance: person +0.04 at 0 to 10 m to +0.38 at 40 to 50 m, vehicle +0.04 to +0.20.
+Relative to Autoware (ratio of 0 to 50 m recalls), 11.6 deg nodes (t116 int8) reach 0.80 (person) and 0.70
+(vehicle), 1 node per camera (n1 int8) 0.23 and 0.59. AP person / vehicle 0.65 / 0.73 (IoU 0.3).
+Comparability: Autoware at score 0.35 and NMS 0.7, the M03 detectors at 0.25 and NMS 0.5; Autoware's higher threshold
+can only lower its recall, so the ratios against Autoware are, if anything, too generous to the nodes. Autoware's
+training data is not public and may include scenes like nuScenes, so part of its lead may be domain advantage.
+Person 70 to 100 m (n = 93) is not interpreted.
+Weak classes (class-aware): trailer 0.00, motorcycle 0.16, bicycle 0.37. For 41 of 54 trailer labels the best
+detection is a truck box that overlaps the truck label (tractor) more: one box covers tractor and trailer (MEASURED);
+the 54 labels come from only 15 image positions, so few physical trailers. Precision 0.75 / 0.63 is a lower bound
+(unlabelled far objects count as false).
 Limits: FP32 instead of the deployed TensorRT int8 (delta not measured), nuScenes mini only, cv2 resize.
-Code review (medium): AP matching and the per-class distance filter fixed before commit.
+Code review (medium) and reviewer agent: fixes applied (AP matching, 100 m filter, check table saved, wording).
 Detail: [`baseline/README.md`](baseline/README.md), `results/baseline_*.csv`, `figures/baseline_recall_vs_distance.png`.
 
 ### 2026-11-30: study opened

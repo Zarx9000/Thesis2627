@@ -1,0 +1,5 @@
+order,norm,obj_cls_min,obj_cls_max,sigmoid_in_graph,dets_per_img,recall_iou30,n_gt,n_images
+bgr,1.0,0.0,0.9999,True,8.6,0.8533,75,20
+bgr,0.0039,0.0,0.7487,True,0.0,0.0,75,20
+rgb,1.0,0.0,0.9999,True,7.35,0.8,75,20
+rgb,0.0039,0.0,0.7775,True,0.0,0.0,75,20

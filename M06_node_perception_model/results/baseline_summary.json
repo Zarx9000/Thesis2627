@@ -30,6 +30,16 @@
   "vehicle_iou0.3": 0.7279098511473203,
   "vehicle_iou0.5": 0.6813669843262234
  },
+ "trailer_check": {
+  "trailers": 54,
+  "best_detection_overlaps_a_truck_label_more": 41,
+  "distinct_image_positions_10px": 15
+ },
+ "gt_boxes": {
+  "all_classes": 16057,
+  "person_vehicle": 15276,
+  "person_vehicle_vis2": 10485
+ },
  "images": 2424,
  "images_with_labels": 1973,
  "note": "FP32 onnxruntime; Autoware deploys TensorRT int8 (not measured)"

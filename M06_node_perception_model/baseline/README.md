@@ -21,3 +21,12 @@ Pre- and post-processing follow `autoware_tensorrt_yolox` (letterbox top-left, p
 objectness x class, threshold 0.35, class-agnostic NMS 0.7). Known deviations: FP32 onnxruntime instead of TensorRT
 int8, cv2 bilinear resize instead of Autoware's GPU kernel. Imports (not copies) M03's `common.py`, nuScenes loading
 and matching, M02's geometry and labels, and M01's `box_iou`.
+
+Notes on reading the results:
+
+- The input check (`results/baseline_input_check.csv`) uses 20 images from the evaluation set itself. The scaling
+  (0 to 255) is unambiguous; the BGR choice rests on a small margin (0.85 vs 0.80 recall on 75 boxes).
+- `baseline_confusion.csv` gives, per labelled object, the class of the best-overlapping detection. The recall columns
+  in `baseline_per_class.csv` use one-to-one greedy matching, so the two do not add up exactly.
+- Autoware runs at score 0.35 and NMS 0.7, the M03 detectors at 0.25 and NMS 0.5.
+

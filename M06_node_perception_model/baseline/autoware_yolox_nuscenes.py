@@ -17,7 +17,8 @@ Inputs:  M02_autoware_nuscenes_replay/data/ml_models/tensorrt_yolox/yolox-sPlus-
 Outputs: M06_node_perception_model/data/baseline_cache/gt.csv (img, sample, cam, cls, group, dist_m, vis, x, y, w, h),
          autoware_dets.csv (img, cls, score, x, y, w, h; cls = Autoware ObjectClassification enum),
          run_log.json (settings, image count, median / p90 ms per image, MEASURED).
-         --check writes figures/baseline_check_overlay.png and prints a table; it writes no cache.
+         --check writes figures/baseline_check_overlay.png and results/baseline_input_check.csv; it writes no cache.
+         The check images are taken from the evaluation set itself (no separate tuning split).
 Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/baseline/autoware_yolox_nuscenes.py --check 20
          M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/baseline/autoware_yolox_nuscenes.py \
              --channel-order bgr --norm 1 [--max-samples N]
@@ -218,6 +219,10 @@ def check(sess, t, n, classes, grid):
                             n_gt=tot, _dets=dets))
     df = pd.DataFrame(res)
     print(df.drop(columns="_dets").round(4).to_string(index=False))
+    res_dir = os.path.join(STUDY, "results")
+    os.makedirs(res_dir, exist_ok=True)
+    df.drop(columns="_dets").assign(n_images=n).round(4).to_csv(os.path.join(res_dir, "baseline_input_check.csv"), index=False)
+    print(f"check table written: {os.path.join(res_dir, 'baseline_input_check.csv')} (images from the evaluation set)")
     best = df.recall_iou30.idxmax()
     print(f"best variant: channel order {df.order[best]}, norm {df.norm[best]:.6g}")
     # overlay of 4 images with the best variant, for a visual check

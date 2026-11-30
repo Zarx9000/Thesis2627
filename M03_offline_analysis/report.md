@@ -146,6 +146,10 @@ sector is ceil(overlap x angle / HFOV).
 ### 5.2 H1 Tiling (MEASURED)
 Recall of YOLO11n int8 relative to the 1280 px reference, IoU 0.3:
 
+> Note (2026-11-30): the 1280 px YOLO11n reference is weaker than Autoware's own detector (YOLOX-s+, 960 px) on the
+> same images and labels, so these ratios overstate the nodes. Ratios against Autoware: M06 baseline,
+> `../M06_node_perception_model/results/baseline_relative_to_autoware.csv` (PROGRESS 2026-11-30).
+
 | Class, distance | Reference, absolute recall | 1 node / camera | 3 FOVs (11.9 px/deg) | 11.6 deg nodes | wide + 11.6 deg |
 |---|---|---|---|---|---|
 | Pedestrian 0-10 m | 0.76 | 0.72 | 1.06 | 0.86 | 1.02 |
