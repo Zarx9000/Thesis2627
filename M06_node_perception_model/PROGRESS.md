@@ -32,10 +32,16 @@ P5 caveat), pedestrian recall 0 to 50 m, IoU 0.3,
 visibility >= 2 (MEASURED; ratios to Autoware DERIVED): YOLO11n int8 256 px 0.25 (n1, 4.0 px/deg) to 0.48 (n3,
 11.9 px/deg), 0.72 of Autoware's
 0.67; ST 256 px 0.18 to 0.39; ST 320 px n3_o50 0.46 (14.9 px/deg, 0.69 of Autoware). In this setup YOLO11n int8 is
-better than ST's YOLOX-nano at the same input size (n3_o50: 0.48 vs 0.39). These equal-FP ratios supersede step 1's
-fixed-score ratios (t116 int8 0.80, n1 0.23 of Autoware; now t116 0.67, n1 0.38 for YOLO11n): use these in the report. More tiles at the same input size lower recall at equal FP
-(t116 vs n3_o50: ST 256 px 0.33 vs 0.39, ST 320 px 0.33 vs 0.46, YOLO11n 0.45 vs 0.48); a larger input at the same
-tiling raises it (ST n3_o50: 0.28 / 0.39 / 0.46 at 192 / 256 / 320 px). AP over all distances (IoU 0.3): ST 0.10 to
+better than ST's YOLOX-nano at the same input size (n3_o50: 0.48 vs 0.39; difference +0.09, 95 % interval 0.05 to
+0.14, scene bootstrap). These equal-FP ratios supersede step 1's fixed-score ratios (t116 int8 0.80, n1 0.23 of
+Autoware; now t116 0.67, n1 0.38 for YOLO11n): use these in the report. A larger input at the same tiling raises
+recall (ST n3_o50: 0.28 / 0.39 / 0.46 at 192 / 256 / 320 px; 320 minus 256: +0.07, 0.04 to 0.11). More tiles at the
+same input size (t116 vs n3_o50 at 256 px) is not clearly worse: ST -0.055 (-0.13 to -0.002, borderline), YOLO11n
+-0.032 (-0.08 to +0.007, not significant); the 320 px t116 point is an upsampled tile (31.0 px/deg, above the 24.8
+px/deg native resolution) that no real node would see, so its larger gap is not evidence. Part of the t116 false
+positives are border duplicates of a box from another tile (16 % ST, 23 % YOLO11n, vs 9 % and 16 % for n3_o50).
+Autoware minus YOLO11n n3_o50: +0.19 (0.12 to 0.24). Intervals: 2,000 scene-level bootstrap draws over the 9 scenes
+with labelled pedestrians, thresholds fixed (`results/zoo_bootstrap.csv`); small sample (nuScenes mini). AP over all distances (IoU 0.3): ST 0.10 to
 0.46 (all 14 configurations), YOLO11n 0.20 to 0.46 (8 tilings at 256 px), Autoware 0.65.
 Limits: ST's ONNX in onnxruntime emulates the N6 TFLite (not bit-identical); YOLO11n int8 is M03's own ORT
 quantisation, not an ST deployment; per-tile NMS differs (ST: IoU 0.5, at most 100 boxes; YOLO11n: Ultralytics

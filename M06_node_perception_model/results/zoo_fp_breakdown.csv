@@ -1,8 +1,8 @@
-model,size,tiling,threshold,fp_per_image,fp_share_partial_overlap_iou_0_1_to_0_3,fp_share_no_labelled_person_iou_below_0_1,extra_boxes_on_labelled_persons_per_image
-Autoware YOLOX-s+ (central),960,full,0.35,0.4596,0.2558,0.7442,0.2364
-ST YOLOX-nano int8,256,n1,0.892,0.4369,0.221,0.779,0.0239
-ST YOLOX-nano int8,256,n3_o50,0.893,0.4022,0.2072,0.7928,0.0441
-ST YOLOX-nano int8,256,t116,0.893,0.434,0.2414,0.7586,0.0305
-YOLO11n int8 (M03 model),256,n1,0.075,0.4109,0.1837,0.8163,0.04
-YOLO11n int8 (M03 model),256,n3_o50,0.157,0.4501,0.3373,0.6627,0.0301
-YOLO11n int8 (M03 model),256,t116,0.328,0.4517,0.4338,0.5662,0.0177
+model,size,tiling,threshold,fp_per_image,fp_share_border_duplicate_of_another_tile,fp_share_partial_overlap_iou_0_1_to_0_3,fp_share_no_labelled_person_iou_below_0_1,extra_boxes_on_labelled_persons_per_image
+Autoware YOLOX-s+ (central),960,full,0.35,0.4596,,0.2558,0.7442,0.2364
+ST YOLOX-nano int8,256,n1,0.892,0.4369,,0.221,0.779,0.0239
+ST YOLOX-nano int8,256,n3_o50,0.893,0.4022,0.0872,0.2072,0.7928,0.0441
+ST YOLOX-nano int8,256,t116,0.893,0.434,0.1644,0.2414,0.7586,0.0305
+YOLO11n int8 (M03 model),256,n1,0.075,0.4109,,0.1837,0.8163,0.04
+YOLO11n int8 (M03 model),256,n3_o50,0.157,0.4501,0.1586,0.3373,0.6627,0.0301
+YOLO11n int8 (M03 model),256,t116,0.328,0.4517,0.2247,0.4338,0.5662,0.0177

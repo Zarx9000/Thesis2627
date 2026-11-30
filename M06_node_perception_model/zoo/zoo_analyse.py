@@ -22,8 +22,10 @@ Purpose: M06 plan step 2. Person group only (the ST model detects only persons).
          px/deg = network width / node FOV, from M03's tilings (nuScenes front camera HFOV 64.6 deg), DERIVED.
 Inputs:  M06 data/zoo_cache/{st_yoloxn_dets.csv, run_log.json, y11n_int8_dets.csv, y11n_run_log.json};
          data/baseline_cache/{gt.csv, autoware_dets.csv, run_log.json}; M03 data/emulation_cache/preds.npy (check).
-Outputs: M06 results/zoo_summary.csv, zoo_recall_vs_distance.csv, zoo_fp_breakdown.csv, zoo_checks.json (YOLO11n
-         re-run vs M03's cache; equal-FP curve vs direct matching);
+Outputs: M06 results/zoo_summary.csv (with upsampled_tile), zoo_recall_vs_distance.csv, zoo_fp_breakdown.csv (with
+         the share of false positives that duplicate a box from another tile), zoo_bootstrap.csv (scene-level 95 %
+         intervals of recall and paired differences at the equal-FP point), zoo_checks.json (YOLO11n re-run vs M03's
+         cache; equal-FP curve vs direct matching);
          figures/zoo_recall_vs_pxdeg.png, figures/zoo_recall_vs_distance.png. Printed tables.
 Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_analyse.py   (CPU, a few minutes)
 """
@@ -75,11 +77,61 @@ def load():
 
 def configs(aw, zoo, yn):
     """(model, size, tiling, detections img, x, y, w, h, score)."""
-    out = [(AW, 960, "full", aw[["img"] + XYWH + ["score"]])]
+    out = [(AW, 960, "full", aw[["img"] + XYWH + ["score"]].assign(tile=0))]
     for name, df in ((ST, zoo), (YN, yn)):
         for (size, til), d in df.groupby(["size", "til"]):
-            out.append((name, int(size), TILING_NAMES[int(til)], d[["img"] + XYWH + ["score"]]))
+            out.append((name, int(size), TILING_NAMES[int(til)], d[["img"] + XYWH + ["score", "tile"]]))
     return out
+
+
+def border_duplicate_share(persons, d):
+    """Share of false positives (best IoU with any labelled person < 0.3) that overlap a box from another tile of the
+    same image (intersection / smaller area >= 0.5): duplicates of one object seen by two overlapping tiles."""
+    gg = dict(tuple(persons.groupby("img")))
+    fp = dup = 0
+    for img, p in d.groupby("img"):
+        b = p[XYWH].to_numpy()
+        g = gg.get(img)
+        bad = np.ones(len(p), bool) if g is None else box_iou(b, g[XYWH].to_numpy()).max(axis=1) < 0.3
+        if not bad.any():
+            continue
+        x0, y0, x1, y1 = b[:, 0], b[:, 1], b[:, 0] + b[:, 2], b[:, 1] + b[:, 3]
+        iw = np.clip(np.minimum(x1[:, None], x1) - np.maximum(x0[:, None], x0), 0, None)
+        ih = np.clip(np.minimum(y1[:, None], y1) - np.maximum(y0[:, None], y0), 0, None)
+        area = b[:, 2] * b[:, 3]
+        iomin = iw * ih / np.maximum(np.minimum(area[:, None], area), 1e-9)
+        other_tile = p.tile.to_numpy()[:, None] != p.tile.to_numpy()[None, :]
+        has_dup = ((iomin >= 0.5) & other_tile).any(axis=1)
+        fp += int(bad.sum()); dup += int((bad & has_dup).sum())
+    return dup / fp if fp else None
+
+
+def scene_bootstrap(persons, hit_sets, pairs, n_boot=2000, seed=0):
+    """Scene-level bootstrap (nuScenes mini has 10 scenes) of recall at fixed thresholds, and of paired differences.
+    hit_sets: {name: bool per target person}; the thresholds are not re-chosen per resample."""
+    from nuscenes_node_emulation import load_tables                       # M03
+    import common as cm
+    t = load_tables(cm.NUSC_ROOT)
+    tgt = ((persons.vis >= 2) & (persons.dist_m <= 50)).to_numpy()
+    scene = persons["sample"].map(lambda s: t["sample"][s]["scene_token"]).to_numpy()[tgt]
+    scenes = np.unique(scene)
+    idx = np.searchsorted(scenes, scene)
+    n_s = len(scenes)
+    tot = np.bincount(idx, minlength=n_s)
+    rng = np.random.default_rng(seed)
+    W = rng.multinomial(n_s, np.full(n_s, 1 / n_s), size=n_boot)          # scene draws, shared by all rows (paired)
+    rec = {k: (W @ np.bincount(idx, weights=h.astype(float), minlength=n_s)) / np.maximum(W @ tot, 1)
+           for k, h in hit_sets.items()}
+    rows = []
+    for k, h in hit_sets.items():
+        lo, hi = np.percentile(rec[k], [2.5, 97.5])
+        rows.append(dict(quantity=f"recall {k}", value=float(h.mean()), ci95_low=float(lo), ci95_high=float(hi)))
+    for a, b in pairs:
+        dlt = rec[a] - rec[b]
+        lo, hi = np.percentile(dlt, [2.5, 97.5])
+        rows.append(dict(quantity=f"difference {a} minus {b}", value=float(hit_sets[a].mean() - hit_sets[b].mean()),
+                         ci95_low=float(lo), ci95_high=float(hi)))
+    return pd.DataFrame(rows), n_s
 
 
 def hits(persons, d, thr_iou):
@@ -213,7 +265,7 @@ def main():
     for iou in IOUS:
         S[f"rel_autoware_iou{iou}"] = S[f"recall_0_50_iou{iou}"] / aw_rec[iou]
 
-    eq, ap_rows, fpb, checks = [], [], [], []
+    eq, ap_rows, fpb, checks, hit_sets = [], [], [], [], {}
     for model, size, til, d in cfgs:
         dn = cross_tile_nms(d) if til not in ("full", "n1") else d
         ap_rows.append(dict(model=model, size=size, tiling=til,
@@ -240,17 +292,31 @@ def main():
                 assert diff < 0.005, f"curve and direct matching disagree for {model} {til} at {thr}: {diff:.4f}"
         eq.append(dict(model=model, size=size, tiling=til, recall_at_autoware_fp=r_eq, threshold_at_autoware_fp=thr_eq,
                        fp_reached=fp_eq))
+        dsel = (dn[dn.score > SCORE_AUTOWARE] if model == AW else
+                dn[dn.score >= thr_eq] if thr_eq is not None else dn.iloc[:0])
+        tgt_all = ((persons.vis >= 2) & (persons.dist_m <= 50)).to_numpy()
+        hit_sets[f"{model}|{size}|{til}"] = hits(persons, dsel, 0.3)[tgt_all]
         if model != AW and size == 256 and til in ("n1", "n3_o50", "t116") or model == AW:
             fp_rows = sel[sel[:, 2] == 0]
             fpb.append(dict(model=model, size=size, tiling=til, threshold=thr_eq,
                             fp_per_image=len(fp_rows) / n_img,
+                            fp_share_border_duplicate_of_another_tile=(border_duplicate_share(persons, dsel)
+                                                                       if til not in ("full", "n1") else None),
                             fp_share_partial_overlap_iou_0_1_to_0_3=float(((fp_rows[:, 3] >= 0.1)).mean()) if len(fp_rows) else None,
                             fp_share_no_labelled_person_iou_below_0_1=float((fp_rows[:, 3] < 0.1).mean()) if len(fp_rows) else None,
                             extra_boxes_on_labelled_persons_per_image=float(((sel[:, 2] == 1) & (sel[:, 4] == 0)).sum() / n_img)))
     S = S.merge(pd.DataFrame(ap_rows), on=["model", "size", "tiling"], how="left")
     S = S.merge(pd.DataFrame(eq), on=["model", "size", "tiling"], how="left")
     S["rel_autoware_at_equal_fp"] = S.recall_at_autoware_fp / aw_rec[0.3]
+    # a node network input larger than the native image pixels its FOV covers means the tile was upsampled
+    S["upsampled_tile"] = [til != "full" and size > TILE_W[til] for til, size in zip(S.tiling, S["size"])]
+    k = lambda m, s, t: f"{m}|{s}|{t}"                                     # noqa: E731
+    pairs = [(k(ST, 256, "t116"), k(ST, 256, "n3_o50")), (k(YN, 256, "t116"), k(YN, 256, "n3_o50")),
+             (k(ST, 320, "t116"), k(ST, 320, "n3_o50")), (k(YN, 256, "n3_o50"), k(ST, 256, "n3_o50")),
+             (k(ST, 320, "n3_o50"), k(ST, 256, "n3_o50")), (k(AW, 960, "full"), k(YN, 256, "n3_o50"))]
+    B, n_scenes = scene_bootstrap(persons, hit_sets, pairs)
     os.makedirs(RES, exist_ok=True)
+    B.round(4).to_csv(os.path.join(RES, "zoo_bootstrap.csv"), index=False)
     S.round(4).to_csv(os.path.join(RES, "zoo_summary.csv"), index=False)
     R = pd.DataFrame(rows)
     R.round(4).to_csv(os.path.join(RES, "zoo_recall_vs_distance.csv"), index=False)
@@ -275,6 +341,11 @@ def main():
     print(e.sort_values(["model", "size", "pxdeg"]).round(3).to_string(index=False))
     print("\nC. False positives at the equal-FP point (256 px, three tilings):")
     print(F.round(3).to_string(index=False))
+    print(f"\nD. Scene-level bootstrap ({n_scenes} scenes, 2000 draws, thresholds fixed at the equal-FP point), 95 % "
+          "intervals of recall 0 to 50 m and of paired differences:")
+    print(B[B.quantity.str.startswith("difference")].round(3).to_string(index=False))
+    print("\nUpsampled tiles (network input > native pixels covered):",
+          S[S.upsampled_tile][["model", "size", "tiling", "pxdeg"]].drop_duplicates().to_string(index=False))
     print(f"\nST forward pass per tile (onnxruntime CPU, laptop, MEASURED): {logs['run_log.json']['ms_per_tile_median']} ms")
 
     # ---- figures ----
@@ -289,7 +360,12 @@ def main():
         ax.plot(d.pxdeg, d.recall_at_autoware_fp, color=c, marker=mk, ms=4, label=f"{model}, 256 px")
     for size, mk in ((192, "v"), (320, "^")):
         d = E[(E.model == ST) & (E["size"] == size)].sort_values("pxdeg")
-        ax.plot(d.pxdeg, d.recall_at_autoware_fp, color="#257de0", ls="none", marker=mk, ms=6, label=f"{ST}, {size} px")
+        up = d.upsampled_tile.to_numpy()
+        ax.plot(d.pxdeg[~up], d.recall_at_autoware_fp[~up], color="#257de0", ls="none", marker=mk, ms=6,
+                label=f"{ST}, {size} px")
+        if up.any():
+            ax.plot(d.pxdeg[up], d.recall_at_autoware_fp[up], ls="none", marker=mk, ms=6, markerfacecolor="white",
+                    markeredgecolor="#257de0", label=f"{ST}, {size} px, upsampled tile (no real node)")
     ax.axhline(aw_rec[0.3], color="#191919", lw=1.2, label=f"Autoware YOLOX-s+ 960 px ({aw_rec[0.3]:.2f})")
     ax.set_xlabel("node angular resolution (px/deg)")
     ax.set_ylabel(f"pedestrian recall, 0 to 50 m (IoU 0.3)\nat Autoware's {aw_fp:.2f} false positives per image")

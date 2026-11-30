@@ -43,5 +43,12 @@ Reading the results:
 - "Precision against labelled persons": a box counts as correct if it overlaps a labelled person of any visibility at
   IoU >= 0.3 (lenient), unlabelled people count as false (strict); it is not a strict bound either way.
 - AP is over all distances (step 1 rules), recall over 0 to 50 m.
+- Uncertainty: `../results/zoo_bootstrap.csv` gives 95 % intervals from a scene-level bootstrap (2,000 draws over the
+  9 scenes with labelled pedestrians, thresholds fixed) for recall and paired differences.
+- `upsampled_tile` in `zoo_summary.csv` marks configurations whose network input is larger than the native image
+  pixels its FOV covers (t116 at 320 px, 31.0 px/deg against 24.8 native): no real node would see these pixels.
+- Tilings: t116 is 12 tiles of 256 native px per camera (11.6 deg each, 24.8 px/deg, M03 `nuscenes_detectors.py`).
+  M03's earlier "6 nodes per camera, 23.8 px/deg" result (`nuscenes_node_emulation.py`, variant n6) is a different
+  tiling from a different experiment, not a mismatch.
 Limits: ST's `qdq_int8.onnx` in onnxruntime emulates the int8 TFLite the N6 runs (not bit-identical); person only;
 tiles cut from nuScenes images, not taken by a node sensor; nuScenes mini only.
