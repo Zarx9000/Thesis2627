@@ -23,7 +23,8 @@ Purpose: extends M06 step 2 (zoo_analyse.py) towards a node specification (RQ2) 
               resolution part = Autoware full minus Autoware downscaled; model plus coverage part = Autoware
               downscaled minus node; the model part alone on covered persons. Cross-check: Autoware's pooled curve
               applied to the node's pixel heights (extrapolated where Autoware has few small pedestrians).
-           F. Node specification (DERIVED), per distance band (0-20, 20-35, 35-50 m), because at equal pixel height
+           F. Node specification (DERIVED; pooled curves weight each configuration by its number of persons, so
+              they are a mixture of operating points, not a requirement yet), per distance band (0-20, 20-35, 35-50 m), because at equal pixel height
               far pedestrians are detected less often: the pixel height h_min at which each model's pooled curve in
               that band reaches recall 0.5, Autoware's 0 to 50 m recall and 0.8, and the px/deg that gives a 1.7 m
               pedestrian (ASSUMED) that height at the band's far edge. The 1.7 m is checked against the labels.
@@ -33,9 +34,10 @@ Inputs:  M06 results/zoo_summary.csv (thresholds), data/zoo_cache/*, data/baseli
          autoware_dets_down_f*.csv (optional: part E needs them)}; nuScenes mini tables (camera intrinsics, scenes).
 Outputs: M06 results/zoo_pixel_height.csv (config, bin, n, recall, interval), zoo_pixel_height_collapse.csv,
          zoo_pixel_height_gap.csv, zoo_pixel_height_spec.csv, zoo_pixel_height_by_distance.csv,
+         zoo_pixel_height_fixed_score.csv (per configuration and bin at the fixed score: n, recall, median distance),
          zoo_pixel_height_checks.json;
          figures/zoo_recall_vs_pixel_height.png. Printed tables.
-Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_pixel_height.py   (CPU, minutes)
+Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_pixel_height.py   (CPU, about 35 s, MEASURED)
 """
 import glob
 import json
@@ -212,8 +214,10 @@ def main():
         for k in range(len(EDGES) - 1):
             mk = tgt & r["cov"] & (b == k)
             if mk.sum() >= MIN_N:
-                frows.append(dict(family=model, bin_lo=EDGES[k], bin=f"{EDGES[k]}-{EDGES[k + 1]}",
-                                  recall=float(h[mk].mean())))
+                frows.append(dict(family=model, size=size, tiling=til, score=FIXED[model], bin_lo=EDGES[k],
+                                  bin=f"{EDGES[k]}-{EDGES[k + 1]}", n=int(mk.sum()), recall=float(h[mk].mean()),
+                                  dist_median_m=float(np.median(persons.dist_m.to_numpy()[mk]))))
+    pd.DataFrame(frows).round(4).to_csv(os.path.join(RES, "zoo_pixel_height_fixed_score.csv"), index=False)
     Cf = (pd.DataFrame(frows).groupby(["family", "bin_lo", "bin"]).recall
           .agg(configs="count", recall_min="min", recall_max="max").reset_index())
     Cf["spread"] = Cf.recall_max - Cf.recall_min

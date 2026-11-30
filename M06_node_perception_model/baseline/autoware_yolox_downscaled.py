@@ -21,8 +21,8 @@ Outputs: M06_node_perception_model/data/baseline_cache/autoware_dets_down_f{f}.c
 Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/baseline/autoware_yolox_downscaled.py --check 20
          M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/baseline/autoware_yolox_downscaled.py [--factors 0.48 0.32 0.16]
          --check runs f = 1.0 on N images and compares with the step 1 cache (must match: same code path).
-         CPU only; about 32 min per factor for 2,424 images at step 1 speed (MEASURED), at most about 1.6 h for three
-         factors (the 20-image check ran faster than that, so the actual time is logged per factor).
+         CPU only; 22.0 to 23.7 min per factor for 2,424 images, about 68 min for three factors (MEASURED,
+         2026-11-30, autoware_dets_down_run_log.json).
 """
 import argparse
 import json
