@@ -10,6 +10,30 @@ step 4.
 
 ## Log
 
+### 2026-11-30: FP budget per vehicle and the two probes (what "model" is made of)
+
+New: `zoo/zoo_fp_budget.py`, `zoo/probes_nuscenes.py` (Autoware's YOLOX-s+ on the native 256 px node tiles in a
+3 x 3 mosaic, CPU 50 min; YOLO11n FP32 on the same tiles, GPU, TF32 off, 2.3 min), `zoo/probes_analyse.py`.
+Pedestrians, nuScenes mini, thresholds chosen on the evaluation frames (P5); intervals scene bootstrap 95 %.
+- Gap chain at n3_o50, 0 to 50 m, equal FP per camera image (MEASURED, `results/probes_chain.csv`): of the +0.186
+  (0.123 to 0.235) between Autoware and YOLO11n int8, pixel information 0.000, network input 960 upsampled to 256
+  native +0.052 (0.040 to 0.061; includes the stricter threshold that tiles need), capacity and training (Autoware
+  to YOLO11n FP32 on the same tiles) +0.115 (0.060 to 0.154), quantisation +0.019 (0.011 to 0.024). n1: pixels
+  +0.191, input +0.017 (-0.039 to 0.059), capacity and training +0.192, int8 +0.015. "Model" is mostly capacity and
+  training; int8 costs about 0.02; a larger node input can recover part of the 0.05.
+- FP budget per vehicle (`results/zoo_fp_budget*.csv`): the rig makes 6 x 0.46 = 2.76 FP per frame (DERIVED from
+  step 2); with each of N nodes at 2.76 / N, the refitted YOLO11n plateau is 0.78 (N = 12), 0.77 (18), 0.755 (24),
+  0.74 (32), 0.72 (43); ST 0.67 to 0.57 for N = 12 to 43 (MEASURED fits). The 0.67 of the per-camera rule came from very strict
+  thresholds on the many-tile layouts.
+- Layout consistency in M03 (`analytic/p2_curve_swap.py`, `results/analytic/p2_fp_budget_layout.csv`, urban_50,
+  full-image target, DERIVED): at X = 0 no N is consistent (the curve for 12 nodes needs 24, for 18 needs 42, from
+  24 on the side sectors fail); at X = 0.05 a 1x layout of 42 nodes is consistent with the curve for 43. The
+  deployable ST model is consistent nowhere. Under D4 the node is a near miss, not a clear failure, once false
+  positives are counted per vehicle.
+- Limits: tiles of nuScenes cameras stand in for nodes with their own optics (FP rate per node ASSUMED to transfer);
+  duplicates of one person by two nodes not counted as FP (central merger assumed); Autoware's NMS runs over the
+  whole mosaic (header); single-frame, no tracking; person only.
+
 ### 2026-11-30: decision D4 (X) taken: X = 0 against Autoware
 
 The author chose X = 0 against Autoware's absolute per-frame recall of fully visible pedestrians per sector (plan

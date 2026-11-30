@@ -1,0 +1,15 @@
+tiling,link,from,to,recall_drop,ci95_low,ci95_high
+n1,pixel information,Autoware full|full,Autoware downscaled|n1,0.1912,0.1397,0.24
+n1,network input (960 upsampled -> 256 native),Autoware downscaled|n1,Autoware on 256 px tiles|n1,0.0167,-0.0386,0.0591
+n1,capacity and training (Autoware -> YOLO11n FP32),Autoware on 256 px tiles|n1,YOLO11n FP32|n1,0.192,0.1364,0.237
+n1,quantisation (FP32 -> int8),YOLO11n FP32|n1,YOLO11n int8|n1,0.015,0.0085,0.022
+n1,total (Autoware full -> YOLO11n int8),Autoware full|full,YOLO11n int8|n1,0.4149,0.3319,0.4734
+n3_o50,pixel information,Autoware full|full,Autoware downscaled|n3_o50,0.0003,-0.0081,0.0093
+n3_o50,network input (960 upsampled -> 256 native),Autoware downscaled|n3_o50,Autoware on 256 px tiles|n3_o50,0.0523,0.0404,0.0611
+n3_o50,capacity and training (Autoware -> YOLO11n FP32),Autoware on 256 px tiles|n3_o50,YOLO11n FP32|n3_o50,0.1151,0.0603,0.1539
+n3_o50,quantisation (FP32 -> int8),YOLO11n FP32|n3_o50,YOLO11n int8|n3_o50,0.0187,0.0107,0.024
+n3_o50,total (Autoware full -> YOLO11n int8),Autoware full|full,YOLO11n int8|n3_o50,0.1864,0.1229,0.2348
+t116,tiling and network input (full image -> 256 px native tiles; tiles have more pixels than 0.6 x),Autoware full|full,Autoware on 256 px tiles|t116,0.1488,0.0914,0.2161
+t116,capacity and training (Autoware -> YOLO11n FP32),Autoware on 256 px tiles|t116,YOLO11n FP32|t116,0.054,-0.0272,0.1011
+t116,quantisation (FP32 -> int8),YOLO11n FP32|t116,YOLO11n int8|t116,0.0158,0.0069,0.0311
+t116,total (Autoware full -> YOLO11n int8),Autoware full|full,YOLO11n int8|t116,0.2186,0.1635,0.2586

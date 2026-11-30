@@ -1,0 +1,13 @@
+detector,tiling,threshold,fp_per_image,recall_0_50
+Autoware full,full,0.35,0.4596,0.666
+Autoware downscaled,n1,0.2698,0.4596,0.4748
+Autoware on 256 px tiles,n1,0.271,0.4596,0.4581
+YOLO11n FP32,n1,0.059,0.4575,0.2661
+YOLO11n int8,n1,0.075,0.4109,0.2511
+Autoware downscaled,n3_o50,0.3441,0.4596,0.6657
+Autoware on 256 px tiles,n3_o50,0.428,0.4587,0.6134
+YOLO11n FP32,n3_o50,0.138,0.4554,0.4983
+YOLO11n int8,n3_o50,0.157,0.4501,0.4796
+Autoware on 256 px tiles,t116,0.488,0.4596,0.5173
+YOLO11n FP32,t116,0.291,0.4592,0.4632
+YOLO11n int8,t116,0.328,0.4517,0.4474

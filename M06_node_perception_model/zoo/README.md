@@ -11,6 +11,9 @@ of nuScenes mini, against Autoware (step 1) on identical pixels. This is the "be
 | [`zoo_analyse.py`](zoo_analyse.py) | analysis: pedestrian recall per distance bin and per px/deg, relative to Autoware, with precision, false positives per image and AP; writes `../results/zoo_*` and `../figures/zoo_*` | CPU, a few minutes |
 | [`zoo_pixel_height.py`](zoo_pixel_height.py) | analysis: recall against the pedestrian's height in pixels of information, per configuration and pooled per model; collapse check at equal FP and at a fixed score; gap to Autoware split into resolution and model using Autoware on downscaled images (`../baseline/autoware_yolox_downscaled.py`); node specification per distance band; writes `../results/zoo_pixel_height*` and `../figures/zoo_recall_vs_pixel_height.png` | CPU, about 35 s (MEASURED) |
 | [`zoo_detect_curves.py`](zoo_detect_curves.py) | fits recall-vs-pixels curves in M03's format (M03's fitter and selection rule) for the node models at equal FP, YOLO11n at 0.25 (reproduces M03's curve) and Autoware's YOLOX as the reference; writes `../results/detect_model_m06.json`, used by `M03_offline_analysis/analytic/p2_curve_swap.py` | CPU, about 18 s (MEASURED) |
+| [`zoo_fp_budget.py`](zoo_fp_budget.py) | analysis: node threshold, recall and refitted curve at an equal FP budget per vehicle (rig FP / N per node) for N = 6 to 96; writes `../results/zoo_fp_budget*.csv`, the curves feed M03 `analytic/p2_curve_swap.py` | CPU, about 1 min (MEASURED) |
+| [`probes_nuscenes.py`](probes_nuscenes.py) | runner: `--autoware-tiles` runs Autoware's YOLOX-s+ on the 256 px node tiles at native size (3 x 3 mosaic on its 960 px input); `--y11n-fp32` runs YOLO11n FP32 on the same tiles (GPU, TF32 off); caches in `../data/zoo_cache/` | CPU 50 min / GPU about 3 min (MEASURED) |
+| [`probes_analyse.py`](probes_analyse.py) | analysis: splits the gap to Autoware per tiling into pixel information, network input, capacity and training, quantisation (paired scene bootstrap); writes `../results/probes_*.csv` | CPU, about 25 s (MEASURED) |
 | [`zoo_distance_test.py`](zoo_distance_test.py) | analysis: at equal pixel height, are far pedestrians detected less often? (A) Autoware at four image scales, one threshold, no tiles; (B) within one configuration, far half minus near half of each pixel bin, scene bootstrap; writes `../results/zoo_distance_test_*.csv` | CPU, about 11 s (MEASURED) |
 
 ```
@@ -22,6 +25,10 @@ M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_analyse.py
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_pixel_height.py   # after zoo_analyse.py and the downscaled runs
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_distance_test.py
+M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_fp_budget.py            # then M03 analytic/p2_curve_swap.py
+M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/probes_nuscenes.py --y11n-fp32
+M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/probes_nuscenes.py --autoware-tiles   # not in parallel with the line above
+M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/probes_analyse.py
 ```
 
 Pre- and post-processing follow ST's zoo config and `stm32ai-modelzoo-services` (RGB, /255; YOLOv2-style decode with

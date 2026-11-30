@@ -17,15 +17,20 @@ Purpose: r1_requirement_layout.py sizes node layouts from a recall-vs-pixels cur
                     comes from Autoware's curve on full images (primary: the rig sees full images) and, as a
                     sensitivity, from the curve pooled with the downscaled images (more small-pixel data). A node
                     curve whose plateau is below T cannot meet the sector with any lens.
-         Caveats: node curves at an equal-FP threshold per camera image, so N nodes give about N / 6 times the rig's
-         false positives (not counted here); thresholds chosen on the evaluation frames (P5); single-frame recall,
+         Equal FP per vehicle (M06 zoo_fp_budget.py): for each N on a grid, the node curve refitted at a threshold
+         that gives each node rig FP / N; the layout is consistent when the solver, with that curve, needs at most N
+         nodes (urban_50, X = 0 and 0.05, full-image target).
+         Caveats: the main node curves are at an equal-FP threshold per camera image, so N nodes give about N / 6
+         times the rig's false positives (the per-vehicle check above addresses this); thresholds chosen on the evaluation frames (P5); single-frame recall,
          no tracking; pedestrians only, nuScenes mini, fully visible (80 to 100 %) persons.
          Requirement sets, lens catalogue, pedestrian height (1.75 m) and overlap as in r1 (all ASSUMED there).
 Inputs:  configs/sensor_configs.yaml (requirements, lens catalogue); results/calibration/detect_model_nuscenes.json
-         (M03 curves); ../M06_node_perception_model/results/detect_model_m06.json (M06 curves).
+         (M03 curves); ../M06_node_perception_model/results/detect_model_m06.json (M06 curves) and
+         zoo_fp_budget_plateau.csv (curves at an equal FP budget per vehicle; optional).
 Outputs: results/analytic/p2_curve_swap.csv (one row per curve, criterion, requirement, overlap: nodes or
          "infeasible", sectors that fail), results/analytic/p2_rig_recall.csv (per sector: the rig's range and
-         absolute recall under each reference curve). Printed tables. r1's own outputs are not touched.
+         absolute recall under each reference curve), results/analytic/p2_fp_budget_layout.csv (the per-vehicle
+         consistency check). Printed tables. r1's own outputs are not touched.
 Usage:   M03_offline_analysis/.venv/Scripts/python.exe M03_offline_analysis/analytic/p2_curve_swap.py
 """
 import json
@@ -43,13 +48,14 @@ import common as cm                                                         # no
 from r1_requirement_layout import solve                                    # noqa: E402
 
 M06_CURVES = os.path.join(os.path.dirname(cm.ROOT), "M06_node_perception_model", "results", "detect_model_m06.json")
+M06_FP_BUDGET = os.path.join(os.path.dirname(cm.ROOT), "M06_node_perception_model", "results", "zoo_fp_budget_plateau.csv")
 RIG = {"forward": (64.6,), "front-left": (64.6,), "front-right": (64.6,), "rear": (89.3,)}   # nuScenes camera HFOV
 MARGINS = (0.0, 0.05, 0.10, 0.20)
 
 
 def h_for(p, m):
     """Network pixels at which the curve reaches ABSOLUTE recall p (None if p >= plateau)."""
-    if p >= m["pmax"]:
+    if p >= m["pmax"] or not m["b"] > 0:                                  # unreachable, or a degenerate fit
         return None
     return math.exp((math.log(p / (m["pmax"] - p)) - m["a"]) / m["b"])
 
@@ -132,12 +138,38 @@ def main():
         assert len(ref) == 1 and int(ref.nodes.iloc[0]) == int(r.nodes), f"r1 not reproduced: {r}"
     print("check: the M03 curve under r1's relative criteria reproduces r1_requirement_layout.csv")
 
+    # equal FP budget per VEHICLE (M06 zoo_fp_budget.py): node curve fitted at a per-node budget of rig FP / N; a
+    # layout is consistent when the solver needs at most N nodes with that curve (urban_50, absolute X = 0 and 0.05,
+    # full-image target)
+    fb = pd.read_csv(M06_FP_BUDGET) if os.path.exists(M06_FP_BUDGET) else None
+    if fb is None:
+        print(f"note: {M06_FP_BUDGET} not found; per-vehicle check skipped (p2_fp_budget_layout.csv not refreshed)")
+    cons = []
+    if fb is not None:
+        req = cfg["requirements"]["urban_50"]
+        tgt = {s["name"]: float(RG[(RG.requirement == "urban_50") & (RG.sector == s["name"]) &
+                                   (RG.reference == targets["full"])].recall_abs.iloc[0]) for s in req["sectors"]}
+        for r in fb.itertuples():
+            m = dict(a=r.a, b=r.b, pmax=r.plateau)
+            for x in (0.0, 0.05):
+                for overlap in (1, 2):
+                    n, mix, failed = per_sector_solve(req, {k: h_for(t - x, m) for k, t in tgt.items()}, overlap, lenses)
+                    cons.append(dict(model=r.model, budget_nodes=r.nodes, plateau=r.plateau, margin_x=x, overlap=overlap,
+                                     nodes_needed=n if not failed else None, failed_sectors=", ".join(failed),
+                                     consistent=(not failed) and n <= r.nodes,
+                                     mix=", ".join(f"{c} x {l:g} deg" for l, c in sorted(mix.items())) if not failed else ""))
+        C = pd.DataFrame(cons)
+        C.to_csv(os.path.join(out, "p2_fp_budget_layout.csv"), index=False)
+
     pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 70)
+    if cons:
+        print("\nEqual FP per vehicle: node count needed with the curve fitted at a budget of rig FP / N (urban_50):")
+        print(C.drop(columns="mix").round(3).to_string(index=False))
     print("\nConventional 6-camera rig per sector (range ASSUMED in r1; recall MEASURED curves):")
     print(RG.round(2).to_string(index=False))
     print("\nNode counts (None = some sector cannot be met by any lens):")
     print(D.drop(columns="mix").to_string(index=False))
-    print(f"written: {out}/p2_curve_swap.csv, p2_rig_recall.csv")
+    print(f"written: {out}/p2_curve_swap.csv, p2_rig_recall.csv" + (", p2_fp_budget_layout.csv" if cons else ""))
 
 
 if __name__ == "__main__":
