@@ -16,6 +16,10 @@ Source: `M05_carla_node_layouts/docs/PREREGISTRATION.md` (Arms), `docs/NIGHT1_RE
 | Cb | crops in turn: 25 crops from 15 camera modules | 25 crops | same | 10 to 15 Hz per crop |
 | NOCAM, ORACLE-CAM, REF-real, C90-emu | Autoware tier only: no camera, perfect camera boxes, Autoware's YOLOX on rendered REF images, node boxes from the emulator | | | |
 
+Detector caveat: in Tiers 1 and 2, REF runs YOLO11n at 1280 px, not Autoware's YOLOX-s+ at 960 px; the same
+reference mismatch was fixed offline in M06 (Autoware's detector as reference, pedestrians). Tier 3 REF-real uses
+Autoware's YOLOX.
+
 ## 2. The tests (missions)
 
 Three tiers. The first two do not use Autoware; they isolate the camera layout.
@@ -53,6 +57,11 @@ behind parked cars, 20 / 40 / 60 km/h).
   studies.
 - Further fidelity fixes (A14, 20 Nov, same for every arm): LiDAR and cameras synchronised at 10 Hz, so that the
   camera-LiDAR fusion pairs messages correctly; before that, `roi_cluster_fusion` labelled about 5 % of samples.
+
+Mission success, stated plainly: the only closed-loop result so far is Tier 2, a simple AEB controller with 2 seeds,
+not Autoware driving a route. The node arms have not run in Autoware yet, so there is no end-to-end mission result
+for the nodes. Whether end-to-end testing belongs to track 1 or to track 2 (Kian) is still an open question to the
+supervisors.
 
 ## 5. State of the Autoware tier (for honesty in the reply)
 

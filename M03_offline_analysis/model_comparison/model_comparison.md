@@ -1,20 +1,21 @@
 # STM32N6 vs Autoware camera detectors: preliminary comparison (DRAFT, 2026-11-30)
 
-**Message (preliminary).** The detection network of a 2023 TIER IV YOLOX-S+-Opt model (960 px, about 51 GMACs; it
-matches the detection part of Autoware's current default in params and GMACs, same network not confirmed, note j) runs
-in 10.05 ms per frame on a Jetson AGX Xavier GPU, int8 (SOURCED [10]), and in 4.1 ms on a Jetson AGX Orin GPU
-(SOURCED [10], GPU/DLA mapping to verify, network only ASSUMED; note j). The two node detectors profiled that fit the
-33.3 ms budget on the STM32N6 need 0.196 to 0.52 GMACs (MEASURED) and take 9.42 to 26.39 ms (SOURCED [4]; YOLOX-nano
-d033, YOLO11n). Both sides meet the budget per frame (not a sustained throughput for several cameras); the difference
-is in compute per frame (about 100x to 260x, DERIVED) and in pixels per degree (14.9 vs 4.0 px/deg with one node per
-camera, DERIVED). Accuracy is compared for pedestrians only (note f, M06): on the same nuScenes mini frames Autoware's
-detector finds 0.67 of pedestrians at 0 to 50 m, the node models as they are 0.25 to 0.48 (YOLO11n int8) and 0.18 to
-0.39 (ST YOLOX-nano int8) at 256 px, depending on the number of nodes per camera (MEASURED, pilot-level, note f). The
-zoo models detect 1 class (person, COCO), Autoware's 8. The
-open question is therefore whether a model of zoo size detects road users well enough at the angular resolution the
-node layout gives it.
-Reference caveat: Autoware runs at 960 px, 14.9 px/deg on the nuScenes front camera (DERIVED), while the node tile
-results so far used YOLO11n at 1280 px as reference (interim plan test P4).
+**Message (preliminary).** Accuracy, not latency, is the gap. On the same nuScenes mini frames (pedestrians only,
+note f) Autoware's detector finds 0.67 of pedestrians at 0 to 50 m, while the node models as they are (COCO person,
+int8, 256 px, not fine-tuned) find 0.25 to 0.48 (YOLO11n) and 0.18 to 0.39 (ST YOLOX-nano), depending on the number
+of nodes per camera (MEASURED, pilot-level; Autoware ran FP32 in onnxruntime, not its deployed TensorRT int8).
+Latency per frame is met on both sides: the node detectors need 0.196 to 0.52 GMACs (MEASURED) and take 9.42 to
+26.39 ms on the STM32N6 (SOURCED [4]; own board runs 9.70 to 20.13 ms, MEASURED, note e), within the 33.3 ms budget
+(ASSUMED target of 30 fps); the TIER IV YOLOX-S+-Opt detection network (about 51 GMACs; it matches the detection part
+of Autoware's current default in params and GMACs, same network not confirmed, note j) takes 10.05 ms on a Jetson AGX
+Xavier GPU, int8 (SOURCED [10]). Compute per frame differs by about 100x to 260x (DERIVED); per vehicle and second,
+35 nodes x 0.52 GMACs x 30 Hz = 546 GMAC/s on the nodes against 6 cameras x 51.07 GMACs x 30 Hz = 9,193 GMAC/s on
+one central computer (DERIVED, detection part only, every node and camera at 30 Hz ASSUMED). Pixels per degree also
+differ: 14.9 vs 4.0 px/deg with one node per camera (DERIVED). The zoo models detect 1 class (person, COCO),
+Autoware's 8. The open question is therefore whether a model of zoo size, fine-tuned on driving data, detects road
+users well enough at the angular resolution the node layout gives it.
+Reference caveat: Autoware runs at 960 px, 14.9 px/deg on the nuScenes front camera (DERIVED); the earlier node tile
+results used YOLO11n at 1280 px as reference (interim plan test P4, now replaced by Autoware in note f).
 
 Question asked (promotor, 29 Nov 2026): a table of models tested on the STM32N6 next to the ones that run with Autoware,
 for a preliminary assessment. Each side is shown on its own class of hardware: Autoware's detector on Jetson boards of

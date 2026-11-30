@@ -48,6 +48,10 @@ Developer Cloud benchmark CSVs of 26 Nov (STM32N6570-DK) added to `model_compari
 9.70 ms, 320 px 13.51 ms, d050 256 px 20.13 ms, 0.1 to 3.0 % above the zoo, 800 MHz (MEASURED / DERIVED); memory
 reading in `deployment_pipeline_and_memory.md` (link below). Model comparison: note f with M06's same-data pedestrian
 recall, message and conclusions name the accuracy gap, note c reconciles the 20 GMAC/s, figures rebuilt (reviewer).
+Promotor-style review of the 4 Dec material: message now leads with the accuracy gap and a per-vehicle compute
+total (DERIVED); the two CPU Resize ops located in the PAFPN neck (MEASURED, graph), so a 256 px sensor does not
+remove them; block diagram marks planned blocks and shows the node internals; CARLA note states the YOLO11n reference
+and the missing end-to-end result; claims list records the gaps (no cost figure, RQ list, track scope).
 Fact sheets for the 4 Dec report and the interim draft (deployment and memory, CARLA week 8, block diagram, candidate
 claims P-a to P-e): [`research_notes/Interim inputs 2026-11-30/`](research_notes/Interim%20inputs%202026-11-30/README.md).
 

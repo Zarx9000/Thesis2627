@@ -51,8 +51,22 @@ N6, deploy with ST's application code on an own DK [S1], [S3].
   d033_w025 884.91 KiB x 30 = about 26 MiB/s; d050_w040 2414.64 KiB x 30 = about 71 MiB/s. The XSPI bandwidth of the
   DK is not sourced here, so whether this costs latency is open.
 
+## 3b. The two Resize layers on the CPU (week-8 remark)
+
+- Where they are (MEASURED, graph of `st_yoloxn_d033_w025_256_qdq.onnx`, zoo commit 1423c78): exactly 2 Resize ops,
+  `Resize__1400` and `Resize__1451`, both inside the PAFPN neck (inputs `pafpn_c3p4_fpn` and `pafpn_c3p3_fpn`): the
+  2x upsampling of feature maps in the feature pyramid. The graph has 114 Conv, 16 Concat, 7 Add, 3 MaxPool, 2 Resize.
+- So they are not the input scaling: a sensor that outputs 256 x 256 directly does not remove them.
+- Options to check (not tested): replace the nearest-neighbour upsampling by an operator the Neural-ART NPU runs
+  (for example a transposed convolution or a depth-to-space rearrangement), retrain, and compare the latency; or ask
+  Maarten Vandersteegen about vectorising the CPU kernel, as the promotor suggested. The 16 to 24 % share is still
+  untraceable (unsaved report, section 2).
+
 ## 4. What the promotor's question needs, and what is open
 
+- The week-8 question assumed the weights are read from external memory. The 26 Nov CSVs do not show that: they put
+  weights and activations in internal RAM. If the logbook said otherwise, say that the earlier reading was not
+  supported by the saved runs.
 - Answer in short (for the author to phrase): the N6 has no internal flash, so weights are stored externally; in the
   Developer Cloud benchmarks they were counted in internal RAM (latency within 3 % of the zoo); whether a deployed
   node keeps them in internal RAM or reads them from flash is a compiler memory-pool choice.

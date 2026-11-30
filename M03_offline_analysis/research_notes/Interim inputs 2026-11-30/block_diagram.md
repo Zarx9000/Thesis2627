@@ -49,9 +49,9 @@ flowchart LR
 flowchart LR
   subgraph Nodes["N smart camera nodes (MCU/MPU + NPU, device not chosen)"]
     SENS["low-res sensor<br/>256 px class"]
-    NDET["int8 detector<br/>8 Autoware classes"]
-    NFS["free-space head<br/>boundary per column (D3 open)"]
-    NTL["traffic-light service<br/>crop or state on request"]
+    NDET["int8 detector<br/>today: 1 class (COCO person)<br/>planned: 8 Autoware classes"]
+    NFS["PLANNED: free-space head<br/>boundary per column (D3 open)"]
+    NTL["PLANNED: traffic-light service<br/>crop or state on request"]
     SENS --> NDET
     SENS --> NFS
     SENS --> NTL
@@ -66,7 +66,7 @@ flowchart LR
     PLAN["prediction, planning, control"]
     ROI["map-based TL ROI request"]
   end
-  NDET -- "2D boxes + class + score<br/>about 1 KB/frame (DERIVED)" --> RF
+  NDET -- "2D boxes + class + score<br/>about 1 KB/frame (ASSUMED)" --> RF
   NFS -- "free-space boundary" --> OCC
   NTL -- "state or crop" --> PLAN
   ROI -- "ROI request" --> NTL
@@ -78,7 +78,29 @@ flowchart LR
   RAD -- "radar objects" --> MERGE
   MERGE --> PLAN
   OCC --> PLAN
+  classDef planned stroke-dasharray: 5 5
+  class NFS,NTL planned
 ```
+
+Dashed blocks are planned (M06 steps 4 and 5), not built.
+
+## 2b. Inside one node (detector path as benchmarked; device not chosen, STM32N6 as candidate)
+
+```mermaid
+flowchart LR
+  S["image sensor<br/>RAW, 256 px class"] -- "RAW Bayer" --> ISP["ISP<br/>(on chip on the N6 class)"]
+  ISP -- "RGB 256x256x3, uint8" --> NPU["NPU: int8 detector<br/>114 Conv (ST YOLOX-nano d033)"]
+  NPU <-- "2 feature maps" --> CPU1["CPU: 2 Resize ops<br/>(PAFPN upsampling)"]
+  NPU -- "raw head outputs, int8" --> POST["CPU: decode + NMS"]
+  POST -- "boxes, class, score" --> SER["serialise"]
+  SER -- "object list" --> LINK["link to central<br/>(bus open)"]
+  W[("external NOR flash<br/>weights at rest")] -. "boot / memory-mapped" .-> NPU
+```
+
+Benchmarked span: the network on NPU and CPU (execution engine "NPU/MCU" in the zoo README; 9.70 ms for d033 at 256 px,
+MEASURED, Developer Cloud). Not measured: sensor
+readout, ISP, decode, NMS, serialisation, link. The N6 camera pipeline with ISP (up to 5 Mpixel at 30 fps) is SOURCED only via a mirror of the reference manual
+RM0486 (`../Node device throughput/node_device_throughput.md`, to verify).
 
 Bus between nodes and the central unit: open (author's position CAN FD / automotive Ethernet; promotor suggests SPI,
 UART or similar for box outputs, wk3). The diagram shows the data, not the physical link.
