@@ -12,26 +12,33 @@ step 4.
 ### 2026-11-30: step 2, node models as they are at node px/deg (pedestrians)
 
 ST's st_yoloxn d033_w025 (COCO person, `qdq_int8.onnx` from zoo commit 1423c78, Git LFS, sha256 checked) and M03's
-YOLO11n int8 (re-run on the same tiles down to score 0.05; at 0.25 and above it reproduces M03's cache exactly) on the
+YOLO11n int8 (re-run on the same tiles down to score 0.05; at 0.25 and above it matches M03's cache, 20,477
+detections, same counts per image and tiling, boxes within 0.001 px: `results/zoo_checks.json`) on the
 M03 node tiles of all 2,424 images: 256 px on 8 tilings (4.0 to 24.8 px/deg), ST also at 192 and 320 px on n1,
 n3_o50, t116. ST decode as ST's services code (one anchor 0.5, score = objectness); the alternative objectness x
 sigmoid(class) gave AP 0.38 vs 0.40 (n3_o50) and 0.32 vs 0.35 (t116) on 300 images (MEASURED,
 `results/zoo_score_variant.csv`), so ST's choice is kept.
 At fixed scores the ST model fires often: at 256 px, 13 to 29 false positives per image at score 0.25 and 5 to 8 at
 0.5 (after cross-tile NMS; precision against labelled persons 0.06 to 0.09 and 0.14 to 0.18). At the equal-FP point
-below, 76 to 79 % of ST's false positives overlap no labelled person (IoU < 0.1) and extra boxes on labelled persons
-are rare (0.02 to 0.04 per image; `results/zoo_fp_breakdown.csv`): the false positives are unlabelled people or false
-alarms (not separable here), not duplicates.
+below (ST threshold about 0.89), few extra boxes sit on labelled persons (0.02 to 0.04 per image) and 76 to 79 % of
+ST's false positives overlap no labelled person (IoU < 0.1; `results/zoo_fp_breakdown.csv`): unlabelled people, their
+duplicates or false alarms, not separable here; 21 to 24 % overlap a labelled person only partly (IoU 0.1 to 0.3).
+This says nothing about the many false positives at score 0.25.
 Main comparison, at an equal-FP operating point (lowest threshold with at most Autoware's 0.46 FP per image; FP
-reached 0.37 to 0.46; threshold chosen on the evaluation frames, P5 caveat), pedestrian recall 0 to 50 m, IoU 0.3,
+reached 0.37 to 0.46, so node recall is a lower bound at Autoware's FP; threshold chosen on the evaluation frames,
+P5 caveat), pedestrian recall 0 to 50 m, IoU 0.3,
 visibility >= 2 (MEASURED): YOLO11n int8 256 px 0.25 (n1, 4.0 px/deg) to 0.48 (n3, 11.9 px/deg), 0.72 of Autoware's
-0.67; ST 256 px 0.18 to 0.39; ST 320 px n3_o50 0.46 (14.9 px/deg, 0.69 of Autoware). YOLO11n int8 is better than ST's
-YOLOX-nano at the same input size (n3_o50: 0.48 vs 0.39). More tiles at the same input size lower recall at equal FP
+0.67; ST 256 px 0.18 to 0.39; ST 320 px n3_o50 0.46 (14.9 px/deg, 0.69 of Autoware). In this setup YOLO11n int8 is
+better than ST's YOLOX-nano at the same input size (n3_o50: 0.48 vs 0.39). These equal-FP ratios supersede step 1's
+fixed-score ratios (t116 int8 0.80, n1 0.23 of Autoware; now t116 0.67, n1 0.38 for YOLO11n): use these in the report. More tiles at the same input size lower recall at equal FP
 (t116 vs n3_o50: ST 256 px 0.33 vs 0.39, ST 320 px 0.33 vs 0.46, YOLO11n 0.45 vs 0.48); a larger input at the same
-tiling raises it (ST n3_o50: 0.28 / 0.39 / 0.46 at 192 / 256 / 320 px). AP over all distances and all sizes and
-tilings (IoU 0.3): ST 0.10 to 0.46, YOLO11n 0.20 to 0.46, Autoware 0.65.
+tiling raises it (ST n3_o50: 0.28 / 0.39 / 0.46 at 192 / 256 / 320 px). AP over all distances (IoU 0.3): ST 0.10 to
+0.46 (all 14 configurations), YOLO11n 0.20 to 0.46 (8 tilings at 256 px), Autoware 0.65.
 Limits: ST's ONNX in onnxruntime emulates the N6 TFLite (not bit-identical); YOLO11n int8 is M03's own ORT
-quantisation, not an ST deployment; person only; nuScenes mini; tiles are crops of nuScenes images.
+quantisation, not an ST deployment; per-tile NMS differs (ST: IoU 0.5, at most 100 boxes; YOLO11n: Ultralytics
+predict default, IoU 0.5, at most 300 boxes); the fixed-score recall uses pooled boxes before cross-tile NMS (as M03),
+the equal-FP recall boxes after it; person only; nuScenes mini; tiles are crops of nuScenes images. Checks (YOLO11n
+vs M03 cache, curve vs direct matching, identical) in `results/zoo_checks.json`.
 Code review (medium, twice) and reviewer agent: fixes applied (YOLO11n re-run, tie-exact equal-FP cut, FP breakdown,
 variant test in the runner, wording).
 Detail: [`zoo/README.md`](zoo/README.md), `results/zoo_summary.csv`, `results/zoo_fp_breakdown.csv`,

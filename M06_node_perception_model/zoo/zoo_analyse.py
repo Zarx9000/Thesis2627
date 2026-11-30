@@ -21,8 +21,9 @@ Purpose: M06 plan step 2. Person group only (the ST model detects only persons).
              person, or no labelled person (IoU < 0.1); and the extra boxes per image on labelled persons.
          px/deg = network width / node FOV, from M03's tilings (nuScenes front camera HFOV 64.6 deg), DERIVED.
 Inputs:  M06 data/zoo_cache/{st_yoloxn_dets.csv, run_log.json, y11n_int8_dets.csv, y11n_run_log.json};
-         data/baseline_cache/{gt.csv, autoware_dets.csv, run_log.json}.
-Outputs: M06 results/zoo_summary.csv, zoo_recall_vs_distance.csv, zoo_fp_breakdown.csv;
+         data/baseline_cache/{gt.csv, autoware_dets.csv, run_log.json}; M03 data/emulation_cache/preds.npy (check).
+Outputs: M06 results/zoo_summary.csv, zoo_recall_vs_distance.csv, zoo_fp_breakdown.csv, zoo_checks.json (YOLO11n
+         re-run vs M03's cache; equal-FP curve vs direct matching);
          figures/zoo_recall_vs_pxdeg.png, figures/zoo_recall_vs_distance.png. Printed tables.
 Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_analyse.py   (CPU, a few minutes)
 """
@@ -154,8 +155,34 @@ def precision_fp(persons, d, n_img):
     return (float(t[:, 2].mean()) if len(t) else None), float((1 - t[:, 2]).sum() / n_img)
 
 
+def check_y11n_against_m03(yn):
+    """The YOLO11n int8 re-run at score >= 0.25 against M03's own cache (det 2 = y11n_int8, persons, tilings 0 to 7):
+    detections per (image, tiling) and box coordinates. Returns a dict for results/zoo_checks.json."""
+    from nuscenes_detectors import CACHE as M03_CACHE                    # M03 emulation cache, read only
+    P = np.load(os.path.join(M03_CACHE, "preds.npy"))
+    m3 = pd.DataFrame(P, columns=["img", "det", "til", "tile", "x", "y", "w", "h", "score", "group"])
+    m3 = m3[(m3.det == 2) & (m3.group == 0) & (m3.til < len(TILE_W))].copy()
+    m3["score"] = m3.score.round(3)                                       # same rounding as the new cache
+    m3 = m3[m3.score >= 0.25]
+    new = yn[(yn.score >= 0.25) & (yn.til < len(TILE_W))]
+    a = new.groupby(["img", "til"]).size()
+    b = m3.groupby(["img", "til"]).size()
+    b.index = b.index.set_levels([b.index.levels[0].astype(int), b.index.levels[1].astype(int)])
+    same_counts = a.sort_index().equals(b.sort_index())
+    k = ["img", "til", "tile"]
+    m3 = m3.astype({"img": int, "til": int, "tile": int})
+    order = k + ["x", "y"]                                                # by position: scores tie at 3 decimals
+    na = new.loc[new.round({"x": 2, "y": 2}).sort_values(order).index].reset_index(drop=True)
+    mb = m3.loc[m3.round({"x": 2, "y": 2}).sort_values(order).index].reset_index(drop=True)
+    max_dx = float(np.abs(na[XYWH].to_numpy() - mb[XYWH].to_numpy()).max()) if same_counts else None
+    return dict(new_detections_ge_025=int(len(new)), m03_detections=int(len(m3)), same_counts_per_image_and_tiling=bool(same_counts),
+                max_abs_box_difference_px=max_dx, note="new cache stored to 3 decimals, M03 cache float32")
+
+
 def main():
     persons, aw, zoo, yn, logs, n_img = load()
+    y11n_check = check_y11n_against_m03(yn)
+    print(f"YOLO11n re-run vs M03 cache (>= 0.25): {y11n_check}")
     vis = (persons.vis >= 2).to_numpy()
     print(f"{int(vis.sum())} labelled pedestrians (visibility >= 2) in {n_img} images")
     rows, summ = [], []
@@ -184,7 +211,7 @@ def main():
     for iou in IOUS:
         S[f"rel_autoware_iou{iou}"] = S[f"recall_0_50_iou{iou}"] / aw_rec[iou]
 
-    eq, ap_rows, fpb = [], [], []
+    eq, ap_rows, fpb, checks = [], [], [], []
     for model, size, til, d in cfgs:
         dn = cross_tile_nms(d) if til not in ("full", "n1") else d
         ap_rows.append(dict(model=model, size=size, tiling=til,
@@ -192,6 +219,14 @@ def main():
                                                                           dn.assign(cls=lab.PEDESTRIAN), 0, iou)
                                for iou in IOUS}))
         sc, rec, fp, t = curve(persons, dn, n_img)
+        if model != AW and size == 256 and til in ("n3_o50", "t116"):     # curve method vs direct matching, at 0.25
+            k = np.where(sc >= 0.25)[0]
+            direct = hits(persons, dn[dn.score >= 0.25], 0.3)[((persons.vis >= 2) & (persons.dist_m <= 50)).to_numpy()].mean()
+            r_curve = float(rec[k[-1]]) if len(k) else 0.0
+            diff = abs(r_curve - direct)
+            checks.append(dict(model=model, size=size, tiling=til, score=0.25, curve_recall=r_curve,
+                               direct_recall=float(direct), abs_diff=float(diff)))
+            assert diff < 0.005, f"curve and direct matching disagree for {model} {til}: {diff:.4f}"
         if model == AW:                                                   # Autoware stays at its deployed rule, > 0.35
             r_eq, thr_eq, fp_eq = aw_rec[0.3], SCORE_AUTOWARE, aw_fp
             sel = t[t[:, 0] > SCORE_AUTOWARE]
@@ -216,6 +251,10 @@ def main():
     R.round(4).to_csv(os.path.join(RES, "zoo_recall_vs_distance.csv"), index=False)
     F = pd.DataFrame(fpb)
     F.round(4).to_csv(os.path.join(RES, "zoo_fp_breakdown.csv"), index=False)
+    with open(os.path.join(RES, "zoo_checks.json"), "w") as f:
+        json.dump(dict(y11n_rerun_vs_m03_cache=y11n_check, curve_vs_direct_matching=checks,
+                       note="fixed-score recall in zoo_summary.csv uses pooled boxes before cross-tile NMS (as M03); "
+                            "the equal-FP recall uses boxes after cross-tile NMS"), f, indent=1)
 
     pd.set_option("display.width", 250)
     print(f"\nA. At fixed scores, pedestrians 0 to 50 m, IoU 0.3 (MEASURED). Precision against labelled persons; FP per image "

@@ -1,0 +1,48 @@
+{
+ "y11n_rerun_vs_m03_cache": {
+  "new_detections_ge_025": 20477,
+  "m03_detections": 20477,
+  "same_counts_per_image_and_tiling": true,
+  "max_abs_box_difference_px": 0.0005000000001018634,
+  "note": "new cache stored to 3 decimals, M03 cache float32"
+ },
+ "curve_vs_direct_matching": [
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 256,
+   "tiling": "n3_o50",
+   "score": 0.25,
+   "curve_recall": 0.7398190045248869,
+   "direct_recall": 0.7398190045248869,
+   "abs_diff": 0.0
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 256,
+   "tiling": "t116",
+   "score": 0.25,
+   "curve_recall": 0.6595022624434389,
+   "direct_recall": 0.6595022624434389,
+   "abs_diff": 0.0
+  },
+  {
+   "model": "YOLO11n int8 (M03 model)",
+   "size": 256,
+   "tiling": "n3_o50",
+   "score": 0.25,
+   "curve_recall": 0.4290158371040724,
+   "direct_recall": 0.4290158371040724,
+   "abs_diff": 0.0
+  },
+  {
+   "model": "YOLO11n int8 (M03 model)",
+   "size": 256,
+   "tiling": "t116",
+   "score": 0.25,
+   "curve_recall": 0.47398190045248867,
+   "direct_recall": 0.47398190045248867,
+   "abs_diff": 0.0
+  }
+ ],
+ "note": "fixed-score recall in zoo_summary.csv uses pooled boxes before cross-tile NMS (as M03); the equal-FP recall uses boxes after cross-tile NMS"
+}

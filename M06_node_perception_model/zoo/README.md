@@ -7,7 +7,7 @@ of nuScenes mini, against Autoware (step 1) on identical pixels. This is the "be
 
 | Script | Role | Runtime |
 |---|---|---|
-| [`zoo_nuscenes.py`](zoo_nuscenes.py) | runner: `--download` fetches the three `qdq_int8.onnx` files from the zoo's Git LFS at commit 1423c78 and checks their sha256 against the LFS pointers; `--check N` compares recall with YOLO11n int8 on N images and writes an overlay; the full run stores ST detections in `../data/zoo_cache/`; `--yolo11n` stores M03's YOLO11n int8 on the same tiles down to score 0.05 (at 0.25 and above it reproduces M03's cache exactly); `--variant-test N` compares the two ST scorings (`../results/zoo_score_variant.csv`) | CPU: ST 17.5 min, YOLO11n 11 min (MEASURED, 2026-11-30) |
+| [`zoo_nuscenes.py`](zoo_nuscenes.py) | runner: `--download` fetches the three `qdq_int8.onnx` files from the zoo's Git LFS at commit 1423c78 and checks their sha256 against the LFS pointers; `--check N` compares recall with YOLO11n int8 on N images and writes an overlay; the full run stores ST detections in `../data/zoo_cache/`; `--yolo11n` stores M03's YOLO11n int8 on the same tiles down to score 0.05 (at 0.25 and above it matches M03's cache: `../results/zoo_checks.json`); `--variant-test N` compares the two ST scorings (`../results/zoo_score_variant.csv`) | CPU: ST 17.5 min, YOLO11n 11 min (MEASURED, 2026-11-30) |
 | [`zoo_analyse.py`](zoo_analyse.py) | analysis: pedestrian recall per distance bin and per px/deg, relative to Autoware, with precision, false positives per image and AP; writes `../results/zoo_*` and `../figures/zoo_*` | CPU, a few minutes |
 
 ```
@@ -31,7 +31,15 @@ Reading the results:
   reached (`fp_reached`) is reported, because scores are stored to 3 decimals.
 - That threshold is chosen on the evaluation frames themselves (M03 test P5 caveat).
 - Asymmetries: the node models get cross-tile NMS (M03's, IoU 0.5), Autoware keeps its own class-agnostic NMS (0.7);
-  false positives count over all distances and visibilities, recall over 0 to 50 m with visibility >= 2.
+  per-tile NMS differs between the node models (ST: IoU 0.5, at most 100 boxes; YOLO11n: Ultralytics default, IoU 0.5,
+  at most 300 boxes); false positives count over all distances and visibilities, recall over 0 to 50 m with
+  visibility >= 2. The fixed-score recall uses pooled boxes before cross-tile NMS (as M03), the equal-FP recall boxes
+  after it.
+- The FP reached at the equal-FP point is 0.37 to 0.46 (at most Autoware's 0.46), so node recall there is a lower
+  bound.
+- The false-positive breakdown (`../results/zoo_fp_breakdown.csv`) is at the equal-FP point only: extra boxes on
+  labelled persons are rare there; boxes with no labelled person can be unlabelled people, their duplicates or false
+  alarms (not separable).
 - "Precision against labelled persons": a box counts as correct if it overlaps a labelled person of any visibility at
   IoU >= 0.3 (lenient), unlabelled people count as false (strict); it is not a strict bound either way.
 - AP is over all distances (step 1 rules), recall over 0 to 50 m.
