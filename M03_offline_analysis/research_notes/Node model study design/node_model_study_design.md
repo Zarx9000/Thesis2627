@@ -1,0 +1,212 @@
+# Node perception model: study design (draft, 2026-11-30)
+
+Design for a semester-2 study: one int8 model on an STM32N6-class node NPU that detects road users in Autoware's
+classes, gives a free-space output Autoware can use, and serves traffic-light requests from the central unit (send
+the crop, or classify on the node when the frame budget allows). The study characterises it against Autoware's
+default camera detector. Written by Claude as planning input for the author; not text for the supervisors.
+
+Labels as in the repository: MEASURED, SOURCED [n], DERIVED, ASSUMED. "To verify" marks a claim read from a search
+summary, a mirror or a model card, not checked at the primary source. The STM32N6 is a candidate node device, not
+the chosen part.
+
+Context in this repository: [model comparison](../../model_comparison/model_comparison.md) (what fits on the N6, Autoware
+on Jetson), [node device throughput](../Node%20device%20throughput/node_device_throughput.md),
+[stixels and compact representations](../Smart%20camera%20node%20research%20gaps/stixels_compact_representations.md),
+the traffic-light interface analysis (`../../fusion/traffic_lights.py`, PROGRESS 2026-11-23/24) and the supervisor
+remarks in `SUPERVISOR_FEEDBACK.md` (wk3, wk7, wk8).
+
+## 1. Research question and hypotheses
+
+Question: can a model that fits the node frame budget (33.3 ms at 30 fps, ASSUMED target) reach Autoware-level
+detection of road users, given the angular resolution (px/deg) a node layout gives it, while also producing the
+free-space and traffic-light outputs Autoware's planning uses?
+
+- **H1 (detection).** A zoo-sized int8 detector (about 0.2 to 0.6 GMACs at 256 px), fine-tuned on driving data in
+  Autoware's 8 classes, reaches recall within X points (to set with the supervisors) of Autoware's YOLOX-s+ at
+  960 px for cars and pedestrians, per distance band, when the node optics give it the same px/deg.
+- **H2 (multi-task).** A free-space head on the same backbone adds less than Y ms (to set) on the N6, so detection
+  plus free space stays within 33.3 ms.
+- **H3 (traffic lights).** With the ROI known from the map, a small classifier on a crop from the full sensor frame
+  reaches Autoware's classifier state accuracy on the same crops, within the time left in the frame budget; if not,
+  the node sends the crop.
+
+The supervisors already pointed at H1 as the first task of next semester: "no public driving-trained detector fits an
+MCU; a first task next semester is fine-tuning a zoo model on BDD100K or nuImages" (`SUPERVISOR_FEEDBACK.md`, wk8).
+
+## 2. What the node must deliver, mapped to Autoware
+
+| Output | What Autoware does with it | Autoware reference model | Node design choice |
+|---|---|---|---|
+| 2D boxes, 8 classes | camera-LiDAR ROI fusion | YOLOX-s+ detection head, int8, 960 px; classes UNKNOWN, CAR, TRUCK, BUS, BICYCLE, MOTORBIKE, PEDESTRIAN, ANIMAL (MEASURED from `label.txt` in M02 `ml_models/tensorrt_yolox/`) | detection head, same 8 classes (UNKNOWN and ANIMAL may be dropped if no training data; decision D2) |
+| Semantic mask, 16 classes | `segmentation_pointcloud_fusion`: removes LiDAR points that fall on "less interesting" classes (building, wall, road, vegetation by default, to verify) [A3] | seg head of the same model, 0.70 M params, 9.52 GMACs at 960 px (MEASURED); classes others, building, wall, obstacle, traffic_light, traffic_sign, person, vehicle, bike, road, sidewalk, roadPaint, curbstone, crosswalk_others, vegetation, sky (MEASURED from `semseg_color_map.csv`) | **free-space boundary per image column** (StixelNet-style [B1], [B2]) as primary output; optional coarse mask with a few classes at 1/8 resolution (decision D3). The supervisors prefer the boundary over segmentation plus a column scan (wk8) |
+| Traffic-light state | `traffic_light_map_based_detector` projects map lights to image ROIs, `traffic_light_fine_detector` (YOLOX-s, fp16, batch 6, about 17,000 internal images, to verify) refines them, `traffic_light_classifier` (MobileNetV2 at 224 x 224 or EfficientNet-b1 at 128 x 128, to verify) gives the state [A1], [A2] | three networks on the central GPU | ROI request from the central unit; node returns state (option T2) or crop (T1), see section 5 |
+
+Note on the free-space choice: Autoware consumes a mask, not a boundary. A boundary can be rasterised into a
+"drivable / not drivable below the boundary" mask, or fed to the occupancy grid as in M03 (`fusion/freespace.py`).
+Which of the two the thesis adopts is decision D3.
+
+## 3. Candidate starting models
+
+| Start point | Task | Pretrained on | Why | Caveat |
+|---|---|---|---|---|
+| ST YOLOX-nano d033_w025 (`st_yoloxn`) | det | COCO person [C1] | 9.42 ms at 256 px on the N6 (SOURCED [C1]), same YOLOX family as Autoware's detector, so the head and loss match; ST's zoo services provide training and quantization scripts [C2] | person only: the head must be retrained for 8 classes; whether `st_yoloxn` is in the zoo training service is to verify [C2] |
+| YOLO11n / YOLO26n / YOLOv8n via ST's Ultralytics fork | det | COCO-80 (includes car, truck, bus, bicycle, motorcycle, person, traffic light) | ST documents the train, export, quantize and deploy path for the N6 [C3]; COCO-80 is a closer start for road users than COCO person | 20.99 to 26.39 ms at 256 px (SOURCED [C1]): little room left for other heads |
+| Megvii YOLOX-nano (official) | det | COCO-80 | same architecture as Autoware's, COCO-80 weights | uses SiLU activations; TIER IV switched to ReLU for quantization friendliness [A4] (to check for the N6) |
+| TriLiteNet tiny / small | det + drivable area + lane | BDD100K | closest public multi-task model: 0.15 M params / 0.55 GFLOPs (tiny) and 0.59 M / 1.99 GFLOPs (small) [B3] | detection is vehicles only; not tested on an NPU in the sources found |
+| TwinLiteNet+ Nano | drivable area + lane | BDD100K | 0.03 M params, 0.57 GFLOPs [B4]: a reference for how small a segmentation head can be | segmentation only |
+| Autoware YOLOX-s+ seg16 (teacher, not deployable) | det + seg | TIER IV data | pseudo-labels in exactly Autoware's 8 + 16 classes, so student and baseline share a label space; ONNX already in M02 | licence listed as Apache-2.0 by a third-party aggregator only (to verify on the Autoware Foundation model card [A5]) |
+| Autoware traffic-light classifier (teacher) | TL state | TIER IV data | same role for H3 | same licence check |
+
+Recommended default: **backbone and detection head from ST YOLOX-nano** (fastest, same family as the baseline), with
+COCO-80 YOLOX-nano weights as an alternative initialisation if the person-only weights fine-tune badly; YOLO11n as
+the comparison arm already used in M03.
+
+## 4. How to edit the model
+
+1. **Detection head.** Replace the 1-class head with 8 classes (or 6, decision D2). YOLOX heads are decoupled
+   (class, box, objectness), so only the class branch changes shape.
+2. **Free-space head.** A small branch from the stride-8 or stride-16 feature map that outputs, per image column bin,
+   the row of the nearest obstacle bottom plus a "no obstacle" flag (StixelNet formulation [B1]). At 256 px with 4 px
+   bins that is 64 outputs per frame (DERIVED). Labels: LiDAR ray-cast projected into the image, as StixelNExT does
+   [B2] and as M03's free-space reference already computes.
+3. **Optional coarse mask.** If D3 asks for a mask: a light decoder at 1/8 resolution (32 x 32 at 256 px, DERIVED)
+   with 4 to 6 merged classes (road, sidewalk, vehicle, person, vegetation, other; ASSUMED grouping of the 16).
+4. **NPU-friendly operators.** Check every new layer against the Neural-ART operator table [C4]. Known issues: the two
+   Resize layers of the zoo models run on the CPU and take 16 to 24 % of the time (wk8, author's Developer Cloud
+   report); use nearest upsampling the NPU supports or a ConvTranspose (listed for Neural-ART [C4], to verify per
+   configuration). A per-channel U-Net with skip connections failed Neural-ART compilation in one community report
+   [C5], so add the decoder in small steps and compile after each.
+5. **Quantization.** int8 weights per channel, activations per tensor (w8a8) [C4]. Start with post-training
+   quantization through the zoo quantization service, calibration frames from the target data (not COCO); move to
+   quantization-aware training if int8 loses more than about 1 AP point (ASSUMED threshold). One BDD100K study found a
+   distilled small student lost 5.6 % mAP at int8 against 23 % for its large teacher [D1], which supports training the
+   student with distillation before quantizing.
+6. **Distillation.** Use the Autoware model as teacher: (a) pseudo-labels on unlabelled frames (nuScenes sweeps, CARLA)
+   in its own label space, (b) optionally feature or logit distillation. Evaluate only on human labels, never on teacher
+   output, to keep the comparison with the teacher fair.
+
+## 5. Traffic lights on the node: request, crop or classify
+
+Existing analysis (M03, `fusion/traffic_lights.py`, ASSUMED light sizes): a 256 px node sees a light head as 2.4 px at
+25 m, too small; the central crop works from 10 to 37 m. Hence the chosen interface: forward nodes accept a central ROI
+request; option T2 (state back, under 0.01 Mbit/s, DERIVED) preferred, T1 (crop back, about 3.9 Mbit/s for 4 lights,
+64 x 64 RGB, 10 Hz; ASSUMED sizes, DERIVED) as fallback. The promotor: "we can send crops, not that critical" (wk7).
+
+Design:
+
+- The **ROI comes from the map** (Autoware's map-based detector, run centrally or sent ahead from the predicted pose).
+  The node therefore needs no traffic-light detector, only a crop and a classifier. This replaces Autoware's fine
+  detector plus classifier with one small classifier.
+- The **crop is taken from the full sensor frame**, before the downscale to 256 px. On the N6 the camera pipeline
+  (DCMIPP) has several pipes, one of which can deliver an unprocessed or differently scaled stream (SECONDARY source in
+  the device note, to verify), so a second, cropped output is plausible in hardware.
+- **Scheduler on the node:** each frame runs detection + free space first. If time remains and a request is pending,
+  run the classifier on the crop (T2); otherwise send the crop (T1). The decision is logged per frame, so the study can
+  report how often each path is taken.
+- **Classifier:** a small CNN at 32 x 32 to 64 x 64 px (ASSUMED) with Autoware's state set; teacher: Autoware's
+  classifier on the same crops. Its N6 latency is not known yet (Developer Cloud). Whether one firmware can hold two
+  networks and switch between them per frame is to verify in ST Edge AI Core.
+- **Data:** DTLD (more than 230,000 lights, 2 Mpx, German cities) [E1]; Bosch Small Traffic Lights (about 24,000
+  lights, 1280 x 720, non-commercial licence) [E2]; BDD100K (traffic-light boxes with a colour attribute, to verify);
+  CARLA lights for the closed loop (note: the M05 CARLA runs freeze all lights green, PREREGISTRATION).
+
+## 6. Data
+
+| Dataset | Use | Labels | Note |
+|---|---|---|---|
+| nuScenes (keyframes and sweeps) | evaluation on the M03 pipeline; pseudo-labels from sweeps | 3D boxes projected to 2D (M03 already does this) | same frames as all M03 results, so H1 results line up with the earlier tile test |
+| nuImages | detection and surface fine-tuning | 2D boxes, instance masks, surface masks (to verify) | same sensor rig as nuScenes |
+| BDD100K | detection, drivable area, traffic lights | 10 det classes, drivable area, lanes (to verify) | used by TriLiteNet and TwinLiteNet+ [B3], [B4], so their numbers are comparable |
+| DTLD, BSTLD | traffic-light classifier | boxes + state | state taxonomies differ, map to Autoware's |
+| CARLA (M05) | closed loop, ground truth for free space | perfect labels | domain gap to real data |
+
+Node emulation: all training and evaluation images are made at the node's px/deg, by cropping and resizing the
+nuScenes or BDD frames to the node FOV (the M03 tile emulator does this for nuScenes). Train at the px/deg you
+evaluate at.
+
+## 7. Characterisation against Autoware
+
+| Axis | Node model | Autoware baseline | Metric |
+|---|---|---|---|
+| Detection | int8 on the N6 (ORT int8 emulation for accuracy, Developer Cloud or board for time) | YOLOX-s+ at 960 px, run offline from the M02 ONNX (interim test P4) | recall and AP per class and distance band (0 to 10, 10 to 20, 20 to 40, over 40 m), same nuScenes labels; sweep of px/deg and node count |
+| Free space | boundary head | Autoware has no camera free space; reference is the LiDAR ray-cast of M03 | wrongly freed area, boundary row error per column |
+| Traffic lights | node classifier on the requested crop | Autoware classifier on the same crop | state accuracy per distance; share of frames served on the node vs crop sent |
+| Cost | latency, internal RAM, weights flash on the N6 | Jetson latency from the model comparison (SOURCED, TIER IV 2023) | ms per frame against 33.3 ms |
+| End to end | node outputs in the M05 CARLA closed loop | Autoware with its own camera detector | M05 mission metrics (later, after M05) |
+
+## 8. Plan (semester 2, order and gates; durations ASSUMED)
+
+1. **Baseline on nuScenes** (P4): Autoware YOLOX-s+ at 960 px offline, recall per distance band. Reuses M02 ONNX and M03
+   scoring. Gate: numbers exist for the same frames as the tile test.
+2. **Zoo models as they are**: ST YOLOX-nano and YOLO11n person-only at node px/deg, int8 emulation (extends P2).
+3. **Fine-tune detection** on nuImages or BDD100K in Autoware's classes, then distil from the Autoware teacher. Gate:
+   H1 answered at one px/deg; Developer Cloud confirms latency.
+4. **Add the free-space head.** Gate: compiles on Neural-ART, H2 timing.
+5. **Traffic-light classifier and scheduler.** Gate: H3, and the share of frames with budget left.
+6. **Quantization study**: PTQ vs QAT, per-channel, effect per class and distance.
+7. **Board or Developer Cloud measurements** of the final model; closed loop in M05 if time allows.
+
+Compute: training runs on the RTX 3060 Laptop (6 GB VRAM) for nano-sized models; larger runs on VSC or the A212
+desktop (wk7, wk8). Estimate VRAM and time per run before starting.
+
+## 9. Decisions for the author and the supervisors
+
+- **D1.** Is this a new study (M06, node model) or part of M03? It trains models, so a new study fits the repository
+  rule (own folder, README, PROGRESS).
+- **D2.** Class set: all 8 Autoware classes, or the 6 with training data (drop UNKNOWN, ANIMAL)?
+- **D3.** Free-space output: boundary only, coarse mask, or both? Depends on whether the central side uses Autoware's
+  `segmentation_pointcloud_fusion` or the M03 occupancy route.
+- **D4.** Success thresholds X and Y for H1 and H2 (preregister them, as in M05).
+- **D5.** Teacher licence: confirm the Autoware model licence before distilling from it.
+
+## 10. Risks
+
+- Accuracy at low px/deg: one 256 px node per camera gave pedestrian recall 0.00 beyond 20 m (MEASURED, M03 H1); the
+  study may show that the node layout, not the model, limits detection.
+- Operator support and memory for a multi-head model on Neural-ART [C4], [C5].
+- Label-space mismatch between datasets and Autoware's classes; mapping must be documented per dataset.
+- Licences: BSTLD non-commercial [E2]; teacher model licence (D5).
+- The N6 numbers transfer to "STM32N6-like" devices only roughly; keep the model description device-neutral (GMACs,
+  weights, operators) so other NPUs can be compared later.
+
+## References
+
+[A1] Autoware Foundation, "autoware_traffic_light_fine_detector," Autoware Universe documentation and Hugging Face
+     model card `AutowareFoundation/traffic_light_fine_detector`. [Online]. Available:
+     https://autowarefoundation.github.io/autoware_universe/main/perception/autoware_traffic_light_fine_detector ;
+     https://huggingface.co/AutowareFoundation/traffic_light_fine_detector (read via search summary, Nov. 30, 2026; to verify).
+[A2] Autoware Foundation, "autoware_traffic_light_classifier," Autoware Universe documentation. [Online]. Available:
+     https://autowarefoundation.github.io/autoware_universe/main/perception/autoware_traffic_light_classifier
+     (read via search summary, Nov. 30, 2026; to verify).
+[A3] Autoware Foundation, "segmentation pointcloud fusion," image_projection_based_fusion documentation. [Online].
+     Available: https://autowarefoundation.github.io/autoware.universe/main/perception/image_projection_based_fusion/docs/segmentation-pointcloud-fusion/
+     (read via search summary, Nov. 30, 2026; default label flags to verify in the config file).
+[A4] TIER IV, "trt-yoloXP," GitHub. [Online]. Available: https://github.com/tier4/trt-yoloXP (ReLU6 for quantization;
+     read via search summary, Nov. 30, 2026).
+[A5] Autoware Foundation, "tensorrt_yolox," Hugging Face model card. [Online]. Available:
+     https://huggingface.co/AutowareFoundation/tensorrt_yolox (licence not read at the source; to verify).
+[B1] D. Levi, N. Garnett, E. Fetaya, "StixelNet: A deep convolutional network for obstacle detection and road
+     segmentation," in Proc. BMVC, 2015. [Online]. Available: https://bmva-archive.org.uk/bmvc/2015/papers/paper109/index.html
+[B2] "StixelNExT: Toward monocular low-weight perception for object segmentation and free space detection,"
+     arXiv:2407.08277, 2024 (authors to add from the paper).
+[B3] "TriLiteNet," arXiv:2509.04092, Sep. 2025 (authors and exact figures to verify; abstract says 0.14 M params for
+     tiny, introduction 0.15 M).
+[B4] "TwinLiteNet+: An enhanced multi-task segmentation model for autonomous driving," arXiv:2403.16958 (authors to add).
+[C1] STMicroelectronics, "STM32 model zoo," commit 1423c78 (values as in the model comparison, reference [4] there).
+[C2] STMicroelectronics, "STM32 model zoo services," GitHub. [Online]. Available:
+     https://github.com/STMicroelectronics/stm32ai-modelzoo-services (training and quantization services; models
+     supported per task to verify).
+[C3] STMicroelectronics, "How to deploy Ultralytics YOLO models to STM32N6," ST wiki. [Online]. Available:
+     https://wiki.st.com/stm32mcu/wiki/AI:How_to_deploy_Ultralytics_YOLO_models_to_STM32N6
+[C4] STMicroelectronics, "Neural-ART: supported operators and limitations," ST Edge AI Core documentation. [Online].
+     Available: https://stm32ai-cs.st.com/assets/embedded-docs/stneuralart_operator_support.html (read via search
+     summary, Nov. 30, 2026).
+[C5] ST Community, "STM32N6 Neural-ART optimization fails with Oauto did not find valid compile options after
+     successful U-Net quantization," thread 167765. [Online]. Available: https://community.st.com/edge-ai-134/stm32n6-neural-art-optimization-fails-with-oauto-did-not-find-valid-compile-options-after-successful-u-net-quantization-167765
+     (unresolved in the snippet read).
+[D1] "Edge AI for automotive vulnerable road user safety: Deployable detection via knowledge distillation,"
+     arXiv:2604.26857, 2026 (authors to add; figures read via search summary, to verify).
+[E1] Ulm University, "DriveU Traffic Light Dataset (DTLD)." [Online]. Available:
+     https://www.uni-ulm.de/en/in/institute-of-measurement-control-and-microtechnology/research/data-sets/driveu-traffic-light-dataset/
+[E2] Bosch, "Bosch Small Traffic Lights Dataset," Zenodo record 12706046. [Online]. Available:
+     https://zenodo.org/records/12706046

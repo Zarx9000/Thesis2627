@@ -39,6 +39,13 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
 ## Log
 
+### 2026-11-30: node model study design (draft)
+
+Plan for semester 2: one int8 node model with Autoware's 8 detection classes, a free-space boundary head and a
+traffic-light path (central ROI request; state on the node if budget is left, otherwise the crop). Starting models,
+edits, distillation from the Autoware model, data, characterisation against Autoware and decisions D1 to D5.
+Detail: [`research_notes/Node model study design/node_model_study_design.md`](research_notes/Node%20model%20study%20design/node_model_study_design.md).
+
 ### 2026-11-30: model comparison, Autoware on Jetson instead of Autoware weights on the N6
 
 Author's correction: the question was never Autoware's weights on the STM32N6, but Autoware's detector on Jetson-class
