@@ -57,9 +57,14 @@ reference YOLO11n 1280 px 0.75, 0.5 at 58 px.
 - Absolute criterion: per sector, the per-frame recall of fully visible pedestrians that the 6-camera rig reaches
   with Autoware's detector on full images, 0.73 to 0.76 for urban_50 (0.73 to 0.81 for urban_50_radar; pooled curve
   as a sensitivity: 0.76 to 0.78), minus a margin X. With today's models and this fit: at X = 0 and 0.05 no node
-  count passes (plateau below the target); YOLO11n int8 at equal FP needs X = 0.10 (32 nodes 1x, 64 nodes 2x) or
-  0.20 (22 / 41); the deployable ST model fails every tested X. Results: `results/analytic/p2_curve_swap.csv`,
-  `p2_rig_recall.csv`.
+  count passes (plateau below the target); YOLO11n int8 at equal FP needs X = 0.10 (32 nodes 1x, 64 nodes 2x; with
+  the pooled target X = 0.10 still fails the front-side sectors) or 0.20 (22 / 41); the deployable ST model fails
+  every tested X. YOLO11n int8 is an onnxruntime emulation, not deployed on the board. Results:
+  `results/analytic/p2_curve_swap.csv`, `p2_rig_recall.csv`.
+- Three similar numbers, not to confuse: 0.666 = Autoware's pedestrian recall 0 to 50 m, visibility >= 2 (M06 step 2,
+  all distances pooled); 0.67 = the YOLO11n node curve's plateau (fully visible pedestrians, ample pixels; equal
+  by coincidence); 0.73 to 0.76 = Autoware's full-image curve evaluated at the pixel height a pedestrian has at
+  each sector's required range on the rig's cameras.
 - Reading: the verdict "18 nodes equal 6 cameras" rests on the relative criterion and on a weak reference. Against
   Autoware's detector, at X <= 0.05 the node model's plateau decides; at X = 0.10 and 0.20 the layout and the lens
   catalogue set the node count. D4 decided the same day by the author: X = 0 against Autoware (absolute), so no node

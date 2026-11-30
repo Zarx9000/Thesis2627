@@ -26,8 +26,10 @@ detection of road users, given the angular resolution (px/deg) a node layout giv
 free-space and traffic-light outputs Autoware's planning uses?
 
 - **H1 (detection).** A zoo-sized int8 detector (about 0.2 to 0.6 GMACs at 256 px), fine-tuned on driving data in
-  Autoware's 8 classes, reaches recall within X points (to set with the supervisors) of Autoware's YOLOX-s+ at
-  960 px for cars and pedestrians, per distance band, when the node optics give it the same px/deg.
+  Autoware's 8 classes, reaches recall within X points of Autoware's YOLOX-s+ at 960 px for cars and pedestrians,
+  per distance band, when the node optics give it the same px/deg. X: see D4 (section 9; set by the author on
+  2026-11-30 as X = 0 per sector with more nodes allowed, still to confirm with the supervisors). So far only
+  pedestrians are checked at equal FP; vehicles not yet.
 - **H2 (multi-task).** A free-space head on the same backbone adds less than Y ms (to set) on the N6, so detection
   plus free space stays within 33.3 ms.
 - **H3 (traffic lights).** With the ROI known from the map, a small classifier on a crop from the full sensor frame
@@ -149,7 +151,7 @@ evaluate at.
 2. **Zoo models as they are**: ST YOLOX-nano and YOLO11n person-only at node px/deg, int8 emulation (extends P2).
    **Done 2026-11-30** (`zoo/`, PROGRESS).
 3. **Fine-tune detection** on nuImages or BDD100K in Autoware's classes, then distil from the Autoware teacher. Gate:
-   H1 answered at one px/deg; Developer Cloud confirms latency.
+   H1 answered against the D4 per-sector targets on a held-out set (P5 / R2); Developer Cloud confirms latency.
 4. **Add the free-space head.** Gate: compiles on Neural-ART, H2 timing.
 5. **Traffic-light classifier and scheduler.** Gate: H3, and the share of frames with budget left.
 6. **Quantization study**: PTQ vs QAT, per-channel, effect per class and distance.
@@ -171,9 +173,14 @@ desktop (wk7, wk8). Estimate VRAM and time per run before starting.
   every sector, the nodes reach the absolute per-frame recall of fully visible pedestrians that the conventional
   6-camera rig reaches there with Autoware's YOLOX-s+ on full images (more nodes allowed). Today that target is 0.73
   to 0.76 at the urban_50 ranges (up to 0.81 for urban_50_radar), above the node plateaus at equal FP (YOLO11n int8
-  0.67, ST YOLOX-nano 0.54; MEASURED fits, nuScenes mini; M03 `analytic/p2_curve_swap.py`). Step 3 therefore needs a
-  node plateau clearly above the target in every sector (necessary, not sufficient). Open caveats: the equal-FP
-  threshold is per camera image, so N nodes give about N / 6 times the rig's false positives; P5; no tracking.
+  0.67, ST YOLOX-nano 0.54; MEASURED fits, nuScenes mini; M03 `analytic/p2_curve_swap.py`). YOLO11n int8 is an
+  onnxruntime emulation, not deployed on the board; the deployed ST model is the 0.54 one. Step 3 therefore needs a
+  node plateau above the highest sector target, at least 0.76 for urban_50 (0.81 for urban_50_radar), plus room
+  for the evaluation interval (about +/- 0.06 on nuScenes mini, from the step 2 gap intervals): necessary, not
+  sufficient. Open caveats: the equal-FP threshold is per camera image, so N nodes give about N / 6 times the rig's
+  false positives; P5; no tracking. To confirm with the supervisors; a promotor-style review (2026-11-30) suggests
+  stating it as non-inferiority on a held-out set at an equal FP-per-vehicle budget, reporting the X-against-node-
+  count curve (`p2_curve_swap.csv`) with X = 0 as one point, and R1 option (b) as the mission-level check.
   The relative criterion of M03's r1 is reported only as the earlier result. Y (H2, free space) still to preregister.
   Background: `docs/PLAN_REVISION_DRAFT.md` R1 (option a).
 - **D5 (checked 2026-11-30):** the model cards declare Apache-2.0 for the weights; see section 11 for what this does
@@ -181,8 +188,9 @@ desktop (wk7, wk8). Estimate VRAM and time per run before starting.
 
 ## 10. Risks
 
-- Accuracy at low px/deg: one 256 px node per camera gave pedestrian recall 0.00 beyond 20 m (MEASURED, M03 H1); the
-  study may show that the node layout, not the model, limits detection.
+- Accuracy at low px/deg: one 256 px node per camera gave pedestrian recall 0.00 beyond 20 m (MEASURED, M03 H1).
+  Update 2026-11-30: at the n3_o50 scale the pixels are not the limit (Autoware loses no recall there), the model is
+  (PROGRESS, pixel-height entry); the layout limits only at a single 256 px view per camera (n1).
 - Operator support and memory for a multi-head model on Neural-ART [C4], [C5].
 - Label-space mismatch between datasets and Autoware's classes; mapping must be documented per dataset.
 - Licences: BSTLD non-commercial [E2]; Autoware weights Apache-2.0 per model card only (section 11).

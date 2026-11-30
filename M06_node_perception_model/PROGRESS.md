@@ -16,8 +16,16 @@ The author chose X = 0 against Autoware's absolute per-frame recall of fully vis
 section 9, D4; revision draft R1 option a), after the P2 numbers below. With today's models and this fit no node
 layout passes: the rig's target is 0.73 to 0.76 for urban_50 (Autoware on full images; 0.76 to 0.78 with the pooled
 curve; up to 0.81 for urban_50_radar), the node plateau 0.67 at equal FP to Autoware (0.72 at a fixed score 0.25,
-with more false positives). Step 3 therefore needs a node plateau clearly above the target in every sector (about
-0.76, 0.81 for the radar variant): necessary, not sufficient. Y for H2 stays open.
+with more false positives; YOLO11n is an onnxruntime emulation, not deployed). Step 3 therefore needs a node plateau
+above the highest sector target (at least 0.76; 0.81 for the radar variant) plus room for the evaluation interval
+(about +/- 0.06 on mini): necessary, not sufficient. Y for H2 stays open.
+Promotor-style review the same day (for the author to decide): present D4 as a proposal to the supervisors
+(non-inferiority on a held-out set at an equal FP-per-vehicle budget, the X-against-node-count curve as the
+result, a mission-level check later), and do before step 3: (1) an FP-per-vehicle budget (N nodes give about N / 6
+times the rig's false positives today); (2) two probes, Autoware's YOLOX-s+ directly on the 256 px node tiles and
+YOLO11n FP32 against int8 on the same tiles, to split "model" into input size, capacity, training and
+quantisation; (3) the held-out split (P5 / R2). Texts updated: PLAN H1, D4, step 3 gate, risk 1; M03 report
+section 6 and threat 2 and the positioning notes carry superseded pointers.
 
 ### 2026-11-30: curves for M03's layout verdict (P2, P4)
 
