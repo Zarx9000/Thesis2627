@@ -12,17 +12,29 @@ step 4.
 
 ### 2026-11-30: distance at equal pixel height (within-configuration test)
 
-`zoo/zoo_distance_test.py`, pedestrians with visibility >= 2 inside one tile, fixed scores (YOLO11n 0.25, Autoware
-0.35), nuScenes mini (MEASURED; scene bootstrap 95 % intervals; `results/zoo_distance_test_*.csv`).
-- Within one configuration, each pixel bin split at its median distance (halves differ by about 10 to 15 m, far
-  half 2 to 9 % smaller in pixels): far minus near recall is negative in all 9 configurations (YOLO11n -0.04 on n1
-  to -0.14 on t116, Autoware full -0.08), but no single interval excludes 0 (upper bounds +0.011 to +0.135). The
-  configurations share the same pedestrians, so the 9 signs are not independent evidence.
-- Autoware at four image scales, one threshold, no tiles: in most bins from 24 to 128 px the farthest set (full
-  scale) has lower recall, several intervals exclude 0 (32 to 48 px: -0.049, -0.089 to -0.024 vs scale 0.48), but
-  this test mixes distance with object size inside the network (the letterbox always scales to 960 px).
-- Reading: a distance effect at equal pixel height is plausible and of order 0.1 for 10 to 15 m, not shown
-  conclusively on 9 scenes. The pixel-height specification stays per distance band and is not a requirement yet.
+`zoo/zoo_distance_test.py`, pedestrians with visibility >= 2 at all distances (no 50 m cap, unlike step 2), fixed
+scores (YOLO11n >= 0.25, Autoware > 0.35, as step 2), nuScenes mini only (MEASURED; scene bootstrap 95 % intervals;
+`results/zoo_distance_test_*.csv`). Reviewer fixes applied the same day: the first version's bootstrap kept the
+original near / far weights in every resample (biased, lopsided intervals) and used all pixel bins.
+- Within one configuration (test B), each pixel bin split at its median distance; primary variant bins up to 48 px.
+  Far minus near recall: YOLO11n n2 and the five n3 tilings -0.066 to -0.112, intervals excluding 0 (for example
+  n3_o50 -0.109, -0.168 to -0.014), median distance gap 12 to 14 m (DERIVED, median over bins of the per-bin gap);
+  n1 -0.042 (-0.088 to 0.008, gap only 6 m), t116 -0.108 (-0.191 to 0.065, 2 bins), Autoware full -0.108 (-0.181 to
+  0.116): intervals include 0. All bins give the same signs.
+- Residual pixel confound: the far half has 3 to 6 % fewer pixels in these bins (median far / near ratio 0.937 to
+  0.978; t116 0.911). From the pooled YOLO11n curve (about 0.5 recall per unit of log pixel height between 28 and
+  39 px, DERIVED) that accounts for roughly 0.02 to 0.03 of the difference, not all of it. Other confounds not
+  removed: occlusion and crowding within visibility >= 2, label-box looseness, scene mix, correlated persons per
+  image; the 9 configurations share the same pedestrians, so they are not independent evidence.
+- Autoware at four image scales, one threshold, no tiles (test A): the farthest set (full scale) has lower recall in
+  11 of 12 comparisons from 24 to 128 px, 7 of them with intervals excluding 0 (32 to 48 px: -0.049, -0.089 to -0.024 vs scale
+  0.48). In the other direction, two intervals exclude 0 for very near pedestrians (n = 59 at about 5 m, likely cut
+  off at the image edge), and 16 to 20 px is positive in all three comparisons. Test A mixes distance with object
+  size inside the network (the letterbox always scales to 960 px), so it supports B only weakly.
+- Reading: at equal pixel height, pedestrians about 12 to 14 m farther are detected about 0.07 to 0.11 less often
+  by YOLO11n int8 within one configuration, of which pixels explain only a small part; occlusion and scene mix are
+  not excluded. One small dataset: confirm on a larger set (P5 / R2) before the pixel-height specification becomes
+  a node requirement.
 
 ### 2026-11-30: recall against pixel height; at n3_o50 the gap to Autoware is not the pixel information
 

@@ -7,25 +7,31 @@ Purpose: the pixel-height analysis (zoo_pixel_height.py) found that, at one fixe
          and distance changed together. Two tests hold everything but distance fixed:
            A. One pipeline, one threshold, no tiles: Autoware's YOLOX-s+ on the full image at four scales (1.0 and the
               downscaled 0.48, 0.32, 0.16), all at its deployed score 0.35. In one pixel-height bin a smaller scale
-              means a nearer pedestrian. Per bin: recall and median distance per scale, and the paired scene-bootstrap
-              difference of recall between the largest scale (farthest pedestrians) and every smaller scale.
+              means a nearer pedestrian. Per bin: recall and median distance per scale, and the scene-bootstrap
+              difference of bin recalls between the largest scale (farthest pedestrians) and every smaller scale
+              (same resamples, different persons: not paired).
               Confound: the letterbox always scales to 960 px, so at a smaller image scale the same pixel information
               reaches the network as a larger, blurred object (network height 0.6 h at every scale). A is therefore
               distance mixed with object size inside the network; very near pedestrians are also more often cut off
-              at the image edge.
+              at the image edge (positive differences at about 5 m).
            B. Within one configuration: for each YOLO11n int8 tiling at the fixed score 0.25 and for Autoware full,
               each pixel-height bin with at least 60 pedestrians is split at its median distance; the far half minus
-              the near half, averaged over bins (weighted by bin size), with a scene-bootstrap 95 % interval. The
-              split leaves pixel height nearly equal (reported: median px of both halves), so a negative difference
-              is a distance effect at equal pixel height, within one tiling and threshold. Residual confounds: the
-              far half is slightly smaller in pixels, and at equal pixels the far half holds physically taller
-              people. The configurations share the same pedestrians, so their results are not independent.
-         Pedestrians with visibility >= 2 that lie fully inside one tile; matching greedy at IoU 0.3 (step 2).
-         nuScenes mini (9 scenes with pedestrians): intervals are wide.
+              the near half, averaged over bins (weighted by bin size). Primary variant: bins up to 48 px only (the
+              wider bins above put the far half at clearly fewer pixels); "all bins" is kept for comparison. Scene
+              bootstrap: each resample recomputes far and near recall per bin and the bin sizes. Reported per row:
+              the median over bins of the far / near pixel ratio and of the distance gap (DERIVED).
+              Residual confounds: the far half is slightly smaller in pixels; at equal pixels it holds physically
+              taller people; occlusion and crowding vary within visibility >= 2 and probably grow with distance;
+              label-box looseness may change with distance; near and far pedestrians come partly from different
+              scenes. The configurations share the same pedestrians, so their results are not independent.
+         Pedestrians with visibility >= 2 at all distances (no 50 m cap, unlike step 2's 0 to 50 m recall, so that far
+         pedestrians are included); B also requires the box to lie fully inside one tile. Matching greedy at IoU 0.3;
+         YOLO11n score >= 0.25 and Autoware score > 0.35, as in step 2. One dataset, nuScenes mini (9 scenes with
+         pedestrians, persons in one image correlated): intervals are wide.
 Inputs:  M06 data/baseline_cache/{gt.csv, autoware_dets.csv, autoware_dets_down_f*.csv}, data/zoo_cache/y11n_int8_dets.csv;
          helpers from zoo_analyse.py and zoo_pixel_height.py (imported, not copied).
 Outputs: M06 results/zoo_distance_test_scales.csv (A), results/zoo_distance_test_within.csv (B). Printed tables.
-Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_distance_test.py   (CPU, about 1 min)
+Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_distance_test.py   (CPU, about 11 s, MEASURED)
 """
 import glob
 import os
@@ -92,37 +98,43 @@ def main():
         h = hits(persons, dsel, 0.3)
         scale = AW_SCALE if model == AW else min(size / TILE_W[til], 1.0)
         px = h_img * scale
-        cov = covered(persons, til, cy)
-        diff = np.zeros(len(persons))                                      # per person: +hit (far) / -hit (near)
-        use = np.zeros(len(persons), bool)
-        w_far = np.zeros(len(persons))
-        n_bins, px_near, px_far, d_near, d_far, n_used = 0, [], [], [], [], 0
-        for k in range(len(EDGES) - 1):
-            m = np.where(tgt & cov & (px >= EDGES[k]) & (px < EDGES[k + 1]))[0]
-            if len(m) < MIN_SPLIT:
+        cov = covered(persons, til, cy)                # A needs no such filter: full images, no tiles
+        for variant, max_hi in (("bins up to 48 px", 48), ("all bins", np.inf)):
+            parts = []                                                     # per bin: far / near person indices
+            for k in range(len(EDGES) - 1):
+                if EDGES[k + 1] > max_hi:
+                    continue
+                m = np.where(tgt & cov & (px >= EDGES[k]) & (px < EDGES[k + 1]))[0]
+                if len(m) < MIN_SPLIT:
+                    continue
+                med = np.median(dist[m])
+                far, near = m[dist[m] > med], m[dist[m] <= med]
+                if len(far) and len(near):
+                    parts.append((far, near))
+            if not parts:
                 continue
-            med = np.median(dist[m])
-            far, near = m[dist[m] > med], m[dist[m] <= med]
-            if not len(far) or not len(near):
-                continue
-            n_bins += 1; n_used += len(m)
-            px_near.append(np.median(px[near])); px_far.append(np.median(px[far]))
-            d_near.append(np.median(dist[near])); d_far.append(np.median(dist[far]))
-            # bin-size-weighted mean of (far recall - near recall): weight each person so a bin sums to its size
-            w_far[far] = len(m) / len(far); w_far[near] = -len(m) / len(near)
-            use[m] = True
-        if not n_bins:
-            continue
-        val = np.where(use, w_far * h, 0.0)
-        est = float(val[use].sum() / use.sum())
-        num = W @ np.bincount(scene[use], weights=val[use], minlength=n_s)
-        den = W @ np.bincount(scene[use], minlength=n_s)
-        bs = num[den > 0] / den[den > 0]
-        lo, hi = np.percentile(bs, [2.5, 97.5])
-        out.append(dict(model=model, size=size, tiling=til, score=SCORE_AW if model == AW else SCORE_YN,
-                        bins=n_bins, persons=n_used, far_minus_near_recall=est, ci95_low=float(lo), ci95_high=float(hi),
-                        px_median_near=float(np.median(px_near)), px_median_far=float(np.median(px_far)),
-                        dist_median_near_m=float(np.median(d_near)), dist_median_far_m=float(np.median(d_far))))
+            # point estimate: bin-size-weighted mean of (far recall - near recall)
+            size_b = np.array([len(f) + len(n) for f, n in parts], float)
+            diff_b = np.array([h[f].mean() - h[n].mean() for f, n in parts])
+            est = float((size_b * diff_b).sum() / size_b.sum())
+            # scene bootstrap: per resample, recompute both recalls per bin and the resampled bin sizes
+            cnt = lambda idx, w=None: W @ np.bincount(scene[idx], weights=w, minlength=n_s)   # noqa: E731
+            num_b, den_b = np.zeros(N_BOOT), np.zeros(N_BOOT)
+            for f, n in parts:
+                nf, nn = cnt(f), cnt(n)
+                ok = (nf > 0) & (nn > 0)
+                d_r = np.where(ok, cnt(f, h[f].astype(float)) / np.maximum(nf, 1)
+                               - cnt(n, h[n].astype(float)) / np.maximum(nn, 1), 0.0)
+                num_b += np.where(ok, (nf + nn) * d_r, 0.0); den_b += np.where(ok, nf + nn, 0.0)
+            bs = num_b[den_b > 0] / den_b[den_b > 0]
+            lo, hi = np.percentile(bs, [2.5, 97.5])
+            out.append(dict(model=model, size=size, tiling=til, score=SCORE_AW if model == AW else SCORE_YN,
+                            variant=variant, bins=len(parts), persons=int(size_b.sum()), far_minus_near_recall=est,
+                            ci95_low=float(lo), ci95_high=float(hi),
+                            px_ratio_far_near_median=float(np.median([np.median(px[f]) / np.median(px[n])
+                                                                      for f, n in parts])),
+                            dist_gap_median_m=float(np.median([np.median(dist[f]) - np.median(dist[n])
+                                                               for f, n in parts]))))
     B = pd.DataFrame(out)
 
     os.makedirs(RES, exist_ok=True)
