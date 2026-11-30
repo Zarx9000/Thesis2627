@@ -19,6 +19,8 @@ The STM32N6 is a candidate node device (promotor's request), not the chosen node
 | `results/autoware_cuda_packages_2026-11-29.txt` | Autoware Universe packages that declare a CUDA / TensorRT dependency, with the search command |
 | `scripts/make_bridge_onnx.py` | Autoware YOLOX-s+ cut to detection only, input set to 256 / 320 px, checked with onnxruntime |
 | `results/onnx_profile.csv` | output of `onnx_profile.py` (MEASURED graph counts) |
+| `scripts/devcloud_summary.py` | the author's ST Edge AI Developer Cloud benchmark CSVs (STM32N6570-DK) per model, matched to the tflite file by sha256, next to the zoo values; writes `results/devcloud_summary.csv` |
+| `results/devcloud_2026-11-26/` | the benchmark CSVs as downloaded from the Developer Cloud on 2026-11-26 (MEASURED; exports overlap, 5 unique runs) |
 | `results/st_yoloxn_readme_excerpt_1423c78.md`, `results/yolov11n_readme_excerpt_1423c78.md`, `results/yolov8n_readme_excerpt_1423c78.md` | verbatim rows of the ST model zoo READMEs (commit 1423c78) behind the "checked" zoo values |
 | `models/` | generated ONNX files (git-ignored; rebuild with `make_bridge_onnx.py`) |
 | `models/downloaded/` | third-party models for profiling (git-ignored): Autoware `yolox-tiny.onnx` (URL and sha256 in Autoware `ansible/roles/artifacts/tasks/main.yaml`), ST `st_yoloxn_d033_w025_256` int8 TFLite and W4A8 QDQ ONNX (zoo commit 1423c78) |
@@ -48,9 +50,9 @@ The YOLO11n counter check uses the same command with `--size 640`.
 | Step | State |
 |---|---|
 | 1. Autoware numbers | default model, launch chain, precision and preprocessing verified in source; params/MACs MEASURED at 960/640/320/256. `yolox-tiny.onnx` downloaded (sha256 verified) and profiled: fixed input 960x608, 5.21 M params, 10.73 GMACs; graph counts at 256 / 224 / 192 px: 1.20 / 0.92 / 0.68 GMACs. Not pursued for 4 Dec (promotor-style review 2026-11-29): `yolox-sPlus-T4-960x960-pseudo-finetune.onnx`, YOLOX-tiny training data |
-| 2. ST numbers | ST YOLOX-nano rows (d033 192 to 416 px, d050 256 px) checked against the `st_yoloxn` README at zoo commit 1423c78 (ST Edge AI Core 4.0.0, 2026-11-29): all values match; README rows saved in `results/st_yoloxn_readme_excerpt_1423c78.md`; d033 256 profiled (0.92 M params, 0.196 GMACs). YOLO11n and YOLOv8n also checked against their READMEs (same commit; excerpts `results/yolov11n_readme_excerpt_1423c78.md`, `results/yolov8n_readme_excerpt_1423c78.md`): all values match, YOLO11n memory added (656 KiB RAM, 2535.83 KiB weights flash); the 35.6 ms YOLOv8n figure in another research note is not in the README. YOLO26n and YOLO-LC still via `../research_notes/Node device throughput/node_device_throughput.md` (stated as a limitation; the message does not depend on them); MACs of the other zoo models not profiled (not needed for the message); the author's own Developer Cloud runs (week-8 logbook: 9.70 / 20.13 / 13.51 ms, NPU 29 to 34 GMAC/s per ST's report) are cited in note e of `model_comparison.md`; their report files are still to be added to `results/` |
+| 2. ST numbers | ST YOLOX-nano rows (d033 192 to 416 px, d050 256 px) checked against the `st_yoloxn` README at zoo commit 1423c78 (ST Edge AI Core 4.0.0, 2026-11-29): all values match; README rows saved in `results/st_yoloxn_readme_excerpt_1423c78.md`; d033 256 profiled (0.92 M params, 0.196 GMACs). YOLO11n and YOLOv8n also checked against their READMEs (same commit; excerpts `results/yolov11n_readme_excerpt_1423c78.md`, `results/yolov8n_readme_excerpt_1423c78.md`): all values match, YOLO11n memory added (656 KiB RAM, 2535.83 KiB weights flash); the 35.6 ms YOLOv8n figure in another research note is not in the README. YOLO26n and YOLO-LC still via `../research_notes/Node device throughput/node_device_throughput.md` (stated as a limitation; the message does not depend on them); MACs of the other zoo models not profiled (not needed for the message); the author's own Developer Cloud runs (2026-11-26: 9.70 / 13.51 / 20.13 ms, 0.1 to 3.0 % above the zoo, MEASURED) are in `results/devcloud_summary.csv` and note e of `model_comparison.md`; the GMAC/s and Resize share of the week-8 logbook came from the unsaved web report |
 | 3. Autoware on its own hardware | 2026-11-30: Autoware's detector compared on Jetson boards (Orin computers are listed as Autoware-tested), not on the N6. YOLOX-S+-Opt (matches the detection part in params and GMACs within 0.7 %, same network not confirmed; 14.8 M params, 102.9 GFLOPS) int8 at 960 x 960: Xavier GPU 10.05 ms, Xavier DLA 31.17 ms, Orin about 4.1 ms (GPU) and 11.69 ms (DLA), network only ASSUMED, SOURCED from a TIER IV talk (2023); Orin GPU/DLA mapping still to verify on slide 50. Rows `jetson` in `model_comparison.csv`, note j. No source found for Orin Nano / Orin NX. The former bridge test (Autoware weights on the N6) is dropped: estimates stay in the CSV (group `bridge`) and in note c; `make_bridge_onnx.py` is kept |
-| 4. Same-data accuracy | postponed to semester 2 (promotor-style review 2026-11-29: experiments now only to justify the research question) |
+| 4. Same-data accuracy | pedestrians only, done in M06 (2026-11-30): Autoware YOLOX-s+ vs ST YOLOX-nano and YOLO11n int8 on the same nuScenes mini frames (`../../M06_node_perception_model/PROGRESS.md`); 8-class comparison after fine-tuning (semester 2) |
 | 5. Write-up | draft in `model_comparison.md` |
 
 ## Findings so far
@@ -95,8 +97,9 @@ The YOLO11n counter check uses the same command with `--size 640`.
   (interim plan test P4). Now stated in the message paragraph of `model_comparison.md`.
 - AI-use disclosure for these scripts and this table (promotor requirement of 2026-11-26): to be written by the author
   before 4 Dec.
-- Where exactly the NPU reads weights from on the DK (internal vs external flash, memory-mapped or copied) is not
-  yet sourced: check the ST Edge AI documentation before claiming per-frame flash reads.
+- Where exactly the NPU reads weights from on the DK: the 2026-11-26 benchmark CSVs count the weights in internal RAM
+  with 0 external flash (note e); sources and open points in
+  `../research_notes/Interim inputs 2026-11-30/deployment_pipeline_and_memory.md`.
 
 ## References
 

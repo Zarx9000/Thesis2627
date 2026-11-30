@@ -43,6 +43,9 @@ feedback in [`SUPERVISOR_FEEDBACK.md`](../../SUPERVISOR_FEEDBACK.md).
 - **Recommendation.** (c) now, since mini stays the shared test set with M03 and steps 1 and 2. Add (a) or (b) for the
   final numbers once the download size is known and approved.
 - **Cost.** Downloads to be sized and asked for. Disk: data goes on D: (C: is nearly full).
+  BDD100K is already on this machine, from another course (`D:/Uni/IIW_sem1_26-27/Deep_learning/BDD100K_dataset/`:
+  `bdd100k_images_100k/`, `labels/train`, `labels/val`; found 2026-11-30, size and label version not checked). Option
+  (c) may need no download; reference it from `DATA.md` before the first use.
 
 ## R3. Report three classes, train eight (touches D2)
 

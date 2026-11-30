@@ -1,0 +1,4 @@
+model,input_px,tflite,n_runs,benchmark_ids,duration_ms_mean,duration_ms_min,duration_ms_max,cycles_mean,clock_mhz_derived,internal_ram_bytes,internal_ram_kib,external_flash_and_ram_bytes,zoo_ms,latency_vs_zoo_pct,zoo_ram_plus_weights_kib
+ST YOLOX-nano d033_w025,256,st_yoloxn_d033_w025_256_int8.tflite,3,4bdec9a5-3802-4040-a4ba-3e7cff1103a8 8ff8e6f3-66d6-44bf-aea1-b8625fb6262f d3b746e2-ba47-4d40-b4a2-7b890e544823,9.699,9.698,9.699,7758906,800.0,1545121,1508.91,0/0,9.42,3.0,1508.91
+ST YOLOX-nano d033_w025,320,st_yoloxn_d033_w025_320_int8.tflite,1,d1b3a516-15b1-4238-8dbe-b689da861c00,13.511,13.511,13.511,10808515,800.0,2068513,2020.03,0/0,13.29,1.7,2020.03
+ST YOLOX-nano d050_w040,256,st_yoloxn_d050_w040_256_int8.tflite,1,8242144b-4af3-4696-9bf7-cabb3fbba670,20.13,20.13,20.13,16104173,800.0,3325585,3247.64,0/0,20.12,0.1,3247.64

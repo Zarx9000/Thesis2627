@@ -39,6 +39,17 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
 ## Log
 
+### 2026-11-30: board runs into git, fact sheets for the 4 Dec report
+
+Developer Cloud benchmark CSVs of 26 Nov (STM32N6570-DK) added to `model_comparison/results/devcloud_2026-11-26/`;
+`model_comparison/scripts/devcloud_summary.py` matches each run to its tflite by sha256: ST YOLOX-nano d033 256 px
+9.70 ms, 320 px 13.51 ms, d050 256 px 20.13 ms, 0.1 to 3.0 % above the zoo, 800 MHz (MEASURED / DERIVED). The board's
+internal RAM equals the zoo's activations plus weights for all three, external flash 0: in these runs the weights were
+counted in internal RAM (interpretation of the CSV fields). GMAC/s and Resize share of the week-8 logbook are not in the CSVs (web report not saved).
+Model comparison note f now carries M06's same-data pedestrian recall.
+Fact sheets for the 4 Dec report and the interim draft (deployment and memory, CARLA week 8, block diagram, candidate
+claims P-a to P-e): [`research_notes/Interim inputs 2026-11-30/`](research_notes/Interim%20inputs%202026-11-30/README.md).
+
 ### 2026-11-30: P4 done in M06 (Autoware YOLOX-s+ as reference)
 
 Autoware's detector on the same nuScenes images and labels: recall (0 to 50 m, IoU 0.3, visibility >= 2) person
