@@ -17,7 +17,7 @@ Context in this repository: [model comparison](../../M03_offline_analysis/model_
 Autoware on Jetson), [node device throughput](../../M03_offline_analysis/research_notes/Node%20device%20throughput/node_device_throughput.md),
 [stixels and compact representations](../../M03_offline_analysis/research_notes/Smart%20camera%20node%20research%20gaps/stixels_compact_representations.md),
 the traffic-light interface analysis (`M03_offline_analysis/fusion/traffic_lights.py`, M03 PROGRESS 2026-11-23/24) and
-the supervisor remarks in [`SUPERVISOR_FEEDBACK.md`](../../SUPERVISOR_FEEDBACK.md) (wk3, wk7, wk8).
+the supervisor remarks in the weekly logbook comments (wk3, wk7, wk8).
 
 ## 1. Research question and hypotheses
 
@@ -36,14 +36,14 @@ free-space and traffic-light outputs Autoware's planning uses?
 
 H1 as the first task of next semester is the author's own proposal, given in a reply to the supervisors: "no public
 driving-trained detector fits an MCU; a first task next semester is fine-tuning a zoo model on BDD100K or nuImages"
-(`SUPERVISOR_FEEDBACK.md`, section 6, "Detectors and board"; attribution corrected 2026-11-30).
+(author's logbook reply, wk7/wk8; attribution corrected 2026-11-30).
 
 ## 2. What the node must deliver, mapped to Autoware
 
 | Output | What Autoware does with it | Autoware reference model | Node design choice |
 |---|---|---|---|
 | 2D boxes, 8 classes | camera-LiDAR ROI fusion | YOLOX-s+ detection head, int8, 960 px; classes UNKNOWN, CAR, TRUCK, BUS, BICYCLE, MOTORBIKE, PEDESTRIAN, ANIMAL (MEASURED from `label.txt` in M02 `ml_models/tensorrt_yolox/`) | detection head, same 8 classes (decision D2: all 8 kept) |
-| Semantic mask, 16 classes | `segmentation_pointcloud_fusion`: removes LiDAR points that fall on "less interesting" classes (building, wall, road, vegetation by default, to verify) [A3] | seg head of the same model, 0.70 M params, 9.52 GMACs at 960 px (MEASURED); classes others, building, wall, obstacle, traffic_light, traffic_sign, person, vehicle, bike, road, sidewalk, roadPaint, curbstone, crosswalk_others, vegetation, sky (MEASURED from `semseg_color_map.csv`) | **free-space boundary per image column** (StixelNet-style [B1], [B2]) as primary output; optional coarse mask with a few classes at 1/8 resolution (decision D3). The author prefers the boundary over segmentation plus a column scan (`SUPERVISOR_FEEDBACK.md` section 6); the promotor called image-to-boundary an optimisation opportunity (wk3) |
+| Semantic mask, 16 classes | `segmentation_pointcloud_fusion`: removes LiDAR points that fall on "less interesting" classes (building, wall, road, vegetation by default, to verify) [A3] | seg head of the same model, 0.70 M params, 9.52 GMACs at 960 px (MEASURED); classes others, building, wall, obstacle, traffic_light, traffic_sign, person, vehicle, bike, road, sidewalk, roadPaint, curbstone, crosswalk_others, vegetation, sky (MEASURED from `semseg_color_map.csv`) | **free-space boundary per image column** (StixelNet-style [B1], [B2]) as primary output; optional coarse mask with a few classes at 1/8 resolution (decision D3). The author prefers the boundary over segmentation plus a column scan (author's logbook reply, wk3); the promotor called image-to-boundary an optimisation opportunity (wk3) |
 | Traffic-light state | `traffic_light_map_based_detector` projects map lights to image ROIs, `traffic_light_fine_detector` (YOLOX-s, fp16, batch 6, about 17,000 internal images, to verify) refines them, `traffic_light_classifier` (MobileNetV2 at 224 x 224 or EfficientNet-b1 at 128 x 128, to verify) gives the state [A1], [A2] | three networks on the central GPU | ROI request from the central unit; node returns state (option T2) or crop (T1), see section 5 |
 
 Note on the free-space choice: Autoware consumes a mask, not a boundary. A boundary can be rasterised into a

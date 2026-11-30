@@ -6,13 +6,13 @@ author decides; `PLAN.md` changes only after that. Decisions D2 (all 8 Autoware 
 open) were taken by the author earlier today; items R3 and R4 touch them and are marked.
 
 Sources for "why": the promotor-agent review (not a supervisor statement) and, where tagged, recorded supervisor
-feedback in [`SUPERVISOR_FEEDBACK.md`](../../SUPERVISOR_FEEDBACK.md).
+feedback from the weekly logbook comments.
 
 ## R1. Anchor the success threshold X (decision D4) before any training
 
 - **Change.** Fix X in H1 and Y in H2 (PLAN section 1) before step 3, and preregister them, as in M05.
 - **Why.** H1 accepts recall "within X points" of Autoware, while the author's own position is that "no deterioration
-  of perception quality is acceptable in a safety-critical system" (`SUPERVISOR_FEEDBACK.md` section 6). Both
+  of perception quality is acceptable in a safety-critical system" (author's logbook reply, wk3). Both
   supervisors asked for end-to-end mission success as the criterion (19 Oct, wk3).
 - **Options.**
   - (a) X = 0: the node layout must match Autoware's recall, with more nodes allowed. This fits the author's position
@@ -60,7 +60,7 @@ feedback in [`SUPERVISOR_FEEDBACK.md`](../../SUPERVISOR_FEEDBACK.md).
 
 - **Change.** Replace the D3 three-head comparison (boundary, coarse mask, both) with the boundary head alone. Add a
   coarse mask only if a layout with LiDAR keeps Autoware's `segmentation_pointcloud_fusion`.
-- **Why.** The boundary is the author's stated preference (`SUPERVISOR_FEEDBACK.md` section 6). The promotor called
+- **Why.** The boundary is the author's stated preference (author's logbook reply, wk3). The promotor called
   image-to-boundary an optimisation opportunity (wk3). Building three heads costs time the semester may not have.
 - **Conflict.** D3 is open ("I don't know what is best yet"). This proposal would close it in favour of the boundary,
   with the mask as a conditional follow-up.
@@ -83,7 +83,7 @@ feedback in [`SUPERVISOR_FEEDBACK.md`](../../SUPERVISOR_FEEDBACK.md).
 
 ## R7. Clear the owed replies first
 
-- **Change.** Before more M06 work, answer the open requests recorded in `SUPERVISOR_FEEDBACK.md` section 3:
+- **Change.** Before more M06 work, answer the open requests from the week-3 and week-8 logbook comments:
   - the deployment pipeline and the external-memory question (wk8);
   - the CARLA week-8 results;
   - the numbers-backed CPU/GPU answer (AMD thread; M03 `central_unit_facts.md` has the data);
