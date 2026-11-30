@@ -39,6 +39,13 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
 ## Log
 
+### 2026-11-30: P4 done in M06 (Autoware YOLOX-s+ as reference)
+
+Autoware's detector on the same nuScenes images and labels: recall (0 to 50 m, IoU 0.3) person 0.67, vehicle 0.88
+vs YOLO11n 1280 px 0.51 / 0.74 (MEASURED). Node recall relative to Autoware: t116 int8 0.80 / 0.70, n1 int8 0.23 /
+0.59. Relative recalls against YOLO11n in this log and in `report.md` overstate the nodes. Detail:
+[`../M06_node_perception_model/PROGRESS.md`](../M06_node_perception_model/PROGRESS.md).
+
 ### 2026-11-30: node model study design (draft)
 
 Plan for semester 2: one int8 node model with Autoware's 8 detection classes, a free-space boundary head and a

@@ -1,0 +1,23 @@
+# M06 baseline: Autoware's camera detector on nuScenes mini
+
+Plan step 1 (and M03 interim test P4): Autoware's default YOLOX-s+ (960 px) on the same 404 keyframes x 6 cameras
+and the same projected labels as the M03 node tile test, so node models are measured against Autoware, not against
+YOLO11n at 1280 px.
+
+| Script | Role | Runtime |
+|---|---|---|
+| [`autoware_yolox_nuscenes.py`](autoware_yolox_nuscenes.py) | runner: `--check N` picks the input variant (channel order, scaling) on N images and writes an overlay; the full run stores ground truth and detections in `../data/baseline_cache/` | CPU: 870 ms median per forward pass, 32 min for all 2,424 images (MEASURED, 2026-11-30) |
+| [`autoware_yolox_analyse.py`](autoware_yolox_analyse.py) | analysis: recall per distance bin next to the M03 reference and nodes, node recall relative to Autoware, per-class recall and confusion, precision and AP; writes `../results/baseline_*` and `../figures/baseline_recall_vs_distance.png` | CPU, under 1 min |
+
+Run from the repository root with the M03 environment:
+
+```
+M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/baseline/autoware_yolox_nuscenes.py --check 20
+M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/baseline/autoware_yolox_nuscenes.py --channel-order bgr --norm 1
+M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/baseline/autoware_yolox_analyse.py
+```
+
+Pre- and post-processing follow `autoware_tensorrt_yolox` (letterbox top-left, pad 114, strides 8/16/32, score =
+objectness x class, threshold 0.35, class-agnostic NMS 0.7). Known deviations: FP32 onnxruntime instead of TensorRT
+int8, cv2 bilinear resize instead of Autoware's GPU kernel. Imports (not copies) M03's `common.py`, nuScenes loading
+and matching, M02's geometry and labels, and M01's `box_iou`.

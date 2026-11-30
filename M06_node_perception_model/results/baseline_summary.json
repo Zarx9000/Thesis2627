@@ -1,0 +1,36 @@
+{
+ "run": {
+  "date": "2026-11-30 11:08",
+  "model": "yolox-sPlus-opt-pseudoV2-T4-960x960-T4-seg16cls.onnx",
+  "runtime": "onnxruntime CPU FP32",
+  "channel_order": "bgr",
+  "norm": 1.0,
+  "sigmoid_in_graph": true,
+  "score_stored": 0.05,
+  "score_autoware": 0.35,
+  "nms_autoware": 0.7,
+  "images": 2424,
+  "gt_boxes": 16057,
+  "detections_stored": 40966,
+  "ms_median": 869.568099999924,
+  "ms_p90": 903.079870000056,
+  "minutes_total": 32.17109859833334
+ },
+ "precision_at_035_iou03_lower_bound": {
+  "person": 0.7494376968061178,
+  "vehicle": 0.6270454356674142
+ },
+ "detections_at_035": {
+  "person": 4446,
+  "vehicle": 12039
+ },
+ "ap": {
+  "person_iou0.3": 0.6539806762964367,
+  "person_iou0.5": 0.40190624422751486,
+  "vehicle_iou0.3": 0.7279098511473203,
+  "vehicle_iou0.5": 0.6813669843262234
+ },
+ "images": 2424,
+ "images_with_labels": 1973,
+ "note": "FP32 onnxruntime; Autoware deploys TensorRT int8 (not measured)"
+}

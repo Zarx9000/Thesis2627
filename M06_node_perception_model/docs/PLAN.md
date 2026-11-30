@@ -141,7 +141,7 @@ evaluate at.
 ## 8. Plan (semester 2, order and gates; durations ASSUMED)
 
 1. **Baseline on nuScenes** (P4): Autoware YOLOX-s+ at 960 px offline, recall per distance band. Reuses M02 ONNX and M03
-   scoring. Gate: numbers exist for the same frames as the tile test.
+   scoring. Gate: numbers exist for the same frames as the tile test. **Done 2026-11-30** (`baseline/`, PROGRESS).
 2. **Zoo models as they are**: ST YOLOX-nano and YOLO11n person-only at node px/deg, int8 emulation (extends P2).
 3. **Fine-tune detection** on nuImages or BDD100K in Autoware's classes, then distil from the Autoware teacher. Gate:
    H1 answered at one px/deg; Developer Cloud confirms latency.

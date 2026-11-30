@@ -1,0 +1,8 @@
+class,cls,n,recall_class_aware,recall_any_class
+car,1,5364,0.8902,0.8963
+truck,2,645,0.462,0.7364
+bus,3,396,0.4242,0.697
+trailer,4,54,0.0,0.0185
+motorcycle,5,374,0.1631,0.4599
+bicycle,6,190,0.3737,0.5211
+pedestrian,7,3929,0.6315,0.6457

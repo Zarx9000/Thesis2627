@@ -14,6 +14,7 @@ Produced by our own runs; cannot be downloaded again and would take nights of co
 | `M05_carla_node_layouts/carla_autoware/results/raw/` | 27,349 MB, about 217 k files | Autoware run folders: video frames, ground truth and pose streams, perception records, logs |
 | `M04_carla_autoware_baseline/results/` | 1,725 MB | runs of the original baseline harness (2026-11-17) |
 | `M03_offline_analysis/data/` | 91 MB | KITTI tracklet labels, detection and mask caches of the many-nodes study |
+| `M06_node_perception_model/data/` | 4 MB | `baseline_cache/`: Autoware YOLOX-s+ detections and ground truth on nuScenes mini; rebuild with `baseline/autoware_yolox_nuscenes.py` (32 min CPU) |
 | `M05_carla_node_layouts/placement/data/` | 31 MB | Prius mesh exported from the CARLA install (manual UE Viewer step, see `car_model.py`) |
 
 `M05_carla_node_layouts/videos/` (3,661 MB) holds hard links to videos inside the two run folders above: no extra disk
