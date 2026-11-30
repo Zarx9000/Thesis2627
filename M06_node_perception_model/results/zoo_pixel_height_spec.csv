@@ -1,0 +1,28 @@
+model,band_m,recall_target,recall_target_label,h_min_px,max_recall_in_band,pxdeg_needed_at_band_end
+Autoware YOLOX-s+ (central),0-20,0.5,0.5,20.754,0.779,4.264
+Autoware YOLOX-s+ (central),0-20,0.666,Autoware 0-50 m (0.67),38.332,0.779,7.876
+Autoware YOLOX-s+ (central),0-20,0.8,0.8,,0.779,
+Autoware YOLOX-s+ (central),20-35,0.5,0.5,18.21,0.676,6.545
+Autoware YOLOX-s+ (central),20-35,0.666,Autoware 0-50 m (0.67),64.453,0.676,23.165
+Autoware YOLOX-s+ (central),20-35,0.8,0.8,,0.676,
+Autoware YOLOX-s+ (central),35-50,0.5,0.5,21.601,0.54,11.09
+Autoware YOLOX-s+ (central),35-50,0.666,Autoware 0-50 m (0.67),,0.54,
+Autoware YOLOX-s+ (central),35-50,0.8,0.8,,0.54,
+YOLO11n int8 (M03 model),0-20,0.5,0.5,35.736,0.73,7.342
+YOLO11n int8 (M03 model),0-20,0.666,Autoware 0-50 m (0.67),78.109,0.73,16.048
+YOLO11n int8 (M03 model),0-20,0.8,0.8,,0.73,
+YOLO11n int8 (M03 model),20-35,0.5,0.5,50.736,0.509,18.235
+YOLO11n int8 (M03 model),20-35,0.666,Autoware 0-50 m (0.67),,0.509,
+YOLO11n int8 (M03 model),20-35,0.8,0.8,,0.509,
+YOLO11n int8 (M03 model),35-50,0.5,0.5,,0.267,
+YOLO11n int8 (M03 model),35-50,0.666,Autoware 0-50 m (0.67),,0.267,
+YOLO11n int8 (M03 model),35-50,0.8,0.8,,0.267,
+ST YOLOX-nano int8,0-20,0.5,0.5,67.892,0.589,13.949
+ST YOLOX-nano int8,0-20,0.666,Autoware 0-50 m (0.67),,0.589,
+ST YOLOX-nano int8,0-20,0.8,0.8,,0.589,
+ST YOLOX-nano int8,20-35,0.5,0.5,,0.367,
+ST YOLOX-nano int8,20-35,0.666,Autoware 0-50 m (0.67),,0.367,
+ST YOLOX-nano int8,20-35,0.8,0.8,,0.367,
+ST YOLOX-nano int8,35-50,0.5,0.5,,0.171,
+ST YOLOX-nano int8,35-50,0.666,Autoware 0-50 m (0.67),,0.171,
+ST YOLOX-nano int8,35-50,0.8,0.8,,0.171,

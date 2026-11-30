@@ -1,0 +1,4 @@
+tiling,image_factor,node_px_scale,autoware_full,node,node_covered_share,extrapolated_autoware_at_node_px,extrapolated_share_of_persons,total_gap,total_gap_ci,autoware_downscaled,resolution_part,resolution_part_ci,model_plus_coverage_part,model_plus_coverage_part_ci,model_part_covered_only,model_part_covered_only_ci
+n3_o50,0.4800,0.4800,0.6660,0.4802,0.9754,0.6656,0.0000,0.1858,"(0.1228, 0.2337)",0.6657,0.0003,"(-0.0081, 0.0093)",0.1855,"(0.1193, 0.2313)",0.1893,"(0.1218, 0.2331)"
+n2,0.3200,0.3200,0.6660,0.4186,0.9986,0.5950,0.0000,0.2475,"(0.1723, 0.303)",0.6462,0.0198,"(0.0022, 0.0357)",0.2277,"(0.1519, 0.2789)",0.2291,"(0.1525, 0.2809)"
+n1,0.1600,0.1600,0.6660,0.2511,1.0000,0.4489,0.0000,0.4149,"(0.3319, 0.4734)",0.4748,0.1912,"(0.1397, 0.24)",0.2237,"(0.127, 0.2773)",0.2237,"(0.127, 0.2773)"

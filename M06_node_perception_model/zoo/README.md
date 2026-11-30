@@ -9,6 +9,7 @@ of nuScenes mini, against Autoware (step 1) on identical pixels. This is the "be
 |---|---|---|
 | [`zoo_nuscenes.py`](zoo_nuscenes.py) | runner: `--download` fetches the three `qdq_int8.onnx` files from the zoo's Git LFS at commit 1423c78 and checks their sha256 against the LFS pointers; `--check N` compares recall with YOLO11n int8 on N images and writes an overlay; the full run stores ST detections in `../data/zoo_cache/`; `--yolo11n` stores M03's YOLO11n int8 on the same tiles down to score 0.05 (at 0.25 and above it matches M03's cache: `../results/zoo_checks.json`); `--variant-test N` compares the two ST scorings (`../results/zoo_score_variant.csv`) | CPU: ST 17.5 min, YOLO11n 11 min (MEASURED, 2026-11-30) |
 | [`zoo_analyse.py`](zoo_analyse.py) | analysis: pedestrian recall per distance bin and per px/deg, relative to Autoware, with precision, false positives per image and AP; writes `../results/zoo_*` and `../figures/zoo_*` | CPU, a few minutes |
+| [`zoo_pixel_height.py`](zoo_pixel_height.py) | analysis: recall against the pedestrian's height in pixels of information, per configuration and pooled per model; collapse check at equal FP and at a fixed score; gap to Autoware split into resolution and model using Autoware on downscaled images (`../baseline/autoware_yolox_downscaled.py`); node specification per distance band; writes `../results/zoo_pixel_height*` and `../figures/zoo_recall_vs_pixel_height.png` | CPU, under 1 min |
 
 ```
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py --download
@@ -17,6 +18,7 @@ M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py --yolo11n
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py --variant-test 300
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_analyse.py
+M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_pixel_height.py   # after zoo_analyse.py and the downscaled runs
 ```
 
 Pre- and post-processing follow ST's zoo config and `stm32ai-modelzoo-services` (RGB, /255; YOLOv2-style decode with

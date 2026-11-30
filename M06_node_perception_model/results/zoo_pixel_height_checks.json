@@ -1,0 +1,205 @@
+{
+ "recall_vs_step2": [
+  {
+   "model": "Autoware YOLOX-s+ (central)",
+   "size": 960,
+   "tiling": "full",
+   "recall_here": 0.6660067873303167,
+   "recall_step2": 0.666
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 192,
+   "tiling": "n1",
+   "recall_here": 0.1207579185520362,
+   "recall_step2": 0.1208
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 192,
+   "tiling": "n3_o50",
+   "recall_here": 0.28195701357466063,
+   "recall_step2": 0.2822
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 192,
+   "tiling": "t116",
+   "recall_here": 0.23585972850678733,
+   "recall_step2": 0.2359
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 256,
+   "tiling": "n1",
+   "recall_here": 0.1795814479638009,
+   "recall_step2": 0.1796
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 256,
+   "tiling": "n2",
+   "recall_here": 0.33964932126696834,
+   "recall_step2": 0.3402
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 256,
+   "tiling": "n3_o0",
+   "recall_here": 0.3829185520361991,
+   "recall_step2": 0.3829
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 256,
+   "tiling": "n3_o10",
+   "recall_here": 0.38065610859728505,
+   "recall_step2": 0.3809
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 256,
+   "tiling": "n3_o20",
+   "recall_here": 0.3809389140271493,
+   "recall_step2": 0.3809
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 256,
+   "tiling": "n3_o33",
+   "recall_here": 0.3829185520361991,
+   "recall_step2": 0.3829
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 256,
+   "tiling": "n3_o50",
+   "recall_here": 0.38744343891402716,
+   "recall_step2": 0.3872
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 256,
+   "tiling": "t116",
+   "recall_here": 0.332579185520362,
+   "recall_step2": 0.3326
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 320,
+   "tiling": "n1",
+   "recall_here": 0.2768665158371041,
+   "recall_step2": 0.2769
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 320,
+   "tiling": "n3_o50",
+   "recall_here": 0.4555995475113122,
+   "recall_step2": 0.457
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 320,
+   "tiling": "t116",
+   "recall_here": 0.332579185520362,
+   "recall_step2": 0.3329
+  },
+  {
+   "model": "YOLO11n int8 (M03 model)",
+   "size": 256,
+   "tiling": "n1",
+   "recall_here": 0.251131221719457,
+   "recall_step2": 0.2511
+  },
+  {
+   "model": "YOLO11n int8 (M03 model)",
+   "size": 256,
+   "tiling": "n2",
+   "recall_here": 0.41855203619909503,
+   "recall_step2": 0.4188
+  },
+  {
+   "model": "YOLO11n int8 (M03 model)",
+   "size": 256,
+   "tiling": "n3_o0",
+   "recall_here": 0.4745475113122172,
+   "recall_step2": 0.4745
+  },
+  {
+   "model": "YOLO11n int8 (M03 model)",
+   "size": 256,
+   "tiling": "n3_o10",
+   "recall_here": 0.47737556561085975,
+   "recall_step2": 0.4771
+  },
+  {
+   "model": "YOLO11n int8 (M03 model)",
+   "size": 256,
+   "tiling": "n3_o20",
+   "recall_here": 0.47228506787330315,
+   "recall_step2": 0.472
+  },
+  {
+   "model": "YOLO11n int8 (M03 model)",
+   "size": 256,
+   "tiling": "n3_o33",
+   "recall_here": 0.4813348416289593,
+   "recall_step2": 0.4813
+  },
+  {
+   "model": "YOLO11n int8 (M03 model)",
+   "size": 256,
+   "tiling": "n3_o50",
+   "recall_here": 0.4802036199095023,
+   "recall_step2": 0.4796
+  },
+  {
+   "model": "YOLO11n int8 (M03 model)",
+   "size": 256,
+   "tiling": "t116",
+   "recall_here": 0.44711538461538464,
+   "recall_step2": 0.4474
+  },
+  {
+   "model": "Autoware YOLOX-s+ (central) on image x0.16",
+   "size": 960,
+   "tiling": "full",
+   "recall_here": 0.4748303167420814,
+   "recall_curve": 0.4748303167420814,
+   "threshold": 0.2698,
+   "fp_reached": 0.45957095709570955,
+   "recall_at_0_35": 0.44259049773755654
+  },
+  {
+   "model": "Autoware YOLOX-s+ (central) on image x0.32",
+   "size": 960,
+   "tiling": "full",
+   "recall_here": 0.646210407239819,
+   "recall_curve": 0.646210407239819,
+   "threshold": 0.342,
+   "fp_reached": 0.45957095709570955,
+   "recall_at_0_35": 0.6447963800904978
+  },
+  {
+   "model": "Autoware YOLOX-s+ (central) on image x0.48",
+   "size": 960,
+   "tiling": "full",
+   "recall_here": 0.6657239819004525,
+   "recall_curve": 0.6657239819004525,
+   "threshold": 0.3441,
+   "fp_reached": 0.45957095709570955,
+   "recall_at_0_35": 0.6640271493212669
+  }
+ ],
+ "pedestrian_height_check": {
+  "persons": 3907,
+  "implied_height_median_m": 1.6133050347939986,
+  "implied_height_p25_m": 1.1676610935773495,
+  "implied_height_p75_m": 1.7452617974024458,
+  "note": "2 x distance x tan(box height angle / 2), boxes not touching the top or bottom edge, > 5 m; projected 3D boxes include depth extent, so slightly above the person height"
+ },
+ "persons_visibility_ge2": 3931,
+ "persons_0_50m": 3536,
+ "scenes": 9
+}

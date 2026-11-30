@@ -1,0 +1,375 @@
+model,size,tiling,upsampled,bin_lo,bin_hi,n,few,px_median,recall,ci95_low,ci95_high
+Autoware YOLOX-s+ (central),960,full,False,0,6,0,True,,,,
+Autoware YOLOX-s+ (central),960,full,False,6,8,0,True,,,,
+Autoware YOLOX-s+ (central),960,full,False,8,10,6,True,9.3778,0.0,0.0,0.0
+Autoware YOLOX-s+ (central),960,full,False,10,12,23,True,11.0469,0.1739,0.0,0.2727
+Autoware YOLOX-s+ (central),960,full,False,12,16,104,False,14.4526,0.2596,0.0,0.5714
+Autoware YOLOX-s+ (central),960,full,False,16,20,162,False,18.0909,0.537,0.2,0.6338
+Autoware YOLOX-s+ (central),960,full,False,20,24,232,False,21.5423,0.4095,0.2428,0.5652
+Autoware YOLOX-s+ (central),960,full,False,24,32,325,False,28.2499,0.4923,0.2278,0.6379
+Autoware YOLOX-s+ (central),960,full,False,32,48,718,False,39.8465,0.5557,0.4651,0.6528
+Autoware YOLOX-s+ (central),960,full,False,48,64,617,False,55.7926,0.6272,0.5562,0.7473
+Autoware YOLOX-s+ (central),960,full,False,64,128,1144,False,87.4137,0.7386,0.6202,0.8281
+Autoware YOLOX-s+ (central),960,full,False,128,inf,600,False,171.7017,0.795,0.6071,0.9053
+Autoware YOLOX-s+ (central),960,full,False,uncovered,,0,False,,,,
+ST YOLOX-nano int8,192,n1,False,0,6,765,False,4.2049,0.0,0.0,0.0
+ST YOLOX-nano int8,192,n1,False,6,8,452,False,7.0299,0.0044,0.0,0.0149
+ST YOLOX-nano int8,192,n1,False,8,10,422,False,8.9732,0.0047,0.0,0.0121
+ST YOLOX-nano int8,192,n1,False,10,12,402,False,10.9719,0.0124,0.003,0.0214
+ST YOLOX-nano int8,192,n1,False,12,16,530,False,13.6826,0.0415,0.0181,0.0672
+ST YOLOX-nano int8,192,n1,False,16,20,443,False,17.8531,0.1061,0.0467,0.2153
+ST YOLOX-nano int8,192,n1,False,20,24,242,False,21.7535,0.2231,0.0749,0.3742
+ST YOLOX-nano int8,192,n1,False,24,32,311,False,27.363,0.3183,0.1646,0.4646
+ST YOLOX-nano int8,192,n1,False,32,48,305,False,37.5973,0.5279,0.3476,0.6423
+ST YOLOX-nano int8,192,n1,False,48,64,38,False,52.8504,0.5789,0.4418,0.8336
+ST YOLOX-nano int8,192,n1,False,64,128,21,True,69.7168,0.619,0.0,0.75
+ST YOLOX-nano int8,192,n1,False,128,inf,0,True,,,,
+ST YOLOX-nano int8,192,n1,False,uncovered,,0,False,,,,
+ST YOLOX-nano int8,192,n3_o50,False,0,6,6,True,5.6267,0.0,0.0,0.0
+ST YOLOX-nano int8,192,n3_o50,False,6,8,57,False,7.3411,0.0,0.0,0.0
+ST YOLOX-nano int8,192,n3_o50,False,8,10,96,False,9.1835,0.0104,0.0,0.0213
+ST YOLOX-nano int8,192,n3_o50,False,10,12,136,False,11.01,0.0147,0.0,0.0361
+ST YOLOX-nano int8,192,n3_o50,False,12,16,341,False,13.5742,0.0147,0.0022,0.0333
+ST YOLOX-nano int8,192,n3_o50,False,16,20,278,False,18.1715,0.0432,0.0118,0.0578
+ST YOLOX-nano int8,192,n3_o50,False,20,24,303,False,22.0147,0.0858,0.0359,0.1225
+ST YOLOX-nano int8,192,n3_o50,False,24,32,558,False,27.858,0.1237,0.0684,0.1691
+ST YOLOX-nano int8,192,n3_o50,False,32,48,790,False,38.1087,0.2481,0.1667,0.3492
+ST YOLOX-nano int8,192,n3_o50,False,48,64,514,False,54.4617,0.3813,0.2276,0.5532
+ST YOLOX-nano int8,192,n3_o50,False,64,128,696,False,86.4894,0.5934,0.4073,0.7158
+ST YOLOX-nano int8,192,n3_o50,False,128,inf,69,False,136.6891,0.6667,0.3818,0.8954
+ST YOLOX-nano int8,192,n3_o50,False,uncovered,,87,False,,0.3793,,
+ST YOLOX-nano int8,192,t116,False,0,6,0,True,,,,
+ST YOLOX-nano int8,192,t116,False,6,8,0,True,,,,
+ST YOLOX-nano int8,192,t116,False,8,10,0,True,,,,
+ST YOLOX-nano int8,192,t116,False,10,12,4,True,11.4678,0.0,0.0,0.0
+ST YOLOX-nano int8,192,t116,False,12,16,46,False,14.9217,0.0,0.0,0.0
+ST YOLOX-nano int8,192,t116,False,16,20,81,False,18.5734,0.0,0.0,0.0
+ST YOLOX-nano int8,192,t116,False,20,24,126,False,22.189,0.0079,0.0,0.0185
+ST YOLOX-nano int8,192,t116,False,24,32,333,False,27.2952,0.033,0.0,0.0648
+ST YOLOX-nano int8,192,t116,False,32,48,547,False,40.5401,0.1225,0.0215,0.1742
+ST YOLOX-nano int8,192,t116,False,48,64,476,False,55.2711,0.187,0.1026,0.272
+ST YOLOX-nano int8,192,t116,False,64,128,1215,False,88.7464,0.2782,0.157,0.4303
+ST YOLOX-nano int8,192,t116,False,128,inf,223,False,143.6103,0.3587,0.2074,0.5448
+ST YOLOX-nano int8,192,t116,False,uncovered,,880,False,,0.2818,,
+ST YOLOX-nano int8,256,n1,False,0,6,459,False,4.9147,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n1,False,6,8,306,False,6.9743,0.0033,0.0,0.0071
+ST YOLOX-nano int8,256,n1,False,8,10,332,False,9.0182,0.0181,0.0,0.0321
+ST YOLOX-nano int8,256,n1,False,10,12,339,False,10.8892,0.0501,0.0255,0.0764
+ST YOLOX-nano int8,256,n1,False,12,16,605,False,13.957,0.0612,0.0396,0.0804
+ST YOLOX-nano int8,256,n1,False,16,20,444,False,17.6978,0.1329,0.0818,0.1811
+ST YOLOX-nano int8,256,n1,False,20,24,334,False,22.0661,0.2096,0.121,0.3071
+ST YOLOX-nano int8,256,n1,False,24,32,437,False,27.106,0.254,0.1726,0.3455
+ST YOLOX-nano int8,256,n1,False,32,48,422,False,38.5219,0.4194,0.2064,0.5498
+ST YOLOX-nano int8,256,n1,False,48,64,194,False,53.7941,0.6443,0.4764,0.731
+ST YOLOX-nano int8,256,n1,False,64,128,59,False,75.8188,0.5424,0.4246,0.7647
+ST YOLOX-nano int8,256,n1,False,128,inf,0,True,,,,
+ST YOLOX-nano int8,256,n1,False,uncovered,,0,False,,,,
+ST YOLOX-nano int8,256,n2,False,0,6,19,True,5.5411,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n2,False,6,8,76,False,7.0342,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n2,False,8,10,147,False,9.0405,0.0408,0.0076,0.0802
+ST YOLOX-nano int8,256,n2,False,10,12,217,False,10.8342,0.0599,0.0035,0.125
+ST YOLOX-nano int8,256,n2,False,12,16,306,False,13.9486,0.0784,0.0167,0.1584
+ST YOLOX-nano int8,256,n2,False,16,20,332,False,18.0365,0.0994,0.0347,0.164
+ST YOLOX-nano int8,256,n2,False,20,24,339,False,21.7784,0.1445,0.0532,0.2489
+ST YOLOX-nano int8,256,n2,False,24,32,605,False,27.914,0.2298,0.162,0.3449
+ST YOLOX-nano int8,256,n2,False,32,48,778,False,39.1162,0.3715,0.2964,0.4578
+ST YOLOX-nano int8,256,n2,False,48,64,437,False,54.2121,0.5217,0.3565,0.61
+ST YOLOX-nano int8,256,n2,False,64,128,616,False,84.7884,0.6445,0.4293,0.7626
+ST YOLOX-nano int8,256,n2,False,128,inf,54,False,150.1965,0.5556,0.2499,0.8718
+ST YOLOX-nano int8,256,n2,False,uncovered,,5,False,,0.2,,
+ST YOLOX-nano int8,256,n3_o0,False,0,6,0,True,,,,
+ST YOLOX-nano int8,256,n3_o0,False,6,8,6,True,7.5023,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n3_o0,False,8,10,36,False,9.2755,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n3_o0,False,10,12,53,False,11.0342,0.0189,0.0,0.0455
+ST YOLOX-nano int8,256,n3_o0,False,12,16,198,False,14.1462,0.0556,0.0252,0.0818
+ST YOLOX-nano int8,256,n3_o0,False,16,20,274,False,17.5184,0.0839,0.0207,0.1646
+ST YOLOX-nano int8,256,n3_o0,False,20,24,189,False,22.0604,0.1693,0.043,0.2798
+ST YOLOX-nano int8,256,n3_o0,False,24,32,438,False,28.0207,0.2032,0.0573,0.3192
+ST YOLOX-nano int8,256,n3_o0,False,32,48,750,False,39.5556,0.2973,0.2019,0.4575
+ST YOLOX-nano int8,256,n3_o0,False,48,64,476,False,54.8637,0.4223,0.3213,0.5461
+ST YOLOX-nano int8,256,n3_o0,False,64,128,845,False,81.9769,0.5396,0.3883,0.6802
+ST YOLOX-nano int8,256,n3_o0,False,128,inf,247,False,152.5058,0.7126,0.3548,0.8811
+ST YOLOX-nano int8,256,n3_o0,False,uncovered,,419,False,,0.3723,,
+ST YOLOX-nano int8,256,n3_o10,False,0,6,0,True,,,,
+ST YOLOX-nano int8,256,n3_o10,False,6,8,12,True,7.5272,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n3_o10,False,8,10,51,False,9.2708,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n3_o10,False,10,12,74,False,11.2417,0.0405,0.0,0.0645
+ST YOLOX-nano int8,256,n3_o10,False,12,16,266,False,14.4737,0.0526,0.0402,0.0714
+ST YOLOX-nano int8,256,n3_o10,False,16,20,239,False,17.8658,0.1046,0.0108,0.1684
+ST YOLOX-nano int8,256,n3_o10,False,20,24,216,False,22.2107,0.088,0.013,0.1502
+ST YOLOX-nano int8,256,n3_o10,False,24,32,498,False,28.1169,0.2048,0.0791,0.3137
+ST YOLOX-nano int8,256,n3_o10,False,32,48,840,False,39.8297,0.3131,0.2319,0.4619
+ST YOLOX-nano int8,256,n3_o10,False,48,64,512,False,55.4766,0.4141,0.3144,0.5227
+ST YOLOX-nano int8,256,n3_o10,False,64,128,829,False,82.9732,0.5682,0.4048,0.7115
+ST YOLOX-nano int8,256,n3_o10,False,128,inf,237,False,148.0155,0.7089,0.3571,0.8625
+ST YOLOX-nano int8,256,n3_o10,False,uncovered,,157,False,,0.535,,
+ST YOLOX-nano int8,256,n3_o20,False,0,6,0,True,,,,
+ST YOLOX-nano int8,256,n3_o20,False,6,8,22,True,7.2671,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n3_o20,False,8,10,59,False,8.8999,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n3_o20,False,10,12,97,False,10.989,0.0206,0.0,0.0513
+ST YOLOX-nano int8,256,n3_o20,False,12,16,305,False,14.0719,0.0426,0.0,0.0728
+ST YOLOX-nano int8,256,n3_o20,False,16,20,232,False,17.835,0.0905,0.0197,0.1533
+ST YOLOX-nano int8,256,n3_o20,False,20,24,254,False,22.0207,0.1063,0.027,0.2109
+ST YOLOX-nano int8,256,n3_o20,False,24,32,515,False,27.8278,0.2117,0.119,0.3268
+ST YOLOX-nano int8,256,n3_o20,False,32,48,834,False,38.9696,0.3441,0.2507,0.4787
+ST YOLOX-nano int8,256,n3_o20,False,48,64,539,False,55.811,0.4397,0.323,0.5597
+ST YOLOX-nano int8,256,n3_o20,False,64,128,823,False,83.9994,0.5917,0.4254,0.6969
+ST YOLOX-nano int8,256,n3_o20,False,128,inf,194,False,145.4332,0.7423,0.4285,0.9054
+ST YOLOX-nano int8,256,n3_o20,False,uncovered,,57,False,,0.5088,,
+ST YOLOX-nano int8,256,n3_o33,False,0,6,0,True,,,,
+ST YOLOX-nano int8,256,n3_o33,False,6,8,6,True,7.5023,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n3_o33,False,8,10,36,False,9.2755,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n3_o33,False,10,12,53,False,11.0342,0.0189,0.0,0.0455
+ST YOLOX-nano int8,256,n3_o33,False,12,16,200,False,14.1462,0.04,0.0,0.0777
+ST YOLOX-nano int8,256,n3_o33,False,16,20,278,False,17.5184,0.0791,0.0275,0.1632
+ST YOLOX-nano int8,256,n3_o33,False,20,24,192,False,22.0381,0.1198,0.03,0.1867
+ST YOLOX-nano int8,256,n3_o33,False,24,32,452,False,28.1197,0.1903,0.0588,0.3126
+ST YOLOX-nano int8,256,n3_o33,False,32,48,824,False,39.6104,0.29,0.1804,0.4645
+ST YOLOX-nano int8,256,n3_o33,False,48,64,524,False,54.723,0.3931,0.2753,0.5267
+ST YOLOX-nano int8,256,n3_o33,False,64,128,960,False,83.1497,0.5479,0.3863,0.69
+ST YOLOX-nano int8,256,n3_o33,False,128,inf,310,False,151.4047,0.7032,0.3554,0.8877
+ST YOLOX-nano int8,256,n3_o33,False,uncovered,,96,False,,0.375,,
+ST YOLOX-nano int8,256,n3_o50,False,0,6,0,True,,,,
+ST YOLOX-nano int8,256,n3_o50,False,6,8,6,True,7.5023,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n3_o50,False,8,10,36,False,9.2755,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n3_o50,False,10,12,53,False,11.0342,0.0,0.0,0.0
+ST YOLOX-nano int8,256,n3_o50,False,12,16,200,False,14.1462,0.03,0.0,0.069
+ST YOLOX-nano int8,256,n3_o50,False,16,20,278,False,17.5184,0.0863,0.0207,0.15
+ST YOLOX-nano int8,256,n3_o50,False,20,24,192,False,22.0381,0.1458,0.0183,0.25
+ST YOLOX-nano int8,256,n3_o50,False,24,32,452,False,28.1197,0.1991,0.0728,0.3154
+ST YOLOX-nano int8,256,n3_o50,False,32,48,824,False,39.6104,0.2913,0.1858,0.468
+ST YOLOX-nano int8,256,n3_o50,False,48,64,524,False,54.723,0.4237,0.335,0.5457
+ST YOLOX-nano int8,256,n3_o50,False,64,128,960,False,83.1497,0.5396,0.3869,0.6768
+ST YOLOX-nano int8,256,n3_o50,False,128,inf,319,False,151.9045,0.6897,0.3401,0.868
+ST YOLOX-nano int8,256,n3_o50,False,uncovered,,87,False,,0.3333,,
+ST YOLOX-nano int8,256,t116,False,0,6,0,True,,,,
+ST YOLOX-nano int8,256,t116,False,6,8,0,True,,,,
+ST YOLOX-nano int8,256,t116,False,8,10,0,True,,,,
+ST YOLOX-nano int8,256,t116,False,10,12,0,True,,,,
+ST YOLOX-nano int8,256,t116,False,12,16,4,True,15.2904,0.0,0.0,0.0
+ST YOLOX-nano int8,256,t116,False,16,20,25,True,18.206,0.04,0.0,0.0909
+ST YOLOX-nano int8,256,t116,False,20,24,52,False,21.8314,0.0385,0.0,0.1
+ST YOLOX-nano int8,256,t116,False,24,32,176,False,28.3563,0.1534,0.0208,0.1974
+ST YOLOX-nano int8,256,t116,False,32,48,451,False,38.6209,0.2106,0.071,0.3047
+ST YOLOX-nano int8,256,t116,False,48,64,429,False,56.3516,0.2541,0.0744,0.375
+ST YOLOX-nano int8,256,t116,False,64,128,1224,False,91.4589,0.3317,0.1843,0.5138
+ST YOLOX-nano int8,256,t116,False,128,inf,690,False,156.7809,0.3797,0.1885,0.6491
+ST YOLOX-nano int8,256,t116,False,uncovered,,880,False,,0.3489,,
+ST YOLOX-nano int8,320,n1,False,0,6,209,False,5.0478,0.0048,0.0,0.0112
+ST YOLOX-nano int8,320,n1,False,6,8,318,False,6.9177,0.0252,0.0,0.0452
+ST YOLOX-nano int8,320,n1,False,8,10,238,False,8.9672,0.0084,0.0,0.0294
+ST YOLOX-nano int8,320,n1,False,10,12,268,False,11.0266,0.0299,0.0109,0.0426
+ST YOLOX-nano int8,320,n1,False,12,16,537,False,13.8185,0.095,0.0567,0.1437
+ST YOLOX-nano int8,320,n1,False,16,20,471,False,18.0387,0.1932,0.1151,0.2572
+ST YOLOX-nano int8,320,n1,False,20,24,341,False,21.5961,0.2317,0.1444,0.2965
+ST YOLOX-nano int8,320,n1,False,24,32,559,False,27.5923,0.3309,0.2414,0.4352
+ST YOLOX-nano int8,320,n1,False,32,48,524,False,38.3109,0.4676,0.3415,0.5518
+ST YOLOX-nano int8,320,n1,False,48,64,274,False,55.3135,0.646,0.4151,0.76
+ST YOLOX-nano int8,320,n1,False,64,128,189,False,71.9918,0.709,0.4879,0.8708
+ST YOLOX-nano int8,320,n1,False,128,inf,3,True,131.8566,0.6667,0.5,1.0
+ST YOLOX-nano int8,320,n1,False,uncovered,,0,False,,,,
+ST YOLOX-nano int8,320,n3_o50,False,0,6,0,True,,,,
+ST YOLOX-nano int8,320,n3_o50,False,6,8,0,True,,,,
+ST YOLOX-nano int8,320,n3_o50,False,8,10,6,True,9.3778,0.0,0.0,0.0
+ST YOLOX-nano int8,320,n3_o50,False,10,12,23,True,11.0469,0.0,0.0,0.0
+ST YOLOX-nano int8,320,n3_o50,False,12,16,104,False,14.4526,0.0192,0.0,0.0715
+ST YOLOX-nano int8,320,n3_o50,False,16,20,162,False,18.0909,0.0988,0.013,0.2028
+ST YOLOX-nano int8,320,n3_o50,False,20,24,232,False,21.5423,0.0948,0.0183,0.1835
+ST YOLOX-nano int8,320,n3_o50,False,24,32,325,False,28.2499,0.1723,0.0261,0.2623
+ST YOLOX-nano int8,320,n3_o50,False,32,48,718,False,39.8465,0.3092,0.1943,0.4376
+ST YOLOX-nano int8,320,n3_o50,False,48,64,616,False,55.7849,0.4675,0.3551,0.6608
+ST YOLOX-nano int8,320,n3_o50,False,64,128,1116,False,87.0622,0.5573,0.4139,0.7036
+ST YOLOX-nano int8,320,n3_o50,False,128,inf,542,False,168.5025,0.6587,0.3484,0.8184
+ST YOLOX-nano int8,320,n3_o50,False,uncovered,,87,False,,0.4253,,
+ST YOLOX-nano int8,320,t116,True,0,6,0,True,,,,
+ST YOLOX-nano int8,320,t116,True,6,8,0,True,,,,
+ST YOLOX-nano int8,320,t116,True,8,10,0,True,,,,
+ST YOLOX-nano int8,320,t116,True,10,12,0,True,,,,
+ST YOLOX-nano int8,320,t116,True,12,16,4,True,15.2904,0.0,0.0,0.0
+ST YOLOX-nano int8,320,t116,True,16,20,25,True,18.206,0.0,0.0,0.0
+ST YOLOX-nano int8,320,t116,True,20,24,52,False,21.8314,0.0385,0.0,0.05
+ST YOLOX-nano int8,320,t116,True,24,32,176,False,28.3563,0.1648,0.0,0.2086
+ST YOLOX-nano int8,320,t116,True,32,48,451,False,38.6209,0.2594,0.0746,0.3893
+ST YOLOX-nano int8,320,t116,True,48,64,429,False,56.3516,0.296,0.1009,0.436
+ST YOLOX-nano int8,320,t116,True,64,128,1224,False,91.4589,0.3489,0.1984,0.5336
+ST YOLOX-nano int8,320,t116,True,128,inf,690,False,156.7809,0.3319,0.1358,0.6266
+ST YOLOX-nano int8,320,t116,True,uncovered,,880,False,,0.3239,,
+YOLO11n int8 (M03 model),256,n1,False,0,6,459,False,4.9147,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n1,False,6,8,306,False,6.9743,0.0033,0.0,0.009
+YOLO11n int8 (M03 model),256,n1,False,8,10,332,False,9.0182,0.006,0.0,0.0195
+YOLO11n int8 (M03 model),256,n1,False,10,12,339,False,10.8892,0.0177,0.0,0.061
+YOLO11n int8 (M03 model),256,n1,False,12,16,605,False,13.957,0.0645,0.0344,0.123
+YOLO11n int8 (M03 model),256,n1,False,16,20,444,False,17.6978,0.1599,0.0545,0.2914
+YOLO11n int8 (M03 model),256,n1,False,20,24,334,False,22.0661,0.2754,0.1731,0.3623
+YOLO11n int8 (M03 model),256,n1,False,24,32,437,False,27.106,0.5011,0.2969,0.6163
+YOLO11n int8 (M03 model),256,n1,False,32,48,422,False,38.5219,0.6137,0.4416,0.7391
+YOLO11n int8 (M03 model),256,n1,False,48,64,194,False,53.7941,0.8144,0.6515,0.8765
+YOLO11n int8 (M03 model),256,n1,False,64,128,59,False,75.8188,0.6949,0.5849,0.8947
+YOLO11n int8 (M03 model),256,n1,False,128,inf,0,True,,,,
+YOLO11n int8 (M03 model),256,n1,False,uncovered,,0,False,,,,
+YOLO11n int8 (M03 model),256,n2,False,0,6,19,True,5.5411,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n2,False,6,8,76,False,7.0342,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n2,False,8,10,147,False,9.0405,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n2,False,10,12,217,False,10.8342,0.0276,0.0,0.0588
+YOLO11n int8 (M03 model),256,n2,False,12,16,306,False,13.9486,0.0327,0.0018,0.0791
+YOLO11n int8 (M03 model),256,n2,False,16,20,332,False,18.0365,0.0572,0.0133,0.1154
+YOLO11n int8 (M03 model),256,n2,False,20,24,339,False,21.7784,0.1652,0.0922,0.3233
+YOLO11n int8 (M03 model),256,n2,False,24,32,605,False,27.914,0.3339,0.2705,0.4355
+YOLO11n int8 (M03 model),256,n2,False,32,48,778,False,39.1162,0.4949,0.4134,0.6186
+YOLO11n int8 (M03 model),256,n2,False,48,64,437,False,54.2121,0.6751,0.5425,0.748
+YOLO11n int8 (M03 model),256,n2,False,64,128,616,False,84.7884,0.75,0.5924,0.8411
+YOLO11n int8 (M03 model),256,n2,False,128,inf,54,False,150.1965,0.7963,0.7101,0.931
+YOLO11n int8 (M03 model),256,n2,False,uncovered,,5,False,,0.8,,
+YOLO11n int8 (M03 model),256,n3_o0,False,0,6,0,True,,,,
+YOLO11n int8 (M03 model),256,n3_o0,False,6,8,6,True,7.5023,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o0,False,8,10,36,False,9.2755,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o0,False,10,12,53,False,11.0342,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o0,False,12,16,198,False,14.1462,0.0101,0.0,0.0134
+YOLO11n int8 (M03 model),256,n3_o0,False,16,20,274,False,17.5184,0.062,0.0,0.1571
+YOLO11n int8 (M03 model),256,n3_o0,False,20,24,189,False,22.0604,0.1376,0.0349,0.2333
+YOLO11n int8 (M03 model),256,n3_o0,False,24,32,438,False,28.0207,0.2283,0.1091,0.328
+YOLO11n int8 (M03 model),256,n3_o0,False,32,48,750,False,39.5556,0.4,0.3139,0.5499
+YOLO11n int8 (M03 model),256,n3_o0,False,48,64,476,False,54.8637,0.5336,0.4104,0.687
+YOLO11n int8 (M03 model),256,n3_o0,False,64,128,845,False,81.9769,0.6722,0.5559,0.7795
+YOLO11n int8 (M03 model),256,n3_o0,False,128,inf,247,False,152.5058,0.8138,0.6274,0.8889
+YOLO11n int8 (M03 model),256,n3_o0,False,uncovered,,419,False,,0.5131,,
+YOLO11n int8 (M03 model),256,n3_o10,False,0,6,0,True,,,,
+YOLO11n int8 (M03 model),256,n3_o10,False,6,8,12,True,7.5272,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o10,False,8,10,51,False,9.2708,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o10,False,10,12,74,False,11.2417,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o10,False,12,16,266,False,14.4737,0.0038,0.0,0.01
+YOLO11n int8 (M03 model),256,n3_o10,False,16,20,239,False,17.8658,0.0879,0.0136,0.1876
+YOLO11n int8 (M03 model),256,n3_o10,False,20,24,216,False,22.2107,0.1065,0.0,0.1983
+YOLO11n int8 (M03 model),256,n3_o10,False,24,32,498,False,28.1169,0.2108,0.1182,0.3263
+YOLO11n int8 (M03 model),256,n3_o10,False,32,48,840,False,39.8297,0.4381,0.3409,0.6025
+YOLO11n int8 (M03 model),256,n3_o10,False,48,64,512,False,55.4766,0.6016,0.5239,0.7086
+YOLO11n int8 (M03 model),256,n3_o10,False,64,128,829,False,82.9732,0.6767,0.5718,0.7776
+YOLO11n int8 (M03 model),256,n3_o10,False,128,inf,237,False,148.0155,0.7932,0.6019,0.8709
+YOLO11n int8 (M03 model),256,n3_o10,False,uncovered,,157,False,,0.7389,,
+YOLO11n int8 (M03 model),256,n3_o20,False,0,6,0,True,,,,
+YOLO11n int8 (M03 model),256,n3_o20,False,6,8,22,True,7.2671,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o20,False,8,10,59,False,8.8999,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o20,False,10,12,97,False,10.989,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o20,False,12,16,305,False,14.0719,0.023,0.0,0.0407
+YOLO11n int8 (M03 model),256,n3_o20,False,16,20,232,False,17.835,0.0776,0.0,0.1423
+YOLO11n int8 (M03 model),256,n3_o20,False,20,24,254,False,22.0207,0.1417,0.0196,0.2553
+YOLO11n int8 (M03 model),256,n3_o20,False,24,32,515,False,27.8278,0.2252,0.1362,0.3878
+YOLO11n int8 (M03 model),256,n3_o20,False,32,48,834,False,38.9696,0.4484,0.3604,0.5854
+YOLO11n int8 (M03 model),256,n3_o20,False,48,64,539,False,55.811,0.5751,0.4627,0.7361
+YOLO11n int8 (M03 model),256,n3_o20,False,64,128,823,False,83.9994,0.7388,0.629,0.8154
+YOLO11n int8 (M03 model),256,n3_o20,False,128,inf,194,False,145.4332,0.8351,0.7009,0.9011
+YOLO11n int8 (M03 model),256,n3_o20,False,uncovered,,57,False,,0.7018,,
+YOLO11n int8 (M03 model),256,n3_o33,False,0,6,0,True,,,,
+YOLO11n int8 (M03 model),256,n3_o33,False,6,8,6,True,7.5023,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o33,False,8,10,36,False,9.2755,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o33,False,10,12,53,False,11.0342,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o33,False,12,16,200,False,14.1462,0.005,0.0,0.012
+YOLO11n int8 (M03 model),256,n3_o33,False,16,20,278,False,17.5184,0.0612,0.024,0.1329
+YOLO11n int8 (M03 model),256,n3_o33,False,20,24,192,False,22.0381,0.1302,0.0278,0.229
+YOLO11n int8 (M03 model),256,n3_o33,False,24,32,452,False,28.1197,0.208,0.0771,0.3177
+YOLO11n int8 (M03 model),256,n3_o33,False,32,48,824,False,39.6104,0.409,0.3024,0.5804
+YOLO11n int8 (M03 model),256,n3_o33,False,48,64,524,False,54.723,0.5115,0.4039,0.6551
+YOLO11n int8 (M03 model),256,n3_o33,False,64,128,960,False,83.1497,0.6802,0.5694,0.7822
+YOLO11n int8 (M03 model),256,n3_o33,False,128,inf,310,False,151.4047,0.8097,0.625,0.8881
+YOLO11n int8 (M03 model),256,n3_o33,False,uncovered,,96,False,,0.6354,,
+YOLO11n int8 (M03 model),256,n3_o50,False,0,6,0,True,,,,
+YOLO11n int8 (M03 model),256,n3_o50,False,6,8,6,True,7.5023,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o50,False,8,10,36,False,9.2755,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o50,False,10,12,53,False,11.0342,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,n3_o50,False,12,16,200,False,14.1462,0.01,0.0,0.023
+YOLO11n int8 (M03 model),256,n3_o50,False,16,20,278,False,17.5184,0.036,0.0,0.1047
+YOLO11n int8 (M03 model),256,n3_o50,False,20,24,192,False,22.0381,0.1406,0.0192,0.2243
+YOLO11n int8 (M03 model),256,n3_o50,False,24,32,452,False,28.1197,0.219,0.1008,0.3394
+YOLO11n int8 (M03 model),256,n3_o50,False,32,48,824,False,39.6104,0.3993,0.3066,0.5793
+YOLO11n int8 (M03 model),256,n3_o50,False,48,64,524,False,54.723,0.5229,0.4048,0.6762
+YOLO11n int8 (M03 model),256,n3_o50,False,64,128,960,False,83.1497,0.6812,0.5702,0.7846
+YOLO11n int8 (M03 model),256,n3_o50,False,128,inf,319,False,151.9045,0.7868,0.5856,0.879
+YOLO11n int8 (M03 model),256,n3_o50,False,uncovered,,87,False,,0.6207,,
+YOLO11n int8 (M03 model),256,t116,False,0,6,0,True,,,,
+YOLO11n int8 (M03 model),256,t116,False,6,8,0,True,,,,
+YOLO11n int8 (M03 model),256,t116,False,8,10,0,True,,,,
+YOLO11n int8 (M03 model),256,t116,False,10,12,0,True,,,,
+YOLO11n int8 (M03 model),256,t116,False,12,16,4,True,15.2904,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,t116,False,16,20,25,True,18.206,0.0,0.0,0.0
+YOLO11n int8 (M03 model),256,t116,False,20,24,52,False,21.8314,0.0192,0.0,0.0385
+YOLO11n int8 (M03 model),256,t116,False,24,32,176,False,28.3563,0.0795,0.0322,0.1563
+YOLO11n int8 (M03 model),256,t116,False,32,48,451,False,38.6209,0.1774,0.0338,0.2623
+YOLO11n int8 (M03 model),256,t116,False,48,64,429,False,56.3516,0.3054,0.1173,0.4055
+YOLO11n int8 (M03 model),256,t116,False,64,128,1224,False,91.4589,0.4796,0.3708,0.6446
+YOLO11n int8 (M03 model),256,t116,False,128,inf,690,False,156.7809,0.5797,0.4185,0.7393
+YOLO11n int8 (M03 model),256,t116,False,uncovered,,880,False,,0.4534,,
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,0,6,459,False,4.9147,0.2048,0.0937,0.2567
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,6,8,306,False,6.9743,0.2353,0.0643,0.3363
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,8,10,332,False,9.0182,0.2952,0.1542,0.3552
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,10,12,339,False,10.8892,0.3451,0.2704,0.4375
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,12,16,605,False,13.957,0.4033,0.2676,0.4881
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,16,20,444,False,17.6978,0.4302,0.2844,0.603
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,20,24,334,False,22.0661,0.5389,0.4077,0.6739
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,24,32,437,False,27.106,0.6247,0.4233,0.7597
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,32,48,422,False,38.5219,0.6825,0.4877,0.8357
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,48,64,194,False,53.7941,0.7474,0.4697,0.8761
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,64,128,59,False,75.8188,0.4915,0.1765,0.8667
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,128,inf,0,True,,,,
+Autoware YOLOX-s+ (central) on image x0.16,960,full,False,uncovered,,0,False,,,,
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,0,6,19,True,5.5411,0.0,0.0,0.0
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,6,8,76,False,7.0342,0.1316,0.0416,0.2223
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,8,10,147,False,9.0405,0.381,0.1052,0.5065
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,10,12,217,False,10.8342,0.3272,0.1683,0.4742
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,12,16,306,False,13.9486,0.3987,0.1772,0.5397
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,16,20,332,False,18.0365,0.5271,0.3425,0.6541
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,20,24,339,False,21.7784,0.5133,0.4412,0.6511
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,24,32,605,False,27.914,0.5983,0.4894,0.7071
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,32,48,778,False,39.1162,0.6928,0.597,0.8053
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,48,64,437,False,54.2121,0.7574,0.5985,0.841
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,64,128,616,False,84.7884,0.8198,0.6754,0.9114
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,128,inf,59,False,151.6375,0.5593,0.2794,0.8667
+Autoware YOLOX-s+ (central) on image x0.32,960,full,False,uncovered,,0,False,,,,
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,0,6,0,True,,,,
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,6,8,6,True,7.5023,0.0,0.0,0.0
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,8,10,36,False,9.2755,0.0833,0.0,0.1875
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,10,12,53,False,11.0342,0.1321,0.0,0.2593
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,12,16,200,False,14.1462,0.465,0.1,0.6216
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,16,20,278,False,17.5184,0.3993,0.2564,0.5726
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,20,24,192,False,22.0381,0.4792,0.1707,0.5952
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,24,32,452,False,28.1197,0.5509,0.3896,0.6861
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,32,48,824,False,39.6104,0.6068,0.524,0.7159
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,48,64,530,False,54.7306,0.6849,0.6097,0.8018
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,64,128,996,False,83.6601,0.7701,0.6435,0.8517
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,128,inf,364,False,155.1485,0.7885,0.5625,0.9339
+Autoware YOLOX-s+ (central) on image x0.48,960,full,False,uncovered,,0,False,,,,
+"Autoware YOLOX-s+ (central) (pooled, 4 configurations)",,pooled,False,0,6.0,478,False,4.9649,0.1967,0.084,0.2471
+"Autoware YOLOX-s+ (central) (pooled, 4 configurations)",,pooled,False,6,8.0,388,False,6.987,0.2113,0.0627,0.3004
+"Autoware YOLOX-s+ (central) (pooled, 4 configurations)",,pooled,False,8,10.0,521,False,9.044,0.3013,0.1805,0.3636
+"Autoware YOLOX-s+ (central) (pooled, 4 configurations)",,pooled,False,10,12.0,632,False,10.888,0.3149,0.2179,0.3833
+"Autoware YOLOX-s+ (central) (pooled, 4 configurations)",,pooled,False,12,16.0,1215,False,14.0146,0.4,0.2822,0.4903
+"Autoware YOLOX-s+ (central) (pooled, 4 configurations)",,pooled,False,16,20.0,1216,False,17.8041,0.4638,0.3282,0.5798
+"Autoware YOLOX-s+ (central) (pooled, 4 configurations)",,pooled,False,20,24.0,1097,False,21.9071,0.4932,0.4118,0.5898
+"Autoware YOLOX-s+ (central) (pooled, 4 configurations)",,pooled,False,24,32.0,1819,False,27.8575,0.5739,0.4845,0.6836
+"Autoware YOLOX-s+ (central) (pooled, 4 configurations)",,pooled,False,32,48.0,2742,False,39.3243,0.6295,0.5624,0.7499
+"Autoware YOLOX-s+ (central) (pooled, 4 configurations)",,pooled,False,48,64.0,1778,False,54.8115,0.6895,0.5955,0.8074
+"Autoware YOLOX-s+ (central) (pooled, 4 configurations)",,pooled,False,64,128.0,2815,False,85.4653,0.7623,0.6314,0.8547
+"Autoware YOLOX-s+ (central) (pooled, 4 configurations)",,pooled,False,128,inf,1023,False,163.5895,0.7791,0.5685,0.9125
+"YOLO11n int8 (M03 model) (pooled, 8 configurations)",,pooled,False,0,6.0,478,False,4.9649,0.0,0.0,0.0
+"YOLO11n int8 (M03 model) (pooled, 8 configurations)",,pooled,False,6,8.0,434,False,7.0509,0.0023,0.0,0.0057
+"YOLO11n int8 (M03 model) (pooled, 8 configurations)",,pooled,False,8,10.0,697,False,9.0705,0.0029,0.0,0.0073
+"YOLO11n int8 (M03 model) (pooled, 8 configurations)",,pooled,False,10,12.0,886,False,10.96,0.0135,0.0,0.0302
+"YOLO11n int8 (M03 model) (pooled, 8 configurations)",,pooled,False,12,16.0,2084,False,14.0721,0.0298,0.0138,0.0484
+"YOLO11n int8 (M03 model) (pooled, 8 configurations)",,pooled,False,16,20.0,2102,False,17.7232,0.0823,0.029,0.159
+"YOLO11n int8 (M03 model) (pooled, 8 configurations)",,pooled,False,20,24.0,1768,False,22.0182,0.1618,0.0838,0.2534
+"YOLO11n int8 (M03 model) (pooled, 8 configurations)",,pooled,False,24,32.0,3573,False,27.9446,0.2656,0.1818,0.3844
+"YOLO11n int8 (M03 model) (pooled, 8 configurations)",,pooled,False,32,48.0,5723,False,39.2521,0.425,0.3473,0.5503
+"YOLO11n int8 (M03 model) (pooled, 8 configurations)",,pooled,False,48,64.0,3635,False,55.0728,0.5497,0.4639,0.6698
+"YOLO11n int8 (M03 model) (pooled, 8 configurations)",,pooled,False,64,128.0,6316,False,84.82,0.6545,0.5309,0.7692
+"YOLO11n int8 (M03 model) (pooled, 8 configurations)",,pooled,False,128,inf,2051,False,152.1689,0.7294,0.5504,0.8409
+"ST YOLOX-nano int8 (pooled, 13 configurations)",,pooled,False,0,6.0,1458,False,4.6093,0.0007,0.0,0.0017
+"ST YOLOX-nano int8 (pooled, 13 configurations)",,pooled,False,6,8.0,1261,False,7.0214,0.0087,0.0031,0.0181
+"ST YOLOX-nano int8 (pooled, 13 configurations)",,pooled,False,8,10.0,1459,False,9.0457,0.0117,0.0024,0.016
+"ST YOLOX-nano int8 (pooled, 13 configurations)",,pooled,False,10,12.0,1719,False,10.9714,0.0303,0.0112,0.0385
+"ST YOLOX-nano int8 (pooled, 13 configurations)",,pooled,False,12,16.0,3642,False,14.0091,0.053,0.0329,0.0657
+"ST YOLOX-nano int8 (pooled, 13 configurations)",,pooled,False,16,20.0,3537,False,17.8658,0.1057,0.0573,0.1426
+"ST YOLOX-nano int8 (pooled, 13 configurations)",,pooled,False,20,24.0,3012,False,21.9077,0.1434,0.0739,0.2078
+"ST YOLOX-nano int8 (pooled, 13 configurations)",,pooled,False,24,32.0,5659,False,27.8276,0.2073,0.1253,0.29
+"ST YOLOX-nano int8 (pooled, 13 configurations)",,pooled,False,32,48.0,8607,False,39.1147,0.3142,0.2324,0.4245
+"ST YOLOX-nano int8 (pooled, 13 configurations)",,pooled,False,48,64.0,5553,False,55.1247,0.4164,0.3168,0.5277
+"ST YOLOX-nano int8 (pooled, 13 configurations)",,pooled,False,64,128.0,9553,False,85.3237,0.5038,0.3427,0.6492
+"ST YOLOX-nano int8 (pooled, 13 configurations)",,pooled,False,128,inf,2888,False,152.5058,0.5897,0.2979,0.7847

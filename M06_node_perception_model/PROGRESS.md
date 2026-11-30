@@ -4,10 +4,33 @@ Dated log, newest first. Plan: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Current phase (updated 2026-11-30)
 
-Steps 1 and 2 done. Next: plan step 3 (fine-tune and distil on driving data) and the D3 head comparison before
+Steps 1 and 2 done, plus the pixel-height analysis (2026-11-30: at n3_o50 the gap to Autoware is the model, not
+the resolution). Next: plan step 3 (fine-tune and distil on driving data) and the D3 head comparison before
 step 4.
 
 ## Log
+
+### 2026-11-30: recall against pixel height; the gap at n3_o50 is the model, not the resolution
+
+New: `zoo/zoo_pixel_height.py` (analysis) and `baseline/autoware_yolox_downscaled.py` (Autoware's YOLOX-s+ on images
+shrunk to a node's pixel scale, so it gets the node's pixel information over the full view). Pedestrians,
+visibility >= 2, equal-FP thresholds of step 2 (P5 caveat: chosen on the evaluation frames), nuScenes mini.
+- Gap split, 0 to 50 m (MEASURED; scene bootstrap 95 % intervals; `results/zoo_pixel_height_gap.csv`): at the
+  n3_o50 scale (0.48) Autoware keeps its recall (0.666 vs 0.666; resolution part 0.000, -0.008 to 0.009), so the
+  whole gap to YOLO11n int8 (+0.186, 0.119 to 0.231) is the model; vertical tile coverage is negligible (97.5 % of
+  pedestrians inside one tile). n2 (0.32): resolution +0.020 (0.002 to 0.036), model +0.228. n1 (0.16): resolution
+  +0.191 (0.140 to 0.240), model +0.224.
+- Collapse check (`results/zoo_pixel_height_collapse.csv`): Autoware's curves at the four scales overlap; the node
+  configurations do not. At equal pixel height, recall falls with the number of tiles (YOLO11n, 32 to 48 px: n1
+  0.61, t116 0.18 at equal FP), because equal FP per camera image forces stricter thresholds on more tiles
+  (0.075 n1 to 0.328 t116); at a fixed score 0.25 a spread remains (0.45 vs 0.24) that follows distance (median
+  9.7 m vs 45.7 m): far pedestrians are harder at the same pixel height.
+- Node specification per distance band (`results/zoo_pixel_height_spec.csv`, DERIVED, 1.7 m pedestrian ASSUMED;
+  labels give a median implied height of 1.61 m): YOLO11n int8 reaches recall 0.5 at about 36 px (0 to 20 m) and
+  51 px (20 to 35 m) and never at 35 to 50 m (maximum 0.27); Autoware reaches 0.5 at about 18 to 22 px in every band.
+  With the current node model, no px/deg reaches recall 0.5 beyond 35 m: model work (step 3), not more pixels.
+- Limits: person only, nuScenes mini (9 scenes with pedestrians); Autoware downscaled is FP32 onnxruntime on an
+  upsampled image, not a node sensor.
 
 ### 2026-11-30: interval correction, citations by logbook week
 
