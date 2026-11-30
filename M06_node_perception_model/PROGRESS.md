@@ -10,6 +10,20 @@ step 4.
 
 ## Log
 
+### 2026-11-30: distance at equal pixel height (within-configuration test)
+
+`zoo/zoo_distance_test.py`, pedestrians with visibility >= 2 inside one tile, fixed scores (YOLO11n 0.25, Autoware
+0.35), nuScenes mini (MEASURED; scene bootstrap 95 % intervals; `results/zoo_distance_test_*.csv`).
+- Within one configuration, each pixel bin split at its median distance (halves differ by about 10 to 15 m, far
+  half 2 to 9 % smaller in pixels): far minus near recall is negative in all 9 configurations (YOLO11n -0.04 on n1
+  to -0.14 on t116, Autoware full -0.08), but no single interval excludes 0 (upper bounds +0.011 to +0.135). The
+  configurations share the same pedestrians, so the 9 signs are not independent evidence.
+- Autoware at four image scales, one threshold, no tiles: in most bins from 24 to 128 px the farthest set (full
+  scale) has lower recall, several intervals exclude 0 (32 to 48 px: -0.049, -0.089 to -0.024 vs scale 0.48), but
+  this test mixes distance with object size inside the network (the letterbox always scales to 960 px).
+- Reading: a distance effect at equal pixel height is plausible and of order 0.1 for 10 to 15 m, not shown
+  conclusively on 9 scenes. The pixel-height specification stays per distance band and is not a requirement yet.
+
 ### 2026-11-30: recall against pixel height; at n3_o50 the gap to Autoware is not the pixel information
 
 New: `zoo/zoo_pixel_height.py` (analysis) and `baseline/autoware_yolox_downscaled.py` (Autoware's YOLOX-s+ on images
