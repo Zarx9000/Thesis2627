@@ -18,8 +18,11 @@ Purpose: the pixel-height analysis (zoo_pixel_height.py) found that, at one fixe
               each pixel-height bin with at least 60 pedestrians is split at its median distance; the far half minus
               the near half, averaged over bins (weighted by bin size). Primary variant: bins up to 48 px only (the
               wider bins above put the far half at clearly fewer pixels); "all bins" is kept for comparison. Scene
-              bootstrap: each resample recomputes far and near recall per bin and the bin sizes. Reported per row:
-              the median over bins of the far / near pixel ratio and of the distance gap (DERIVED).
+              bootstrap: each resample recomputes far and near recall per bin and the bin sizes; the median split is
+              fixed from the full data (not redrawn per resample), and a resample skips a bin whose far or near half
+              drew no persons. Intervals of rows with few bins or scenes are lopsided and unreliable. Reported per
+              row: the median over bins of the far / near pixel ratio and of the distance gap (DERIVED; the CSV
+              columns px_ratio_far_near_median and dist_gap_median_m).
               Residual confounds: the far half is slightly smaller in pixels; at equal pixels it holds physically
               taller people; occlusion and crowding vary within visibility >= 2 and probably grow with distance;
               label-box looseness may change with distance; near and far pedestrians come partly from different
