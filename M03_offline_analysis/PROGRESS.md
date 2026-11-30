@@ -66,7 +66,8 @@ reference YOLO11n 1280 px 0.75, 0.5 at 58 px.
   models, against M03's 18; the verdict "about 18 nodes" survives this criterion.
 - Absolute criterion: per sector, the per-frame recall of fully visible pedestrians that the 6-camera rig reaches
   with Autoware's detector on full images, 0.73 to 0.76 for urban_50 (0.73 to 0.81 for urban_50_radar; pooled curve
-  as a sensitivity: 0.76 to 0.78), minus a margin X. With today's models and this fit: at X = 0 and 0.05 no node
+  as a sensitivity: 0.76 to 0.78), minus a margin X. With today's models and this fit (FP per camera image;
+  superseded for the FP accounting by the per-vehicle check in the entry above): at X = 0 and 0.05 no node
   count passes (plateau below the target); YOLO11n int8 at equal FP needs X = 0.10 (32 nodes 1x, 64 nodes 2x; with
   the pooled target X = 0.10 still fails the front-side sectors) or 0.20 (22 / 41); the deployable ST model fails
   every tested X. YOLO11n int8 is an onnxruntime emulation, not deployed on the board. Results:
@@ -80,7 +81,7 @@ reference YOLO11n 1280 px 0.75, 0.5 at 58 px.
   catalogue set the node count. D4 decided the same day by the author: X = 0 against Autoware (absolute), so no node
   layout passes with today's models; the report's verdict (section 6) needs rewording by the author.
 - Caveats: the equal-FP threshold is set per camera image, so N nodes give about N / 6 times the rig's false
-  positives (not counted in the absolute criterion); thresholds chosen on the evaluation frames (P5); single-frame
+  positives (addressed by the per-vehicle check in the entry above); thresholds chosen on the evaluation frames (P5); single-frame
   recall without tracking, fully visible pedestrians only (optimistic for both sides); pedestrians only, nuScenes
   mini; only the curves changed, r1's requirements remain ASSUMED.
 

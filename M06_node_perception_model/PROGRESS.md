@@ -4,9 +4,11 @@ Dated log, newest first. Plan: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Current phase (updated 2026-11-30)
 
-Steps 1 and 2 done, plus the pixel-height analysis (2026-11-30: at n3_o50 the gap to Autoware is not the pixel
-information). Next: plan step 3 (fine-tune and distil on driving data) and the D3 head comparison before
-step 4.
+Steps 1 and 2 done, plus the pixel-height analysis, the curves for M03's layout verdict, decision D4 (X = 0),
+the FP budget per vehicle and the two probes (all 2026-11-30, log below). Next gate before step 3: the held-out
+split (P5 / R2), with a sensitivity row that counts duplicate detections as FP. The order of the later steps
+(board check of a YOLO11n-class model, fine-tuning, D3) is proposed in the promotor-style review of 2026-11-30
+and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
@@ -20,7 +22,10 @@ Pedestrians, nuScenes mini, thresholds chosen on the evaluation frames (P5); int
   (0.123 to 0.235) between Autoware and YOLO11n int8, pixel information 0.000, network input 960 upsampled to 256
   native +0.052 (0.040 to 0.061), capacity and training (Autoware to YOLO11n FP32 on the same tiles) +0.115 (0.060
   to 0.154), quantisation +0.019 (0.011 to 0.024). n1: pixels +0.191, input +0.017 (-0.039 to 0.059), capacity and
-  training +0.192, int8 +0.015.
+  training +0.192, int8 +0.015. t116 (11.6 deg nodes, the narrow lens the solver picks for long ranges): tiling
+  and input from the full image +0.149 (0.091 to 0.216; mixes tiling, input size and more pixels, and the strict
+  per-camera threshold of 12 tiles), capacity and training +0.054 (-0.027 to 0.101), int8 +0.016. At n3_o50 the
+  input and capacity intervals touch (0.061 and 0.060); the chain uses FP per camera image, not D4's per vehicle.
 - Reading of the chain: at n3_o50, capacity and training is the largest single link (about 62 % of the gap, wide
   interval); architecture, model size and training data are not separable here (YOLOX-s+ with Autoware's training
   against a nano COCO model). At n1 pixels weigh as much as capacity. int8 costs 0.015 to 0.019 for YOLO11n with our
@@ -37,8 +42,9 @@ Pedestrians, nuScenes mini, thresholds chosen on the evaluation frames (P5); int
   full-image target up to 0.757, DERIVED): at X = 0 no N on the grid is consistent (N <= 12 needs 24, N = 14 needs
   29, N = 22 needs 56, from N = 24 on the side sectors fail: the plateau drops below 0.757). At X = 0.05 the smallest
   consistent layout on the grid is 34 nodes at 1x (curve for 34 needs 34). The deployable ST model is consistent
-  nowhere. So for the emulated YOLO11n the plateau comes within 0.00 to 0.03 of the target, but the node count
-  needed is about twice the count the curve allows; with eval-frame thresholds (P5) and a non-deployable model (P2).
+  nowhere. So for the emulated YOLO11n the plateau stays above the highest sector target (0.757) up to N = 22 and drops below it from N = 24, but wherever it is above, the layout needs 2.0 to 2.6 times the nodes the budget allows (24 for 12, 29 for 14, 42 for 18, 56 for 22); with eval-frame thresholds (P5) and a non-deployable
+  model (P2). The margins are a few thousandths, inside the evaluation interval (about +/- 0.06): read this as
+  an X-against-node-count curve, not as pass or fail.
 - Limits: tiles of nuScenes cameras stand in for nodes with their own optics (FP rate per node ASSUMED to transfer);
   in the budget, duplicate detections and tile-edge fragments on a labelled person are not FP (central merger
   assumed; favours the node), an FP seen by two overlapping tiles counts twice (conservative), and the rig's boxes

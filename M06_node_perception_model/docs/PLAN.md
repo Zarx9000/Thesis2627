@@ -1,6 +1,7 @@
 # M06 plan: node perception model (draft, 2026-11-30)
 
-Proposed revisions after the promotor-style review of steps 1 and 2, not yet decided:
+Proposed revisions after the promotor-style review of steps 1 and 2 (R1 option a decided as D4 on 2026-11-30,
+the others not yet decided):
 [`PLAN_REVISION_DRAFT.md`](PLAN_REVISION_DRAFT.md).
 
 Design for a semester-2 study: one int8 model on an STM32N6-class node NPU that detects road users in Autoware's
@@ -27,7 +28,8 @@ free-space and traffic-light outputs Autoware's planning uses?
 
 - **H1 (detection).** A zoo-sized int8 detector (about 0.2 to 0.6 GMACs at 256 px), fine-tuned on driving data in
   Autoware's 8 classes, reaches recall within X points of Autoware's YOLOX-s+ at 960 px for cars and pedestrians,
-  per distance band, when the node optics give it the same px/deg. X: see D4 (section 9; set by the author on
+  per distance band, when the node optics give it the same px/deg (the model-level test). D4 adds the layout-level
+  test: per sector of a requirement set, at an equal FP budget per vehicle, more nodes allowed. X: see D4 (section 9; set by the author on
   2026-11-30 as X = 0 per sector with more nodes allowed, still to confirm with the supervisors). So far only
   pedestrians are checked at equal FP; vehicles not yet.
 - **H2 (multi-task).** A free-space head on the same backbone adds less than Y ms (to set) on the N6, so detection
@@ -175,8 +177,7 @@ desktop (wk7, wk8). Estimate VRAM and time per run before starting.
   per vehicle (the rig's 6 x 0.46 = 2.76 FP per frame shared by the N nodes). Today that target is 0.73 to 0.76 at
   the urban_50 ranges (up to 0.81 for urban_50_radar). Result with today's models (nuScenes mini, P5; M06 PROGRESS
   and M03 `results/analytic/p2_fp_budget_layout.csv`, DERIVED from MEASURED fits): at X = 0 no layout is
-  consistent. The emulated YOLO11n int8 (not deployed on the board, P2) comes within 0.00 to 0.03 of the target in
-  plateau (0.78 at 12 nodes, 0.755 at 24), but the layout then needs about twice the nodes the budget allows; at
+  consistent. For the emulated YOLO11n int8 (not deployed on the board, P2) the plateau stays above the highest sector target (0.757) up to N = 22 and drops below it from N = 24, but wherever it is above, the layout needs 2.0 to 2.6 times the nodes the budget allows (24 for 12, 29 for 14, 42 for 18, 56 for 22); at
   X = 0.05 34 nodes at 1x would be consistent. The deployable ST YOLOX-nano fails at every N. (Under the earlier
   per-camera FP rule the node plateaus were 0.67 and 0.54, `results/detect_model_m06.json`.) Step 3 therefore
   needs a node plateau above the highest sector target, at least 0.76 for urban_50 (0.81 for urban_50_radar), at the
@@ -194,8 +195,9 @@ desktop (wk7, wk8). Estimate VRAM and time per run before starting.
 ## 10. Risks
 
 - Accuracy at low px/deg: one 256 px node per camera gave pedestrian recall 0.00 beyond 20 m (MEASURED, M03 H1).
-  Update 2026-11-30: at the n3_o50 scale the pixels are not the limit (Autoware loses no recall there), the model is
-  (PROGRESS, pixel-height entry); the layout limits only at a single 256 px view per camera (n1).
+  Update 2026-11-30: at the n3_o50 scale the pixels are not the limit (Autoware loses no recall there); most of
+  the gap is the model, with network input size up to 0.05 of it (PROGRESS, pixel-height and probe entries); the
+  layout limits at a single 256 px view per camera (n1), and on t116 tiling and input weigh more than capacity.
 - Operator support and memory for a multi-head model on Neural-ART [C4], [C5].
 - Label-space mismatch between datasets and Autoware's classes; mapping must be documented per dataset.
 - Licences: BSTLD non-commercial [E2]; Autoware weights Apache-2.0 per model card only (section 11).

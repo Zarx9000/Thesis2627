@@ -260,7 +260,8 @@ coverage: its worst single failure drops coverage from 0.78 to 0.34.
 > at an equal FP budget per vehicle"): "18 nodes equal 6 cameras" holds only under the relative criterion below;
 > against Autoware's detector and the absolute criterion chosen in M06 decision D4 (X = 0), no node layout is
 > consistent with today's node models, also at an equal false-positive budget per vehicle (the best, emulated node
-> model comes within 0.03 of the target but then needs about twice the nodes). Rewording pending (author).
+> model's plateau is above the target up to 22 nodes, but the layout then needs 2.0 to 2.6 times the nodes).
+> Rewording pending (author).
 
 Many nodes pay off when (1) the ODD is urban, up to about 50 km/h; (2) low central bandwidth
 and compute, lower power and tolerance to single failures are valued; (3) lenses are chosen per
