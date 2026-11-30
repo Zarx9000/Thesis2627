@@ -10,6 +10,12 @@ step 4.
 
 ## Log
 
+### 2026-11-30: decision D4 (X) taken: X = 0 against Autoware
+
+The author chose X = 0 against Autoware's absolute per-frame recall per sector (plan section 9, D4; revision draft R1
+option a), after the P2 numbers below. With today's models no node layout passes (target 0.76 to 0.78, node plateau
+0.67 at best), so step 3 aims at a node plateau of at least about 0.78. Y for H2 stays open.
+
 ### 2026-11-30: curves for M03's layout verdict (P2, P4)
 
 `zoo/zoo_detect_curves.py` writes `results/detect_model_m06.json` (MEASURED fits, nuScenes mini): node YOLO11n int8

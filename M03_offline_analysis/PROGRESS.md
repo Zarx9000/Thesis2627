@@ -57,6 +57,8 @@ YOLOX-s+ 960 px at 0.35 plateau 0.85, 0.5 at 16 px; M03's old reference (YOLO11n
   every tested X. Results: `results/analytic/p2_curve_swap.csv`, `p2_rig_recall.csv`.
 - Reading: the verdict "18 nodes equal 6 cameras" rests on the relative criterion and on a weak reference. Against
   Autoware's detector the node model's plateau, not the layout, decides; which criterion counts is M06 decision D4.
+  D4 decided the same day by the author: X = 0 against Autoware (absolute). Under it no node layout passes with
+  today's models; the report's verdict (section 6) needs rewording by the author.
   Person only, single-frame recall (no tracking); only the curves changed, r1's requirements remain ASSUMED.
 
 ### 2026-11-30: board runs into git, fact sheets for the 4 Dec report
