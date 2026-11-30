@@ -12,7 +12,7 @@ anything. Fewer, clearer documents beat more documents.
 
 ## Structure contract (from CLAUDE.md)
 
-- Tier 1: `README.md` (map), `DATA.md`, `SUPERVISOR_FEEDBACK.md`, `CLAUDE.md`.
+- Tier 1: `README.md` (map), `DATA.md`, `CLAUDE.md`.
 - Tier 2, per study: a README (what is here, scripts by role), a plan or report (why, results, next), a dated
   PROGRESS log.
 - Tier 3: detail documents (one experiment, decision or fix each), linked from tier 2.

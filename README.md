@@ -21,7 +21,6 @@ car, tested in the CARLA simulator with Autoware driving). How to add a study: "
 | See the current CARLA work and its open problems | [`M05_carla_node_layouts/docs/ROADMAP.md`](M05_carla_node_layouts/docs/ROADMAP.md) ("State at handoff") |
 | See where the cameras go on the car | [`M05_carla_node_layouts/placement/README.md`](M05_carla_node_layouts/placement/README.md) (3D viewer, proposals, layouts) |
 | Follow what happened, day by day | [`M03_offline_analysis/PROGRESS.md`](M03_offline_analysis/PROGRESS.md), [`M05_carla_node_layouts/docs/PROGRESS.md`](M05_carla_node_layouts/docs/PROGRESS.md) |
-| Know what the supervisors said and asked for | [`SUPERVISOR_FEEDBACK.md`](SUPERVISOR_FEEDBACK.md) (local only, not on GitHub) |
 | Find any script | the README of its study (tables of scripts by role) |
 | Know what data exists outside git, and back it up | [`DATA.md`](DATA.md) |
 | Reproduce something | "Environments" below, then the study README |

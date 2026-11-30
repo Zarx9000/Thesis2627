@@ -30,7 +30,7 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 ## Next steps
 
 - The "Now" and "Then" items of the current phase.
-- Replies owed to the supervisors (details in the local `../SUPERVISOR_FEEDBACK.md`, section 3): a numbers-backed
+- Replies owed to the supervisors: a numbers-backed
   answer on what the central unit needs (which Autoware parts need a GPU, CPU-only feasibility); the week-8 CARLA
   results explained (configurations, cameras, mission, LiDAR change); the model deployment pipeline; why weights
   would be read from external memory; a block diagram of the software system; the MCU ranking spreadsheet; check
@@ -46,12 +46,10 @@ Autoware runs CPU-only without its neural perception (SOURCED, Autoware docs); o
 onnxruntime) YOLOX-s+ 960 px takes 568.6 ms and CenterPoint 1.80 s per sweep (MEASURED, `model_comparison/scripts/ort_cpu_timing.py`),
 34x and 18x over real time at 10 Hz (DERIVED). The reply itself is for the author to write.
 
-### 2026-11-29: supervisor exchanges sorted
+### 2026-11-29: writing rule, open questions updated
 
-The logbook emails and comment threads of 19 Oct to 29 Nov were sorted into the local `../SUPERVISOR_FEEDBACK.md`
-(standing guidance, open requests, dated index, author positions), read by the promotor agent. New rule in
-`../CLAUDE.md`: text for the supervisors is written by the author, every claim with a number or a source. Open
-questions and owed replies updated above; the author's Developer Cloud runs cited in the model comparison.
+New rule in `../CLAUDE.md`: text for the supervisors is written by the author, every claim with a number or a source.
+Open questions and owed replies updated above; the author's Developer Cloud runs cited in the model comparison.
 
 ### 2026-11-29: repository rename and Claude Code setup
 

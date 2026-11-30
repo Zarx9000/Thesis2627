@@ -1,8 +1,8 @@
 # Central unit: what needs a GPU (fact sheet, 2026-11-29)
 
-Input for the author's numbers-backed answer to the promotor on the central unit (owed reply, local
-`SUPERVISOR_FEEDBACK.md` section 3). Data and sources only, not a reply text. Every number is labelled; the CPU
-timings come from `../../model_comparison/scripts/ort_cpu_timing.py`.
+Input for the author's numbers-backed answer to the promotor on the central unit (owed reply). Data and sources only,
+not a reply text. Every number is labelled; the CPU timings come from
+`../../model_comparison/scripts/ort_cpu_timing.py`.
 
 ## 1. What Autoware documents (SOURCED)
 

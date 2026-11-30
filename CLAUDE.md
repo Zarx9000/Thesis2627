@@ -8,15 +8,14 @@ sensor nodes replace a conventional SDV sensor suite without losing perception o
 
 Two students share this repository: Michiel (node track, studies `M01`, `M02`, ...) and Kian (system track,
 `K01`, ...). Each author must be able to explain and reproduce every script and every result of their studies
-(promotor requirement, see `SUPERVISOR_FEEDBACK.md`). So: prefer simple code over clever code, explain changes in
-plain terms, and keep the repository navigable by hand.
+(promotor requirement). So: prefer simple code over clever code, explain changes in plain terms, and keep the
+repository navigable by hand.
 
 ## Where things are
 
 Documentation has three tiers. Any detail is reachable from `README.md` in at most three links.
 
-1. **Map:** `README.md` (repository map), `DATA.md` (data outside git), `SUPERVISOR_FEEDBACK.md` (what the
-   supervisors said, dated).
+1. **Map:** `README.md` (repository map), `DATA.md` (data outside git).
 2. **Per study:** one root folder `<author letter><two-digit number>_<short_name>/`, numbered per author in the order
    started (table in `README.md`). It holds a README (what is here, scripts by role), a plan or report (why, results,
    next) and a dated PROGRESS log. The active studies:
