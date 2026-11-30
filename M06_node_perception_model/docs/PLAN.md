@@ -1,5 +1,8 @@
 # M06 plan: node perception model (draft, 2026-11-30)
 
+Proposed revisions after the promotor-style review of steps 1 and 2, not yet decided:
+[`PLAN_REVISION_DRAFT.md`](PLAN_REVISION_DRAFT.md).
+
 Design for a semester-2 study: one int8 model on an STM32N6-class node NPU that detects road users in Autoware's
 classes, gives a free-space output Autoware can use, and serves traffic-light requests from the central unit (send
 the crop, or classify on the node when the frame budget allows). The study characterises it against Autoware's

@@ -12,6 +12,7 @@ Author: Michiel. Started 2026-11-30. Status: steps 1 (Autoware baseline) and 2 (
 | File | Content |
 |---|---|
 | [`docs/PLAN.md`](docs/PLAN.md) | why, hypotheses H1 to H3, outputs mapped to Autoware, starting models, model edits, traffic-light path, data, characterisation, plan with gates, decisions D1 to D5, Autoware model licence |
+| [`docs/PLAN_REVISION_DRAFT.md`](docs/PLAN_REVISION_DRAFT.md) | proposed plan changes R1 to R7 after the promotor-style review of steps 1 and 2, for the author to decide |
 | [`PROGRESS.md`](PROGRESS.md) | dated log |
 
 ## Builds on

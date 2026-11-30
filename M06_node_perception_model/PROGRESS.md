@@ -9,6 +9,15 @@ step 4.
 
 ## Log
 
+### 2026-11-30: promotor-style review of steps 1 and 2
+
+`promotor` agent on steps 1 and 2. Small fixes applied (commit b52e9a8): attribution of the fine-tuning proposal and
+the boundary preference corrected to the author; scene-bootstrap intervals; the tiling claim weakened; upsampled tile
+flagged; border duplicates counted. Larger plan changes drafted for the author to decide, not applied: X anchored
+before training, evaluation without leakage and on a larger set, report three classes, boundary head only,
+traffic lights postponed, quantisation study postponed, owed replies first.
+Detail: [`docs/PLAN_REVISION_DRAFT.md`](docs/PLAN_REVISION_DRAFT.md).
+
 ### 2026-11-30: step 2, node models as they are at node px/deg (pedestrians)
 
 ST's st_yoloxn d033_w025 (COCO person, `qdq_int8.onnx` from zoo commit 1423c78, Git LFS, sha256 checked) and M03's
