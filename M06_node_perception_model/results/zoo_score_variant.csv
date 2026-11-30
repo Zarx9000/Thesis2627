@@ -1,0 +1,5 @@
+variant,tiling,images,ap_all_dist_iou03,boxes_per_image_score_ge_05
+obj,n3_o50,300,0.3978,8.76
+obj,t116,300,0.3547,9.56
+obj_x_cls,n3_o50,300,0.3811,2.7933
+obj_x_cls,t116,300,0.3234,2.4933

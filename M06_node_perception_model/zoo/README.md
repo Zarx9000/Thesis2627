@@ -1,18 +1,21 @@
 # M06 zoo: ST's YOLOX-nano as it is, at node px/deg
 
 Plan step 2: ST's deployable person detector (st_yoloxn d033_w025, COCO person, int8; 6.63 / 9.42 / 13.29 ms at
-192 / 256 / 320 px on the STM32N6, SOURCED) on the M03 node tiles of nuScenes mini, against Autoware (step 1) and
-M03's YOLO11n int8 on identical pixels. This is the "before fine-tuning" line for step 3.
+192 / 256 / 320 px on the STM32N6570-DK, SOURCED [4] in `../../M03_offline_analysis/model_comparison/model_comparison.md`;
+the STM32N6 is a candidate device, not the chosen part) and M03's YOLO11n int8, both unchanged, on the M03 node tiles
+of nuScenes mini, against Autoware (step 1) on identical pixels. This is the "before fine-tuning" line for step 3.
 
 | Script | Role | Runtime |
 |---|---|---|
-| [`zoo_nuscenes.py`](zoo_nuscenes.py) | runner: `--download` fetches the three `qdq_int8.onnx` files from the zoo's Git LFS at commit 1423c78 and checks their sha256 against the LFS pointers; `--check N` compares recall with YOLO11n int8 on N images and writes an overlay; the full run stores detections in `../data/zoo_cache/` | CPU, 17.5 min (MEASURED, 2026-11-30) |
+| [`zoo_nuscenes.py`](zoo_nuscenes.py) | runner: `--download` fetches the three `qdq_int8.onnx` files from the zoo's Git LFS at commit 1423c78 and checks their sha256 against the LFS pointers; `--check N` compares recall with YOLO11n int8 on N images and writes an overlay; the full run stores ST detections in `../data/zoo_cache/`; `--yolo11n` stores M03's YOLO11n int8 on the same tiles down to score 0.05 (at 0.25 and above it reproduces M03's cache exactly); `--variant-test N` compares the two ST scorings (`../results/zoo_score_variant.csv`) | CPU: ST 17.5 min, YOLO11n 11 min (MEASURED, 2026-11-30) |
 | [`zoo_analyse.py`](zoo_analyse.py) | analysis: pedestrian recall per distance bin and per px/deg, relative to Autoware, with precision, false positives per image and AP; writes `../results/zoo_*` and `../figures/zoo_*` | CPU, a few minutes |
 
 ```
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py --download
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py --check 40
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py
+M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py --yolo11n
+M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py --variant-test 300
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_analyse.py
 ```
 
@@ -20,7 +23,17 @@ Pre- and post-processing follow ST's zoo config and `stm32ai-modelzoo-services` 
 one anchor 0.5 at strides 8/16/32; score = sigmoid(objectness); NMS 0.5 per tile, at most 100 boxes). Tiles are M03's
 (INTER_AREA crops, n1 padded with 114), so all node detectors see the same pixels.
 
-Reading the results: recall alone flatters a detector that fires often. The ST model gives many low-score boxes at
-0.25, so compare it at equal precision or false positives per image (`zoo_summary.csv`), not on recall alone.
+Reading the results:
+
+- Recall at a fixed score flatters a detector that fires often (the ST model at 0.25 has 13 to 29 false positives per
+  image). The main comparison is therefore at an equal-FP operating point: each node model at the lowest score
+  threshold whose false positives per image (after cross-tile NMS) do not exceed Autoware's 0.46. The FP actually
+  reached (`fp_reached`) is reported, because scores are stored to 3 decimals.
+- That threshold is chosen on the evaluation frames themselves (M03 test P5 caveat).
+- Asymmetries: the node models get cross-tile NMS (M03's, IoU 0.5), Autoware keeps its own class-agnostic NMS (0.7);
+  false positives count over all distances and visibilities, recall over 0 to 50 m with visibility >= 2.
+- "Precision against labelled persons": a box counts as correct if it overlaps a labelled person of any visibility at
+  IoU >= 0.3 (lenient), unlabelled people count as false (strict); it is not a strict bound either way.
+- AP is over all distances (step 1 rules), recall over 0 to 50 m.
 Limits: ST's `qdq_int8.onnx` in onnxruntime emulates the int8 TFLite the N6 runs (not bit-identical); person only;
 tiles cut from nuScenes images, not taken by a node sensor; nuScenes mini only.

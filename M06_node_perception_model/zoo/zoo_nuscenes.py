@@ -2,9 +2,9 @@
 """
 zoo_nuscenes.py -- ST's YOLOX-nano (st_yoloxn d033_w025, COCO person, int8) on the M03 node tiles of nuScenes mini.
 
-Purpose: M06 plan step 2: an unmodified model for an STM32N6-class node (assumed candidate device), at the angular
-         resolutions of node layouts,
-         to be compared with Autoware (step 1) and M03's YOLO11n int8 on identical tile pixels.
+Purpose: M06 plan step 2: an unmodified model for an STM32N6-class node (assumed candidate device), run at the
+         angular resolutions of node layouts and compared with Autoware (step 1) and M03's YOLO11n int8 on identical
+         tile pixels.
          Tiles: the M03 tilings (nuscenes_detectors.py: n1 = whole image at S x 0.5625 padded with 114, the other
          tilings square crops with INTER_AREA). Sizes: 256 px on all tilings; 192 and 320 px on n1, n3_o50, t116.
          Preprocessing (ST zoo config at commit 1423c78): RGB, scale 1/255. Decode (stm32ai-modelzoo-services
@@ -12,13 +12,22 @@ Purpose: M06 plan step 2: an unmodified model for an STM32N6-class node (assumed
          cx = (sigmoid(t0) + col) / G, cy = (sigmoid(t1) + row) / G, w = 0.5 exp(t2), h = 0.5 exp(t3) (image
          fractions), score = sigmoid(t4). NMS 0.5 per tile, at most 100 boxes. Stored down to score 0.05.
 Inputs:  ST zoo st_yoloxn_d033_w025_{192,256,320}_qdq_int8.onnx (zoo commit 1423c78, fetched with --download to
-         M06_node_perception_model/data/models/st_zoo/); nuScenes mini (M02, read only); image order of step 1.
+         M06_node_perception_model/data/models/st_zoo/); nuScenes mini (M02, read only); image order of step 1;
+         --yolo11n: M03_offline_analysis/data/weights/yolo11n_256_int8.onnx; --check and --variant-test:
+         data/baseline_cache/gt.csv (step 1), --check also M03's data/emulation_cache/preds.npy.
 Outputs: M06_node_perception_model/data/zoo_cache/st_yoloxn_dets.csv (img, size, til, tile, x, y, w, h, score; image
          px; til = index in M03's TILING_NAMES), run_log.json; data/models/st_zoo/download_log.json (URL, bytes, sha256);
          --check writes figures/zoo_check_overlay.png and prints a recall comparison with M03's YOLO11n int8.
+         --yolo11n runs M03's own YOLO11n int8 ONNX (data/weights/yolo11n_256_int8.onnx, Ultralytics predict as M03,
+         persons only) on the same 256 px tiles down to score 0.05: data/zoo_cache/y11n_int8_dets.csv and
+         y11n_run_log.json (M03 cached it only from 0.25, too high for an equal false-positive comparison).
+         --variant-test N scores the ST model two ways (objectness, objectness x sigmoid(class)) on N images (n3_o50,
+         t116 at 256 px) and writes results/zoo_score_variant.csv (AP over all distances, IoU 0.3).
 Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py --download
          M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py --check 20
          M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py [--max-samples N]
+         M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py --yolo11n
+         M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py --variant-test 300
          CPU only; full run 2026-11-30: 17.5 min for 2,424 images (MEASURED, run_log.json).
 """
 import argparse
@@ -98,8 +107,8 @@ def download():
         json.dump(log, f, indent=1)
 
 
-def tiles(bgr, cy, size, tilings):
-    """Network inputs and their placement (til id, tile idx, x0, y0, image px per network px), as M03 builds them."""
+def tiles_bgr(bgr, cy, size, tilings):
+    """Tile images (BGR uint8) and their placement (til id, tile idx, x0, y0, image px per network px), as M03."""
     H, W = bgr.shape[:2]
     batch, meta = [], []
     if "n1" in tilings:
@@ -115,16 +124,22 @@ def tiles(bgr, cy, size, tilings):
             crop = bgr[int(round(y0)):int(round(y0 + w)), int(round(x0)):int(round(x0 + w))]
             batch.append(cv2.resize(crop, (size, size), interpolation=cv2.INTER_AREA))
             meta.append((TILING_NAMES.index(name), k, x0, y0, w / size))
-    x = np.stack(batch)[..., ::-1].transpose(0, 3, 1, 2).astype(np.float32) / 255.0   # RGB, NCHW, 0..1
-    return x, meta
+    return batch, meta
+
+
+def tiles(bgr, cy, size, tilings):
+    """ST network input: RGB, NCHW, 0..1, with the placement of each tile."""
+    batch, meta = tiles_bgr(bgr, cy, size, tilings)
+    return np.stack(batch)[..., ::-1].transpose(0, 3, 1, 2).astype(np.float32) / 255.0, meta
 
 
 def sig(v):
     return 1 / (1 + np.exp(-v))
 
 
-def decode(outs, size):
-    """ST st_yoloxn decode for a batch. Returns per tile an (n, 5) array x, y, w, h (network px), score after NMS."""
+def decode(outs, size, variant="obj"):
+    """ST st_yoloxn decode for a batch. Returns per tile an (n, 5) array x, y, w, h (network px), score after NMS.
+    variant "obj": score = sigmoid(objectness) (ST's services code); "obj_x_cls": times sigmoid(class) (test only)."""
     outs = sorted(outs, key=lambda o: o.shape[2], reverse=True)          # finest grid first
     per = []
     for b in range(outs[0].shape[0]):
@@ -133,7 +148,7 @@ def decode(outs, size):
             f = o[b].transpose(1, 2, 0)                                 # (G, G, 6), NHWC as ST's yolo_head
             G = f.shape[0]
             row, col = np.mgrid[0:G, 0:G]
-            score = sig(f[..., 4])
+            score = sig(f[..., 4]) * (sig(f[..., 5]) if variant == "obj_x_cls" else 1.0)
             m = score > SCORE_STORE
             if not m.any():
                 continue
@@ -176,20 +191,98 @@ def run_image(sessions, bgr, cy, img_idx, sizes=SIZES):
     return rows, ms
 
 
+def run_yolo11n(t, todo):
+    """M03's YOLO11n int8 (unchanged model, Ultralytics predict as in M03) on the 256 px tiles, persons, down to 0.05."""
+    from ultralytics import YOLO
+    q_path = os.path.join(cm.ROOT, "data", "weights", "yolo11n_256_int8.onnx")
+    model = YOLO(q_path, task="detect")
+    rows, t0 = [], time.perf_counter()
+    for n, (idx, stok, ch, sd) in enumerate(todo, 1):
+        bgr = cv2.imread(os.path.join(cm.NUSC_ROOT, sd["filename"]))
+        cy = t["calibrated_sensor"][sd["calibrated_sensor_token"]]["camera_intrinsic"][1][2]
+        batch, meta = tiles_bgr(bgr, cy, 256, SIZES[256])
+        for j in range(0, len(batch), 12):
+            res = model.predict(batch[j:j + 12], imgsz=256, conf=SCORE_STORE, classes=[0], device="cpu", verbose=False)
+            for (til, k, x0, y0, s), r in zip(meta[j:j + 12], res):
+                for (a_, b_, c_, d_), sc in zip(r.boxes.xyxy.cpu().numpy(), r.boxes.conf.cpu().numpy()):
+                    rows.append((idx, 256, til, k, x0 + a_ * s, y0 + b_ * s, (c_ - a_) * s, (d_ - b_) * s, float(sc)))
+        print(f"image {n}/{len(todo)}  ETA {(time.perf_counter() - t0) / n * (len(todo) - n) / 60:5.1f} min", end="\r")
+    print()
+    os.makedirs(CACHE, exist_ok=True)
+    det = pd.DataFrame(rows, columns=["img", "size", "til", "tile", "x", "y", "w", "h", "score"])
+    det.to_csv(os.path.join(CACHE, "y11n_int8_dets.csv"), index=False, float_format="%.3f")
+    log = dict(date=time.strftime("%Y-%m-%d %H:%M"), model="M03_offline_analysis/data/weights/yolo11n_256_int8.onnx",
+               runtime="Ultralytics predict on the M03 int8 ONNX, CPU (as M03)", classes="person", score_stored=SCORE_STORE,
+               nms="Ultralytics predict default", tilings=SIZES[256], images=len(todo), detections_stored=len(det),
+               minutes_total=(time.perf_counter() - t0) / 60)
+    with open(os.path.join(CACHE, "y11n_run_log.json"), "w") as f:
+        json.dump(log, f, indent=1)
+    print(json.dumps(log, indent=1))
+
+
+def variant_test(sessions, t, todo):
+    """AP of the two ST scorings on the given images (n3_o50 and t116, 256 px). Writes results/zoo_score_variant.csv."""
+    from zoo_analyse import cross_tile_nms                         # lazy: zoo_analyse imports this module
+    from autoware_yolox_analyse import average_precision
+    import labels as lab
+    gt = pd.read_csv(os.path.join(BASE_CACHE, "gt.csv"))
+    persons = gt[(gt.group == 0) & gt.img.isin([x[0] for x in todo])].reset_index(drop=True)
+    rows = {"obj": [], "obj_x_cls": []}
+    sess = sessions[256]
+    for idx, stok, ch, sd in todo:
+        bgr = cv2.imread(os.path.join(cm.NUSC_ROOT, sd["filename"]))
+        cy = t["calibrated_sensor"][sd["calibrated_sensor_token"]]["camera_intrinsic"][1][2]
+        x, meta = tiles(bgr, cy, 256, ["n3_o50", "t116"])
+        outs = sess.run(None, {sess.get_inputs()[0].name: x})
+        for v in rows:
+            for (til, k, x0, y0, s), d in zip(meta, decode(outs, 256, v)):
+                rows[v] += [(idx, til, x0 + b[0] * s, y0 + b[1] * s, b[2] * s, b[3] * s, b[4]) for b in d]
+    out = []
+    for v, r in rows.items():
+        d = pd.DataFrame(r, columns=["img", "til", "x", "y", "w", "h", "score"])
+        for til, dt in d.groupby("til"):
+            dn = cross_tile_nms(dt).assign(cls=lab.PEDESTRIAN)
+            out.append(dict(variant=v, tiling=TILING_NAMES[int(til)], images=len(todo),
+                            ap_all_dist_iou03=average_precision(persons.assign(group=0), dn, 0, 0.3),
+                            boxes_per_image_score_ge_05=float((dn.score >= 0.5).sum() / len(todo))))
+    res = pd.DataFrame(out)
+    os.makedirs(os.path.join(STUDY, "results"), exist_ok=True)
+    res.round(4).to_csv(os.path.join(STUDY, "results", "zoo_score_variant.csv"), index=False)
+    print(res.round(3).to_string(index=False))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--download", action="store_true")
     p.add_argument("--check", type=int, metavar="N")
     p.add_argument("--max-samples", type=int)
+    p.add_argument("--yolo11n", action="store_true", help="run M03's YOLO11n int8 on the 256 px tiles down to 0.05")
+    p.add_argument("--variant-test", type=int, metavar="N", help="compare the two ST scorings on N images")
     a = p.parse_args()
+    modes = [m for m, on in (("--download", a.download), ("--check", a.check is not None), ("--yolo11n", a.yolo11n),
+                             ("--variant-test", a.variant_test is not None)) if on]
+    if len(modes) > 1:
+        p.error(f"choose one mode, not {' and '.join(modes)}")
+    if a.yolo11n and a.max_samples:
+        p.error("--yolo11n writes the full cache that zoo_analyse.py checks; --max-samples is not allowed with it")
     if a.download:
         download()
         return
 
     import onnxruntime as ort
-    sessions = {s: ort.InferenceSession(model_path(s), providers=["CPUExecutionProvider"]) for s in SIZES}
     t = load_tables(cm.NUSC_ROOT)
     todo = list(images(t, a.max_samples))
+    if a.yolo11n:
+        run_yolo11n(t, todo)
+        return
+    need = [256] if (a.variant_test is not None or a.check is not None) else list(SIZES)
+    sessions = {s: ort.InferenceSession(model_path(s), providers=["CPUExecutionProvider"]) for s in need}
+    if a.variant_test is not None:
+        if a.variant_test < 1:
+            p.error("--variant-test needs N >= 1")
+        pick = np.unique(np.linspace(0, len(todo) - 1, a.variant_test).astype(int))
+        variant_test(sessions, t, [todo[i] for i in pick])
+        return
     if a.check is not None:
         if a.check < 1:
             p.error("--check needs N >= 1")

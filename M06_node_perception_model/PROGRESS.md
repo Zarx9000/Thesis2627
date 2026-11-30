@@ -9,23 +9,33 @@ step 4.
 
 ## Log
 
-### 2026-11-30: step 2, ST YOLOX-nano as it is at node px/deg (pedestrians)
+### 2026-11-30: step 2, node models as they are at node px/deg (pedestrians)
 
-ST's st_yoloxn d033_w025 (COCO person, `qdq_int8.onnx` from zoo commit 1423c78, Git LFS, sha256 checked) on the M03
-node tiles of all 2,424 images: 256 px on 8 tilings (4.0 to 24.8 px/deg), 192 and 320 px on n1, n3_o50, t116.
-Decode as ST's services code (one anchor 0.5, score = objectness; a variant with objectness x sigmoid(class) gave
-AP 0.38 vs 0.40 on 300 images, n3_o50, so ST's choice is kept).
-Main finding: at a fixed score the ST model fires very often (after cross-tile NMS 5 to 29 false positives per
-image at 256 px, precision 0.06 to 0.18 lower bound: several boxes per person), so recall at a fixed score
-overstates it. At Autoware's false-positive rate (0.46 per image), pedestrian recall 0 to 50 m (IoU 0.3,
-visibility >= 2, MEASURED): ST 256 px 0.17 (n1, 4.0 px/deg) to 0.39 (n3_o50, 11.9 px/deg); ST 320 px n3_o50
-0.44 (14.9 px/deg, 0.66 of Autoware's 0.67, best point); YOLO11n int8 256 px 0.15 to 0.43 (capped: cached only from
-0.25). The two node models are close; both stay at about half to two thirds of Autoware. More nodes per camera do
-not help beyond about 12 px/deg at equal false positives (t116 below n3_o50): each extra tile adds false positives.
-AP (all distances, IoU 0.3): ST 0.10 to 0.46, Autoware 0.65.
-Limits: ST's ONNX in onnxruntime emulates the N6 TFLite (not bit-identical); person only; nuScenes mini; tiles are
-crops of nuScenes images. Code review (medium): coverage assert, check guard, AP labelled all distances, wording.
-Detail: [`zoo/README.md`](zoo/README.md), `results/zoo_summary.csv`, `figures/zoo_recall_vs_pxdeg.png`.
+ST's st_yoloxn d033_w025 (COCO person, `qdq_int8.onnx` from zoo commit 1423c78, Git LFS, sha256 checked) and M03's
+YOLO11n int8 (re-run on the same tiles down to score 0.05; at 0.25 and above it reproduces M03's cache exactly) on the
+M03 node tiles of all 2,424 images: 256 px on 8 tilings (4.0 to 24.8 px/deg), ST also at 192 and 320 px on n1,
+n3_o50, t116. ST decode as ST's services code (one anchor 0.5, score = objectness); the alternative objectness x
+sigmoid(class) gave AP 0.38 vs 0.40 (n3_o50) and 0.32 vs 0.35 (t116) on 300 images (MEASURED,
+`results/zoo_score_variant.csv`), so ST's choice is kept.
+At fixed scores the ST model fires often: at 256 px, 13 to 29 false positives per image at score 0.25 and 5 to 8 at
+0.5 (after cross-tile NMS; precision against labelled persons 0.06 to 0.09 and 0.14 to 0.18). At the equal-FP point
+below, 76 to 79 % of ST's false positives overlap no labelled person (IoU < 0.1) and extra boxes on labelled persons
+are rare (0.02 to 0.04 per image; `results/zoo_fp_breakdown.csv`): the false positives are unlabelled people or false
+alarms (not separable here), not duplicates.
+Main comparison, at an equal-FP operating point (lowest threshold with at most Autoware's 0.46 FP per image; FP
+reached 0.37 to 0.46; threshold chosen on the evaluation frames, P5 caveat), pedestrian recall 0 to 50 m, IoU 0.3,
+visibility >= 2 (MEASURED): YOLO11n int8 256 px 0.25 (n1, 4.0 px/deg) to 0.48 (n3, 11.9 px/deg), 0.72 of Autoware's
+0.67; ST 256 px 0.18 to 0.39; ST 320 px n3_o50 0.46 (14.9 px/deg, 0.69 of Autoware). YOLO11n int8 is better than ST's
+YOLOX-nano at the same input size (n3_o50: 0.48 vs 0.39). More tiles at the same input size lower recall at equal FP
+(t116 vs n3_o50: ST 256 px 0.33 vs 0.39, ST 320 px 0.33 vs 0.46, YOLO11n 0.45 vs 0.48); a larger input at the same
+tiling raises it (ST n3_o50: 0.28 / 0.39 / 0.46 at 192 / 256 / 320 px). AP over all distances and all sizes and
+tilings (IoU 0.3): ST 0.10 to 0.46, YOLO11n 0.20 to 0.46, Autoware 0.65.
+Limits: ST's ONNX in onnxruntime emulates the N6 TFLite (not bit-identical); YOLO11n int8 is M03's own ORT
+quantisation, not an ST deployment; person only; nuScenes mini; tiles are crops of nuScenes images.
+Code review (medium, twice) and reviewer agent: fixes applied (YOLO11n re-run, tie-exact equal-FP cut, FP breakdown,
+variant test in the runner, wording).
+Detail: [`zoo/README.md`](zoo/README.md), `results/zoo_summary.csv`, `results/zoo_fp_breakdown.csv`,
+`figures/zoo_recall_vs_pxdeg.png`.
 
 ### 2026-11-30: step 1, Autoware YOLOX-s+ baseline on nuScenes mini (P4)
 
