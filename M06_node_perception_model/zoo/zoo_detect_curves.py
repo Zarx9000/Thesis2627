@@ -97,6 +97,9 @@ def main():
         json.dump(out, fh, indent=1)
 
     m03 = json.load(open(os.path.join(cm.ROOT, "results", "calibration", "detect_model_nuscenes.json")))
+    for k in ("a", "b", "pmax", "n"):                                      # the reproduction check
+        assert np.isclose(out["node_y11n_fixed025"]["person"][k], m03["person"][k], rtol=1e-6), f"M03 curve not reproduced: {k}"
+    print("check: node_y11n_fixed025 reproduces M03's node curve (a, b, pmax, n)")
     rows = [dict(curve="M03 node (YOLO11n int8, 0.25)", **m03["person"]),
             dict(curve="M03 conv (YOLO11n fp32 1280)", **m03["conv"]["person"])]
     rows += [dict(curve=k, **v["person"]) for k, v in out.items() if k != "note"]

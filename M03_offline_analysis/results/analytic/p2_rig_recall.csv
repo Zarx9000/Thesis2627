@@ -1,17 +1,25 @@
 requirement,sector,range_m,reference,h_px,recall_abs,meets_h90,meets_h50
 urban_50,forward,24.408,M03 YOLO11n fp32 1280 (original),72.584,0.613,False,True
-urban_50,forward,24.408,Autoware YOLOX-s+ 960 @0.35,54.438,0.759,False,True
+urban_50,forward,24.408,"Autoware YOLOX-s+ 960 @0.35, full images",54.438,0.728,False,True
+urban_50,forward,24.408,"Autoware YOLOX-s+ 960 @0.35, pooled scales",54.438,0.759,False,True
 urban_50,front-left,20.0,M03 YOLO11n fp32 1280 (original),88.583,0.676,False,True
-urban_50,front-left,20.0,Autoware YOLOX-s+ 960 @0.35,66.437,0.78,True,True
+urban_50,front-left,20.0,"Autoware YOLOX-s+ 960 @0.35, full images",66.437,0.757,True,True
+urban_50,front-left,20.0,"Autoware YOLOX-s+ 960 @0.35, pooled scales",66.437,0.78,True,True
 urban_50,front-right,20.0,M03 YOLO11n fp32 1280 (original),88.583,0.676,False,True
-urban_50,front-right,20.0,Autoware YOLOX-s+ 960 @0.35,66.437,0.78,True,True
+urban_50,front-right,20.0,"Autoware YOLOX-s+ 960 @0.35, full images",66.437,0.757,True,True
+urban_50,front-right,20.0,"Autoware YOLOX-s+ 960 @0.35, pooled scales",66.437,0.78,True,True
 urban_50,rear,15.0,M03 YOLO11n fp32 1280 (original),75.585,0.628,False,True
-urban_50,rear,15.0,Autoware YOLOX-s+ 960 @0.35,56.688,0.764,True,True
+urban_50,rear,15.0,"Autoware YOLOX-s+ 960 @0.35, full images",56.688,0.735,False,True
+urban_50,rear,15.0,"Autoware YOLOX-s+ 960 @0.35, pooled scales",56.688,0.764,True,True
 urban_50_radar,forward,24.408,M03 YOLO11n fp32 1280 (original),72.584,0.613,False,True
-urban_50_radar,forward,24.408,Autoware YOLOX-s+ 960 @0.35,54.438,0.759,False,True
+urban_50_radar,forward,24.408,"Autoware YOLOX-s+ 960 @0.35, full images",54.438,0.728,False,True
+urban_50_radar,forward,24.408,"Autoware YOLOX-s+ 960 @0.35, pooled scales",54.438,0.759,False,True
 urban_50_radar,front-left,10.0,M03 YOLO11n fp32 1280 (original),177.166,0.744,True,True
-urban_50_radar,front-left,10.0,Autoware YOLOX-s+ 960 @0.35,132.875,0.821,True,True
+urban_50_radar,front-left,10.0,"Autoware YOLOX-s+ 960 @0.35, full images",132.875,0.811,True,True
+urban_50_radar,front-left,10.0,"Autoware YOLOX-s+ 960 @0.35, pooled scales",132.875,0.821,True,True
 urban_50_radar,front-right,10.0,M03 YOLO11n fp32 1280 (original),177.166,0.744,True,True
-urban_50_radar,front-right,10.0,Autoware YOLOX-s+ 960 @0.35,132.875,0.821,True,True
+urban_50_radar,front-right,10.0,"Autoware YOLOX-s+ 960 @0.35, full images",132.875,0.811,True,True
+urban_50_radar,front-right,10.0,"Autoware YOLOX-s+ 960 @0.35, pooled scales",132.875,0.821,True,True
 urban_50_radar,rear,10.0,M03 YOLO11n fp32 1280 (original),113.377,0.718,True,True
-urban_50_radar,rear,10.0,Autoware YOLOX-s+ 960 @0.35,85.033,0.799,True,True
+urban_50_radar,rear,10.0,"Autoware YOLOX-s+ 960 @0.35, full images",85.033,0.783,True,True
+urban_50_radar,rear,10.0,"Autoware YOLOX-s+ 960 @0.35, pooled scales",85.033,0.799,True,True

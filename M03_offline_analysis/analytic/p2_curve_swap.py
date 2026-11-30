@@ -12,9 +12,14 @@ Purpose: r1_requirement_layout.py sizes node layouts from a recall-vs-pixels cur
                     (M06 zoo/zoo_detect_curves.py): node YOLO11n int8 and ST YOLOX-nano at equal FP, reference
                     Autoware YOLOX-s+ 960 px at its deployed 0.35;
            criteria relative h90 / h50 (as r1), and absolute: in every sector the node must reach the per-frame
-                    recall T that the conventional 6-camera rig reaches there with Autoware's detector, minus a
-                    margin X (decision D4): X = 0, 0.05, 0.10, 0.20. A node curve whose plateau is below T cannot
-                    meet the sector with any lens.
+                    recall T of fully visible pedestrians that the conventional 6-camera rig reaches there with
+                    Autoware's detector, minus a margin X (decision D4): X = 0, 0.05, 0.10, 0.20. The rig's recall
+                    comes from Autoware's curve on full images (primary: the rig sees full images) and, as a
+                    sensitivity, from the curve pooled with the downscaled images (more small-pixel data). A node
+                    curve whose plateau is below T cannot meet the sector with any lens.
+         Caveats: node curves at an equal-FP threshold per camera image, so N nodes give about N / 6 times the rig's
+         false positives (not counted here); thresholds chosen on the evaluation frames (P5); single-frame recall,
+         no tracking; pedestrians only, nuScenes mini, fully visible (80 to 100 %) persons.
          Requirement sets, lens catalogue, pedestrian height (1.75 m) and overlap as in r1 (all ASSUMED there).
 Inputs:  configs/sensor_configs.yaml (requirements, lens catalogue); results/calibration/detect_model_nuscenes.json
          (M03 curves); ../M06_node_perception_model/results/detect_model_m06.json (M06 curves).
@@ -80,7 +85,10 @@ def main():
              "M06 YOLO11n int8 equal FP": m06["node_y11n_eqfp"]["person"],
              "M06 ST YOLOX-nano equal FP (deployable)": m06["node_st_eqfp"]["person"]}
     refs = {"M03 YOLO11n fp32 1280 (original)": (m03["conv"]["person"], 1280),
-            "Autoware YOLOX-s+ 960 @0.35": (m06["conv_autoware"]["person"], 960)}
+            "Autoware YOLOX-s+ 960 @0.35, full images": (m06["conv_autoware_full"]["person"], 960),
+            "Autoware YOLOX-s+ 960 @0.35, pooled scales": (m06["conv_autoware"]["person"], 960)}
+    targets = {"full": "Autoware YOLOX-s+ 960 @0.35, full images",       # primary: the rig sees full images
+               "pooled": "Autoware YOLOX-s+ 960 @0.35, pooled scales"}   # sensitivity: more small-pixel data
 
     # the conventional rig: range and absolute recall per sector under each reference
     rig = []
@@ -99,11 +107,12 @@ def main():
         for node_name, m in nodes.items():
             crits = [("relative h90", {s["name"]: m["h90"] for s in req["sectors"]}),
                      ("relative h50", {s["name"]: m["h50"] for s in req["sectors"]})]
-            for x in MARGINS:                                               # absolute: rig recall under Autoware - X
-                T = {s["name"]: float(RG[(RG.requirement == rname) & (RG.sector == s["name"]) &
-                                         (RG.reference.str.startswith("Autoware"))].recall_abs.iloc[0]) - x
-                     for s in req["sectors"]}
-                crits.append((f"absolute, rig recall - {x:.2f}", {k: h_for(t, m) for k, t in T.items()}))
+            for tname, tref in targets.items():                             # absolute: rig recall under Autoware - X
+                for x in MARGINS:
+                    T = {s["name"]: float(RG[(RG.requirement == rname) & (RG.sector == s["name"]) &
+                                             (RG.reference == tref)].recall_abs.iloc[0]) - x
+                         for s in req["sectors"]}
+                    crits.append((f"absolute ({tname}), rig recall - {x:.2f}", {k: h_for(t, m) for k, t in T.items()}))
             for crit, hreq in crits:
                 for overlap in (1, 2):
                     n, mix, failed = per_sector_solve(req, hreq, overlap, lenses)

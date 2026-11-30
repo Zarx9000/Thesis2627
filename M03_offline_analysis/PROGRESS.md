@@ -13,8 +13,8 @@ same-data pedestrian recall added 2026-11-30) and the replies owed (fact sheets 
 [`research_notes/Interim inputs 2026-11-30/`](research_notes/Interim%20inputs%202026-11-30/README.md)).
 
 Then: tests P1 to P6 of the interim plan. P4 (YOLOX 960 px as reference) done in M06 for pedestrians
-(`../M06_node_perception_model/`); P2 and P4 carried into the layout verdict on 2026-11-30 (log below; the verdict
-now depends on M06 decision D4); P5 (thresholds and fusion tuning on held-out frames) open.
+(`../M06_node_perception_model/`); P2 and P4 carried into the layout verdict on 2026-11-30 (log below; under M06
+decision D4, X = 0, no node layout passes with today's models); P5 (thresholds and fusion tuning on held-out frames) open.
 
 Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
@@ -41,25 +41,33 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
 ## Log
 
-### 2026-11-30: P2 and P4 in the layout verdict: it holds only under the relative criterion
+### 2026-11-30: P2 and P4 in the layout verdict: it holds under the relative criterion, not the absolute one
 
 `analytic/p2_curve_swap.py` reruns r1's layout solver (urban_50, pedestrian 1.75 m, ranges and lenses ASSUMED in r1)
-with curves fitted in M06 (`../M06_node_perception_model/zoo/zoo_detect_curves.py`, M03's fitter and selection rule;
-M06's fit at score 0.25 reproduces M03's node curve exactly; check in the script that r1 is reproduced). Curves
-(MEASURED fits, nuScenes mini, visibility 80 to 100 %, P5 caveat on the equal-FP thresholds): node YOLO11n int8 at
-equal FP plateau 0.67, absolute recall 0.5 at 37 px; deployable ST YOLOX-nano plateau 0.54, 0.5 at 70 px; Autoware
-YOLOX-s+ 960 px at 0.35 plateau 0.85, 0.5 at 16 px; M03's old reference (YOLO11n 1280 px) plateau 0.75, 0.5 at 58 px.
-- Relative criterion (r1's: each detector at 50 % or 90 % of its own plateau): M06 curves give 17 nodes (h50, 1x)
-  for both node models, against M03's 18; the verdict "about 18 nodes" survives this criterion.
-- Absolute criterion (nodes must reach, per sector, the per-frame recall of the 6-camera rig with Autoware's detector,
-  0.76 to 0.78 at the required ranges, minus a margin X): no node count meets X = 0 or 0.05 with either node model
-  (plateau below the target); YOLO11n int8 needs X = 0.20 (24 nodes 1x, 43 nodes 2x); the deployable ST model fails
-  every tested X. Results: `results/analytic/p2_curve_swap.csv`, `p2_rig_recall.csv`.
+with curves fitted in M06 (`../M06_node_perception_model/zoo/zoo_detect_curves.py`, M03's fitter and fit rule:
+view-relative for nodes, image-relative for the full-image detectors). Both scripts assert their checks: M06's fit at
+score 0.25 (tile boxes pooled without cross-tile NMS, as M03) reproduces M03's node curve, and the M03 curve under
+r1's relative criteria reproduces r1. Curves (MEASURED fits, nuScenes mini, fully visible pedestrians 80 to 100 %):
+node YOLO11n int8 at equal FP (with cross-tile NMS, as M06 step 2) plateau 0.67, absolute recall 0.5 at 37 px
+(0.72 at a fixed score 0.25, with more false positives); deployable ST YOLOX-nano 0.54, 0.5 at 70 px; Autoware
+YOLOX-s+ 960 px at 0.35 on full images 0.84 (pooled with the downscaled images 0.85, 0.5 at 16 px); M03's old
+reference YOLO11n 1280 px 0.75, 0.5 at 58 px.
+- Relative criterion (r1's: each detector at 50 % or 90 % of its own plateau): 17 nodes (h50, 1x) for both M06 node
+  models, against M03's 18; the verdict "about 18 nodes" survives this criterion.
+- Absolute criterion: per sector, the per-frame recall of fully visible pedestrians that the 6-camera rig reaches
+  with Autoware's detector on full images, 0.73 to 0.76 for urban_50 (0.73 to 0.81 for urban_50_radar; pooled curve
+  as a sensitivity: 0.76 to 0.78), minus a margin X. With today's models and this fit: at X = 0 and 0.05 no node
+  count passes (plateau below the target); YOLO11n int8 at equal FP needs X = 0.10 (32 nodes 1x, 64 nodes 2x) or
+  0.20 (22 / 41); the deployable ST model fails every tested X. Results: `results/analytic/p2_curve_swap.csv`,
+  `p2_rig_recall.csv`.
 - Reading: the verdict "18 nodes equal 6 cameras" rests on the relative criterion and on a weak reference. Against
-  Autoware's detector the node model's plateau, not the layout, decides; which criterion counts is M06 decision D4.
-  D4 decided the same day by the author: X = 0 against Autoware (absolute). Under it no node layout passes with
-  today's models; the report's verdict (section 6) needs rewording by the author.
-  Person only, single-frame recall (no tracking); only the curves changed, r1's requirements remain ASSUMED.
+  Autoware's detector, at X <= 0.05 the node model's plateau decides; at X = 0.10 and 0.20 the layout and the lens
+  catalogue set the node count. D4 decided the same day by the author: X = 0 against Autoware (absolute), so no node
+  layout passes with today's models; the report's verdict (section 6) needs rewording by the author.
+- Caveats: the equal-FP threshold is set per camera image, so N nodes give about N / 6 times the rig's false
+  positives (not counted in the absolute criterion); thresholds chosen on the evaluation frames (P5); single-frame
+  recall without tracking, fully visible pedestrians only (optimistic for both sides); pedestrians only, nuScenes
+  mini; only the curves changed, r1's requirements remain ASSUMED.
 
 ### 2026-11-30: board runs into git, fact sheets for the 4 Dec report
 

@@ -12,16 +12,20 @@ step 4.
 
 ### 2026-11-30: decision D4 (X) taken: X = 0 against Autoware
 
-The author chose X = 0 against Autoware's absolute per-frame recall per sector (plan section 9, D4; revision draft R1
-option a), after the P2 numbers below. With today's models no node layout passes (target 0.76 to 0.78, node plateau
-0.67 at best), so step 3 aims at a node plateau of at least about 0.78. Y for H2 stays open.
+The author chose X = 0 against Autoware's absolute per-frame recall of fully visible pedestrians per sector (plan
+section 9, D4; revision draft R1 option a), after the P2 numbers below. With today's models and this fit no node
+layout passes: the rig's target is 0.73 to 0.76 for urban_50 (Autoware on full images; 0.76 to 0.78 with the pooled
+curve; up to 0.81 for urban_50_radar), the node plateau 0.67 at equal FP to Autoware (0.72 at a fixed score 0.25,
+with more false positives). Step 3 therefore needs a node plateau clearly above the target in every sector (about
+0.76, 0.81 for the radar variant): necessary, not sufficient. Y for H2 stays open.
 
 ### 2026-11-30: curves for M03's layout verdict (P2, P4)
 
-`zoo/zoo_detect_curves.py` writes `results/detect_model_m06.json` (MEASURED fits, nuScenes mini): node YOLO11n int8
-at equal FP plateau 0.67, ST YOLOX-nano 0.54, Autoware YOLOX-s+ 0.85. Used by M03 `analytic/p2_curve_swap.py`:
-against Autoware's rig the node plateau decides, and the layout verdict depends on the success threshold X (D4).
-Detail: M03 PROGRESS, 2026-11-30.
+`zoo/zoo_detect_curves.py` writes `results/detect_model_m06.json` (MEASURED fits, nuScenes mini, fully visible
+pedestrians): node YOLO11n int8 at equal FP plateau 0.67 (with cross-tile NMS; 0.72 at score 0.25 without, M03's
+rule, asserted to reproduce M03's curve), ST YOLOX-nano 0.54, Autoware YOLOX-s+ 0.84 on full images (0.85 pooled with
+the downscaled images). Used by M03 `analytic/p2_curve_swap.py`: under X = 0 the node plateau decides. Detail: M03
+PROGRESS, 2026-11-30.
 
 ### 2026-11-30: distance at equal pixel height (within-configuration test)
 

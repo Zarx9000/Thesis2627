@@ -168,10 +168,12 @@ desktop (wk7, wk8). Estimate VRAM and time per run before starting.
   and memory, (b) wrongly freed area against the M03 LiDAR ray-cast, (c) which Autoware consumer each can feed
   (`segmentation_pointcloud_fusion` needs a mask; the M03 occupancy route takes a boundary).
 - **D4, X decided 2026-11-30 by the author; Y open:** X = 0 against Autoware. A node layout passes H1 only if, in
-  every sector, the nodes reach the absolute per-frame recall that the conventional 6-camera rig reaches there with
-  Autoware's YOLOX-s+ (more nodes allowed). Today that target is 0.76 to 0.78 for pedestrians at the urban_50 ranges,
-  above the node plateaus (YOLO11n int8 0.67, ST YOLOX-nano 0.54; MEASURED, nuScenes mini; M03
-  `analytic/p2_curve_swap.py`), so step 3's target is a node plateau of at least about 0.78 at node pixel heights.
+  every sector, the nodes reach the absolute per-frame recall of fully visible pedestrians that the conventional
+  6-camera rig reaches there with Autoware's YOLOX-s+ on full images (more nodes allowed). Today that target is 0.73
+  to 0.76 at the urban_50 ranges (up to 0.81 for urban_50_radar), above the node plateaus at equal FP (YOLO11n int8
+  0.67, ST YOLOX-nano 0.54; MEASURED fits, nuScenes mini; M03 `analytic/p2_curve_swap.py`). Step 3 therefore needs a
+  node plateau clearly above the target in every sector (necessary, not sufficient). Open caveats: the equal-FP
+  threshold is per camera image, so N nodes give about N / 6 times the rig's false positives; P5; no tracking.
   The relative criterion of M03's r1 is reported only as the earlier result. Y (H2, free space) still to preregister.
   Background: `docs/PLAN_REVISION_DRAFT.md` R1 (option a).
 - **D5 (checked 2026-11-30):** the model cards declare Apache-2.0 for the weights; see section 11 for what this does
