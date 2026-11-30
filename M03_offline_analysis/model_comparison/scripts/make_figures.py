@@ -212,12 +212,14 @@ def main():
     leg = [Line2D([], [], marker="o", ls="", markersize=6.5, markerfacecolor=C_ZOO, markeredgecolor="white",
                   label="ST model zoo (latency SOURCED, GMACs MEASURED)"),
            Line2D([], [], marker="o", ls="", markersize=6.5, markerfacecolor=C_JET, markeredgecolor="white",
-                  label="Autoware YOLOX on Jetson, int8 (TIER IV 2023, SOURCED)")]
+                  label="Autoware YOLOX on Jetson, int8 (TIER IV 2023; latency SOURCED, GMACs DERIVED)")]
     ax.legend(handles=leg, loc="upper left", fontsize=6.8, frameon=False)
-    fig.text(0.01, 0.005, "Lines: STM32N6 NPU only. Jetson GMACs = TIER IV GFLOPS / 2 (DERIVED); Orin GPU/DLA mapping to verify (note j). "
-             "\nSource: model_comparison.csv, scripts/make_figures.py.", fontsize=5.8,
+    fig.text(0.01, 0.005, "Lines: STM32N6 NPU only. Jetson GMACs = TIER IV GFLOPS / 2 (DERIVED). Orin: GPU/DLA mapping to "
+             "verify, network only ASSUMED.\nJetson postprocessing not stated (note j). Latency per frame, not sustained "
+             "throughput for several cameras.\nZoo models detect 1 class (person), Autoware's 8; accuracy not compared. "
+             "Source: model_comparison.csv, scripts/make_figures.py.", fontsize=5.8,
              color=INK2, va="bottom")
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     for ext in ("png", "pdf"):
         fig.savefig(os.path.join(FIG, f"fig_gmacs_vs_latency.{ext}"), dpi=300, facecolor="white")
     plt.close(fig)
