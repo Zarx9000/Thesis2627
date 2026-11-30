@@ -9,6 +9,13 @@ step 4.
 
 ## Log
 
+### 2026-11-30: interval correction, citations by logbook week
+
+Autoware minus YOLO11n n3_o50: 95 % interval corrected to 0.12 to 0.23 (`results/zoo_bootstrap.csv`: 0.1229 to
+0.2348; was written as 0.24), here, in `docs/PLAN_REVISION_DRAFT.md` R1 and in M03's model comparison. Supervisor
+remarks and author positions in `docs/PLAN.md` and the revision draft are now cited by logbook week. BDD100K found
+on D: (revision draft R2).
+
 ### 2026-11-30: promotor-style review of steps 1 and 2
 
 `promotor` agent on steps 1 and 2. Small fixes applied (commit b52e9a8): attribution of the fine-tuning proposal and
@@ -49,7 +56,7 @@ same input size (t116 vs n3_o50 at 256 px) is not clearly worse: ST -0.055 (-0.1
 -0.032 (-0.08 to +0.007, not significant); the 320 px t116 point is an upsampled tile (31.0 px/deg, above the 24.8
 px/deg native resolution) that no real node would see, so its larger gap is not evidence. Part of the t116 false
 positives are border duplicates of a box from another tile (16 % ST, 23 % YOLO11n, vs 9 % and 16 % for n3_o50).
-Autoware minus YOLO11n n3_o50: +0.19 (0.12 to 0.24). Intervals: 2,000 scene-level bootstrap draws over the 9 scenes
+Autoware minus YOLO11n n3_o50: +0.19 (0.12 to 0.23; corrected 2026-11-30, was 0.24). Intervals: 2,000 scene-level bootstrap draws over the 9 scenes
 with labelled pedestrians, thresholds fixed (`results/zoo_bootstrap.csv`); small sample (nuScenes mini). AP over all distances (IoU 0.3): ST 0.10 to
 0.46 (all 14 configurations), YOLO11n 0.20 to 0.46 (8 tilings at 256 px), Autoware 0.65.
 Limits: ST's ONNX in onnxruntime emulates the N6 TFLite (not bit-identical); YOLO11n int8 is M03's own ORT

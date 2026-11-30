@@ -20,6 +20,7 @@ The STM32N6 is a candidate node device (promotor's request), not the chosen node
 | `scripts/make_bridge_onnx.py` | Autoware YOLOX-s+ cut to detection only, input set to 256 / 320 px, checked with onnxruntime |
 | `results/onnx_profile.csv` | output of `onnx_profile.py` (MEASURED graph counts) |
 | `scripts/devcloud_summary.py` | the author's ST Edge AI Developer Cloud benchmark CSVs (STM32N6570-DK) per model, matched to the tflite file by sha256, next to the zoo values; writes `results/devcloud_summary.csv` |
+| `results/devcloud_summary.csv` | output of `devcloud_summary.py`: latency, cycles, clock and memory per model next to the zoo values (MEASURED / DERIVED) |
 | `results/devcloud_2026-11-26/` | the benchmark CSVs as downloaded from the Developer Cloud on 2026-11-26 (MEASURED; exports overlap, 5 unique runs) |
 | `results/st_yoloxn_readme_excerpt_1423c78.md`, `results/yolov11n_readme_excerpt_1423c78.md`, `results/yolov8n_readme_excerpt_1423c78.md` | verbatim rows of the ST model zoo READMEs (commit 1423c78) behind the "checked" zoo values |
 | `models/` | generated ONNX files (git-ignored; rebuild with `make_bridge_onnx.py`) |
@@ -44,6 +45,12 @@ python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
 ```
 
 The YOLO11n counter check uses the same command with `--size 640`.
+
+Board runs (needs the three git-ignored `models/downloaded/st_yoloxn_*_int8.tflite` from the ST zoo, commit 1423c78):
+
+```
+python M03_offline_analysis/model_comparison/scripts/devcloud_summary.py
+```
 
 ## Status (2026-11-30)
 
@@ -83,7 +90,6 @@ The YOLO11n counter check uses the same command with `--size 640`.
 
 ## Open points
 
-- Developer Cloud board list: a ST community post (8 Nov 2026) reported the STM32N6570-DK missing; check first.
 - Sources: YOLO26n and YOLO-LC READMEs not re-checked; the STM32N6 clock and MAC figures (DS14791) and the 4.2 MB
   SRAM (DB5351) read only via search snippets. Both can be stated as limitations for 4 Dec: the latency estimates do
   not depend on them (they affect only the 12.6 ms floor, "7 % of peak" and the SRAM figure).

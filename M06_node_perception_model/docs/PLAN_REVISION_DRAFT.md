@@ -21,7 +21,7 @@ feedback from the weekly logbook comments.
     change mission outcomes there. This needs a closed-loop sensitivity run first.
   - (c) a fixed number (for example 5 points at 0 to 50 m). Easy, but not anchored; the promotor review warns against it.
 - **Recommendation.** (a) as the primary criterion, with (b) as a later check if M05 time allows. Under (a), step 2
-  already gives the baseline gap (Autoware minus YOLO11n int8 n3_o50: +0.19, 95 % interval 0.12 to 0.24, MEASURED).
+  already gives the baseline gap (Autoware minus YOLO11n int8 n3_o50: +0.19, 95 % interval 0.12 to 0.23, MEASURED).
 - **Cost.** Writing only; (b) needs M05 runs.
 
 ## R2. Evaluation data: no leakage, larger test set

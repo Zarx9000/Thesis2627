@@ -3,16 +3,18 @@
 Dated log of the many-nodes study, newest first. Results up to 2026-11-16 and the full text of the longer entries
 below: [`PROGRESS_ARCHIVE.md`](PROGRESS_ARCHIVE.md). Write-up of the results: [`report.md`](report.md).
 
-## Current phase (updated 2026-11-29)
+## Current phase (updated 2026-11-30)
 
 Interim milestone: first draft of the interim report to the supervisors due Thu 17 Dec 07:00 (plan, task board and
 evidence register in Notion, see the 2026-11-26 entry).
 
-Now: model comparison, STM32N6 detectors vs Autoware's YOLOX on Jetson (int8, 960 px), for the 4 Dec report
-([`model_comparison/`](model_comparison/README.md)).
+Now: the 4 Dec report: model comparison ([`model_comparison/`](model_comparison/README.md), board runs and
+same-data pedestrian recall added 2026-11-30) and the replies owed (fact sheets in
+[`research_notes/Interim inputs 2026-11-30/`](research_notes/Interim%20inputs%202026-11-30/README.md)).
 
-Then: tests P1 to P6 of the interim plan, first the three accuracy items: P4 (YOLOX 960 px as reference instead of
-YOLO11n 1280 px), P5 (fusion tuning on held-out frames), P2 (node curves from a deployable model).
+Then: tests P1 to P6 of the interim plan. P4 (YOLOX 960 px as reference) done in M06 for pedestrians
+(`../M06_node_perception_model/`); P2 partly done there (ST's int8 model on the node tiles); P5 (thresholds and
+fusion tuning on held-out frames) open.
 
 Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
@@ -30,11 +32,11 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 ## Next steps
 
 - The "Now" and "Then" items of the current phase.
-- Replies owed to the supervisors: a numbers-backed
-  answer on what the central unit needs (which Autoware parts need a GPU, CPU-only feasibility); the week-8 CARLA
-  results explained (configurations, cameras, mission, LiDAR change); the model deployment pipeline; why weights
-  would be read from external memory; a block diagram of the software system; the MCU ranking spreadsheet; check
-  whether the 24 Nov proposal draft is the promised methodology overhaul.
+- Replies owed to the supervisors. Fact sheet done 2026-11-30, reply still to write: week-8 CARLA results, the
+  deployment pipeline, weights in external memory, the block diagram
+  ([`research_notes/Interim inputs 2026-11-30/`](research_notes/Interim%20inputs%202026-11-30/README.md)). Still
+  open: the numbers-backed central-unit answer (facts in `research_notes/Central unit requirements/`), the MCU
+  ranking spreadsheet, whether the 24 Nov proposal draft is the promised methodology overhaul.
 - After the supervisor meeting: if ROIs or masks are allowed, size the node message and the per-node compute (YOLO + SegFormer) against the STM32N6 budget; feed `results/fusion/fusion_model.json` into `sim/`; hand the bundle definitions to the CARLA study. (from 2026-11-16)
 
 ## Log
@@ -43,10 +45,9 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
 Developer Cloud benchmark CSVs of 26 Nov (STM32N6570-DK) added to `model_comparison/results/devcloud_2026-11-26/`;
 `model_comparison/scripts/devcloud_summary.py` matches each run to its tflite by sha256: ST YOLOX-nano d033 256 px
-9.70 ms, 320 px 13.51 ms, d050 256 px 20.13 ms, 0.1 to 3.0 % above the zoo, 800 MHz (MEASURED / DERIVED). The board's
-internal RAM equals the zoo's activations plus weights for all three, external flash 0: in these runs the weights were
-counted in internal RAM (interpretation of the CSV fields). GMAC/s and Resize share of the week-8 logbook are not in the CSVs (web report not saved).
-Model comparison note f now carries M06's same-data pedestrian recall.
+9.70 ms, 320 px 13.51 ms, d050 256 px 20.13 ms, 0.1 to 3.0 % above the zoo, 800 MHz (MEASURED / DERIVED); memory
+reading in `deployment_pipeline_and_memory.md` (link below). Model comparison: note f with M06's same-data pedestrian
+recall, message and conclusions name the accuracy gap, note c reconciles the 20 GMAC/s, figures rebuilt (reviewer).
 Fact sheets for the 4 Dec report and the interim draft (deployment and memory, CARLA week 8, block diagram, candidate
 claims P-a to P-e): [`research_notes/Interim inputs 2026-11-30/`](research_notes/Interim%20inputs%202026-11-30/README.md).
 

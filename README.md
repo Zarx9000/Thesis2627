@@ -11,9 +11,10 @@ software-defined-vehicle sensor suite without losing perception or end-to-end dr
 ## Start here
 
 Every study has its own folder, numbered per author in the order the studies were started: **M** for Michiel,
-**K** for Kian. The two current studies of the node track are **M03** (offline analysis with Python on recorded
-datasets: analytic models, Monte Carlo, node emulation on KITTI and nuScenes) and **M05** (where the nodes go on a
-car, tested in the CARLA simulator with Autoware driving). How to add a study: "Working together" below.
+**K** for Kian. The current studies of the node track are **M03** (offline analysis with Python on recorded
+datasets: analytic models, Monte Carlo, node emulation on KITTI and nuScenes), **M05** (where the nodes go on a
+car, tested in the CARLA simulator with Autoware driving) and **M06** (the node's own perception model, against
+Autoware's detector). How to add a study: "Working together" below.
 
 | I want to... | Read |
 |---|---|
@@ -37,7 +38,7 @@ edit them.
 | M03 | [`M03_offline_analysis/`](M03_offline_analysis/) | Michiel | 2026-11-09 | The "many-nodes study": analytic models per hypothesis, a geometric Monte Carlo simulator, node emulation with small YOLO models on KITTI and nuScenes, fusion studies (what nodes should send, how Autoware fuses it, central compute), node detector comparison | **active**; results in `report.md` | [README](M03_offline_analysis/README.md), [PROGRESS](M03_offline_analysis/PROGRESS.md), [INVENTORY](M03_offline_analysis/INVENTORY.md) |
 | M04 | [`M04_carla_autoware_baseline/`](M04_carla_autoware_baseline/) | Michiel | 2026-11-17 | CARLA 0.9.16 + Autoware 0.52 closed-loop harness with the nuScenes sensor suite | frozen (2026-11-17); M05 uses an adapted copy in `M05_carla_node_layouts/carla_autoware/` | [README](M04_carla_autoware_baseline/README.md) |
 | M05 | [`M05_carla_node_layouts/`](M05_carla_node_layouts/) | Michiel | 2026-11-18 | The "Node Placement Study": layout design of many camera nodes on the CARLA Prius, then tests in CARLA + Autoware against the nuScenes 6-camera baseline (open loop, emergency brake, Autoware end to end) | **active**; REF baseline under review | [README](M05_carla_node_layouts/README.md), [ROADMAP](M05_carla_node_layouts/docs/ROADMAP.md), [PROGRESS](M05_carla_node_layouts/docs/PROGRESS.md) (latest result 2026-11-27: Cb penalty mostly an evaluation artefact) |
-| M06 | [`M06_node_perception_model/`](M06_node_perception_model/) | Michiel | 2026-11-30 | One int8 node model (Autoware's 8 classes, free space, traffic-light requests) on an STM32N6-class NPU, characterised against Autoware's YOLOX-s+ | **active**; planning | [README](M06_node_perception_model/README.md), [PLAN](M06_node_perception_model/docs/PLAN.md), [PROGRESS](M06_node_perception_model/PROGRESS.md) |
+| M06 | [`M06_node_perception_model/`](M06_node_perception_model/) | Michiel | 2026-11-30 | One int8 node model (Autoware's 8 classes, free space, traffic-light requests) on an STM32N6-class NPU, characterised against Autoware's YOLOX-s+ | **active**; steps 1 and 2 done (Autoware baseline, zoo models at node px/deg), step 3 next | [README](M06_node_perception_model/README.md), [PLAN](M06_node_perception_model/docs/PLAN.md), [PROGRESS](M06_node_perception_model/PROGRESS.md) |
 | K01 | [`K01_carla_six_camera_rig/`](K01_carla_six_camera_rig/) | Kian | 2026-11-17 | Stand-alone six-camera RGB rig script for CARLA | early experiment | [README](K01_carla_six_camera_rig/README.md) |
 
 ### Shared folders (not studies; both authors may edit)

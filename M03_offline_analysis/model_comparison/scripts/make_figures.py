@@ -76,7 +76,7 @@ def main():
 
     # ------------------------------------------------------------------ Table 1
     rows = []                                           # ("group", title) or list of 8 cell strings
-    rows.append(("group", "Autoware camera detector (central GPU, Autoware 0.52)"))
+    rows.append(("group", "Autoware camera detector (central GPU)"))
     for pref, px, name in (("YOLOX-s+ opt seg16cls", "960", "YOLOX-s+, default (det + seg)"),
                            ("YOLOX-s+ opt (detection part only)", "960", "YOLOX-s+, detection part"),
                            ("YOLOX-tiny", "960x608", "YOLOX-tiny")):
@@ -125,7 +125,7 @@ def main():
         "px/deg = input width / 64.6 deg (nuScenes front camera, one node covering one camera). Weights: int8 at 1 byte per "
         "parameter (D) or ST's weights-flash figure (S; YOLO11n unit assumed KiB).",
         "n/a = not applicable (GPU memory); n/r = not run; n/p = not profiled; n/e = not extracted. Zoo models detect 1 class (person), Autoware's 8; "
-        "accuracy is not compared here. Source: model_comparison.csv, scripts/make_figures.py.",
+        "accuracy compared for pedestrians only (model_comparison.md note f). Source: model_comparison.csv, scripts/make_figures.py.",
     ]
     wrapped = [textwrap.fill(n, 150) for n in notes]
     note_lines = sum(w.count("\n") + 1 for w in wrapped)
@@ -216,7 +216,7 @@ def main():
     ax.legend(handles=leg, loc="upper left", fontsize=6.8, frameon=False)
     fig.text(0.01, 0.005, "Lines: STM32N6 NPU only. Jetson GMACs = TIER IV GFLOPS / 2 (DERIVED). Orin: GPU/DLA mapping to "
              "verify, network only ASSUMED.\nJetson postprocessing not stated (note j). Latency per frame, not sustained "
-             "throughput for several cameras.\nZoo models detect 1 class (person), Autoware's 8; accuracy not compared. "
+             "throughput for several cameras.\nZoo models detect 1 class (person), Autoware's 8; accuracy: pedestrians only, see note f. "
              "Source: model_comparison.csv, scripts/make_figures.py.", fontsize=5.8,
              color=INK2, va="bottom")
     fig.tight_layout(rect=(0, 0.07, 1, 1))

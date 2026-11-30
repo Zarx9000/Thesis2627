@@ -2,12 +2,15 @@
 
 **Message (preliminary).** The detection network of a 2023 TIER IV YOLOX-S+-Opt model (960 px, about 51 GMACs; it
 matches the detection part of Autoware's current default in params and GMACs, same network not confirmed, note j) runs
-in 10.05 ms per frame on a Jetson AGX Xavier GPU, int8 (SOURCED [10]), and in about 4 ms on a Jetson AGX Orin GPU
+in 10.05 ms per frame on a Jetson AGX Xavier GPU, int8 (SOURCED [10]), and in 4.1 ms on a Jetson AGX Orin GPU
 (SOURCED [10], GPU/DLA mapping to verify, network only ASSUMED; note j). The two node detectors profiled that fit the
 33.3 ms budget on the STM32N6 need 0.196 to 0.52 GMACs (MEASURED) and take 9.42 to 26.39 ms (SOURCED [4]; YOLOX-nano
 d033, YOLO11n). Both sides meet the budget per frame (not a sustained throughput for several cameras); the difference
 is in compute per frame (about 100x to 260x, DERIVED) and in pixels per degree (14.9 vs 4.0 px/deg with one node per
-camera, DERIVED). Accuracy is compared for pedestrians only (note f, M06): the zoo models detect 1 class (person, COCO), Autoware's 8. The
+camera, DERIVED). Accuracy is compared for pedestrians only (note f, M06): on the same nuScenes mini frames Autoware's
+detector finds 0.67 of pedestrians at 0 to 50 m, the node models as they are 0.25 to 0.48 (YOLO11n int8) and 0.18 to
+0.39 (ST YOLOX-nano int8) at 256 px, depending on the number of nodes per camera (MEASURED, pilot-level, note f). The
+zoo models detect 1 class (person, COCO), Autoware's 8. The
 open question is therefore whether a model of zoo size detects road users well enough at the angular resolution the
 node layout gives it.
 Reference caveat: Autoware runs at 960 px, 14.9 px/deg on the nuScenes front camera (DERIVED), while the node tile
@@ -16,7 +19,7 @@ results so far used YOLO11n at 1280 px as reference (interim plan test P4).
 Question asked (promotor, 29 Nov 2026): a table of models tested on the STM32N6 next to the ones that run with Autoware,
 for a preliminary assessment. Each side is shown on its own class of hardware: Autoware's detector on Jetson boards of
 the kind listed as Autoware-tested [11] (computers with Jetson AGX Orin, Orin NX and Orin Nano; the Jetson AGX Xavier,
-which carries the verified numbers, is not in that list), the node detectors on the STM32N6. Running Autoware's weights on the N6 was not the question (estimates moved out of the
+which carries the sourced numbers, is not in that list), the node detectors on the STM32N6. Running Autoware's weights on the N6 was not the question (estimates moved out of the
 table, note c). The STM32N6 is a candidate node device, used here because the promotor asked for it; the node MCU/MPU
 is not chosen. Labels: MEASURED (own runs), SOURCED [n], DERIVED (own arithmetic from labelled inputs), ASSUMED. "Not
 profiled" and "not measured" mark cells left open on purpose. Raw data: `model_comparison.csv`. Memory in KiB / MiB
@@ -62,8 +65,11 @@ Notes:
   nodes), while every N6 row is network only. The two are therefore not ranked against each other.
 - (c) Autoware's weights on the N6 (the former "bridge" rows): estimates only, kept in `model_comparison.csv` (group
   `bridge`) and in git history (commit a1e71fd), not in the table, because they answer a question that was not asked.
-  In short: MEASURED GMACs divided by the 20 GMAC/s the zoo models reach on the N6 (DERIVED) gave about 175 to 185 ms
-  for the YOLOX-s+ detection part at 256 px and about 33 to 61 ms for YOLOX-tiny at 192 to 256 px (DERIVED, optimistic).
+  In short: MEASURED GMACs divided by the 20 GMAC/s the zoo models reach on the N6 (DERIVED end to end from two 256 px
+  models: 0.196 GMACs / 9.42 ms and 0.52 GMACs / 26.39 ms; the own board run gives 0.196 / 9.70 ms, about 20 GMAC/s;
+  includes the Resize layers on the CPU) gave about 175 to 185 ms for the YOLOX-s+ detection part at 256 px and about
+  33 to 61 ms for YOLOX-tiny at 192 to 256 px (DERIVED, optimistic; that the rate carries over to a model with far more
+  weights is ASSUMED). The 29 to 34 GMAC/s in note e is ST's NPU-only figure from an unsaved report.
 - (d) Weights in the table, Autoware side: not applicable (GPU/DLA memory); zoo side as in note e.
 - (e) Zoo values are SOURCED [4]. Rows marked "checked" were compared on 2026-11-29 with the READMEs at zoo commit
   1423c78 (ST Edge AI Core 4.0.0); the rows used are saved verbatim in
@@ -78,7 +84,7 @@ Notes:
   The author's own Developer Cloud runs on an STM32N6570-DK (2026-11-26; benchmark CSVs in
   `results/devcloud_2026-11-26/`, summary `results/devcloud_summary.csv` by `scripts/devcloud_summary.py`, models
   matched by sha256) gave 9.70 ms (d033_w025, 256 px, 3 repeats, spread 0.001 ms), 13.51 ms (d033_w025, 320 px) and
-  20.13 ms (d050_w040, 256 px), 0.1 to 3.0 % above the zoo values (MEASURED), at 800 MHz (DERIVED, cycles / duration).
+  20.13 ms (d050_w040, 256 px), 0.1 to 3.0 % above the zoo values (MEASURED), at 800 MHz (DERIVED, cycles / duration; the N6 is specified up to 1 GHz with a 600 GOPS NPU peak, SOURCED [5], to verify).
   The CSV's `internal_ram` equals the zoo's internal RAM plus weights flash for all three models (1508.91, 2020.03,
   3247.64 KiB) and its external flash and external RAM are 0 (MEASURED), so in these runs the weights were counted in
   internal RAM, not read from external flash (interpretation; to confirm in the Developer Cloud memory report).
@@ -93,9 +99,12 @@ Notes:
   node thresholds set to at most Autoware's 0.46 false positives per image, 0.37 to 0.46 reached, on the evaluation frames): pedestrian recall
   Autoware YOLOX-s+ 960 px 0.67; YOLO11n int8 256 px 0.25 with one node per camera (4.0 px/deg) to 0.48 with 3 nodes
   per camera (11.9 px/deg); ST YOLOX-nano d033 int8 256 px 0.18 to 0.39, at 320 px with 3 nodes 0.46. Autoware minus
-  YOLO11n at 3 nodes: +0.19 (95 % scene-bootstrap interval 0.12 to 0.24). Both node models are COCO-person models
-  run in onnxruntime, not fine-tuned and not run on the board. Vehicles and the other classes: not compared on the
-  node side yet.
+  YOLO11n at 3 nodes: +0.19 (95 % scene-bootstrap interval 0.12 to 0.23). Both node models are COCO-person models
+  run in onnxruntime, not fine-tuned and not run on the board; the YOLO11n is M03's own int8 quantisation, not ST's
+  person-only export of note a. Autoware's model also ran in onnxruntime (FP32 on the CPU), not as the deployed
+  TensorRT int8 engine (delta not measured). Thresholds chosen on the evaluation frames (interim plan item P5).
+  nuScenes mini has 10 scenes, 9 with labelled pedestrians, so this is a pilot-level result. Vehicles and the other
+  classes: not compared on the node side yet.
 - (g) px/deg = input width / 64.6 deg, the horizontal FOV of the nuScenes front camera (DERIVED from the SOURCED
   nuScenes intrinsics in `calibrated_sensor.json`, fx = 1266 px; `../configs/sensor_configs.yaml`), i.e. one node
   covering one camera (DERIVED). A node with a narrower lens gets more: a 256 px node reaches Autoware's 14.9 px/deg at
@@ -134,10 +143,13 @@ FLOPs); one model checked. YOLOX-nano was profiled from ST's W4A8 QDQ export of 
   models profiled that fit 33.3 ms on the N6 need 0.52 (YOLO11n, note a) and 0.196 GMACs (YOLOX-nano d033): a factor
   of about 100 to 260.
 - Latency per frame is not the gap: the TIER IV detection network takes 10.05 ms on a Xavier GPU (SOURCED [10]) and
-  about 4 ms on an Orin GPU (SOURCED [10], mapping to verify, note j); the two profiled zoo models take 9.42 to 26.39 ms
+  4.1 ms on an Orin GPU (SOURCED [10], mapping to verify, note j); the two profiled zoo models take 9.42 to 26.39 ms
   on the N6 (SOURCED [4]). Both fit 33.3 ms per frame; this is not a sustained throughput for several cameras. The
   zoo models detect 1 class, Autoware's 8; accuracy is compared for pedestrians only (note f). TIER IV's test used MAXN mode, about
   60 W nominal for Orin (SOURCED [10], not measured), with 8 cameras on one board; per-node power is not in this table.
+- Accuracy gap, pedestrians only (MEASURED, note f): Autoware 0.67 vs node models 0.25 to 0.48 at 256 px on the same
+  frames, without fine-tuning; Autoware minus YOLO11n at 3 nodes per camera +0.19 (0.12 to 0.23). This, not latency,
+  is the gap that semester 2 has to close.
 - Running Autoware's own weights on the N6 is out of scope (note c).
 - Reference caveat (interim plan test P4): the Autoware baseline is YOLOX at 960 px (14.9 px/deg), while the node tile
   test used YOLO11n at 1280 px as its reference.
@@ -148,8 +160,9 @@ FLOPs); one model checked. YOLOX-nano was profiled from ST's W4A8 QDQ export of 
   nodes per camera (23.8 px/deg) match or beat YOLO11n on the full image at 1280 px at 20 to 40 m, both scored on the
   same nuScenes labels (MEASURED, `../PROGRESS_ARCHIVE.md`, "Findings so far", H1; YOLO11n in an onnxruntime node
   emulation, not a deployable node model: interim tests P2 and P4). The same section shows the cost: narrow nodes miss
-  near objects (vehicle recall 0.29 at 0 to 10 m, 0.97 with an added wide node), and matching the conventional 24.8
-  px/deg over 360 deg takes 32 nodes for one ring, 63 with 2x overlap (DERIVED, analytic h1). This suggests that the answer depends on narrow node FOVs, that is,
+  near objects (vehicle recall 0.29 at 0 to 10 m, 0.97 with an added wide node), and matching the conventional
+  camera's focal length (24.8 px/deg at the image centre, so an 11.6 deg lens on a 256 px node) over 360 deg takes 32
+  nodes for one ring, 63 with 2x overlap (DERIVED, `../analytic/h1_pixels_on_target.py`). This suggests that the answer depends on narrow node FOVs, that is,
   on many nodes.
 
 ## References
