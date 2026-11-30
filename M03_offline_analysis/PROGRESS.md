@@ -8,7 +8,7 @@ below: [`PROGRESS_ARCHIVE.md`](PROGRESS_ARCHIVE.md). Write-up of the results: [`
 Interim milestone: first draft of the interim report to the supervisors due Thu 17 Dec 07:00 (plan, task board and
 evidence register in Notion, see the 2026-11-26 entry).
 
-Now: model comparison, STM32N6 detectors vs Autoware's YOLOX (int8, 960 px), for the 4 Dec report
+Now: model comparison, STM32N6 detectors vs Autoware's YOLOX on Jetson (int8, 960 px), for the 4 Dec report
 ([`model_comparison/`](model_comparison/README.md)).
 
 Then: tests P1 to P6 of the interim plan, first the three accuracy items: P4 (YOLOX 960 px as reference instead of
@@ -38,6 +38,14 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 - After the supervisor meeting: if ROIs or masks are allowed, size the node message and the per-node compute (YOLO + SegFormer) against the STM32N6 budget; feed `results/fusion/fusion_model.json` into `sim/`; hand the bundle definitions to the CARLA study. (from 2026-11-16)
 
 ## Log
+
+### 2026-11-30: model comparison, Autoware on Jetson instead of Autoware weights on the N6
+
+Author's correction: the question was never Autoware's weights on the STM32N6, but Autoware's detector on the hardware
+it runs on in vehicles. Added SOURCED Jetson latencies (TIER IV talk 2023, [10]): YOLOX-S+-Opt int8 960 x 960, Orin
+about 4.1 ms GPU / 11.69 ms DLA (mapping to verify), Xavier 10.05 ms GPU / 31.17 ms DLA; Autoware-tested Orin
+computers [11]. Bridge rows moved out of Table 1 (kept in the CSV, note c); Table 1 and the chart rebuilt.
+Detail: [`model_comparison/model_comparison.md`](model_comparison/model_comparison.md), note j.
 
 ### 2026-11-29: central unit, what needs a GPU (fact sheet)
 

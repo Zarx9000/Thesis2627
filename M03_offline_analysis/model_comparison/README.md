@@ -43,13 +43,13 @@ python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
 
 The YOLO11n counter check uses the same command with `--size 640`.
 
-## Status (2026-11-29)
+## Status (2026-11-30)
 
 | Step | State |
 |---|---|
 | 1. Autoware numbers | default model, launch chain, precision and preprocessing verified in source; params/MACs MEASURED at 960/640/320/256. `yolox-tiny.onnx` downloaded (sha256 verified) and profiled: fixed input 960x608, 5.21 M params, 10.73 GMACs; graph counts at 256 / 224 / 192 px: 1.20 / 0.92 / 0.68 GMACs. Not pursued for 4 Dec (promotor-style review 2026-11-29): `yolox-sPlus-T4-960x960-pseudo-finetune.onnx`, YOLOX-tiny training data |
 | 2. ST numbers | ST YOLOX-nano rows (d033 192 to 416 px, d050 256 px) checked against the `st_yoloxn` README at zoo commit 1423c78 (ST Edge AI Core 4.0.0, 2026-11-29): all values match; README rows saved in `results/st_yoloxn_readme_excerpt_1423c78.md`; d033 256 profiled (0.92 M params, 0.196 GMACs). YOLO11n and YOLOv8n also checked against their READMEs (same commit; excerpts `results/yolov11n_readme_excerpt_1423c78.md`, `results/yolov8n_readme_excerpt_1423c78.md`): all values match, YOLO11n memory added (656 KiB RAM, 2535.83 KiB weights flash); the 35.6 ms YOLOv8n figure in another research note is not in the README. YOLO26n and YOLO-LC still via `../research_notes/Node device throughput/node_device_throughput.md` (stated as a limitation; the message does not depend on them); MACs of the other zoo models not profiled (not needed for the message); the author's own Developer Cloud runs (week-8 logbook: 9.70 / 20.13 / 13.51 ms, NPU 29 to 34 GMAC/s per ST's report) are cited in note c of `model_comparison.md`; their report files are still to be added to `results/` |
-| 3. Bridge test | FP32 ONNX at 256 and 320 px built and verified. TODO: int8 quantization (nuScenes calibration frames), operator check and benchmark in ST Edge AI Developer Cloud |
+| 3. Autoware on its own hardware | 2026-11-30: Autoware's detector compared on the Jetson boards it runs on, not on the N6. YOLOX-S+-Opt (same network as the detection part, 14.8 M params, 102.9 GFLOPS) int8 at 960 x 960: Xavier GPU 10.05 ms, Xavier DLA 31.17 ms, Orin about 4.1 ms (GPU) and 11.69 ms (DLA), SOURCED from a TIER IV talk (2023); Orin GPU/DLA mapping still to verify on slide 50. Rows `jetson` in `model_comparison.csv`, note j. No source found for Orin Nano / Orin NX. The former bridge test (Autoware weights on the N6) is dropped: estimates stay in the CSV (group `bridge`) and in note c; `make_bridge_onnx.py` is kept |
 | 4. Same-data accuracy | postponed to semester 2 (promotor-style review 2026-11-29: experiments now only to justify the research question) |
 | 5. Write-up | draft in `model_comparison.md` |
 
@@ -96,8 +96,9 @@ The YOLO11n counter check uses the same command with `--size 640`.
 - Traceability of the Autoware source claims (int8 Entropy, 960 letterbox, launch chain): quote the relevant lines
   in `model_comparison.md` or a small result file, because the cited Autoware clones are not in this repository.
   Can wait until the 17 Dec draft.
-- Accuracy of Autoware's weights at 256 px is unknown (trained at 960 px); step 4 or a quick nuScenes check needed
-  before the bridge row says anything about accuracy.
+- Orin GPU/DLA mapping of the 4.1 and 11.69 ms (TIER IV slide 50): verify on the slide image
+  (https://www.docswell.com/s/TIER_IV/KGX2L8-2023-07-24-120048#p50). Latency of Autoware's current det + seg model
+  on a Jetson: not sourced (the TIER IV numbers are for the detection network).
 - 960 vs 1280 inconsistency: the tile test reference is YOLO11n at 1280 px, the Autoware baseline is YOLOX at 960 px
   (interim plan test P4). Now stated in the message paragraph of `model_comparison.md`.
 - AI-use disclosure for these scripts and this table (promotor requirement of 2026-11-26): to be written by the author

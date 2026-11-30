@@ -1,30 +1,30 @@
-# STM32N6 vs Autoware camera detectors: preliminary comparison (DRAFT, 2026-11-29)
+# STM32N6 vs Autoware camera detectors: preliminary comparison (DRAFT, 2026-11-30)
 
-**Message (preliminary).** Nothing Autoware ships fits the 33.3 ms frame budget on the STM32N6: its default
-detector, even cut to 256 px, is about 5x over budget, and its smaller YOLOX-tiny is nearly 2x over at 256 px and
-at best borderline at 192 px (all estimates, DERIVED, not measured on the board).
+**Message (preliminary).** Autoware's default camera detector (detection part, 960 px, about 51 GMACs) runs in
+about 4 ms per frame on a Jetson AGX Orin GPU and about 10 ms on a Jetson AGX Xavier GPU, int8, network only (SOURCED
+[10]). The node detectors that fit the 33.3 ms budget on the STM32N6 need 0.20 to 0.52 GMACs (MEASURED) and take 9 to
+26 ms (SOURCED [4]). Both sides meet the frame budget; the difference is in compute per frame (about 100x to 260x,
+DERIVED) and in pixels per degree (14.9 vs 4.0 px/deg with one node per camera, DERIVED). The open question is
+therefore whether a model of zoo size detects road users well enough at the angular resolution the node layout gives it.
+Reference caveat: Autoware runs at 960 px, 14.9 px/deg on the nuScenes front camera (DERIVED), while the node tile
+results so far used YOLO11n at 1280 px as reference (interim plan test P4).
 
-The numbers behind this: the zoo detectors that fit need about 100x to 260x fewer MACs than the detection part of
-Autoware's default detector (0.20 and 0.52 vs 51.07 GMACs for the two zoo models profiled, MEASURED). Both zoo
-models reach about 20 GMAC/s on the N6 NPU (DERIVED). At that rate Autoware's weights at 256 px (3.63 GMACs, 14.13
-MiB of int8 weights) need about 175 to 185 ms, and YOLOX-tiny needs about 60 ms at 256 px and 33 to 34 ms at 192 px.
-The open question is therefore whether a model of zoo size detects road users well enough at the angular resolution
-(px/deg) the node layout gives it. Reference caveat: Autoware runs at 960 px, 14.9 px/deg on the nuScenes front
-camera (DERIVED), while the node tile results so far used YOLO11n at 1280 px as reference (interim plan test P4).
-
-Question asked (promotor, 29 Nov 2026): how big is the gap between what fits on the STM32N6 at 30 fps (33.3 ms per
-frame) and the default 2D detector Autoware ships? The STM32N6 is a candidate node device, used here because the
-promotor asked for it; the node MCU/MPU is not chosen. Labels: MEASURED (own runs), SOURCED [n], DERIVED (own
-arithmetic from labelled inputs), ASSUMED. "Not profiled" and "not measured" mark cells left open on purpose. Raw
-data: `model_comparison.csv`. Memory in KiB / MiB (2^10 / 2^20 bytes) unless a vendor figure is quoted as stated.
+Question asked (promotor, 29 Nov 2026): a table of models tested on the STM32N6 next to the ones that run with Autoware,
+for a preliminary assessment. Each side is shown on the hardware it runs on: Autoware's detector on the Jetson boards
+it is commonly deployed on (Jetson AGX Orin, Orin NX and Orin Nano computers are listed as Autoware-tested [11]), the
+node detectors on the STM32N6. Running Autoware's weights on the N6 was not the question (estimates moved out of the
+table, note c). The STM32N6 is a candidate node device, used here because the promotor asked for it; the node MCU/MPU
+is not chosen. Labels: MEASURED (own runs), SOURCED [n], DERIVED (own arithmetic from labelled inputs), ASSUMED. "Not
+profiled" and "not measured" mark cells left open on purpose. Raw data: `model_comparison.csv`. Memory in KiB / MiB
+(2^10 / 2^20 bytes) unless a vendor figure is quoted as stated.
 
 ## Table 1. Camera 2D detectors
 
 Report-ready versions (PNG and PDF, built by `scripts/make_figures.py` from `model_comparison.csv`):
 [`figures/table1_model_comparison.png`](figures/table1_model_comparison.png) and the chart
-[`figures/fig_gmacs_vs_latency.png`](figures/fig_gmacs_vs_latency.png) (compute per frame vs N6 latency, 33.3 ms budget).
+[`figures/fig_gmacs_vs_latency.png`](figures/fig_gmacs_vs_latency.png) (compute per frame vs network latency on each side's device, 33.3 ms budget).
 
-All N6 latencies are for the network only; the Autoware GPU latency is end to end (note b). Sources per group in
+All N6 and Jetson latencies are for the network only; the RTX 3060 latency is end to end (note b). Sources per group in
 note i.
 
 | Model | Source | Trained on (classes) | Input px | px/deg, 1 node per camera (note g) | Params (M) | GMACs | Device / precision | Latency (ms) | RAM / weights flash (KiB) | Fits 33 ms? |
@@ -33,12 +33,12 @@ note i.
 | YOLOX-s+ opt seg16cls (default, det + seg) | Autoware `tensorrt_yolox` | TIER IV data (8 det, 16 seg) | 960 | 14.9 | 15.52 MEASURED | 60.60 MEASURED | RTX 3060 Laptop, TensorRT int8 | 27 MEASURED, end to end (note b) | GPU | n/a (scope differs) |
 | same, detection part only | | 8 classes | 960 | 14.9 | 14.82 MEASURED | 51.07 MEASURED | GPU, int8 | | | |
 | YOLOX-tiny | Autoware `tensorrt_yolox` | not checked (model card) | 960 x 608 | 14.9 | 5.21 MEASURED | 10.73 MEASURED | GPU, fp16 | | | |
-| **Bridge (Autoware weights on the node; estimates, not measured)** | | | | | | | | | | |
-| YOLOX-s+ opt, det only | this study | TIER IV data (8) | 320 | 5.0 | 14.82 MEASURED | 5.67 MEASURED | STM32N6570-DK, int8 | about 270 to 290 DERIVED (note c) | not measured / 14,468 DERIVED (note d) | no (DERIVED) |
-| YOLOX-s+ opt, det only | this study | TIER IV data (8) | 256 | 4.0 | 14.82 MEASURED | 3.63 MEASURED | STM32N6570-DK, int8 | about 175 to 185 DERIVED (note c) | not measured / 14,468 DERIVED (note d) | no (DERIVED) |
-| YOLOX-tiny | this study (Autoware weights) | not checked (model card) | 256 | 4.0 | 5.21 MEASURED | 1.20 MEASURED (note h) | STM32N6570-DK, int8 | about 58 to 61 DERIVED (note c) | not measured / 5,084 DERIVED (note d) | no (DERIVED) |
-| YOLOX-tiny | this study (Autoware weights) | not checked (model card) | 224 | 3.5 | 5.21 MEASURED | 0.92 MEASURED (note h) | STM32N6570-DK, int8 | about 44 to 47 DERIVED (note c) | not measured / 5,084 DERIVED (note d) | no (DERIVED) |
-| YOLOX-tiny | this study (Autoware weights) | not checked (model card) | 192 | 3.0 | 5.21 MEASURED | 0.68 MEASURED (note h) | STM32N6570-DK, int8 | about 33 to 34 DERIVED (note c) | not measured / 5,084 DERIVED (note d) | at best borderline (DERIVED) |
+| **Autoware detector on Jetson (TIER IV measurements, note j)** | | | | | | | | | | |
+| YOLOX-S+-Opt (detection; matches the det part above) | TIER IV [10] | TIER IV data | 960 x 960 | 14.9 | 14.8 SOURCED | 51.45 DERIVED (102.9 GFLOPS SOURCED) | Jetson AGX Orin GPU, int8 | 4.1 SOURCED, mapping to verify (note j) | GPU | yes |
+| same | | | 960 x 960 | 14.9 | | | Jetson AGX Orin DLA, int8 | 11.69 SOURCED, mapping to verify (note j) | DLA | yes |
+| same | | | 960 x 960 | 14.9 | | | Jetson AGX Xavier GPU, int8 | 10.05 SOURCED | GPU | yes |
+| same | | | 960 x 960 | 14.9 | | | Jetson AGX Xavier DLA, int8 | 31.17 SOURCED | DLA | yes |
+| YOLOX-tiny | TIER IV [10] | TIER IV data | 960 x 608 | 14.9 | 5.02 SOURCED | 10.75 DERIVED (21.5 GFLOPS SOURCED) | Jetson AGX Xavier GPU, int8 / fp16 | 6.74 / 11 SOURCED | GPU | yes |
 | **STM32N6 side (ST model zoo, note e)** | | | | | | | | | | |
 | YOLO11n (node detector) | Ultralytics, ST zoo | COCO (zoo: person) | 256 | 4.0 | 2.62 MEASURED (note a) | 0.52 MEASURED (note a) | STM32N6570-DK, int8 | 26.39 SOURCED, checked | 656 / 2535.83 SOURCED, checked (unit not stated in the README; assumed KiB) | yes |
 | YOLOv8n | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | not profiled | not profiled | STM32N6570-DK, int8 | 16.33 / 23.83 / 29.93 / 54.67 SOURCED, checked | 270 / 624 / 758.31 / 2067.88 RAM; 2936.52 to 2972.00 flash SOURCED, checked | yes / yes / marginal / no |
@@ -54,29 +54,11 @@ Notes:
 - (b) The Autoware 27 ms is end to end in the M02 replay pipeline [6] (about 11.5 Hz per camera, 6 INT8 engines on one
   RTX 3060 Laptop GPU): it contains more than the network (decompression, pre- and post-processing, transport between
   nodes), while every N6 row is network only. The two are therefore not ranked against each other.
-- (c) The bridge latencies are estimates, not measurements. They use the N6 rate the zoo models reach: YOLO11n runs
-  0.52 GMACs in 26.39 ms (19.7 GMAC/s) and YOLOX-nano d033 runs 0.196 GMACs in 9.42 ms (20.8 GMAC/s; MACs counted on
-  the W4A8 QDQ export, time SOURCED for the int8 export of the same network) (DERIVED). Each estimate is the model's
-  MEASURED GMACs divided by these two rates (ASSUMED to carry over), so it does not depend on the clock or peak
-  figures of [5] and [9]. Those figures enter only the compute floor at 100 % utilisation (ASSUMED), 3.63 GMAC / 288
-  GMAC/s = 12.6 ms at 256 px, the "about 7 % of peak" of the zoo models, and the 4.2 MB SRAM. The estimates are
-  optimistic for the larger models: the anchors have 0.86 MiB (YOLOX-nano d033, SOURCED [4]) and 2.48 MiB (YOLO11n,
-  SOURCED [4] value, unit assumed KiB; converted, DERIVED) of weights and reach the same rate, while the bridge has 14.13 MiB, 5.7x the larger anchor (DERIVED); if those
-  weights are read from flash every frame that is about 424 MiB/s at 30 fps (DERIVED), so the bridge may be limited
-  by memory bandwidth and slower than estimated. YOLOX-tiny (4.96 MiB) is 2x the larger anchor, so this caveat is
-  weaker for it than for the bridge. Only a Developer Cloud run gives the real figure. The author's own Developer
-  Cloud runs of the zoo models (week-8 logbook; reports not yet in the repository) gave 9.70 ms (d033_w025, 256 px),
-  20.13 ms (d050_w040, 256 px) and 13.51 ms (d033_w025, 320 px), within 3 % of the zoo values, and ST's report states
-  29 to 34 GMAC/s NPU throughput, about 10 % of the 600 GOPS peak. That rate is higher than the 20 GMAC/s derived here,
-  probably because ST counts MACs differently or times only the NPU part (the two Resize layers run on the CPU and
-  take 16 to 24 % of the time); to check against the reports. At 34 GMAC/s the bridge would still need about 107 ms at
-  256 px (DERIVED), so the conclusion does not change.
-- (d) Params x 1 byte, int8 (DERIVED; ignores quantisation scales and biases): bridge 14,468 KiB = 14.13 MiB, YOLOX-tiny
-  5,084 KiB = 4.96 MiB (1.7x the 2,959.08 KiB of YOLOv8n at 256 px [4]). The zoo READMEs report the weights in flash
-  separately from internal RAM, with external RAM 0 [4], so the zoo models do not hold their weights in the 4.2 MB
-  on-chip SRAM [9] either. The issue for the bridge is therefore not SRAM capacity but 16x the weights of YOLOX-nano
-  d033 (14,468 vs 884.91 KiB) kept in flash; how the NPU reads them (memory-mapped or copied, per frame or not) is
-  still to be sourced. Activation RAM of the bridge and of YOLOX-tiny: not measured (Developer Cloud).
+- (c) Autoware's weights on the N6 (the former "bridge" rows): estimates only, kept in `model_comparison.csv` (group
+  `bridge`) and in git history (commit a1e71fd), not in the table, because they answer a question that was not asked.
+  In short: MEASURED GMACs divided by the 20 GMAC/s the zoo models reach on the N6 (DERIVED) gave about 175 to 185 ms
+  for the YOLOX-s+ detection part at 256 px and about 33 to 61 ms for YOLOX-tiny at 192 to 256 px (DERIVED, optimistic).
+- (d) Weights in the table, Autoware side: not applicable (GPU/DLA memory); zoo side as in note e.
 - (e) Zoo values are SOURCED [4]. Rows marked "checked" were compared on 2026-11-29 with the READMEs at zoo commit
   1423c78 (ST Edge AI Core 4.0.0); the rows used are saved verbatim in
   [`results/yolov11n_readme_excerpt_1423c78.md`](results/yolov11n_readme_excerpt_1423c78.md),
@@ -96,9 +78,19 @@ Notes:
   covering one camera (DERIVED). A node with a narrower lens gets more: a 256 px node reaches Autoware's 14.9 px/deg at
   a 17.2 deg FOV, about 3.8 nodes per camera (DERIVED). Autoware letterboxes the 1600 x 900 image to 960 x 540 [1], so
   its width keeps 960 px.
-- (h) YOLOX-tiny at 256, 224 and 192 px: graph counts at an overridden input size (`onnx_profile.py --size`); the model
-  has not been run at these sizes, and its accuracy there is unknown (it is configured for 960 x 608).
-- (i) Sources: Autoware rows [1], [2], [3], [6]; bridge rows this study and [5]; zoo rows [4], YOLO11n also [7].
+- (i) Sources: Autoware rows [1], [2], [3], [6]; Jetson rows [10]; zoo rows [4], YOLO11n also [7].
+- (j) Jetson rows: TIER IV talk by D. Umeda, July 2023 [10], JetPack 5.0.1, MAXN, jetson_clocks on (slides 12 and 21;
+  Orin about 60 W, Xavier about 30 W). Xavier values from the table on slide 49 (labelled GPU time and DLA time, int8).
+  Orin values from slide 50, which places 4 cameras on the Orin GPU and 2 on each DLA (YOLOX-S+-Opt, int8, 960 x 960);
+  the slide text gives 4.1 ms and 11.69 ms without a readable GPU/DLA label, so the mapping (4.1 ms GPU, 11.69 ms DLA)
+  is read from layout and is consistent with the Xavier GPU:DLA ratio of slide 49 (DERIVED); to verify on the slide
+  image (https://www.docswell.com/s/TIER_IV/KGX2L8-2023-07-24-120048#p50). TIER IV's YOLOX-S+-Opt has 14.8 M params and
+  102.9 GFLOPS (51.45 GMACs at 1 MAC = 2 FLOPs, DERIVED), consistent with the 14.82 M params and 51.07 GMACs MEASURED
+  here for the detection part of Autoware's current default; the current default adds a segmentation head (9.52
+  GMACs), so its Jetson latency is somewhat higher (not sourced). The 2023 model may differ in detail from the one
+  Autoware ships now (not checked). Pre-processing (0.5 ms on GPU, slide 38) and post-processing (NMS) are not
+  included. Jetson Orin Nano / Orin NX: listed as Autoware-tested [11]; no latency for Autoware's detector found
+  (searched 2026-11-30).
 
 Precision: the default Autoware model is configured as **int8** in TensorRT (`precision: "int8"`, Entropy
 calibration [1]), so the comparison is int8 NPU vs int8 GPU, not int8 vs FP16. Only YOLOX-tiny is configured as fp16
@@ -109,19 +101,15 @@ GMACs, MEASURED) is consistent with Ultralytics' 6.5 GFLOPs [7], which is 3.25 G
 FLOPs); one model checked. YOLOX-nano was profiled from ST's W4A8 QDQ export of the same network; its 0.92 M params
 (about 899 KiB at 1 byte per param) are consistent within 2 % with the 884.91 KiB weights flash of the int8 version [4].
 
-## Conclusions (provisional, to finish after the bridge test)
+## Conclusions (provisional)
 
 - Compute gap (DERIVED, provisional): Autoware's detection part needs 51.07 GMACs per frame at 960 px; the two zoo
   models profiled that fit 33.3 ms on the N6 need 0.52 (YOLO11n, note a) and 0.196 GMACs (YOLOX-nano d033): a factor
   of about 100 to 260.
-- The Autoware network itself is not tied to 960 px: the same weights run at 256 px (3.63 GMACs, MEASURED), 7x the
-  MACs of YOLO11n 256. This was checked in FP32 with onnxruntime only (functional check); accuracy at 256 px is
-  unknown because the model was trained at 960 px. At the N6 rate of the zoo models it would take about 175 to 185 ms
-  (DERIVED, optimistic, note c), and it has 16x the weights of YOLOX-nano in flash (note d).
-- Autoware's smaller YOLOX-tiny is the closest Autoware model: about 58 to 61 ms at 256 px and 33 to 34 ms at 192 px
-  (DERIVED, note c), so at 192 px (3.0 px/deg with one node per camera) it is at best borderline rather than ruled out. Its 4.96 MiB of weights are 2x those of
-  YOLO11n, so the estimate is only mildly optimistic, less so than for the bridge (note c); its accuracy at that size
-  is unknown (note h). Latencies of all bridge rows: not measured (Developer Cloud).
+- Latency is not the gap: Autoware's detector takes about 4 ms on an Orin GPU and 10 ms on a Xavier GPU (SOURCED [10],
+  network only); the zoo models take 9 to 26 ms on the N6 (SOURCED [4]). Both fit 33.3 ms. The Orin in that test ran
+  at about 60 W (MAXN, SOURCED [10]) with 8 cameras on one board; per-node power is not in this table.
+- Running Autoware's own weights on the N6 is out of scope (note c).
 - Reference caveat (interim plan test P4): the Autoware baseline is YOLOX at 960 px (14.9 px/deg), while the node tile
   test used YOLO11n at 1280 px as its reference.
 - Research question for semester 2 (a hypothesis, not a result of this table): can a zoo-sized int8 detector at 256 px,
@@ -162,3 +150,11 @@ FLOPs); one model checked. YOLOX-nano was profiled from ST's W4A8 QDQ export of 
     collected Nov. 16, 2026 (secondary transcription of [4], [5], [9]).
 [9] STMicroelectronics, "STM32N6570-DK Discovery kit," data brief DB5351 Rev 1. [Online]. Available:
     https://st.com/resource/en/data_brief/stm32n6570-dk.pdf (read via a search snippet in [8]; to re-check).
+[10] D. Umeda (TIER IV), "Edge AIのためのDNN推論処理の最適化" (Optimising DNN inference for edge AI), talk at
+    "自動運転におけるAIコンピューティング", Jul. 13, 2023, slides 12, 14, 21, 38, 49, 50. [Online]. Available:
+    https://www.docswell.com/s/TIER_IV/KGX2L8-2023-07-24-120048 (accessed Nov. 30, 2026; read as extracted page text,
+    slide 50 image not yet checked).
+[11] Autoware Foundation, "AD computers," Autoware documentation, reference design, reference hardware. [Online].
+    Available: https://docs.autoware.org/main/reference-design/reference-hw/ad-computers/ (accessed Nov. 30, 2026;
+    "Autoware Tested" = Y for Advantech AFE-R750 (AGX Orin), MIIVII APEX AD10 (AGX Orin), APEX ORIN NX, APEX ORIN NANO;
+    the page names no recommended ECU).
