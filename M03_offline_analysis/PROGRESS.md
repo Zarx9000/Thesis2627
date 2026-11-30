@@ -43,8 +43,9 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
 Autoware's detector on the same nuScenes images and labels: recall (0 to 50 m, IoU 0.3, visibility >= 2) person
 0.67, vehicle 0.88 vs YOLO11n 1280 px 0.51 / 0.74 (MEASURED; Autoware at score 0.35, YOLO11n at 0.25). Node recall
-relative to Autoware: t116 int8 0.80 / 0.70, n1 int8 0.23 / 0.59 (fixed scores; for pedestrians superseded by
-the equal false-positive ratios of M06 step 2: t116 0.67, n1 0.38 for YOLO11n int8). Relative recalls against YOLO11n in this log and in
+relative to Autoware: t116 int8 0.80 / 0.70, n1 int8 0.23 / 0.59 at fixed scores. Pedestrian ratios
+superseded by M06 step 2 (equal false positives: YOLO11n int8 t116 0.67, n1 0.38); vehicle ratios unchanged
+(fixed scores, not rechecked). Relative recalls against YOLO11n in this log and in
 `report.md` (now with a note in section 5.2) overstate the nodes. FP32 run; Autoware's training data unknown. Detail:
 [`../M06_node_perception_model/PROGRESS.md`](../M06_node_perception_model/PROGRESS.md).
 

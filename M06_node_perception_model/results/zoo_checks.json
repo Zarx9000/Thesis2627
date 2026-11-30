@@ -4,7 +4,8 @@
   "m03_detections": 20477,
   "same_counts_per_image_and_tiling": true,
   "max_abs_box_difference_px": 0.0005000000001018634,
-  "note": "new cache stored to 3 decimals, M03 cache float32"
+  "max_abs_score_difference": 2.95639037695139e-08,
+  "note": "new cache stored to 3 decimals, M03 cache float32 (scores rounded to 3 decimals for the comparison)"
  },
  "curve_vs_direct_matching": [
   {
@@ -12,6 +13,7 @@
    "size": 256,
    "tiling": "n3_o50",
    "score": 0.25,
+   "which": "0.25",
    "curve_recall": 0.7398190045248869,
    "direct_recall": 0.7398190045248869,
    "abs_diff": 0.0
@@ -19,10 +21,31 @@
   {
    "model": "ST YOLOX-nano int8",
    "size": 256,
+   "tiling": "n3_o50",
+   "score": 0.893,
+   "which": "equal-FP threshold",
+   "curve_recall": 0.3871606334841629,
+   "direct_recall": 0.3871606334841629,
+   "abs_diff": 0.0
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 256,
    "tiling": "t116",
    "score": 0.25,
+   "which": "0.25",
    "curve_recall": 0.6595022624434389,
    "direct_recall": 0.6595022624434389,
+   "abs_diff": 0.0
+  },
+  {
+   "model": "ST YOLOX-nano int8",
+   "size": 256,
+   "tiling": "t116",
+   "score": 0.893,
+   "which": "equal-FP threshold",
+   "curve_recall": 0.332579185520362,
+   "direct_recall": 0.332579185520362,
    "abs_diff": 0.0
   },
   {
@@ -30,6 +53,7 @@
    "size": 256,
    "tiling": "n3_o50",
    "score": 0.25,
+   "which": "0.25",
    "curve_recall": 0.4290158371040724,
    "direct_recall": 0.4290158371040724,
    "abs_diff": 0.0
@@ -37,10 +61,31 @@
   {
    "model": "YOLO11n int8 (M03 model)",
    "size": 256,
+   "tiling": "n3_o50",
+   "score": 0.157,
+   "which": "equal-FP threshold",
+   "curve_recall": 0.4796380090497738,
+   "direct_recall": 0.4796380090497738,
+   "abs_diff": 0.0
+  },
+  {
+   "model": "YOLO11n int8 (M03 model)",
+   "size": 256,
    "tiling": "t116",
    "score": 0.25,
+   "which": "0.25",
    "curve_recall": 0.47398190045248867,
    "direct_recall": 0.47398190045248867,
+   "abs_diff": 0.0
+  },
+  {
+   "model": "YOLO11n int8 (M03 model)",
+   "size": 256,
+   "tiling": "t116",
+   "score": 0.328,
+   "which": "equal-FP threshold",
+   "curve_recall": 0.4473981900452489,
+   "direct_recall": 0.4473981900452489,
    "abs_diff": 0.0
   }
  ],

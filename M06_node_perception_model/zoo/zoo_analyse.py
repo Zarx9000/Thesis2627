@@ -175,8 +175,10 @@ def check_y11n_against_m03(yn):
     na = new.loc[new.round({"x": 2, "y": 2}).sort_values(order).index].reset_index(drop=True)
     mb = m3.loc[m3.round({"x": 2, "y": 2}).sort_values(order).index].reset_index(drop=True)
     max_dx = float(np.abs(na[XYWH].to_numpy() - mb[XYWH].to_numpy()).max()) if same_counts else None
+    max_ds = float(np.abs(na.score.to_numpy() - mb.score.to_numpy()).max()) if same_counts else None
     return dict(new_detections_ge_025=int(len(new)), m03_detections=int(len(m3)), same_counts_per_image_and_tiling=bool(same_counts),
-                max_abs_box_difference_px=max_dx, note="new cache stored to 3 decimals, M03 cache float32")
+                max_abs_box_difference_px=max_dx, max_abs_score_difference=max_ds,
+                note="new cache stored to 3 decimals, M03 cache float32 (scores rounded to 3 decimals for the comparison)")
 
 
 def main():
@@ -219,20 +221,23 @@ def main():
                                                                           dn.assign(cls=lab.PEDESTRIAN), 0, iou)
                                for iou in IOUS}))
         sc, rec, fp, t = curve(persons, dn, n_img)
-        if model != AW and size == 256 and til in ("n3_o50", "t116"):     # curve method vs direct matching, at 0.25
-            k = np.where(sc >= 0.25)[0]
-            direct = hits(persons, dn[dn.score >= 0.25], 0.3)[((persons.vis >= 2) & (persons.dist_m <= 50)).to_numpy()].mean()
-            r_curve = float(rec[k[-1]]) if len(k) else 0.0
-            diff = abs(r_curve - direct)
-            checks.append(dict(model=model, size=size, tiling=til, score=0.25, curve_recall=r_curve,
-                               direct_recall=float(direct), abs_diff=float(diff)))
-            assert diff < 0.005, f"curve and direct matching disagree for {model} {til}: {diff:.4f}"
         if model == AW:                                                   # Autoware stays at its deployed rule, > 0.35
             r_eq, thr_eq, fp_eq = aw_rec[0.3], SCORE_AUTOWARE, aw_fp
             sel = t[t[:, 0] > SCORE_AUTOWARE]
         else:
             r_eq, thr_eq, fp_eq = at_fp(sc, rec, fp, aw_fp)
             sel = t[t[:, 0] >= thr_eq] if thr_eq is not None else t[:0]
+        if model != AW and size == 256 and til in ("n3_o50", "t116"):     # curve method vs direct matching
+            tgt = ((persons.vis >= 2) & (persons.dist_m <= 50)).to_numpy()
+            pts = [(0.25, "0.25")] + ([(thr_eq, "equal-FP threshold")] if thr_eq is not None else [])
+            for thr, label in pts:
+                k = np.where(sc >= thr)[0]
+                r_curve = float(rec[k[-1]]) if len(k) else 0.0
+                direct = float(hits(persons, dn[dn.score >= thr], 0.3)[tgt].mean())
+                diff = abs(r_curve - direct)
+                checks.append(dict(model=model, size=size, tiling=til, score=round(float(thr), 3), which=label,
+                                   curve_recall=r_curve, direct_recall=direct, abs_diff=diff))
+                assert diff < 0.005, f"curve and direct matching disagree for {model} {til} at {thr}: {diff:.4f}"
         eq.append(dict(model=model, size=size, tiling=til, recall_at_autoware_fp=r_eq, threshold_at_autoware_fp=thr_eq,
                        fp_reached=fp_eq))
         if model != AW and size == 256 and til in ("n1", "n3_o50", "t116") or model == AW:
