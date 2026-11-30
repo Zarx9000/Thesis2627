@@ -171,16 +171,21 @@ desktop (wk7, wk8). Estimate VRAM and time per run before starting.
   (`segmentation_pointcloud_fusion` needs a mask; the M03 occupancy route takes a boundary).
 - **D4, X decided 2026-11-30 by the author; Y open:** X = 0 against Autoware. A node layout passes H1 only if, in
   every sector, the nodes reach the absolute per-frame recall of fully visible pedestrians that the conventional
-  6-camera rig reaches there with Autoware's YOLOX-s+ on full images (more nodes allowed). Today that target is 0.73
-  to 0.76 at the urban_50 ranges (up to 0.81 for urban_50_radar), above the node plateaus at equal FP (YOLO11n int8
-  0.67, ST YOLOX-nano 0.54; MEASURED fits, nuScenes mini; M03 `analytic/p2_curve_swap.py`). YOLO11n int8 is an
-  onnxruntime emulation, not deployed on the board; the deployed ST model is the 0.54 one. Step 3 therefore needs a
-  node plateau above the highest sector target, at least 0.76 for urban_50 (0.81 for urban_50_radar), plus room
-  for the evaluation interval (about +/- 0.06 on nuScenes mini, from the step 2 gap intervals): necessary, not
-  sufficient. Open caveats: the equal-FP threshold is per camera image, so N nodes give about N / 6 times the rig's
-  false positives; P5; no tracking. To confirm with the supervisors; a promotor-style review (2026-11-30) suggests
-  stating it as non-inferiority on a held-out set at an equal FP-per-vehicle budget, reporting the X-against-node-
-  count curve (`p2_curve_swap.csv`) with X = 0 as one point, and R1 option (b) as the mission-level check.
+  6-camera rig reaches there with Autoware's YOLOX-s+ on full images (more nodes allowed), at an equal FP budget
+  per vehicle (the rig's 6 x 0.46 = 2.76 FP per frame shared by the N nodes). Today that target is 0.73 to 0.76 at
+  the urban_50 ranges (up to 0.81 for urban_50_radar). Result with today's models (nuScenes mini, P5; M06 PROGRESS
+  and M03 `results/analytic/p2_fp_budget_layout.csv`, DERIVED from MEASURED fits): at X = 0 no layout is
+  consistent. The emulated YOLO11n int8 (not deployed on the board, P2) comes within 0.00 to 0.03 of the target in
+  plateau (0.78 at 12 nodes, 0.755 at 24), but the layout then needs about twice the nodes the budget allows; at
+  X = 0.05 34 nodes at 1x would be consistent. The deployable ST YOLOX-nano fails at every N. (Under the earlier
+  per-camera FP rule the node plateaus were 0.67 and 0.54, `results/detect_model_m06.json`.) Step 3 therefore
+  needs a node plateau above the highest sector target, at least 0.76 for urban_50 (0.81 for urban_50_radar), at the
+  per-node budget of the layout it implies, plus room for the evaluation interval (about +/- 0.06 on nuScenes mini,
+  from the step 2 gap intervals): necessary, not sufficient. Open caveats: P5; no tracking; the budget does not
+  count duplicate detections of a person as FP. To confirm with the supervisors; a promotor-style review
+  (2026-11-30) suggests stating it as non-inferiority on a held-out set at an equal FP-per-vehicle budget, reporting
+  the X-against-node-count curve (`p2_curve_swap.csv`, `p2_fp_budget_layout.csv`) with X = 0 as one point, and R1
+  option (b) as the mission-level check.
   The relative criterion of M03's r1 is reported only as the earlier result. Y (H2, free space) still to preregister.
   Background: `docs/PLAN_REVISION_DRAFT.md` R1 (option a).
 - **D5 (checked 2026-11-30):** the model cards declare Apache-2.0 for the weights; see section 11 for what this does

@@ -24,6 +24,7 @@ Outputs: M06 results/probes_summary.csv (detector, tiling, threshold, FP reached
          results/probes_chain.csv (link, value, 95 % interval). Printed tables.
 Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/probes_analyse.py   (CPU, about 25 s, MEASURED)
 """
+import json
 import os
 import sys
 
@@ -31,8 +32,6 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import json                                                                                  # noqa: E402
-
 from zoo_analyse import (AW, RES, TILING_NAMES, cross_tile_nms, curve, hits, lab, load,     # noqa: E402
                          scene_bootstrap)
 from zoo_fp_budget import at_fp_strict                                                       # noqa: E402

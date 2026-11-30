@@ -3,26 +3,86 @@ YOLO11n int8 (M03 model),6,0.804657,0.0,1,24.0,,False,"11 x 20 deg, 6 x 30 deg, 
 YOLO11n int8 (M03 model),6,0.804657,0.0,2,43.0,,False,"20 x 20 deg, 11 x 30 deg, 6 x 60 deg, 6 x 90 deg"
 YOLO11n int8 (M03 model),6,0.804657,0.05,1,20.0,,False,"3 x 20 deg, 12 x 30 deg, 5 x 90 deg"
 YOLO11n int8 (M03 model),6,0.804657,0.05,2,37.0,,False,"6 x 20 deg, 21 x 30 deg, 10 x 90 deg"
+YOLO11n int8 (M03 model),10,0.78926,0.0,1,24.0,,False,"11 x 20 deg, 6 x 30 deg, 5 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),10,0.78926,0.0,2,43.0,,False,"20 x 20 deg, 11 x 30 deg, 8 x 60 deg, 4 x 90 deg"
+YOLO11n int8 (M03 model),10,0.78926,0.05,1,22.0,,False,"11 x 20 deg, 6 x 30 deg, 5 x 90 deg"
+YOLO11n int8 (M03 model),10,0.78926,0.05,2,41.0,,False,"20 x 20 deg, 11 x 30 deg, 10 x 90 deg"
 YOLO11n int8 (M03 model),12,0.780759,0.0,1,24.0,,False,"11 x 20 deg, 6 x 30 deg, 5 x 60 deg, 2 x 90 deg"
 YOLO11n int8 (M03 model),12,0.780759,0.0,2,43.0,,False,"20 x 20 deg, 11 x 30 deg, 8 x 60 deg, 4 x 90 deg"
 YOLO11n int8 (M03 model),12,0.780759,0.05,1,24.0,,False,"11 x 20 deg, 6 x 30 deg, 4 x 60 deg, 3 x 90 deg"
 YOLO11n int8 (M03 model),12,0.780759,0.05,2,43.0,,False,"20 x 20 deg, 11 x 30 deg, 6 x 60 deg, 6 x 90 deg"
+YOLO11n int8 (M03 model),14,0.776885,0.0,1,29.0,,False,"14 x 15 deg, 6 x 30 deg, 4 x 45 deg, 1 x 60 deg, 4 x 90 deg"
+YOLO11n int8 (M03 model),14,0.776885,0.0,2,57.0,,False,"28 x 15 deg, 11 x 30 deg, 8 x 45 deg, 2 x 60 deg, 8 x 90 deg"
+YOLO11n int8 (M03 model),14,0.776885,0.05,1,24.0,,False,"11 x 20 deg, 6 x 30 deg, 4 x 60 deg, 3 x 90 deg"
+YOLO11n int8 (M03 model),14,0.776885,0.05,2,43.0,,False,"20 x 20 deg, 11 x 30 deg, 6 x 60 deg, 6 x 90 deg"
+YOLO11n int8 (M03 model),16,0.770978,0.0,1,32.0,,False,"14 x 15 deg, 8 x 20 deg, 4 x 45 deg, 4 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),16,0.770978,0.0,2,64.0,,False,"28 x 15 deg, 16 x 20 deg, 8 x 45 deg, 8 x 60 deg, 4 x 90 deg"
+YOLO11n int8 (M03 model),16,0.770978,0.05,1,24.0,,False,"11 x 20 deg, 6 x 30 deg, 5 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),16,0.770978,0.05,2,43.0,,False,"20 x 20 deg, 11 x 30 deg, 8 x 60 deg, 4 x 90 deg"
 YOLO11n int8 (M03 model),18,0.76586,0.0,1,42.0,,False,"14 x 11.6 deg, 4 x 15 deg, 8 x 20 deg, 6 x 30 deg, 2 x 45 deg, 7 x 60 deg, 1 x 90 deg"
 YOLO11n int8 (M03 model),18,0.76586,0.0,2,77.0,,False,"26 x 11.6 deg, 8 x 15 deg, 16 x 20 deg, 10 x 30 deg, 3 x 45 deg, 12 x 60 deg, 2 x 90 deg"
 YOLO11n int8 (M03 model),18,0.76586,0.05,1,24.0,,False,"11 x 20 deg, 6 x 30 deg, 5 x 60 deg, 2 x 90 deg"
 YOLO11n int8 (M03 model),18,0.76586,0.05,2,43.0,,False,"20 x 20 deg, 11 x 30 deg, 8 x 60 deg, 4 x 90 deg"
+YOLO11n int8 (M03 model),20,0.762561,0.0,1,42.0,,False,"14 x 11.6 deg, 4 x 15 deg, 8 x 20 deg, 6 x 30 deg, 2 x 45 deg, 7 x 60 deg, 1 x 90 deg"
+YOLO11n int8 (M03 model),20,0.762561,0.0,2,77.0,,False,"26 x 11.6 deg, 8 x 15 deg, 16 x 20 deg, 10 x 30 deg, 3 x 45 deg, 12 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),20,0.762561,0.05,1,24.0,,False,"11 x 20 deg, 6 x 30 deg, 5 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),20,0.762561,0.05,2,43.0,,False,"20 x 20 deg, 11 x 30 deg, 8 x 60 deg, 4 x 90 deg"
+YOLO11n int8 (M03 model),22,0.760615,0.0,1,56.0,,False,"18 x 8 deg, 14 x 15 deg, 8 x 20 deg, 6 x 30 deg, 2 x 45 deg, 7 x 60 deg, 1 x 90 deg"
+YOLO11n int8 (M03 model),22,0.760615,0.0,2,107.0,,False,"36 x 8 deg, 28 x 15 deg, 16 x 20 deg, 10 x 30 deg, 3 x 45 deg, 12 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),22,0.760615,0.05,1,25.0,,False,"4 x 15 deg, 8 x 20 deg, 6 x 30 deg, 5 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),22,0.760615,0.05,2,45.0,,False,"8 x 15 deg, 14 x 20 deg, 11 x 30 deg, 8 x 60 deg, 4 x 90 deg"
 YOLO11n int8 (M03 model),24,0.754576,0.0,1,,"front-left, front-right",False,
 YOLO11n int8 (M03 model),24,0.754576,0.0,2,,"front-left, front-right",False,
 YOLO11n int8 (M03 model),24,0.754576,0.05,1,25.0,,False,"4 x 15 deg, 8 x 20 deg, 6 x 30 deg, 5 x 60 deg, 2 x 90 deg"
 YOLO11n int8 (M03 model),24,0.754576,0.05,2,45.0,,False,"8 x 15 deg, 14 x 20 deg, 11 x 30 deg, 8 x 60 deg, 4 x 90 deg"
+YOLO11n int8 (M03 model),26,0.746928,0.0,1,,"front-left, front-right",False,
+YOLO11n int8 (M03 model),26,0.746928,0.0,2,,"front-left, front-right",False,
+YOLO11n int8 (M03 model),26,0.746928,0.05,1,32.0,,False,"14 x 15 deg, 8 x 20 deg, 4 x 45 deg, 4 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),26,0.746928,0.05,2,64.0,,False,"28 x 15 deg, 16 x 20 deg, 8 x 45 deg, 8 x 60 deg, 4 x 90 deg"
+YOLO11n int8 (M03 model),28,0.744807,0.0,1,,"front-left, front-right",False,
+YOLO11n int8 (M03 model),28,0.744807,0.0,2,,"front-left, front-right",False,
+YOLO11n int8 (M03 model),28,0.744807,0.05,1,32.0,,False,"14 x 15 deg, 8 x 20 deg, 4 x 45 deg, 4 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),28,0.744807,0.05,2,64.0,,False,"28 x 15 deg, 16 x 20 deg, 8 x 45 deg, 8 x 60 deg, 4 x 90 deg"
+YOLO11n int8 (M03 model),30,0.744742,0.0,1,,"front-left, front-right",False,
+YOLO11n int8 (M03 model),30,0.744742,0.0,2,,"front-left, front-right",False,
+YOLO11n int8 (M03 model),30,0.744742,0.05,1,34.0,,False,"14 x 15 deg, 8 x 20 deg, 6 x 45 deg, 3 x 60 deg, 3 x 90 deg"
+YOLO11n int8 (M03 model),30,0.744742,0.05,2,67.0,,False,"28 x 15 deg, 16 x 20 deg, 11 x 45 deg, 6 x 60 deg, 6 x 90 deg"
 YOLO11n int8 (M03 model),32,0.742929,0.0,1,,"front-left, front-right",False,
 YOLO11n int8 (M03 model),32,0.742929,0.0,2,,"front-left, front-right",False,
 YOLO11n int8 (M03 model),32,0.742929,0.05,1,34.0,,False,"14 x 15 deg, 8 x 20 deg, 6 x 45 deg, 3 x 60 deg, 3 x 90 deg"
 YOLO11n int8 (M03 model),32,0.742929,0.05,2,67.0,,False,"28 x 15 deg, 16 x 20 deg, 11 x 45 deg, 6 x 60 deg, 6 x 90 deg"
-YOLO11n int8 (M03 model),43,0.722078,0.0,1,,"forward, front-left, front-right, rear",False,
-YOLO11n int8 (M03 model),43,0.722078,0.0,2,,"forward, front-left, front-right, rear",False,
-YOLO11n int8 (M03 model),43,0.722078,0.05,1,42.0,,True,"14 x 11.6 deg, 4 x 15 deg, 8 x 20 deg, 6 x 30 deg, 2 x 45 deg, 7 x 60 deg, 1 x 90 deg"
-YOLO11n int8 (M03 model),43,0.722078,0.05,2,77.0,,False,"26 x 11.6 deg, 8 x 15 deg, 16 x 20 deg, 10 x 30 deg, 3 x 45 deg, 12 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),34,0.734597,0.0,1,,"front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),34,0.734597,0.0,2,,"front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),34,0.734597,0.05,1,34.0,,True,"14 x 15 deg, 8 x 20 deg, 6 x 45 deg, 3 x 60 deg, 3 x 90 deg"
+YOLO11n int8 (M03 model),34,0.734597,0.05,2,67.0,,False,"28 x 15 deg, 16 x 20 deg, 11 x 45 deg, 6 x 60 deg, 6 x 90 deg"
+YOLO11n int8 (M03 model),36,0.734272,0.0,1,,"front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),36,0.734272,0.0,2,,"front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),36,0.734272,0.05,1,34.0,,True,"14 x 15 deg, 8 x 20 deg, 6 x 45 deg, 3 x 60 deg, 3 x 90 deg"
+YOLO11n int8 (M03 model),36,0.734272,0.05,2,67.0,,False,"28 x 15 deg, 16 x 20 deg, 11 x 45 deg, 6 x 60 deg, 6 x 90 deg"
+YOLO11n int8 (M03 model),38,0.732915,0.0,1,,"front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),38,0.732915,0.0,2,,"front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),38,0.732915,0.05,1,34.0,,True,"14 x 15 deg, 8 x 20 deg, 6 x 45 deg, 3 x 60 deg, 3 x 90 deg"
+YOLO11n int8 (M03 model),38,0.732915,0.05,2,67.0,,False,"28 x 15 deg, 16 x 20 deg, 11 x 45 deg, 6 x 60 deg, 6 x 90 deg"
+YOLO11n int8 (M03 model),40,0.723777,0.0,1,,"forward, front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),40,0.723777,0.0,2,,"forward, front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),40,0.723777,0.05,1,42.0,,False,"14 x 11.6 deg, 4 x 15 deg, 8 x 20 deg, 6 x 30 deg, 2 x 45 deg, 7 x 60 deg, 1 x 90 deg"
+YOLO11n int8 (M03 model),40,0.723777,0.05,2,77.0,,False,"26 x 11.6 deg, 8 x 15 deg, 16 x 20 deg, 10 x 30 deg, 3 x 45 deg, 12 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),42,0.722078,0.0,1,,"forward, front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),42,0.722078,0.0,2,,"forward, front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),42,0.722078,0.05,1,42.0,,True,"14 x 11.6 deg, 4 x 15 deg, 8 x 20 deg, 6 x 30 deg, 2 x 45 deg, 7 x 60 deg, 1 x 90 deg"
+YOLO11n int8 (M03 model),42,0.722078,0.05,2,77.0,,False,"26 x 11.6 deg, 8 x 15 deg, 16 x 20 deg, 10 x 30 deg, 3 x 45 deg, 12 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),44,0.723961,0.0,1,,"forward, front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),44,0.723961,0.0,2,,"forward, front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),44,0.723961,0.05,1,42.0,,True,"14 x 11.6 deg, 4 x 15 deg, 8 x 20 deg, 6 x 30 deg, 2 x 45 deg, 7 x 60 deg, 1 x 90 deg"
+YOLO11n int8 (M03 model),44,0.723961,0.05,2,77.0,,False,"26 x 11.6 deg, 8 x 15 deg, 16 x 20 deg, 10 x 30 deg, 3 x 45 deg, 12 x 60 deg, 2 x 90 deg"
+YOLO11n int8 (M03 model),46,0.725401,0.0,1,,"forward, front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),46,0.725401,0.0,2,,"forward, front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),46,0.725401,0.05,1,44.0,,True,"20 x 11.6 deg, 8 x 20 deg, 8 x 30 deg, 8 x 60 deg"
+YOLO11n int8 (M03 model),46,0.725401,0.05,2,81.0,,False,"37 x 11.6 deg, 16 x 20 deg, 14 x 30 deg, 14 x 60 deg"
+YOLO11n int8 (M03 model),48,0.7247,0.0,1,,"forward, front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),48,0.7247,0.0,2,,"forward, front-left, front-right, rear",False,
+YOLO11n int8 (M03 model),48,0.7247,0.05,1,44.0,,True,"20 x 11.6 deg, 8 x 20 deg, 8 x 30 deg, 8 x 60 deg"
+YOLO11n int8 (M03 model),48,0.7247,0.05,2,81.0,,False,"37 x 11.6 deg, 16 x 20 deg, 14 x 30 deg, 14 x 60 deg"
 YOLO11n int8 (M03 model),64,0.690523,0.0,1,,"forward, front-left, front-right, rear",False,
 YOLO11n int8 (M03 model),64,0.690523,0.0,2,,"forward, front-left, front-right, rear",False,
 YOLO11n int8 (M03 model),64,0.690523,0.05,1,,"front-left, front-right",False,
@@ -35,26 +95,86 @@ ST YOLOX-nano int8,6,0.703155,0.0,1,,"forward, front-left, front-right, rear",Fa
 ST YOLOX-nano int8,6,0.703155,0.0,2,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,6,0.703155,0.05,1,,"front-left, front-right",False,
 ST YOLOX-nano int8,6,0.703155,0.05,2,,"front-left, front-right",False,
+ST YOLOX-nano int8,10,0.681383,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,10,0.681383,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,10,0.681383,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,10,0.681383,0.05,2,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,12,0.666827,0.0,1,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,12,0.666827,0.0,2,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,12,0.666827,0.05,1,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,12,0.666827,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,14,0.658476,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,14,0.658476,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,14,0.658476,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,14,0.658476,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,16,0.656528,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,16,0.656528,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,16,0.656528,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,16,0.656528,0.05,2,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,18,0.643896,0.0,1,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,18,0.643896,0.0,2,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,18,0.643896,0.05,1,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,18,0.643896,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,20,0.642359,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,20,0.642359,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,20,0.642359,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,20,0.642359,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,22,0.640459,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,22,0.640459,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,22,0.640459,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,22,0.640459,0.05,2,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,24,0.62773,0.0,1,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,24,0.62773,0.0,2,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,24,0.62773,0.05,1,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,24,0.62773,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,26,0.626811,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,26,0.626811,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,26,0.626811,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,26,0.626811,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,28,0.612465,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,28,0.612465,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,28,0.612465,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,28,0.612465,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,30,0.612465,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,30,0.612465,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,30,0.612465,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,30,0.612465,0.05,2,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,32,0.610856,0.0,1,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,32,0.610856,0.0,2,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,32,0.610856,0.05,1,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,32,0.610856,0.05,2,,"forward, front-left, front-right, rear",False,
-ST YOLOX-nano int8,43,0.56914,0.0,1,,"forward, front-left, front-right, rear",False,
-ST YOLOX-nano int8,43,0.56914,0.0,2,,"forward, front-left, front-right, rear",False,
-ST YOLOX-nano int8,43,0.56914,0.05,1,,"forward, front-left, front-right, rear",False,
-ST YOLOX-nano int8,43,0.56914,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,34,0.592238,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,34,0.592238,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,34,0.592238,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,34,0.592238,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,36,0.592881,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,36,0.592881,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,36,0.592881,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,36,0.592881,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,38,0.592589,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,38,0.592589,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,38,0.592589,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,38,0.592589,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,40,0.584869,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,40,0.584869,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,40,0.584869,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,40,0.584869,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,42,0.576878,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,42,0.576878,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,42,0.576878,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,42,0.576878,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,44,0.56914,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,44,0.56914,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,44,0.56914,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,44,0.56914,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,46,0.568675,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,46,0.568675,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,46,0.568675,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,46,0.568675,0.05,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,48,0.565014,0.0,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,48,0.565014,0.0,2,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,48,0.565014,0.05,1,,"forward, front-left, front-right, rear",False,
+ST YOLOX-nano int8,48,0.565014,0.05,2,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,64,0.538978,0.0,1,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,64,0.538978,0.0,2,,"forward, front-left, front-right, rear",False,
 ST YOLOX-nano int8,64,0.538978,0.05,1,,"forward, front-left, front-right, rear",False,

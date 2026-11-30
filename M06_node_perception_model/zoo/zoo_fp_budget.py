@@ -8,16 +8,21 @@ Purpose: step 2 and M03's p2_curve_swap.py hold false positives (FP) per camera 
              node  each of N nodes may produce B / N FP per frame.
          A node is one tile of an M03 tiling (n1, n2, n3_o50, t116 at 256 px). FP per node = FP boxes of the pooled
          tile boxes (no cross-tile NMS: nodes are independent sensors) per image, divided by the tiles per camera; a
-         box is FP if it overlaps no labelled person of any visibility at IoU >= 0.3 (step 2 rule). For N in the node
-         counts of the P2 table, each tiling gets the lowest score threshold whose FP per node is <= B / N; at that
+         box is FP if it overlaps no labelled person of any visibility at IoU >= 0.3 (step 2 rule). For each N on a
+         grid (6, 10 to 48 in steps of 2, 64, 96), every tiling gets the lowest score threshold whose FP per node is
+         <= B / N, whatever its own node count per vehicle (n1 has 6 nodes, t116 72): the tilings only sample pixel
+         heights for one curve that stands for an N-node layout (fixed-point design, checked in M03); at that
          threshold: pedestrian recall 0 to 50 m (visibility >= 2) and the recall-vs-pixels curve refitted with M03's
          rule (zoo_detect_curves.py), whose plateau is what decision D4 compares with the rig target (0.73 to 0.76,
          DERIVED from MEASURED fits in M03 results/analytic/p2_rig_recall.csv). When no threshold meets the budget,
          the node keeps no detections (recall 0).
          Node models: YOLO11n int8 (best, emulated) and ST YOLOX-nano int8 256 px (deployable).
          Limits: thresholds chosen on the evaluation frames (P5); nuScenes mini; tiles of nuScenes cameras stand in for
-         nodes with their own optics (ASSUMED transferable FP rate per node); duplicate true detections of one person by
-         two nodes are not FP here (the central merger is assumed to fuse them).
+         nodes with their own optics (ASSUMED transferable FP rate per node); duplicate detections and tile-edge
+         fragments on a labelled person are not FP here (the central merger is assumed to fuse them), which favours the
+         node, while an FP box seen by two overlapping tiles counts twice, which is conservative; the rig's boxes went
+         through Autoware's NMS, the node's through none. The per-camera rule of step 2 uses cross-tile NMS, which is
+         one reason its plateau (0.67) is lower than the plateaus here.
 Inputs:  M06 results/zoo_summary.csv, data/zoo_cache/{y11n_int8_dets.csv, st_yoloxn_dets.csv}, data/baseline_cache/gt.csv.
 Outputs: M06 results/zoo_fp_budget.csv (model, N, tiling, budget per node, threshold, FP reached, recall 0 to 50 m) and
          results/zoo_fp_budget_plateau.csv (model, N, plateau and h at absolute recall 0.5 of the refitted curve, pooled
@@ -39,7 +44,7 @@ from zoo_detect_curves import MAIN, fit, node_points                         # n
 from nuscenes_detectors import TILINGS                                       # noqa: E402  (M03)
 
 CAMERAS = 6
-NODE_COUNTS = (6, 12, 18, 24, 32, 43, 64, 96)             # grid for the layout consistency check in M03 p2_curve_swap
+NODE_COUNTS = (6, *range(10, 50, 2), 64, 96)            # grid for the layout consistency check in M03 p2_curve_swap
 TILES = {"n1": 1, **{k: v[1] for k, v in TILINGS.items()}}
 
 

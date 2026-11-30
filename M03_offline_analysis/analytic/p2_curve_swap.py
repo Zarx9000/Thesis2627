@@ -21,7 +21,8 @@ Purpose: r1_requirement_layout.py sizes node layouts from a recall-vs-pixels cur
          that gives each node rig FP / N; the layout is consistent when the solver, with that curve, needs at most N
          nodes (urban_50, X = 0 and 0.05, full-image target).
          Caveats: the main node curves are at an equal-FP threshold per camera image, so N nodes give about N / 6
-         times the rig's false positives (the per-vehicle check above addresses this); thresholds chosen on the evaluation frames (P5); single-frame recall,
+         times the rig's false positives (the per-vehicle check above addresses this); thresholds chosen on the
+         evaluation frames (P5); single-frame recall,
          no tracking; pedestrians only, nuScenes mini, fully visible (80 to 100 %) persons.
          Requirement sets, lens catalogue, pedestrian height (1.75 m) and overlap as in r1 (all ASSUMED there).
 Inputs:  configs/sensor_configs.yaml (requirements, lens catalogue); results/calibration/detect_model_nuscenes.json

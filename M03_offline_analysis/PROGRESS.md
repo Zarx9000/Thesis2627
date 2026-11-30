@@ -45,10 +45,11 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
 `analytic/p2_curve_swap.py` now also reads M06 `results/zoo_fp_budget_plateau.csv` (node curves refitted with each of
 N nodes at the rig's 2.76 FP per frame / N) and checks, for urban_50 and the full-image target, whether the solver
-needs at most N nodes with that curve (`results/analytic/p2_fp_budget_layout.csv`; DERIVED from MEASURED fits). At
-X = 0 no N is consistent (YOLO11n plateau 0.78 at N = 12 but 24 nodes needed; 0.77 at 18 but 42 needed; side
-sectors fail from 24 on); at X = 0.05 a 1x layout of 42 nodes is consistent; the deployable ST model nowhere. Detail
-and caveats: M06 PROGRESS, 2026-11-30.
+needs at most N nodes with that curve (`results/analytic/p2_fp_budget_layout.csv`; DERIVED from MEASURED fits; grid
+N = 6, 10 to 48 in steps of 2, 64, 96). At X = 0 no N on the grid is consistent (YOLO11n plateau 0.78 at N = 12 but
+24 nodes needed; 0.77 at 18 but 42 needed; side sectors fail from 24 on); at X = 0.05 the smallest consistent layout
+is 34 nodes at 1x; the deployable ST model is consistent nowhere. Detail and caveats (P2, P5, duplicate and NMS
+leniency in the budget): M06 PROGRESS, 2026-11-30.
 
 ### 2026-11-30: P2 and P4 in the layout verdict: it holds under the relative criterion, not the absolute one
 

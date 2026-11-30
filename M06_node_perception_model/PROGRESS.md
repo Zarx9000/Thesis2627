@@ -14,25 +14,36 @@ step 4.
 
 New: `zoo/zoo_fp_budget.py`, `zoo/probes_nuscenes.py` (Autoware's YOLOX-s+ on the native 256 px node tiles in a
 3 x 3 mosaic, CPU 50 min; YOLO11n FP32 on the same tiles, GPU, TF32 off, 2.3 min), `zoo/probes_analyse.py`.
-Pedestrians, nuScenes mini, thresholds chosen on the evaluation frames (P5); intervals scene bootstrap 95 %.
+Pedestrians, nuScenes mini, thresholds chosen on the evaluation frames (P5); intervals scene bootstrap 95 % over the
+10 scenes with thresholds fixed (optimistic).
 - Gap chain at n3_o50, 0 to 50 m, equal FP per camera image (MEASURED, `results/probes_chain.csv`): of the +0.186
   (0.123 to 0.235) between Autoware and YOLO11n int8, pixel information 0.000, network input 960 upsampled to 256
-  native +0.052 (0.040 to 0.061; includes the stricter threshold that tiles need), capacity and training (Autoware
-  to YOLO11n FP32 on the same tiles) +0.115 (0.060 to 0.154), quantisation +0.019 (0.011 to 0.024). n1: pixels
-  +0.191, input +0.017 (-0.039 to 0.059), capacity and training +0.192, int8 +0.015. "Model" is mostly capacity and
-  training; int8 costs about 0.02; a larger node input can recover part of the 0.05.
+  native +0.052 (0.040 to 0.061), capacity and training (Autoware to YOLO11n FP32 on the same tiles) +0.115 (0.060
+  to 0.154), quantisation +0.019 (0.011 to 0.024). n1: pixels +0.191, input +0.017 (-0.039 to 0.059), capacity and
+  training +0.192, int8 +0.015.
+- Reading of the chain: at n3_o50, capacity and training is the largest single link (about 62 % of the gap, wide
+  interval); architecture, model size and training data are not separable here (YOLOX-s+ with Autoware's training
+  against a nano COCO model). At n1 pixels weigh as much as capacity. int8 costs 0.015 to 0.019 for YOLO11n with our
+  own post-training quantisation, Ultralytics FP32 on the GPU against the step 2 ONNX pipeline (pipeline differences
+  included), not for the deployable ST model or the real node toolchain. The 0.05 input link is an upper bound on
+  the input effect: it also carries the stricter threshold that tiles need and the mosaic artefacts (context and
+  NMS across cells), and it is Autoware's model, not the node's; a node run at a larger input would test it.
 - FP budget per vehicle (`results/zoo_fp_budget*.csv`): the rig makes 6 x 0.46 = 2.76 FP per frame (DERIVED from
   step 2); with each of N nodes at 2.76 / N, the refitted YOLO11n plateau is 0.78 (N = 12), 0.77 (18), 0.755 (24),
-  0.74 (32), 0.72 (43); ST 0.67 to 0.57 for N = 12 to 43 (MEASURED fits). The 0.67 of the per-camera rule came from very strict
-  thresholds on the many-tile layouts.
+  0.74 (32), 0.72 (42); ST 0.67 to 0.58 for N = 12 to 42 (DERIVED from MEASURED fits; grid N = 6, 10 to 48 in steps
+  of 2, 64, 96). The per-camera rule gave 0.67 (`results/detect_model_m06.json`) because it uses cross-tile NMS and
+  very strict thresholds on the many-tile layouts; this budget uses no cross-tile NMS (see the limits).
 - Layout consistency in M03 (`analytic/p2_curve_swap.py`, `results/analytic/p2_fp_budget_layout.csv`, urban_50,
-  full-image target, DERIVED): at X = 0 no N is consistent (the curve for 12 nodes needs 24, for 18 needs 42, from
-  24 on the side sectors fail); at X = 0.05 a 1x layout of 42 nodes is consistent with the curve for 43. The
-  deployable ST model is consistent nowhere. Under D4 the node is a near miss, not a clear failure, once false
-  positives are counted per vehicle.
+  full-image target up to 0.757, DERIVED): at X = 0 no N on the grid is consistent (N <= 12 needs 24, N = 14 needs
+  29, N = 22 needs 56, from N = 24 on the side sectors fail: the plateau drops below 0.757). At X = 0.05 the smallest
+  consistent layout on the grid is 34 nodes at 1x (curve for 34 needs 34). The deployable ST model is consistent
+  nowhere. So for the emulated YOLO11n the plateau comes within 0.00 to 0.03 of the target, but the node count
+  needed is about twice the count the curve allows; with eval-frame thresholds (P5) and a non-deployable model (P2).
 - Limits: tiles of nuScenes cameras stand in for nodes with their own optics (FP rate per node ASSUMED to transfer);
-  duplicates of one person by two nodes not counted as FP (central merger assumed); Autoware's NMS runs over the
-  whole mosaic (header); single-frame, no tracking; person only.
+  in the budget, duplicate detections and tile-edge fragments on a labelled person are not FP (central merger
+  assumed; favours the node), an FP seen by two overlapping tiles counts twice (conservative), and the rig's boxes
+  went through Autoware's NMS while the node's went through none; Autoware's NMS runs over the whole mosaic (probe
+  header); single-frame, no tracking; person only.
 
 ### 2026-11-30: decision D4 (X) taken: X = 0 against Autoware
 
