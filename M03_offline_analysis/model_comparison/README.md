@@ -48,8 +48,8 @@ The YOLO11n counter check uses the same command with `--size 640`.
 | Step | State |
 |---|---|
 | 1. Autoware numbers | default model, launch chain, precision and preprocessing verified in source; params/MACs MEASURED at 960/640/320/256. `yolox-tiny.onnx` downloaded (sha256 verified) and profiled: fixed input 960x608, 5.21 M params, 10.73 GMACs; graph counts at 256 / 224 / 192 px: 1.20 / 0.92 / 0.68 GMACs. Not pursued for 4 Dec (promotor-style review 2026-11-29): `yolox-sPlus-T4-960x960-pseudo-finetune.onnx`, YOLOX-tiny training data |
-| 2. ST numbers | ST YOLOX-nano rows (d033 192 to 416 px, d050 256 px) checked against the `st_yoloxn` README at zoo commit 1423c78 (ST Edge AI Core 4.0.0, 2026-11-29): all values match; README rows saved in `results/st_yoloxn_readme_excerpt_1423c78.md`; d033 256 profiled (0.92 M params, 0.196 GMACs). YOLO11n and YOLOv8n also checked against their READMEs (same commit; excerpts `results/yolov11n_readme_excerpt_1423c78.md`, `results/yolov8n_readme_excerpt_1423c78.md`): all values match, YOLO11n memory added (656 KiB RAM, 2535.83 KiB weights flash); the 35.6 ms YOLOv8n figure in another research note is not in the README. YOLO26n and YOLO-LC still via `../research_notes/Node device throughput/node_device_throughput.md` (stated as a limitation; the message does not depend on them); MACs of the other zoo models not profiled (not needed for the message); the author's own Developer Cloud runs (week-8 logbook: 9.70 / 20.13 / 13.51 ms, NPU 29 to 34 GMAC/s per ST's report) are cited in note c of `model_comparison.md`; their report files are still to be added to `results/` |
-| 3. Autoware on its own hardware | 2026-11-30: Autoware's detector compared on the Jetson boards it runs on, not on the N6. YOLOX-S+-Opt (same network as the detection part, 14.8 M params, 102.9 GFLOPS) int8 at 960 x 960: Xavier GPU 10.05 ms, Xavier DLA 31.17 ms, Orin about 4.1 ms (GPU) and 11.69 ms (DLA), SOURCED from a TIER IV talk (2023); Orin GPU/DLA mapping still to verify on slide 50. Rows `jetson` in `model_comparison.csv`, note j. No source found for Orin Nano / Orin NX. The former bridge test (Autoware weights on the N6) is dropped: estimates stay in the CSV (group `bridge`) and in note c; `make_bridge_onnx.py` is kept |
+| 2. ST numbers | ST YOLOX-nano rows (d033 192 to 416 px, d050 256 px) checked against the `st_yoloxn` README at zoo commit 1423c78 (ST Edge AI Core 4.0.0, 2026-11-29): all values match; README rows saved in `results/st_yoloxn_readme_excerpt_1423c78.md`; d033 256 profiled (0.92 M params, 0.196 GMACs). YOLO11n and YOLOv8n also checked against their READMEs (same commit; excerpts `results/yolov11n_readme_excerpt_1423c78.md`, `results/yolov8n_readme_excerpt_1423c78.md`): all values match, YOLO11n memory added (656 KiB RAM, 2535.83 KiB weights flash); the 35.6 ms YOLOv8n figure in another research note is not in the README. YOLO26n and YOLO-LC still via `../research_notes/Node device throughput/node_device_throughput.md` (stated as a limitation; the message does not depend on them); MACs of the other zoo models not profiled (not needed for the message); the author's own Developer Cloud runs (week-8 logbook: 9.70 / 20.13 / 13.51 ms, NPU 29 to 34 GMAC/s per ST's report) are cited in note e of `model_comparison.md`; their report files are still to be added to `results/` |
+| 3. Autoware on its own hardware | 2026-11-30: Autoware's detector compared on Jetson boards (Orin computers are listed as Autoware-tested), not on the N6. YOLOX-S+-Opt (matches the detection part in params and GMACs within 0.7 %, same network not confirmed; 14.8 M params, 102.9 GFLOPS) int8 at 960 x 960: Xavier GPU 10.05 ms, Xavier DLA 31.17 ms, Orin about 4.1 ms (GPU) and 11.69 ms (DLA), network only ASSUMED, SOURCED from a TIER IV talk (2023); Orin GPU/DLA mapping still to verify on slide 50. Rows `jetson` in `model_comparison.csv`, note j. No source found for Orin Nano / Orin NX. The former bridge test (Autoware weights on the N6) is dropped: estimates stay in the CSV (group `bridge`) and in note c; `make_bridge_onnx.py` is kept |
 | 4. Same-data accuracy | postponed to semester 2 (promotor-style review 2026-11-29: experiments now only to justify the research question) |
 | 5. Write-up | draft in `model_comparison.md` |
 
@@ -69,18 +69,10 @@ The YOLO11n counter check uses the same command with `--size 640`.
   the same weights run at 256 or 320 px without retraining. Ops: Conv, Relu, Add, Concat, Resize (nearest),
   Reshape, Transpose, Sigmoid. Detection-only at 256 px: 3.63 GMACs; at 320 px: 5.67 GMACs (MEASURED on the built
   ONNX files, `results/onnx_profile.csv`). Checked in FP32 with onnxruntime only; accuracy at 256 px is unknown.
-- Latency and weight size, not the op set, are the obstacles. Latency: the compute floor at 256 px, 3.63 GMAC /
-  288 GMAC/s = 12.6 ms, assumes 100 % NPU utilisation (ASSUMED; 288 MAC/cycle at 1 GHz [5]) and is not realistic.
-  Two zoo models give the same N6 efficiency: YOLO11n 0.52 GMACs in 26.39 ms (19.7 GMAC/s) and YOLOX-nano d033 0.196
-  GMACs in 9.42 ms (20.8 GMAC/s), about 7 % of peak (DERIVED). At that efficiency the bridge needs about 175 to 185 ms
-  at 256 px, and YOLOX-tiny about 58 to 61 ms at 256 px and 33 to 34 ms at 192 px, which is at best borderline (DERIVED,
-  rough). These estimates do not use the clock or peak figures of [5] and [9]; they are optimistic for large weights
-  (the bridge's 14.13 MiB read every frame would be about 424 MiB/s at 30 fps, DERIVED). The real figures must come
-  from Developer Cloud.
-  Weights: 14.82 M params x 1 byte = 14,468 KiB = 14.13 MiB of int8 weights (DERIVED, ignores scales and biases). The
-  zoo README lists weights in flash separately from internal RAM, with external RAM 0 for YOLOX-nano [4], so the zoo
-  models do not hold their weights in the 4.2 MB on-chip SRAM [9] either; the bridge simply has 16x the weights of
-  YOLOX-nano d033 (884.91 KiB) in flash. How the NPU reads them is still to be sourced (open points).
+- Autoware's weights on the N6 (the former bridge test): dropped on 2026-11-30, the question is Autoware's detector
+  on Jetson-class hardware (step 3). The estimates (about 175 to 185 ms at 256 px for the YOLOX-s+ detection part,
+  DERIVED) are summarised in note c of `model_comparison.md`; the full reasoning (compute floor, weights in flash) is in
+  git history, commit a1e71fd.
 - Counter check: YOLO11n at 640 px gives 2.616 M params and 3.27 GMACs (MEASURED), consistent with Ultralytics' 2.6 M
   and 6.5 GFLOPs [7], i.e. 3.25 GMACs (DERIVED, assuming 1 MAC = 2 FLOPs); one model checked. The profiler counts
   Conv, ConvTranspose, MatMul and Gemm only.

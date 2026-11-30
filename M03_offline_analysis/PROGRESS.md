@@ -41,9 +41,9 @@ Parked since 2026-11-23: Autoware closed loop (promotor feedback week 7).
 
 ### 2026-11-30: model comparison, Autoware on Jetson instead of Autoware weights on the N6
 
-Author's correction: the question was never Autoware's weights on the STM32N6, but Autoware's detector on the hardware
-it runs on in vehicles. Added SOURCED Jetson latencies (TIER IV talk 2023, [10]): YOLOX-S+-Opt int8 960 x 960, Orin
-about 4.1 ms GPU / 11.69 ms DLA (mapping to verify), Xavier 10.05 ms GPU / 31.17 ms DLA; Autoware-tested Orin
+Author's correction: the question was never Autoware's weights on the STM32N6, but Autoware's detector on Jetson-class
+hardware (Orin computers are listed as Autoware-tested [11]). Added SOURCED Jetson latencies (TIER IV talk 2023, [10]): YOLOX-S+-Opt int8 960 x 960, Orin
+about 4.1 ms GPU / 11.69 ms DLA (mapping to verify, network only ASSUMED), Xavier 10.05 ms GPU / 31.17 ms DLA; Autoware-tested Orin
 computers [11]. Bridge rows moved out of Table 1 (kept in the CSV, note c); Table 1 and the chart rebuilt.
 Detail: [`model_comparison/model_comparison.md`](model_comparison/model_comparison.md), note j.
 

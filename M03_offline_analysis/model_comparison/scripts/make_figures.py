@@ -84,7 +84,7 @@ def main():
         lat = sup("27 (GPU)", "M,b") if r["latency_ms"] == "27" else "n/r"
         rows.append([name, px.replace("x", " x "), sup(pxdeg(px), "D"), sup(r["params_M"], "M"),
                      sup(r["gmacs"], "M"), lat, "GPU", "n/a"])
-    rows.append(("group", "Autoware detector on Jetson (TIER IV 2023, int8, network only)"))
+    rows.append(("group", "Autoware detector on Jetson (TIER IV 2023, int8; Xavier network only, Orin assumed)"))
     for dev, short in (("Jetson AGX Orin GPU", "Orin GPU"), ("Jetson AGX Orin DLA", "Orin DLA"),
                        ("Jetson AGX Xavier GPU", "Xavier GPU"), ("Jetson AGX Xavier DLA", "Xavier DLA")):
         r = next(x for x in jet if x["model"].startswith("YOLOX-S+-Opt") and x["device"] == dev
@@ -117,9 +117,11 @@ def main():
         "Labels: M = MEASURED (own ONNX graph count or run); S = SOURCED (ST model zoo READMEs, zoo commit 1423c78, ST Edge "
         "AI Core 4.0.0; Jetson rows: TIER IV talk, note j); S* = SOURCED via the author's research note, not yet re-checked; D = DERIVED.",
         "b: the Autoware 27 ms is end to end (capture to YOLOX output, 6 cameras sharing an RTX 3060 Laptop GPU, M02 replay); "
-        "the Jetson and N6 latencies are network only, so the 27 ms is not compared.",
+        "the N6 latencies are network only, the Xavier ones list preprocessing separately and the Orin ones are assumed network "
+        "only (postprocessing not stated), so the 27 ms is not compared.",
         "j: Jetson rows from a TIER IV talk (Umeda, Jul. 2023; JetPack 5.0.1, MAXN). Orin GPU / DLA mapping of 4.1 and 11.69 ms "
-        "read from the slide layout, to verify. GMACs = GFLOPS / 2 (D). TIER IV's network matches the detection part above.",
+        "read from the slide layout, to verify. GMACs = GFLOPS / 2 (D). TIER IV's network matches the detection part above in "
+        "params and GMACs (0.7 %); same network not confirmed. Fits = per frame, not sustained throughput for several cameras.",
         "px/deg = input width / 64.6 deg (nuScenes front camera, one node covering one camera). Weights: int8 at 1 byte per "
         "parameter (D) or ST's weights-flash figure (S; YOLO11n unit assumed KiB).",
         "n/a = not applicable (GPU memory); n/r = not run; n/p = not profiled; n/e = not extracted. Zoo models detect 1 class (person), Autoware's 8; "
