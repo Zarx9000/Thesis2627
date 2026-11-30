@@ -10,6 +10,13 @@ step 4.
 
 ## Log
 
+### 2026-11-30: curves for M03's layout verdict (P2, P4)
+
+`zoo/zoo_detect_curves.py` writes `results/detect_model_m06.json` (MEASURED fits, nuScenes mini): node YOLO11n int8
+at equal FP plateau 0.67, ST YOLOX-nano 0.54, Autoware YOLOX-s+ 0.85. Used by M03 `analytic/p2_curve_swap.py`:
+against Autoware's rig the node plateau decides, and the layout verdict depends on the success threshold X (D4).
+Detail: M03 PROGRESS, 2026-11-30.
+
 ### 2026-11-30: distance at equal pixel height (within-configuration test)
 
 `zoo/zoo_distance_test.py`, pedestrians with visibility >= 2 at all distances (no 50 m cap, unlike step 2), fixed

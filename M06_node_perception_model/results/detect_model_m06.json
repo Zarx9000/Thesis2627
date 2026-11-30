@@ -1,0 +1,53 @@
+{
+ "node_y11n_fixed025": {
+  "person": {
+   "a": -14.702859916870072,
+   "b": 4.142394373231488,
+   "pmax": 0.722619723262846,
+   "h50": 34.791136683386576,
+   "h90": 59.132841536117105,
+   "n": 10425
+  }
+ },
+ "node_y11n_eqfp": {
+  "person": {
+   "a": -12.182834853725332,
+   "b": 3.677203731546114,
+   "pmax": 0.6707932094996173,
+   "h50": 27.469338097334408,
+   "h90": 49.92871727705085,
+   "n": 10425
+  }
+ },
+ "node_st_eqfp": {
+  "person": {
+   "a": -9.558162346363446,
+   "b": 2.871845256005945,
+   "pmax": 0.5353515086479756,
+   "h50": 27.88894244234189,
+   "h90": 59.938668372708314,
+   "n": 10425
+  }
+ },
+ "conv_autoware": {
+  "person": {
+   "a": -3.8610498437908065,
+   "b": 1.5115849275510258,
+   "pmax": 0.8450600118006122,
+   "h50": 12.862364916531323,
+   "h90": 55.030935722677185,
+   "n": 11444
+  }
+ },
+ "conv_autoware_full": {
+  "person": {
+   "a": -4.950990802457424,
+   "b": 1.7138273747515909,
+   "pmax": 0.8373083079970891,
+   "h50": 17.97263538576421,
+   "h90": 64.7742053432688,
+   "n": 2861
+  }
+ },
+ "note": "M06 curves for M03's layout models. nuScenes mini, persons with visibility 80 to 100 %, IoU 0.3, M03 fit rule and fitter. eqfp = equal-FP thresholds of M06 step 2 (chosen on the evaluation frames, P5). conv_autoware = Autoware YOLOX-s+ 960 px at > 0.35 on the full and downscaled images. P = pmax * sigmoid(a + b ln h), h = box height in network pixels; h50 and h90 at 50 and 90 % of pmax."
+}

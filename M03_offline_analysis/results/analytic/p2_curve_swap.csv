@@ -1,0 +1,73 @@
+requirement,node_curve,criterion,overlap,nodes,failed_sectors,mix
+urban_50,M03 YOLO11n int8 @0.25 (original),relative h90,1,30.0,,"4 x 15 deg, 16 x 20 deg, 2 x 45 deg, 7 x 60 deg, 1 x 90 deg"
+urban_50,M03 YOLO11n int8 @0.25 (original),relative h90,2,55.0,,"8 x 15 deg, 30 x 20 deg, 3 x 45 deg, 12 x 60 deg, 2 x 90 deg"
+urban_50,M03 YOLO11n int8 @0.25 (original),relative h50,1,18.0,,"3 x 20 deg, 6 x 30 deg, 4 x 45 deg, 5 x 90 deg"
+urban_50,M03 YOLO11n int8 @0.25 (original),relative h50,2,34.0,,"6 x 20 deg, 10 x 30 deg, 8 x 45 deg, 10 x 90 deg"
+urban_50,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.00",1,,"forward, front-left, front-right, rear",
+urban_50,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.00",2,,"forward, front-left, front-right, rear",
+urban_50,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.05",1,,"front-left, front-right",
+urban_50,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.05",2,,"front-left, front-right",
+urban_50,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.10",1,34.0,,"14 x 15 deg, 8 x 20 deg, 6 x 45 deg, 3 x 60 deg, 3 x 90 deg"
+urban_50,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.10",2,67.0,,"28 x 15 deg, 16 x 20 deg, 11 x 45 deg, 6 x 60 deg, 6 x 90 deg"
+urban_50,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.20",1,24.0,,"11 x 20 deg, 6 x 30 deg, 5 x 60 deg, 2 x 90 deg"
+urban_50,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.20",2,43.0,,"20 x 20 deg, 11 x 30 deg, 8 x 60 deg, 4 x 90 deg"
+urban_50,M06 YOLO11n int8 equal FP,relative h90,1,24.0,,"11 x 20 deg, 6 x 30 deg, 5 x 60 deg, 2 x 90 deg"
+urban_50,M06 YOLO11n int8 equal FP,relative h90,2,43.0,,"20 x 20 deg, 11 x 30 deg, 8 x 60 deg, 4 x 90 deg"
+urban_50,M06 YOLO11n int8 equal FP,relative h50,1,17.0,,"8 x 30 deg, 4 x 45 deg, 5 x 90 deg"
+urban_50,M06 YOLO11n int8 equal FP,relative h50,2,32.0,,"14 x 30 deg, 8 x 45 deg, 10 x 90 deg"
+urban_50,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.00",1,,"forward, front-left, front-right, rear",
+urban_50,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.00",2,,"forward, front-left, front-right, rear",
+urban_50,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.05",1,,"forward, front-left, front-right, rear",
+urban_50,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.05",2,,"forward, front-left, front-right, rear",
+urban_50,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.10",1,,"front-left, front-right",
+urban_50,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.10",2,,"front-left, front-right",
+urban_50,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.20",1,24.0,,"11 x 20 deg, 6 x 30 deg, 4 x 60 deg, 3 x 90 deg"
+urban_50,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.20",2,43.0,,"20 x 20 deg, 11 x 30 deg, 6 x 60 deg, 6 x 90 deg"
+urban_50,M06 ST YOLOX-nano equal FP (deployable),relative h90,1,30.0,,"4 x 15 deg, 16 x 20 deg, 2 x 45 deg, 7 x 60 deg, 1 x 90 deg"
+urban_50,M06 ST YOLOX-nano equal FP (deployable),relative h90,2,55.0,,"8 x 15 deg, 30 x 20 deg, 3 x 45 deg, 12 x 60 deg, 2 x 90 deg"
+urban_50,M06 ST YOLOX-nano equal FP (deployable),relative h50,1,17.0,,"8 x 30 deg, 4 x 45 deg, 5 x 90 deg"
+urban_50,M06 ST YOLOX-nano equal FP (deployable),relative h50,2,32.0,,"14 x 30 deg, 8 x 45 deg, 10 x 90 deg"
+urban_50,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.00",1,,"forward, front-left, front-right, rear",
+urban_50,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.00",2,,"forward, front-left, front-right, rear",
+urban_50,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.05",1,,"forward, front-left, front-right, rear",
+urban_50,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.05",2,,"forward, front-left, front-right, rear",
+urban_50,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.10",1,,"forward, front-left, front-right, rear",
+urban_50,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.10",2,,"forward, front-left, front-right, rear",
+urban_50,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.20",1,,"forward, front-left, front-right, rear",
+urban_50,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.20",2,,"forward, front-left, front-right, rear",
+urban_50_radar,M03 YOLO11n int8 @0.25 (original),relative h90,1,23.0,,"4 x 15 deg, 12 x 30 deg, 2 x 45 deg, 5 x 90 deg"
+urban_50_radar,M03 YOLO11n int8 @0.25 (original),relative h90,2,42.0,,"8 x 15 deg, 21 x 30 deg, 3 x 45 deg, 10 x 90 deg"
+urban_50_radar,M03 YOLO11n int8 @0.25 (original),relative h50,1,11.0,,"3 x 20 deg, 7 x 60 deg, 1 x 90 deg"
+urban_50_radar,M03 YOLO11n int8 @0.25 (original),relative h50,2,20.0,,"6 x 20 deg, 12 x 60 deg, 2 x 90 deg"
+urban_50_radar,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.00",1,,"forward, front-left, front-right, rear",
+urban_50_radar,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.00",2,,"forward, front-left, front-right, rear",
+urban_50_radar,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.05",1,,"front-left, front-right, rear",
+urban_50_radar,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.05",2,,"front-left, front-right, rear",
+urban_50_radar,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.10",1,48.0,,"14 x 15 deg, 8 x 20 deg, 12 x 30 deg, 6 x 45 deg, 7 x 60 deg, 1 x 90 deg"
+urban_50_radar,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.10",2,88.0,,"28 x 15 deg, 14 x 20 deg, 21 x 30 deg, 11 x 45 deg, 12 x 60 deg, 2 x 90 deg"
+urban_50_radar,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.20",1,16.0,,"3 x 20 deg, 8 x 45 deg, 1 x 60 deg, 4 x 90 deg"
+urban_50_radar,M03 YOLO11n int8 @0.25 (original),"absolute, rig recall - 0.20",2,32.0,,"6 x 20 deg, 16 x 45 deg, 2 x 60 deg, 8 x 90 deg"
+urban_50_radar,M06 YOLO11n int8 equal FP,relative h90,1,16.0,,"3 x 20 deg, 8 x 45 deg, 1 x 60 deg, 4 x 90 deg"
+urban_50_radar,M06 YOLO11n int8 equal FP,relative h90,2,32.0,,"6 x 20 deg, 16 x 45 deg, 2 x 60 deg, 8 x 90 deg"
+urban_50_radar,M06 YOLO11n int8 equal FP,relative h50,1,10.0,,"2 x 30 deg, 7 x 60 deg, 1 x 90 deg"
+urban_50_radar,M06 YOLO11n int8 equal FP,relative h50,2,18.0,,"4 x 30 deg, 12 x 60 deg, 2 x 90 deg"
+urban_50_radar,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.00",1,,"forward, front-left, front-right, rear",
+urban_50_radar,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.00",2,,"forward, front-left, front-right, rear",
+urban_50_radar,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.05",1,,"forward, front-left, front-right, rear",
+urban_50_radar,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.05",2,,"forward, front-left, front-right, rear",
+urban_50_radar,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.10",1,,"front-left, front-right, rear",
+urban_50_radar,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.10",2,,"front-left, front-right, rear",
+urban_50_radar,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.20",1,18.0,,"3 x 20 deg, 6 x 30 deg, 4 x 45 deg, 5 x 90 deg"
+urban_50_radar,M06 YOLO11n int8 equal FP,"absolute, rig recall - 0.20",2,34.0,,"6 x 20 deg, 10 x 30 deg, 8 x 45 deg, 10 x 90 deg"
+urban_50_radar,M06 ST YOLOX-nano equal FP (deployable),relative h90,1,23.0,,"4 x 15 deg, 12 x 30 deg, 2 x 45 deg, 5 x 90 deg"
+urban_50_radar,M06 ST YOLOX-nano equal FP (deployable),relative h90,2,42.0,,"8 x 15 deg, 21 x 30 deg, 3 x 45 deg, 10 x 90 deg"
+urban_50_radar,M06 ST YOLOX-nano equal FP (deployable),relative h50,1,10.0,,"2 x 30 deg, 7 x 60 deg, 1 x 90 deg"
+urban_50_radar,M06 ST YOLOX-nano equal FP (deployable),relative h50,2,18.0,,"4 x 30 deg, 12 x 60 deg, 2 x 90 deg"
+urban_50_radar,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.00",1,,"forward, front-left, front-right, rear",
+urban_50_radar,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.00",2,,"forward, front-left, front-right, rear",
+urban_50_radar,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.05",1,,"forward, front-left, front-right, rear",
+urban_50_radar,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.05",2,,"forward, front-left, front-right, rear",
+urban_50_radar,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.10",1,,"forward, front-left, front-right, rear",
+urban_50_radar,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.10",2,,"forward, front-left, front-right, rear",
+urban_50_radar,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.20",1,,"forward, front-left, front-right, rear",
+urban_50_radar,M06 ST YOLOX-nano equal FP (deployable),"absolute, rig recall - 0.20",2,,"forward, front-left, front-right, rear",
