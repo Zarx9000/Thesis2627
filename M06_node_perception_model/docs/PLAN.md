@@ -1,19 +1,20 @@
-# Node perception model: study design (draft, 2026-11-30)
+# M06 plan: node perception model (draft, 2026-11-30)
 
 Design for a semester-2 study: one int8 model on an STM32N6-class node NPU that detects road users in Autoware's
 classes, gives a free-space output Autoware can use, and serves traffic-light requests from the central unit (send
 the crop, or classify on the node when the frame budget allows). The study characterises it against Autoware's
-default camera detector. Written by Claude as planning input for the author; not text for the supervisors.
+default camera detector. Written by Claude as planning input for the author; not text for the supervisors. Moved here from
+`M03_offline_analysis/research_notes/` when M06 was opened (2026-11-30); decisions taken so far are in section 9.
 
 Labels as in the repository: MEASURED, SOURCED [n], DERIVED, ASSUMED. "To verify" marks a claim read from a search
 summary, a mirror or a model card, not checked at the primary source. The STM32N6 is a candidate node device, not
 the chosen part.
 
-Context in this repository: [model comparison](../../model_comparison/model_comparison.md) (what fits on the N6, Autoware
-on Jetson), [node device throughput](../Node%20device%20throughput/node_device_throughput.md),
-[stixels and compact representations](../Smart%20camera%20node%20research%20gaps/stixels_compact_representations.md),
-the traffic-light interface analysis (`../../fusion/traffic_lights.py`, PROGRESS 2026-11-23/24) and the supervisor
-remarks in `SUPERVISOR_FEEDBACK.md` (wk3, wk7, wk8).
+Context in this repository: [model comparison](../../M03_offline_analysis/model_comparison/model_comparison.md) (what fits on the N6,
+Autoware on Jetson), [node device throughput](../../M03_offline_analysis/research_notes/Node%20device%20throughput/node_device_throughput.md),
+[stixels and compact representations](../../M03_offline_analysis/research_notes/Smart%20camera%20node%20research%20gaps/stixels_compact_representations.md),
+the traffic-light interface analysis (`M03_offline_analysis/fusion/traffic_lights.py`, M03 PROGRESS 2026-11-23/24) and
+the supervisor remarks in [`SUPERVISOR_FEEDBACK.md`](../../SUPERVISOR_FEEDBACK.md) (wk3, wk7, wk8).
 
 ## 1. Research question and hypotheses
 
@@ -37,7 +38,7 @@ MCU; a first task next semester is fine-tuning a zoo model on BDD100K or nuImage
 
 | Output | What Autoware does with it | Autoware reference model | Node design choice |
 |---|---|---|---|
-| 2D boxes, 8 classes | camera-LiDAR ROI fusion | YOLOX-s+ detection head, int8, 960 px; classes UNKNOWN, CAR, TRUCK, BUS, BICYCLE, MOTORBIKE, PEDESTRIAN, ANIMAL (MEASURED from `label.txt` in M02 `ml_models/tensorrt_yolox/`) | detection head, same 8 classes (UNKNOWN and ANIMAL may be dropped if no training data; decision D2) |
+| 2D boxes, 8 classes | camera-LiDAR ROI fusion | YOLOX-s+ detection head, int8, 960 px; classes UNKNOWN, CAR, TRUCK, BUS, BICYCLE, MOTORBIKE, PEDESTRIAN, ANIMAL (MEASURED from `label.txt` in M02 `ml_models/tensorrt_yolox/`) | detection head, same 8 classes (decision D2: all 8 kept) |
 | Semantic mask, 16 classes | `segmentation_pointcloud_fusion`: removes LiDAR points that fall on "less interesting" classes (building, wall, road, vegetation by default, to verify) [A3] | seg head of the same model, 0.70 M params, 9.52 GMACs at 960 px (MEASURED); classes others, building, wall, obstacle, traffic_light, traffic_sign, person, vehicle, bike, road, sidewalk, roadPaint, curbstone, crosswalk_others, vegetation, sky (MEASURED from `semseg_color_map.csv`) | **free-space boundary per image column** (StixelNet-style [B1], [B2]) as primary output; optional coarse mask with a few classes at 1/8 resolution (decision D3). The supervisors prefer the boundary over segmentation plus a column scan (wk8) |
 | Traffic-light state | `traffic_light_map_based_detector` projects map lights to image ROIs, `traffic_light_fine_detector` (YOLOX-s, fp16, batch 6, about 17,000 internal images, to verify) refines them, `traffic_light_classifier` (MobileNetV2 at 224 x 224 or EfficientNet-b1 at 128 x 128, to verify) gives the state [A1], [A2] | three networks on the central GPU | ROI request from the central unit; node returns state (option T2) or crop (T1), see section 5 |
 
@@ -54,8 +55,9 @@ Which of the two the thesis adopts is decision D3.
 | Megvii YOLOX-nano (official) | det | COCO-80 | same architecture as Autoware's, COCO-80 weights | uses SiLU activations; TIER IV switched to ReLU for quantization friendliness [A4] (to check for the N6) |
 | TriLiteNet tiny / small | det + drivable area + lane | BDD100K | closest public multi-task model: 0.15 M params / 0.55 GFLOPs (tiny) and 0.59 M / 1.99 GFLOPs (small) [B3] | detection is vehicles only; not tested on an NPU in the sources found |
 | TwinLiteNet+ Nano | drivable area + lane | BDD100K | 0.03 M params, 0.57 GFLOPs [B4]: a reference for how small a segmentation head can be | segmentation only |
-| Autoware YOLOX-s+ seg16 (teacher, not deployable) | det + seg | TIER IV data | pseudo-labels in exactly Autoware's 8 + 16 classes, so student and baseline share a label space; ONNX already in M02 | licence listed as Apache-2.0 by a third-party aggregator only (to verify on the Autoware Foundation model card [A5]) |
-| Autoware traffic-light classifier (teacher) | TL state | TIER IV data | same role for H3 | same licence check |
+| Autoware YOLOX-s+ seg16 (teacher, not deployable) | det + seg | TIER IV internal data (not public) | pseudo-labels in exactly Autoware's 8 + 16 classes, so student and baseline share a label space; ONNX already in M02 | Apache-2.0 per the model card [A5], see section 11 |
+| Autoware traffic-light classifier (teacher) | TL state | 83,400 TIER IV internal images of Japanese traffic lights (vehicle classifier) [A6] | same role for H3 | Apache-2.0 per the model card [A6]; trained on Japanese lights, so states and shapes may not transfer to European data |
+| Autoware `yolox_s_car_ped_tl_detector` (reference) | det: cars, pedestrians, traffic lights | not documented | one Autoware network that already combines road users and traffic lights at 960 x 960; a reference for the det + TL design | listed in the `tensorrt_yolox` repository [A5]; not profiled yet |
 
 Recommended default: **backbone and detection head from ST YOLOX-nano** (fastest, same family as the baseline), with
 COCO-80 YOLOX-nano weights as an alternative initialisation if the person-only weights fine-tune badly; YOLO11n as
@@ -63,8 +65,10 @@ the comparison arm already used in M03.
 
 ## 4. How to edit the model
 
-1. **Detection head.** Replace the 1-class head with 8 classes (or 6, decision D2). YOLOX heads are decoupled
-   (class, box, objectness), so only the class branch changes shape.
+1. **Detection head.** Replace the 1-class head with Autoware's 8 classes (D2). YOLOX heads are decoupled (class, box,
+   objectness), so only the class branch changes shape. UNKNOWN and ANIMAL are rare in public driving data; their
+   label mapping per dataset (for example nuScenes `animal`) and the number of training boxes must be reported, and
+   the teacher's pseudo-labels may be the main source for them.
 2. **Free-space head.** A small branch from the stride-8 or stride-16 feature map that outputs, per image column bin,
    the row of the nearest obstacle bottom plus a "no obstacle" flag (StixelNet formulation [B1]). At 256 px with 4 px
    bins that is 64 outputs per frame (DERIVED). Labels: LiDAR ray-cast projected into the image, as StixelNExT does
@@ -151,13 +155,16 @@ desktop (wk7, wk8). Estimate VRAM and time per run before starting.
 
 ## 9. Decisions for the author and the supervisors
 
-- **D1.** Is this a new study (M06, node model) or part of M03? It trains models, so a new study fits the repository
-  rule (own folder, README, PROGRESS).
-- **D2.** Class set: all 8 Autoware classes, or the 6 with training data (drop UNKNOWN, ANIMAL)?
-- **D3.** Free-space output: boundary only, coarse mask, or both? Depends on whether the central side uses Autoware's
-  `segmentation_pointcloud_fusion` or the M03 occupancy route.
-- **D4.** Success thresholds X and Y for H1 and H2 (preregister them, as in M05).
-- **D5.** Teacher licence: confirm the Autoware model licence before distilling from it.
+- **D1 (decided 2026-11-30):** a new study, M06 (this folder).
+- **D2 (decided 2026-11-30):** all 8 Autoware classes (UNKNOWN, CAR, TRUCK, BUS, BICYCLE, MOTORBIKE, PEDESTRIAN,
+  ANIMAL).
+- **D3 (open):** free-space output: boundary only, coarse mask, or both. Not decided yet; settle it with a small
+  experiment before step 4 of the plan: build all three heads on the same backbone and compare (a) extra N6 latency
+  and memory, (b) wrongly freed area against the M03 LiDAR ray-cast, (c) which Autoware consumer each can feed
+  (`segmentation_pointcloud_fusion` needs a mask; the M03 occupancy route takes a boundary).
+- **D4 (open):** success thresholds X and Y for H1 and H2 (preregister them, as in M05).
+- **D5 (checked 2026-11-30):** the model cards declare Apache-2.0 for the weights; see section 11 for what this does
+  and does not cover.
 
 ## 10. Risks
 
@@ -165,9 +172,41 @@ desktop (wk7, wk8). Estimate VRAM and time per run before starting.
   study may show that the node layout, not the model, limits detection.
 - Operator support and memory for a multi-head model on Neural-ART [C4], [C5].
 - Label-space mismatch between datasets and Autoware's classes; mapping must be documented per dataset.
-- Licences: BSTLD non-commercial [E2]; teacher model licence (D5).
+- Licences: BSTLD non-commercial [E2]; Autoware weights Apache-2.0 per model card only (section 11).
 - The N6 numbers transfer to "STM32N6-like" devices only roughly; keep the model description device-neutral (GMACs,
   weights, operators) so other NPUs can be compared later.
+
+## 11. Licence of the Autoware models (checked 2026-11-30)
+
+What was read (Hugging Face model cards of the Autoware Foundation, via a fetch on 2026-11-30):
+
+- `AutowareFoundation/tensorrt_yolox`, `traffic_light_classifier` and `traffic_light_fine_detector`: licence field
+  "apache-2.0" and a model-card row "License: Apache-2.0" on all three [A5], [A6], [A7]. No non-commercial or
+  research-only clause and no extra attribution requirement was found. No separate LICENSE file sits next to the
+  weights; the declaration is the uploader's metadata.
+- Training data: "not publicly documented" for the T4 fine-tuned YOLOX variants (including the seg16cls default)
+  [A5]; the traffic-light classifier was fine-tuned on 83,400 TIER IV internal images, the fine detector on about
+  17,000 [A6], [A7]. The weights are open, the data is not.
+- The weights were first hosted at `awf.ml.dev.web.auto/perception/models` (the URL Autoware's ansible role
+  downloads from); that store's own licence statement was not read. TIER IV's `trt-yoloXP` repository has no LICENSE
+  file and no statement on weight licences; it notes that models with lane segmentation are "exclusive to Co-MLOps
+  partners" (an access restriction on other models, not on the ones used here) [A4].
+- The Autoware repository LICENSE is the Apache License, Version 2.0 (January 2004), full standard text (provided by
+  the author from the repository, 2026-11-30; the fetch itself got HTTP 503) [A8]. This covers the Autoware code; the
+  weights carry their own Apache-2.0 declaration on the model cards. Not read: Autoware documentation pages on models
+  (redirect).
+
+What Apache-2.0 asks when redistributing the work or a derivative (sections 4 and 6 of the licence [A8]): include a
+copy of the licence, mark modified files as changed, keep existing copyright and attribution notices, pass on a NOTICE
+file if the work has one (none was seen next to the weights), and no use of the licensor's trademarks beyond
+describing the origin. Whether a student trained on the teacher's pseudo-labels counts as a derivative work of the
+weights is a legal question this note does not settle; attributing the teacher costs nothing.
+
+Consequence for M06: using the Autoware weights as a teacher (pseudo-labels, distillation) and as the evaluation
+baseline is consistent with Apache-2.0. Keep attribution (model name, source, licence) in the thesis and with any
+released student weights, and ship a copy of the Apache-2.0 text with them. The open dependency is the training
+data: it is TIER IV internal and undocumented, so the teacher's biases (Japanese roads, its own class definitions)
+cannot be checked and must be named as a limitation.
 
 ## References
 
@@ -183,8 +222,17 @@ desktop (wk7, wk8). Estimate VRAM and time per run before starting.
      (read via search summary, Nov. 30, 2026; default label flags to verify in the config file).
 [A4] TIER IV, "trt-yoloXP," GitHub. [Online]. Available: https://github.com/tier4/trt-yoloXP (ReLU6 for quantization;
      read via search summary, Nov. 30, 2026).
-[A5] Autoware Foundation, "tensorrt_yolox," Hugging Face model card. [Online]. Available:
-     https://huggingface.co/AutowareFoundation/tensorrt_yolox (licence not read at the source; to verify).
+[A5] Autoware Foundation, "tensorrt_yolox," Hugging Face model card and file list. [Online]. Available:
+     https://huggingface.co/AutowareFoundation/tensorrt_yolox (accessed Nov. 30, 2026; licence field apache-2.0).
+[A6] Autoware Foundation, "traffic_light_classifier," Hugging Face model card. [Online]. Available:
+     https://huggingface.co/AutowareFoundation/traffic_light_classifier (accessed Nov. 30, 2026; licence field
+     apache-2.0).
+[A7] Autoware Foundation, "traffic_light_fine_detector," Hugging Face model card. [Online]. Available:
+     https://huggingface.co/AutowareFoundation/traffic_light_fine_detector (accessed Nov. 30, 2026; licence field
+     apache-2.0).
+[A8] Apache Software Foundation, "Apache License, Version 2.0," Jan. 2004, as the LICENSE of the Autoware repository,
+     https://github.com/autowarefoundation/autoware/blob/main/LICENSE (text supplied by the author, Nov. 30, 2026).
+     [Online]. Available: http://www.apache.org/licenses/LICENSE-2.0
 [B1] D. Levi, N. Garnett, E. Fetaya, "StixelNet: A deep convolutional network for obstacle detection and road
      segmentation," in Proc. BMVC, 2015. [Online]. Available: https://bmva-archive.org.uk/bmvc/2015/papers/paper109/index.html
 [B2] "StixelNExT: Toward monocular low-weight perception for object segmentation and free space detection,"
