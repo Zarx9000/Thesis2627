@@ -4,10 +4,28 @@ Dated log, newest first. Plan: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Current phase (updated 2026-11-30)
 
-Step 1 done (Autoware baseline on nuScenes mini). Next: plan step 2 (zoo models as they are at node px/deg) and the
-D3 head comparison before step 4.
+Steps 1 and 2 done. Next: plan step 3 (fine-tune and distil on driving data) and the D3 head comparison before
+step 4.
 
 ## Log
+
+### 2026-11-30: step 2, ST YOLOX-nano as it is at node px/deg (pedestrians)
+
+ST's st_yoloxn d033_w025 (COCO person, `qdq_int8.onnx` from zoo commit 1423c78, Git LFS, sha256 checked) on the M03
+node tiles of all 2,424 images: 256 px on 8 tilings (4.0 to 24.8 px/deg), 192 and 320 px on n1, n3_o50, t116.
+Decode as ST's services code (one anchor 0.5, score = objectness; a variant with objectness x sigmoid(class) gave
+AP 0.38 vs 0.40 on 300 images, n3_o50, so ST's choice is kept).
+Main finding: at a fixed score the ST model fires very often (after cross-tile NMS 5 to 29 false positives per
+image at 256 px, precision 0.06 to 0.18 lower bound: several boxes per person), so recall at a fixed score
+overstates it. At Autoware's false-positive rate (0.46 per image), pedestrian recall 0 to 50 m (IoU 0.3,
+visibility >= 2, MEASURED): ST 256 px 0.17 (n1, 4.0 px/deg) to 0.39 (n3_o50, 11.9 px/deg); ST 320 px n3_o50
+0.44 (14.9 px/deg, 0.66 of Autoware's 0.67, best point); YOLO11n int8 256 px 0.15 to 0.43 (capped: cached only from
+0.25). The two node models are close; both stay at about half to two thirds of Autoware. More nodes per camera do
+not help beyond about 12 px/deg at equal false positives (t116 below n3_o50): each extra tile adds false positives.
+AP (all distances, IoU 0.3): ST 0.10 to 0.46, Autoware 0.65.
+Limits: ST's ONNX in onnxruntime emulates the N6 TFLite (not bit-identical); person only; nuScenes mini; tiles are
+crops of nuScenes images. Code review (medium): coverage assert, check guard, AP labelled all distances, wording.
+Detail: [`zoo/README.md`](zoo/README.md), `results/zoo_summary.csv`, `figures/zoo_recall_vs_pxdeg.png`.
 
 ### 2026-11-30: step 1, Autoware YOLOX-s+ baseline on nuScenes mini (P4)
 

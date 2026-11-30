@@ -5,7 +5,7 @@ output, and serves traffic-light requests from the central unit (state classifie
 allows, otherwise the crop is sent). It is characterised against Autoware's default camera detector (YOLOX-s+,
 960 px). The STM32N6 is a candidate node device, not the chosen part.
 
-Author: Michiel. Started 2026-11-30. Status: step 1 (Autoware baseline on nuScenes mini) done; D3 head comparison next.
+Author: Michiel. Started 2026-11-30. Status: steps 1 (Autoware baseline) and 2 (zoo model as it is) done; step 3 (fine-tuning) and the D3 head comparison next.
 
 ## Documents
 
@@ -27,6 +27,7 @@ Author: Michiel. Started 2026-11-30. Status: step 1 (Autoware baseline on nuScen
 
 | Folder | Role | README |
 |---|---|---|
+| `zoo/` | step 2: ST YOLOX-nano int8 as it is on the M03 node tiles (runner and analysis); results in `results/zoo_*`, figures `figures/zoo_*` | [zoo/README.md](zoo/README.md) |
 | `baseline/` | step 1: Autoware YOLOX-s+ on nuScenes mini (runner and analysis); results in `results/baseline_*`, figure `figures/baseline_recall_vs_distance.png` | [baseline/README.md](baseline/README.md) |
 
 Caches in `data/` (git-ignored, listed in `DATA.md`). Each script starts with a header (purpose, inputs, outputs,
