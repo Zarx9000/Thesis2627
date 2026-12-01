@@ -1,0 +1,553 @@
+model,nodes,person_set,plateau,n,a,b,margin_x,overlap,nodes_needed,failed_sectors,consistent
+YOLO11n int8 (M03 model),6,all,0.804657,10425,-12.173167,3.841325,0.000000,1,24.000000,,False
+YOLO11n int8 (M03 model),6,all,0.804657,10425,-12.173167,3.841325,0.000000,2,43.000000,,False
+YOLO11n int8 (M03 model),6,all,0.804657,10425,-12.173167,3.841325,0.050000,1,20.000000,,False
+YOLO11n int8 (M03 model),6,all,0.804657,10425,-12.173167,3.841325,0.050000,2,37.000000,,False
+YOLO11n int8 (M03 model),6,in_tile_0.5,0.813048,10385,-12.012371,3.781045,0.000000,1,24.000000,,False
+YOLO11n int8 (M03 model),6,in_tile_0.5,0.813048,10385,-12.012371,3.781045,0.000000,2,43.000000,,False
+YOLO11n int8 (M03 model),6,in_tile_0.5,0.813048,10385,-12.012371,3.781045,0.050000,1,20.000000,,False
+YOLO11n int8 (M03 model),6,in_tile_0.5,0.813048,10385,-12.012371,3.781045,0.050000,2,37.000000,,False
+YOLO11n int8 (M03 model),6,in_tile_0.9,0.817824,10311,-11.933064,3.750533,0.000000,1,24.000000,,False
+YOLO11n int8 (M03 model),6,in_tile_0.9,0.817824,10311,-11.933064,3.750533,0.000000,2,43.000000,,False
+YOLO11n int8 (M03 model),6,in_tile_0.9,0.817824,10311,-11.933064,3.750533,0.050000,1,20.000000,,False
+YOLO11n int8 (M03 model),6,in_tile_0.9,0.817824,10311,-11.933064,3.750533,0.050000,2,37.000000,,False
+YOLO11n int8 (M03 model),10,all,0.789260,10425,-13.437498,4.106539,0.000000,1,24.000000,,False
+YOLO11n int8 (M03 model),10,all,0.789260,10425,-13.437498,4.106539,0.000000,2,43.000000,,False
+YOLO11n int8 (M03 model),10,all,0.789260,10425,-13.437498,4.106539,0.050000,1,22.000000,,False
+YOLO11n int8 (M03 model),10,all,0.789260,10425,-13.437498,4.106539,0.050000,2,41.000000,,False
+YOLO11n int8 (M03 model),10,in_tile_0.5,0.798050,10385,-13.248471,4.038675,0.000000,1,24.000000,,False
+YOLO11n int8 (M03 model),10,in_tile_0.5,0.798050,10385,-13.248471,4.038675,0.000000,2,43.000000,,False
+YOLO11n int8 (M03 model),10,in_tile_0.5,0.798050,10385,-13.248471,4.038675,0.050000,1,22.000000,,False
+YOLO11n int8 (M03 model),10,in_tile_0.5,0.798050,10385,-13.248471,4.038675,0.050000,2,41.000000,,False
+YOLO11n int8 (M03 model),10,in_tile_0.9,0.803400,10311,-13.152731,4.003348,0.000000,1,24.000000,,False
+YOLO11n int8 (M03 model),10,in_tile_0.9,0.803400,10311,-13.152731,4.003348,0.000000,2,43.000000,,False
+YOLO11n int8 (M03 model),10,in_tile_0.9,0.803400,10311,-13.152731,4.003348,0.050000,1,22.000000,,False
+YOLO11n int8 (M03 model),10,in_tile_0.9,0.803400,10311,-13.152731,4.003348,0.050000,2,41.000000,,False
+YOLO11n int8 (M03 model),12,all,0.780759,10425,-13.868025,4.189338,0.000000,1,24.000000,,False
+YOLO11n int8 (M03 model),12,all,0.780759,10425,-13.868025,4.189338,0.000000,2,43.000000,,False
+YOLO11n int8 (M03 model),12,all,0.780759,10425,-13.868025,4.189338,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),12,all,0.780759,10425,-13.868025,4.189338,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),12,in_tile_0.5,0.790115,10385,-13.658020,4.115009,0.000000,1,24.000000,,False
+YOLO11n int8 (M03 model),12,in_tile_0.5,0.790115,10385,-13.658020,4.115009,0.000000,2,43.000000,,False
+YOLO11n int8 (M03 model),12,in_tile_0.5,0.790115,10385,-13.658020,4.115009,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),12,in_tile_0.5,0.790115,10385,-13.658020,4.115009,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),12,in_tile_0.9,0.796128,10311,-13.546982,4.074640,0.000000,1,24.000000,,False
+YOLO11n int8 (M03 model),12,in_tile_0.9,0.796128,10311,-13.546982,4.074640,0.000000,2,43.000000,,False
+YOLO11n int8 (M03 model),12,in_tile_0.9,0.796128,10311,-13.546982,4.074640,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),12,in_tile_0.9,0.796128,10311,-13.546982,4.074640,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),14,all,0.776885,10425,-14.074591,4.215913,0.000000,1,29.000000,,False
+YOLO11n int8 (M03 model),14,all,0.776885,10425,-14.074591,4.215913,0.000000,2,57.000000,,False
+YOLO11n int8 (M03 model),14,all,0.776885,10425,-14.074591,4.215913,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),14,all,0.776885,10425,-14.074591,4.215913,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),14,in_tile_0.5,0.786486,10385,-13.856406,4.139375,0.000000,1,25.000000,,False
+YOLO11n int8 (M03 model),14,in_tile_0.5,0.786486,10385,-13.856406,4.139375,0.000000,2,45.000000,,False
+YOLO11n int8 (M03 model),14,in_tile_0.5,0.786486,10385,-13.856406,4.139375,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),14,in_tile_0.5,0.786486,10385,-13.856406,4.139375,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),14,in_tile_0.9,0.792903,10311,-13.738188,4.096742,0.000000,1,24.000000,,False
+YOLO11n int8 (M03 model),14,in_tile_0.9,0.792903,10311,-13.738188,4.096742,0.000000,2,43.000000,,False
+YOLO11n int8 (M03 model),14,in_tile_0.9,0.792903,10311,-13.738188,4.096742,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),14,in_tile_0.9,0.792903,10311,-13.738188,4.096742,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),16,all,0.770978,10425,-14.209357,4.215751,0.000000,1,32.000000,,False
+YOLO11n int8 (M03 model),16,all,0.770978,10425,-14.209357,4.215751,0.000000,2,64.000000,,False
+YOLO11n int8 (M03 model),16,all,0.770978,10425,-14.209357,4.215751,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),16,all,0.770978,10425,-14.209357,4.215751,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),16,in_tile_0.5,0.780714,10385,-13.996470,4.141411,0.000000,1,32.000000,,False
+YOLO11n int8 (M03 model),16,in_tile_0.5,0.780714,10385,-13.996470,4.141411,0.000000,2,64.000000,,False
+YOLO11n int8 (M03 model),16,in_tile_0.5,0.780714,10385,-13.996470,4.141411,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),16,in_tile_0.5,0.780714,10385,-13.996470,4.141411,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),16,in_tile_0.9,0.787012,10311,-13.888860,4.102591,0.000000,1,32.000000,,False
+YOLO11n int8 (M03 model),16,in_tile_0.9,0.787012,10311,-13.888860,4.102591,0.000000,2,64.000000,,False
+YOLO11n int8 (M03 model),16,in_tile_0.9,0.787012,10311,-13.888860,4.102591,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),16,in_tile_0.9,0.787012,10311,-13.888860,4.102591,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),18,all,0.765860,10425,-13.977118,4.122289,0.000000,1,42.000000,,False
+YOLO11n int8 (M03 model),18,all,0.765860,10425,-13.977118,4.122289,0.000000,2,77.000000,,False
+YOLO11n int8 (M03 model),18,all,0.765860,10425,-13.977118,4.122289,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),18,all,0.765860,10425,-13.977118,4.122289,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),18,in_tile_0.5,0.775772,10385,-13.775652,4.051683,0.000000,1,34.000000,,False
+YOLO11n int8 (M03 model),18,in_tile_0.5,0.775772,10385,-13.775652,4.051683,0.000000,2,67.000000,,False
+YOLO11n int8 (M03 model),18,in_tile_0.5,0.775772,10385,-13.775652,4.051683,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),18,in_tile_0.5,0.775772,10385,-13.775652,4.051683,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),18,in_tile_0.9,0.782430,10311,-13.670034,4.013381,0.000000,1,32.000000,,False
+YOLO11n int8 (M03 model),18,in_tile_0.9,0.782430,10311,-13.670034,4.013381,0.000000,2,64.000000,,False
+YOLO11n int8 (M03 model),18,in_tile_0.9,0.782430,10311,-13.670034,4.013381,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),18,in_tile_0.9,0.782430,10311,-13.670034,4.013381,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),20,all,0.762561,10425,-14.317602,4.201012,0.000000,1,42.000000,,False
+YOLO11n int8 (M03 model),20,all,0.762561,10425,-14.317602,4.201012,0.000000,2,77.000000,,False
+YOLO11n int8 (M03 model),20,all,0.762561,10425,-14.317602,4.201012,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),20,all,0.762561,10425,-14.317602,4.201012,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),20,in_tile_0.5,0.772607,10385,-14.103054,4.126586,0.000000,1,34.000000,,False
+YOLO11n int8 (M03 model),20,in_tile_0.5,0.772607,10385,-14.103054,4.126586,0.000000,2,67.000000,,False
+YOLO11n int8 (M03 model),20,in_tile_0.5,0.772607,10385,-14.103054,4.126586,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),20,in_tile_0.5,0.772607,10385,-14.103054,4.126586,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),20,in_tile_0.9,0.779664,10311,-13.985790,4.084549,0.000000,1,34.000000,,False
+YOLO11n int8 (M03 model),20,in_tile_0.9,0.779664,10311,-13.985790,4.084549,0.000000,2,67.000000,,False
+YOLO11n int8 (M03 model),20,in_tile_0.9,0.779664,10311,-13.985790,4.084549,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),20,in_tile_0.9,0.779664,10311,-13.985790,4.084549,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),22,all,0.760615,10425,-14.113466,4.104018,0.000000,1,56.000000,,False
+YOLO11n int8 (M03 model),22,all,0.760615,10425,-14.113466,4.104018,0.000000,2,107.000000,,False
+YOLO11n int8 (M03 model),22,all,0.760615,10425,-14.113466,4.104018,0.050000,1,25.000000,,False
+YOLO11n int8 (M03 model),22,all,0.760615,10425,-14.113466,4.104018,0.050000,2,45.000000,,False
+YOLO11n int8 (M03 model),22,in_tile_0.5,0.770982,10385,-13.910892,4.033615,0.000000,1,38.000000,,False
+YOLO11n int8 (M03 model),22,in_tile_0.5,0.770982,10385,-13.910892,4.033615,0.000000,2,71.000000,,False
+YOLO11n int8 (M03 model),22,in_tile_0.5,0.770982,10385,-13.910892,4.033615,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),22,in_tile_0.5,0.770982,10385,-13.910892,4.033615,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),22,in_tile_0.9,0.778432,10311,-13.803697,3.994754,0.000000,1,34.000000,,False
+YOLO11n int8 (M03 model),22,in_tile_0.9,0.778432,10311,-13.803697,3.994754,0.000000,2,67.000000,,False
+YOLO11n int8 (M03 model),22,in_tile_0.9,0.778432,10311,-13.803697,3.994754,0.050000,1,24.000000,,False
+YOLO11n int8 (M03 model),22,in_tile_0.9,0.778432,10311,-13.803697,3.994754,0.050000,2,43.000000,,False
+YOLO11n int8 (M03 model),24,all,0.754576,10425,-14.062680,4.075137,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),24,all,0.754576,10425,-14.062680,4.075137,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),24,all,0.754576,10425,-14.062680,4.075137,0.050000,1,25.000000,,False
+YOLO11n int8 (M03 model),24,all,0.754576,10425,-14.062680,4.075137,0.050000,2,45.000000,,False
+YOLO11n int8 (M03 model),24,in_tile_0.5,0.764957,10385,-13.865911,4.006669,0.000000,1,46.000000,,False
+YOLO11n int8 (M03 model),24,in_tile_0.5,0.764957,10385,-13.865911,4.006669,0.000000,2,87.000000,,False
+YOLO11n int8 (M03 model),24,in_tile_0.5,0.764957,10385,-13.865911,4.006669,0.050000,1,25.000000,,False
+YOLO11n int8 (M03 model),24,in_tile_0.5,0.764957,10385,-13.865911,4.006669,0.050000,2,45.000000,,False
+YOLO11n int8 (M03 model),24,in_tile_0.9,0.773128,10311,-13.750173,3.964699,0.000000,1,38.000000,,False
+YOLO11n int8 (M03 model),24,in_tile_0.9,0.773128,10311,-13.750173,3.964699,0.000000,2,71.000000,,False
+YOLO11n int8 (M03 model),24,in_tile_0.9,0.773128,10311,-13.750173,3.964699,0.050000,1,25.000000,,False
+YOLO11n int8 (M03 model),24,in_tile_0.9,0.773128,10311,-13.750173,3.964699,0.050000,2,45.000000,,False
+YOLO11n int8 (M03 model),26,all,0.746928,10425,-14.285976,4.118362,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),26,all,0.746928,10425,-14.285976,4.118362,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),26,all,0.746928,10425,-14.285976,4.118362,0.050000,1,32.000000,,False
+YOLO11n int8 (M03 model),26,all,0.746928,10425,-14.285976,4.118362,0.050000,2,64.000000,,False
+YOLO11n int8 (M03 model),26,in_tile_0.5,0.757230,10385,-14.091103,4.050845,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),26,in_tile_0.5,0.757230,10385,-14.091103,4.050845,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),26,in_tile_0.5,0.757230,10385,-14.091103,4.050845,0.050000,1,28.000000,,False
+YOLO11n int8 (M03 model),26,in_tile_0.5,0.757230,10385,-14.091103,4.050845,0.050000,2,52.000000,,False
+YOLO11n int8 (M03 model),26,in_tile_0.9,0.765238,10311,-13.989989,4.013760,0.000000,1,46.000000,,False
+YOLO11n int8 (M03 model),26,in_tile_0.9,0.765238,10311,-13.989989,4.013760,0.000000,2,87.000000,,False
+YOLO11n int8 (M03 model),26,in_tile_0.9,0.765238,10311,-13.989989,4.013760,0.050000,1,25.000000,,True
+YOLO11n int8 (M03 model),26,in_tile_0.9,0.765238,10311,-13.989989,4.013760,0.050000,2,45.000000,,False
+YOLO11n int8 (M03 model),28,all,0.744807,10425,-14.345068,4.109239,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),28,all,0.744807,10425,-14.345068,4.109239,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),28,all,0.744807,10425,-14.345068,4.109239,0.050000,1,32.000000,,False
+YOLO11n int8 (M03 model),28,all,0.744807,10425,-14.345068,4.109239,0.050000,2,64.000000,,False
+YOLO11n int8 (M03 model),28,in_tile_0.5,0.755315,10385,-14.150426,4.042037,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),28,in_tile_0.5,0.755315,10385,-14.150426,4.042037,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),28,in_tile_0.5,0.755315,10385,-14.150426,4.042037,0.050000,1,32.000000,,False
+YOLO11n int8 (M03 model),28,in_tile_0.5,0.755315,10385,-14.150426,4.042037,0.050000,2,64.000000,,False
+YOLO11n int8 (M03 model),28,in_tile_0.9,0.763326,10311,-14.054924,4.006923,0.000000,1,52.000000,,False
+YOLO11n int8 (M03 model),28,in_tile_0.9,0.763326,10311,-14.054924,4.006923,0.000000,2,95.000000,,False
+YOLO11n int8 (M03 model),28,in_tile_0.9,0.763326,10311,-14.054924,4.006923,0.050000,1,28.000000,,True
+YOLO11n int8 (M03 model),28,in_tile_0.9,0.763326,10311,-14.054924,4.006923,0.050000,2,52.000000,,False
+YOLO11n int8 (M03 model),30,all,0.744742,10425,-14.274281,4.072620,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),30,all,0.744742,10425,-14.274281,4.072620,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),30,all,0.744742,10425,-14.274281,4.072620,0.050000,1,34.000000,,False
+YOLO11n int8 (M03 model),30,all,0.744742,10425,-14.274281,4.072620,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),30,in_tile_0.5,0.755306,10385,-14.088843,4.008447,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),30,in_tile_0.5,0.755306,10385,-14.088843,4.008447,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),30,in_tile_0.5,0.755306,10385,-14.088843,4.008447,0.050000,1,32.000000,,False
+YOLO11n int8 (M03 model),30,in_tile_0.5,0.755306,10385,-14.088843,4.008447,0.050000,2,64.000000,,False
+YOLO11n int8 (M03 model),30,in_tile_0.9,0.763258,10311,-14.002882,3.976454,0.000000,1,58.000000,,False
+YOLO11n int8 (M03 model),30,in_tile_0.9,0.763258,10311,-14.002882,3.976454,0.000000,2,111.000000,,False
+YOLO11n int8 (M03 model),30,in_tile_0.9,0.763258,10311,-14.002882,3.976454,0.050000,1,32.000000,,False
+YOLO11n int8 (M03 model),30,in_tile_0.9,0.763258,10311,-14.002882,3.976454,0.050000,2,64.000000,,False
+YOLO11n int8 (M03 model),32,all,0.742929,10425,-14.271097,4.072830,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),32,all,0.742929,10425,-14.271097,4.072830,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),32,all,0.742929,10425,-14.271097,4.072830,0.050000,1,34.000000,,False
+YOLO11n int8 (M03 model),32,all,0.742929,10425,-14.271097,4.072830,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),32,in_tile_0.5,0.753486,10385,-14.084076,4.008140,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),32,in_tile_0.5,0.753486,10385,-14.084076,4.008140,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),32,in_tile_0.5,0.753486,10385,-14.084076,4.008140,0.050000,1,32.000000,,True
+YOLO11n int8 (M03 model),32,in_tile_0.5,0.753486,10385,-14.084076,4.008140,0.050000,2,64.000000,,False
+YOLO11n int8 (M03 model),32,in_tile_0.9,0.761401,10311,-13.997458,3.975949,0.000000,1,62.000000,,False
+YOLO11n int8 (M03 model),32,in_tile_0.9,0.761401,10311,-13.997458,3.975949,0.000000,2,119.000000,,False
+YOLO11n int8 (M03 model),32,in_tile_0.9,0.761401,10311,-13.997458,3.975949,0.050000,1,32.000000,,True
+YOLO11n int8 (M03 model),32,in_tile_0.9,0.761401,10311,-13.997458,3.975949,0.050000,2,64.000000,,False
+YOLO11n int8 (M03 model),34,all,0.734597,10425,-14.368773,4.082675,0.000000,1,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),34,all,0.734597,10425,-14.368773,4.082675,0.000000,2,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),34,all,0.734597,10425,-14.368773,4.082675,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),34,all,0.734597,10425,-14.368773,4.082675,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),34,in_tile_0.5,0.745445,10385,-14.181941,4.018047,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),34,in_tile_0.5,0.745445,10385,-14.181941,4.018047,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),34,in_tile_0.5,0.745445,10385,-14.181941,4.018047,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),34,in_tile_0.5,0.745445,10385,-14.181941,4.018047,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),34,in_tile_0.9,0.753420,10311,-14.101864,3.987927,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),34,in_tile_0.9,0.753420,10311,-14.101864,3.987927,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),34,in_tile_0.9,0.753420,10311,-14.101864,3.987927,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),34,in_tile_0.9,0.753420,10311,-14.101864,3.987927,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),36,all,0.734272,10425,-14.408605,4.083311,0.000000,1,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),36,all,0.734272,10425,-14.408605,4.083311,0.000000,2,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),36,all,0.734272,10425,-14.408605,4.083311,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),36,all,0.734272,10425,-14.408605,4.083311,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),36,in_tile_0.5,0.745181,10385,-14.223164,4.019235,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),36,in_tile_0.5,0.745181,10385,-14.223164,4.019235,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),36,in_tile_0.5,0.745181,10385,-14.223164,4.019235,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),36,in_tile_0.5,0.745181,10385,-14.223164,4.019235,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),36,in_tile_0.9,0.753143,10311,-14.146063,3.990123,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),36,in_tile_0.9,0.753143,10311,-14.146063,3.990123,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),36,in_tile_0.9,0.753143,10311,-14.146063,3.990123,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),36,in_tile_0.9,0.753143,10311,-14.146063,3.990123,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),38,all,0.732915,10425,-14.282688,4.032583,0.000000,1,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),38,all,0.732915,10425,-14.282688,4.032583,0.000000,2,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),38,all,0.732915,10425,-14.282688,4.032583,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),38,all,0.732915,10425,-14.282688,4.032583,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),38,in_tile_0.5,0.743988,10385,-14.102326,3.970110,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),38,in_tile_0.5,0.743988,10385,-14.102326,3.970110,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),38,in_tile_0.5,0.743988,10385,-14.102326,3.970110,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),38,in_tile_0.5,0.743988,10385,-14.102326,3.970110,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),38,in_tile_0.9,0.751911,10311,-14.032715,3.943409,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),38,in_tile_0.9,0.751911,10311,-14.032715,3.943409,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),38,in_tile_0.9,0.751911,10311,-14.032715,3.943409,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),38,in_tile_0.9,0.751911,10311,-14.032715,3.943409,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),40,all,0.723777,10425,-14.669367,4.137714,0.000000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),40,all,0.723777,10425,-14.669367,4.137714,0.000000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),40,all,0.723777,10425,-14.669367,4.137714,0.050000,1,42.000000,,False
+YOLO11n int8 (M03 model),40,all,0.723777,10425,-14.669367,4.137714,0.050000,2,77.000000,,False
+YOLO11n int8 (M03 model),40,in_tile_0.5,0.734498,10385,-14.487672,4.075135,0.000000,1,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),40,in_tile_0.5,0.734498,10385,-14.487672,4.075135,0.000000,2,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),40,in_tile_0.5,0.734498,10385,-14.487672,4.075135,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),40,in_tile_0.5,0.734498,10385,-14.487672,4.075135,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),40,in_tile_0.9,0.742090,10311,-14.417789,4.048575,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),40,in_tile_0.9,0.742090,10311,-14.417789,4.048575,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),40,in_tile_0.9,0.742090,10311,-14.417789,4.048575,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),40,in_tile_0.9,0.742090,10311,-14.417789,4.048575,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),42,all,0.722078,10425,-14.679201,4.140862,0.000000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),42,all,0.722078,10425,-14.679201,4.140862,0.000000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),42,all,0.722078,10425,-14.679201,4.140862,0.050000,1,42.000000,,True
+YOLO11n int8 (M03 model),42,all,0.722078,10425,-14.679201,4.140862,0.050000,2,77.000000,,False
+YOLO11n int8 (M03 model),42,in_tile_0.5,0.732748,10385,-14.498105,4.078486,0.000000,1,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),42,in_tile_0.5,0.732748,10385,-14.498105,4.078486,0.000000,2,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),42,in_tile_0.5,0.732748,10385,-14.498105,4.078486,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),42,in_tile_0.5,0.732748,10385,-14.498105,4.078486,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),42,in_tile_0.9,0.740278,10311,-14.428959,4.052180,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),42,in_tile_0.9,0.740278,10311,-14.428959,4.052180,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),42,in_tile_0.9,0.740278,10311,-14.428959,4.052180,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),42,in_tile_0.9,0.740278,10311,-14.428959,4.052180,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),44,all,0.723961,10425,-14.451273,4.047472,0.000000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),44,all,0.723961,10425,-14.451273,4.047472,0.000000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),44,all,0.723961,10425,-14.451273,4.047472,0.050000,1,42.000000,,True
+YOLO11n int8 (M03 model),44,all,0.723961,10425,-14.451273,4.047472,0.050000,2,77.000000,,False
+YOLO11n int8 (M03 model),44,in_tile_0.5,0.734938,10385,-14.282596,3.989013,0.000000,1,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),44,in_tile_0.5,0.734938,10385,-14.282596,3.989013,0.000000,2,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),44,in_tile_0.5,0.734938,10385,-14.282596,3.989013,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),44,in_tile_0.5,0.734938,10385,-14.282596,3.989013,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),44,in_tile_0.9,0.742811,10311,-14.227046,3.966787,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),44,in_tile_0.9,0.742811,10311,-14.227046,3.966787,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),44,in_tile_0.9,0.742811,10311,-14.227046,3.966787,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),44,in_tile_0.9,0.742811,10311,-14.227046,3.966787,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),46,all,0.725401,10425,-14.408815,4.019056,0.000000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),46,all,0.725401,10425,-14.408815,4.019056,0.000000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),46,all,0.725401,10425,-14.408815,4.019056,0.050000,1,44.000000,,True
+YOLO11n int8 (M03 model),46,all,0.725401,10425,-14.408815,4.019056,0.050000,2,81.000000,,False
+YOLO11n int8 (M03 model),46,in_tile_0.5,0.736424,10385,-14.250089,3.963806,0.000000,1,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),46,in_tile_0.5,0.736424,10385,-14.250089,3.963806,0.000000,2,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),46,in_tile_0.5,0.736424,10385,-14.250089,3.963806,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),46,in_tile_0.5,0.736424,10385,-14.250089,3.963806,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),46,in_tile_0.9,0.744238,10311,-14.204054,3.944609,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),46,in_tile_0.9,0.744238,10311,-14.204054,3.944609,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),46,in_tile_0.9,0.744238,10311,-14.204054,3.944609,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),46,in_tile_0.9,0.744238,10311,-14.204054,3.944609,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),48,all,0.724700,10425,-14.423878,4.005652,0.000000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),48,all,0.724700,10425,-14.423878,4.005652,0.000000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),48,all,0.724700,10425,-14.423878,4.005652,0.050000,1,44.000000,,True
+YOLO11n int8 (M03 model),48,all,0.724700,10425,-14.423878,4.005652,0.050000,2,81.000000,,False
+YOLO11n int8 (M03 model),48,in_tile_0.5,0.735822,10385,-14.269153,3.951783,0.000000,1,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),48,in_tile_0.5,0.735822,10385,-14.269153,3.951783,0.000000,2,,"front-left, front-right, rear",False
+YOLO11n int8 (M03 model),48,in_tile_0.5,0.735822,10385,-14.269153,3.951783,0.050000,1,38.000000,,True
+YOLO11n int8 (M03 model),48,in_tile_0.5,0.735822,10385,-14.269153,3.951783,0.050000,2,71.000000,,False
+YOLO11n int8 (M03 model),48,in_tile_0.9,0.743562,10311,-14.229734,3.934740,0.000000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),48,in_tile_0.9,0.743562,10311,-14.229734,3.934740,0.000000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),48,in_tile_0.9,0.743562,10311,-14.229734,3.934740,0.050000,1,34.000000,,True
+YOLO11n int8 (M03 model),48,in_tile_0.9,0.743562,10311,-14.229734,3.934740,0.050000,2,67.000000,,False
+YOLO11n int8 (M03 model),64,all,0.690523,10425,-15.633398,4.282986,0.000000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),64,all,0.690523,10425,-15.633398,4.282986,0.000000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),64,all,0.690523,10425,-15.633398,4.282986,0.050000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),64,all,0.690523,10425,-15.633398,4.282986,0.050000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),64,in_tile_0.5,0.701073,10385,-15.472760,4.228381,0.000000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),64,in_tile_0.5,0.701073,10385,-15.472760,4.228381,0.000000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),64,in_tile_0.5,0.701073,10385,-15.472760,4.228381,0.050000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),64,in_tile_0.5,0.701073,10385,-15.472760,4.228381,0.050000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),64,in_tile_0.9,0.707864,10311,-15.454365,4.218384,0.000000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),64,in_tile_0.9,0.707864,10311,-15.454365,4.218384,0.000000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),64,in_tile_0.9,0.707864,10311,-15.454365,4.218384,0.050000,1,,"front-left, front-right",False
+YOLO11n int8 (M03 model),64,in_tile_0.9,0.707864,10311,-15.454365,4.218384,0.050000,2,,"front-left, front-right",False
+YOLO11n int8 (M03 model),96,all,0.646613,10425,-17.314067,4.672530,0.000000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),96,all,0.646613,10425,-17.314067,4.672530,0.000000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),96,all,0.646613,10425,-17.314067,4.672530,0.050000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),96,all,0.646613,10425,-17.314067,4.672530,0.050000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),96,in_tile_0.5,0.656435,10385,-17.143770,4.616312,0.000000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),96,in_tile_0.5,0.656435,10385,-17.143770,4.616312,0.000000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),96,in_tile_0.5,0.656435,10385,-17.143770,4.616312,0.050000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),96,in_tile_0.5,0.656435,10385,-17.143770,4.616312,0.050000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),96,in_tile_0.9,0.662431,10311,-17.131559,4.608682,0.000000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),96,in_tile_0.9,0.662431,10311,-17.131559,4.608682,0.000000,2,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),96,in_tile_0.9,0.662431,10311,-17.131559,4.608682,0.050000,1,,"forward, front-left, front-right, rear",False
+YOLO11n int8 (M03 model),96,in_tile_0.9,0.662431,10311,-17.131559,4.608682,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,6,all,0.703155,10425,-9.022160,2.798354,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,6,all,0.703155,10425,-9.022160,2.798354,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,6,all,0.703155,10425,-9.022160,2.798354,0.050000,1,,"front-left, front-right",False
+ST YOLOX-nano int8,6,all,0.703155,10425,-9.022160,2.798354,0.050000,2,,"front-left, front-right",False
+ST YOLOX-nano int8,6,in_tile_0.5,0.711538,10385,-8.950924,2.767215,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,6,in_tile_0.5,0.711538,10385,-8.950924,2.767215,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,6,in_tile_0.5,0.711538,10385,-8.950924,2.767215,0.050000,1,87.000000,,False
+ST YOLOX-nano int8,6,in_tile_0.5,0.711538,10385,-8.950924,2.767215,0.050000,2,165.000000,,False
+ST YOLOX-nano int8,6,in_tile_0.9,0.724094,10311,-8.862134,2.726195,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,6,in_tile_0.9,0.724094,10311,-8.862134,2.726195,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,6,in_tile_0.9,0.724094,10311,-8.862134,2.726195,0.050000,1,46.000000,,False
+ST YOLOX-nano int8,6,in_tile_0.9,0.724094,10311,-8.862134,2.726195,0.050000,2,87.000000,,False
+ST YOLOX-nano int8,10,all,0.681383,10425,-9.655462,2.900413,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,10,all,0.681383,10425,-9.655462,2.900413,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,10,all,0.681383,10425,-9.655462,2.900413,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,10,all,0.681383,10425,-9.655462,2.900413,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,10,in_tile_0.5,0.689866,10385,-9.584202,2.870082,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,10,in_tile_0.5,0.689866,10385,-9.584202,2.870082,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,10,in_tile_0.5,0.689866,10385,-9.584202,2.870082,0.050000,1,,"front-left, front-right",False
+ST YOLOX-nano int8,10,in_tile_0.5,0.689866,10385,-9.584202,2.870082,0.050000,2,,"front-left, front-right",False
+ST YOLOX-nano int8,10,in_tile_0.9,0.702515,10311,-9.503075,2.832719,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,10,in_tile_0.9,0.702515,10311,-9.503075,2.832719,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,10,in_tile_0.9,0.702515,10311,-9.503075,2.832719,0.050000,1,,"front-left, front-right",False
+ST YOLOX-nano int8,10,in_tile_0.9,0.702515,10311,-9.503075,2.832719,0.050000,2,,"front-left, front-right",False
+ST YOLOX-nano int8,12,all,0.666827,10425,-9.871148,2.930118,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,12,all,0.666827,10425,-9.871148,2.930118,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,12,all,0.666827,10425,-9.871148,2.930118,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,12,all,0.666827,10425,-9.871148,2.930118,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,12,in_tile_0.5,0.675545,10385,-9.801433,2.900355,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,12,in_tile_0.5,0.675545,10385,-9.801433,2.900355,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,12,in_tile_0.5,0.675545,10385,-9.801433,2.900355,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,12,in_tile_0.5,0.675545,10385,-9.801433,2.900355,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,12,in_tile_0.9,0.688775,10311,-9.719484,2.862569,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,12,in_tile_0.9,0.688775,10311,-9.719484,2.862569,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,12,in_tile_0.9,0.688775,10311,-9.719484,2.862569,0.050000,1,,"front-left, front-right, rear",False
+ST YOLOX-nano int8,12,in_tile_0.9,0.688775,10311,-9.719484,2.862569,0.050000,2,,"front-left, front-right, rear",False
+ST YOLOX-nano int8,14,all,0.658476,10425,-9.939976,2.911435,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,14,all,0.658476,10425,-9.939976,2.911435,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,14,all,0.658476,10425,-9.939976,2.911435,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,14,all,0.658476,10425,-9.939976,2.911435,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,14,in_tile_0.5,0.667394,10385,-9.872447,2.882541,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,14,in_tile_0.5,0.667394,10385,-9.872447,2.882541,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,14,in_tile_0.5,0.667394,10385,-9.872447,2.882541,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,14,in_tile_0.5,0.667394,10385,-9.872447,2.882541,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,14,in_tile_0.9,0.680681,10311,-9.798591,2.847783,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,14,in_tile_0.9,0.680681,10311,-9.798591,2.847783,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,14,in_tile_0.9,0.680681,10311,-9.798591,2.847783,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,14,in_tile_0.9,0.680681,10311,-9.798591,2.847783,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,16,all,0.656528,10425,-10.035679,2.929072,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,16,all,0.656528,10425,-10.035679,2.929072,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,16,all,0.656528,10425,-10.035679,2.929072,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,16,all,0.656528,10425,-10.035679,2.929072,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,16,in_tile_0.5,0.665512,10385,-9.966617,2.899730,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,16,in_tile_0.5,0.665512,10385,-9.966617,2.899730,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,16,in_tile_0.5,0.665512,10385,-9.966617,2.899730,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,16,in_tile_0.5,0.665512,10385,-9.966617,2.899730,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,16,in_tile_0.9,0.678848,10311,-9.892026,2.864823,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,16,in_tile_0.9,0.678848,10311,-9.892026,2.864823,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,16,in_tile_0.9,0.678848,10311,-9.892026,2.864823,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,16,in_tile_0.9,0.678848,10311,-9.892026,2.864823,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,18,all,0.643896,10425,-10.370993,2.989289,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,18,all,0.643896,10425,-10.370993,2.989289,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,18,all,0.643896,10425,-10.370993,2.989289,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,18,all,0.643896,10425,-10.370993,2.989289,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,18,in_tile_0.5,0.652839,10385,-10.302066,2.960330,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,18,in_tile_0.5,0.652839,10385,-10.302066,2.960330,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,18,in_tile_0.5,0.652839,10385,-10.302066,2.960330,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,18,in_tile_0.5,0.652839,10385,-10.302066,2.960330,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,18,in_tile_0.9,0.665892,10311,-10.231894,2.927440,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,18,in_tile_0.9,0.665892,10311,-10.231894,2.927440,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,18,in_tile_0.9,0.665892,10311,-10.231894,2.927440,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,18,in_tile_0.9,0.665892,10311,-10.231894,2.927440,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,20,all,0.642359,10425,-10.507398,3.020172,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,20,all,0.642359,10425,-10.507398,3.020172,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,20,all,0.642359,10425,-10.507398,3.020172,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,20,all,0.642359,10425,-10.507398,3.020172,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,20,in_tile_0.5,0.651302,10385,-10.437304,2.990941,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,20,in_tile_0.5,0.651302,10385,-10.437304,2.990941,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,20,in_tile_0.5,0.651302,10385,-10.437304,2.990941,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,20,in_tile_0.5,0.651302,10385,-10.437304,2.990941,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,20,in_tile_0.9,0.664318,10311,-10.366597,2.958022,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,20,in_tile_0.9,0.664318,10311,-10.366597,2.958022,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,20,in_tile_0.9,0.664318,10311,-10.366597,2.958022,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,20,in_tile_0.9,0.664318,10311,-10.366597,2.958022,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,22,all,0.640459,10425,-10.666112,3.048375,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,22,all,0.640459,10425,-10.666112,3.048375,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,22,all,0.640459,10425,-10.666112,3.048375,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,22,all,0.640459,10425,-10.666112,3.048375,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,22,in_tile_0.5,0.649454,10385,-10.595644,3.019175,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,22,in_tile_0.5,0.649454,10385,-10.595644,3.019175,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,22,in_tile_0.5,0.649454,10385,-10.595644,3.019175,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,22,in_tile_0.5,0.649454,10385,-10.595644,3.019175,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,22,in_tile_0.9,0.662688,10311,-10.529648,2.987819,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,22,in_tile_0.9,0.662688,10311,-10.529648,2.987819,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,22,in_tile_0.9,0.662688,10311,-10.529648,2.987819,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,22,in_tile_0.9,0.662688,10311,-10.529648,2.987819,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,24,all,0.627730,10425,-10.722171,3.062126,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,24,all,0.627730,10425,-10.722171,3.062126,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,24,all,0.627730,10425,-10.722171,3.062126,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,24,all,0.627730,10425,-10.722171,3.062126,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,24,in_tile_0.5,0.636511,10385,-10.651796,3.033023,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,24,in_tile_0.5,0.636511,10385,-10.651796,3.033023,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,24,in_tile_0.5,0.636511,10385,-10.651796,3.033023,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,24,in_tile_0.5,0.636511,10385,-10.651796,3.033023,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,24,in_tile_0.9,0.650477,10311,-10.573717,2.997103,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,24,in_tile_0.9,0.650477,10311,-10.573717,2.997103,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,24,in_tile_0.9,0.650477,10311,-10.573717,2.997103,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,24,in_tile_0.9,0.650477,10311,-10.573717,2.997103,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,26,all,0.626811,10425,-10.764600,3.061833,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,26,all,0.626811,10425,-10.764600,3.061833,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,26,all,0.626811,10425,-10.764600,3.061833,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,26,all,0.626811,10425,-10.764600,3.061833,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,26,in_tile_0.5,0.635674,10385,-10.694698,3.032930,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,26,in_tile_0.5,0.635674,10385,-10.694698,3.032930,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,26,in_tile_0.5,0.635674,10385,-10.694698,3.032930,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,26,in_tile_0.5,0.635674,10385,-10.694698,3.032930,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,26,in_tile_0.9,0.649700,10311,-10.619105,2.997913,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,26,in_tile_0.9,0.649700,10311,-10.619105,2.997913,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,26,in_tile_0.9,0.649700,10311,-10.619105,2.997913,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,26,in_tile_0.9,0.649700,10311,-10.619105,2.997913,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,28,all,0.612465,10425,-11.004896,3.108354,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,28,all,0.612465,10425,-11.004896,3.108354,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,28,all,0.612465,10425,-11.004896,3.108354,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,28,all,0.612465,10425,-11.004896,3.108354,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,28,in_tile_0.5,0.621641,10385,-10.931480,3.078179,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,28,in_tile_0.5,0.621641,10385,-10.931480,3.078179,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,28,in_tile_0.5,0.621641,10385,-10.931480,3.078179,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,28,in_tile_0.5,0.621641,10385,-10.931480,3.078179,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,28,in_tile_0.9,0.636020,10311,-10.857234,3.043450,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,28,in_tile_0.9,0.636020,10311,-10.857234,3.043450,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,28,in_tile_0.9,0.636020,10311,-10.857234,3.043450,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,28,in_tile_0.9,0.636020,10311,-10.857234,3.043450,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,30,all,0.612465,10425,-11.004896,3.108354,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,30,all,0.612465,10425,-11.004896,3.108354,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,30,all,0.612465,10425,-11.004896,3.108354,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,30,all,0.612465,10425,-11.004896,3.108354,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,30,in_tile_0.5,0.621641,10385,-10.931480,3.078179,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,30,in_tile_0.5,0.621641,10385,-10.931480,3.078179,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,30,in_tile_0.5,0.621641,10385,-10.931480,3.078179,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,30,in_tile_0.5,0.621641,10385,-10.931480,3.078179,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,30,in_tile_0.9,0.636020,10311,-10.857234,3.043450,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,30,in_tile_0.9,0.636020,10311,-10.857234,3.043450,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,30,in_tile_0.9,0.636020,10311,-10.857234,3.043450,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,30,in_tile_0.9,0.636020,10311,-10.857234,3.043450,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,32,all,0.610856,10425,-11.061038,3.110933,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,32,all,0.610856,10425,-11.061038,3.110933,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,32,all,0.610856,10425,-11.061038,3.110933,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,32,all,0.610856,10425,-11.061038,3.110933,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,32,in_tile_0.5,0.620090,10385,-10.988915,3.081235,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,32,in_tile_0.5,0.620090,10385,-10.988915,3.081235,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,32,in_tile_0.5,0.620090,10385,-10.988915,3.081235,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,32,in_tile_0.5,0.620090,10385,-10.988915,3.081235,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,32,in_tile_0.9,0.634477,10311,-10.918372,3.047811,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,32,in_tile_0.9,0.634477,10311,-10.918372,3.047811,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,32,in_tile_0.9,0.634477,10311,-10.918372,3.047811,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,32,in_tile_0.9,0.634477,10311,-10.918372,3.047811,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,34,all,0.592238,10425,-11.332461,3.188000,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,34,all,0.592238,10425,-11.332461,3.188000,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,34,all,0.592238,10425,-11.332461,3.188000,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,34,all,0.592238,10425,-11.332461,3.188000,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,34,in_tile_0.5,0.601018,10385,-11.259247,3.158151,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,34,in_tile_0.5,0.601018,10385,-11.259247,3.158151,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,34,in_tile_0.5,0.601018,10385,-11.259247,3.158151,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,34,in_tile_0.5,0.601018,10385,-11.259247,3.158151,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,34,in_tile_0.9,0.614629,10311,-11.187626,3.124693,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,34,in_tile_0.9,0.614629,10311,-11.187626,3.124693,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,34,in_tile_0.9,0.614629,10311,-11.187626,3.124693,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,34,in_tile_0.9,0.614629,10311,-11.187626,3.124693,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,36,all,0.592881,10425,-11.301200,3.174875,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,36,all,0.592881,10425,-11.301200,3.174875,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,36,all,0.592881,10425,-11.301200,3.174875,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,36,all,0.592881,10425,-11.301200,3.174875,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,36,in_tile_0.5,0.601699,10385,-11.229377,3.145472,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,36,in_tile_0.5,0.601699,10385,-11.229377,3.145472,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,36,in_tile_0.5,0.601699,10385,-11.229377,3.145472,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,36,in_tile_0.5,0.601699,10385,-11.229377,3.145472,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,36,in_tile_0.9,0.615347,10311,-11.160161,3.112801,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,36,in_tile_0.9,0.615347,10311,-11.160161,3.112801,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,36,in_tile_0.9,0.615347,10311,-11.160161,3.112801,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,36,in_tile_0.9,0.615347,10311,-11.160161,3.112801,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,38,all,0.592589,10425,-11.446380,3.203169,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,38,all,0.592589,10425,-11.446380,3.203169,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,38,all,0.592589,10425,-11.446380,3.203169,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,38,all,0.592589,10425,-11.446380,3.203169,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,38,in_tile_0.5,0.601458,10385,-11.374073,3.173718,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,38,in_tile_0.5,0.601458,10385,-11.374073,3.173718,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,38,in_tile_0.5,0.601458,10385,-11.374073,3.173718,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,38,in_tile_0.5,0.601458,10385,-11.374073,3.173718,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,38,in_tile_0.9,0.615128,10311,-11.306001,3.141568,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,38,in_tile_0.9,0.615128,10311,-11.306001,3.141568,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,38,in_tile_0.9,0.615128,10311,-11.306001,3.141568,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,38,in_tile_0.9,0.615128,10311,-11.306001,3.141568,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,40,all,0.584869,10425,-11.739999,3.276417,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,40,all,0.584869,10425,-11.739999,3.276417,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,40,all,0.584869,10425,-11.739999,3.276417,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,40,all,0.584869,10425,-11.739999,3.276417,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,40,in_tile_0.5,0.593655,10385,-11.662621,3.245525,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,40,in_tile_0.5,0.593655,10385,-11.662621,3.245525,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,40,in_tile_0.5,0.593655,10385,-11.662621,3.245525,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,40,in_tile_0.5,0.593655,10385,-11.662621,3.245525,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,40,in_tile_0.9,0.607694,10311,-11.583509,3.209689,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,40,in_tile_0.9,0.607694,10311,-11.583509,3.209689,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,40,in_tile_0.9,0.607694,10311,-11.583509,3.209689,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,40,in_tile_0.9,0.607694,10311,-11.583509,3.209689,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,42,all,0.576878,10425,-11.873527,3.312242,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,42,all,0.576878,10425,-11.873527,3.312242,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,42,all,0.576878,10425,-11.873527,3.312242,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,42,all,0.576878,10425,-11.873527,3.312242,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,42,in_tile_0.5,0.585565,10385,-11.792746,3.280313,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,42,in_tile_0.5,0.585565,10385,-11.792746,3.280313,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,42,in_tile_0.5,0.585565,10385,-11.792746,3.280313,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,42,in_tile_0.5,0.585565,10385,-11.792746,3.280313,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,42,in_tile_0.9,0.599411,10311,-11.709378,3.243209,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,42,in_tile_0.9,0.599411,10311,-11.709378,3.243209,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,42,in_tile_0.9,0.599411,10311,-11.709378,3.243209,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,42,in_tile_0.9,0.599411,10311,-11.709378,3.243209,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,44,all,0.569140,10425,-11.860052,3.310379,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,44,all,0.569140,10425,-11.860052,3.310379,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,44,all,0.569140,10425,-11.860052,3.310379,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,44,all,0.569140,10425,-11.860052,3.310379,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,44,in_tile_0.5,0.577659,10385,-11.780879,3.278965,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,44,in_tile_0.5,0.577659,10385,-11.780879,3.278965,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,44,in_tile_0.5,0.577659,10385,-11.780879,3.278965,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,44,in_tile_0.5,0.577659,10385,-11.780879,3.278965,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,44,in_tile_0.9,0.591201,10311,-11.699720,3.242605,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,44,in_tile_0.9,0.591201,10311,-11.699720,3.242605,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,44,in_tile_0.9,0.591201,10311,-11.699720,3.242605,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,44,in_tile_0.9,0.591201,10311,-11.699720,3.242605,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,46,all,0.568675,10425,-11.840705,3.301454,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,46,all,0.568675,10425,-11.840705,3.301454,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,46,all,0.568675,10425,-11.840705,3.301454,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,46,all,0.568675,10425,-11.840705,3.301454,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,46,in_tile_0.5,0.577237,10385,-11.761435,3.270002,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,46,in_tile_0.5,0.577237,10385,-11.761435,3.270002,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,46,in_tile_0.5,0.577237,10385,-11.761435,3.270002,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,46,in_tile_0.5,0.577237,10385,-11.761435,3.270002,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,46,in_tile_0.9,0.590817,10311,-11.680833,3.233826,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,46,in_tile_0.9,0.590817,10311,-11.680833,3.233826,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,46,in_tile_0.9,0.590817,10311,-11.680833,3.233826,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,46,in_tile_0.9,0.590817,10311,-11.680833,3.233826,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,48,all,0.565014,10425,-11.882986,3.299399,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,48,all,0.565014,10425,-11.882986,3.299399,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,48,all,0.565014,10425,-11.882986,3.299399,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,48,all,0.565014,10425,-11.882986,3.299399,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,48,in_tile_0.5,0.573657,10385,-11.803297,3.267849,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,48,in_tile_0.5,0.573657,10385,-11.803297,3.267849,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,48,in_tile_0.5,0.573657,10385,-11.803297,3.267849,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,48,in_tile_0.5,0.573657,10385,-11.803297,3.267849,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,48,in_tile_0.9,0.587611,10311,-11.725009,3.232210,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,48,in_tile_0.9,0.587611,10311,-11.725009,3.232210,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,48,in_tile_0.9,0.587611,10311,-11.725009,3.232210,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,48,in_tile_0.9,0.587611,10311,-11.725009,3.232210,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,64,all,0.538978,10425,-12.378327,3.389826,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,64,all,0.538978,10425,-12.378327,3.389826,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,64,all,0.538978,10425,-12.378327,3.389826,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,64,all,0.538978,10425,-12.378327,3.389826,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,64,in_tile_0.5,0.547537,10385,-12.293802,3.357080,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,64,in_tile_0.5,0.547537,10385,-12.293802,3.357080,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,64,in_tile_0.5,0.547537,10385,-12.293802,3.357080,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,64,in_tile_0.5,0.547537,10385,-12.293802,3.357080,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,64,in_tile_0.9,0.560959,10311,-12.218702,3.323044,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,64,in_tile_0.9,0.560959,10311,-12.218702,3.323044,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,64,in_tile_0.9,0.560959,10311,-12.218702,3.323044,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,64,in_tile_0.9,0.560959,10311,-12.218702,3.323044,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,96,all,0.514637,10425,-12.811055,3.462287,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,96,all,0.514637,10425,-12.811055,3.462287,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,96,all,0.514637,10425,-12.811055,3.462287,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,96,all,0.514637,10425,-12.811055,3.462287,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,96,in_tile_0.5,0.523050,10385,-12.725516,3.429572,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,96,in_tile_0.5,0.523050,10385,-12.725516,3.429572,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,96,in_tile_0.5,0.523050,10385,-12.725516,3.429572,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,96,in_tile_0.5,0.523050,10385,-12.725516,3.429572,0.050000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,96,in_tile_0.9,0.535805,10311,-12.660262,3.399230,0.000000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,96,in_tile_0.9,0.535805,10311,-12.660262,3.399230,0.000000,2,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,96,in_tile_0.9,0.535805,10311,-12.660262,3.399230,0.050000,1,,"forward, front-left, front-right, rear",False
+ST YOLOX-nano int8,96,in_tile_0.9,0.535805,10311,-12.660262,3.399230,0.050000,2,,"forward, front-left, front-right, rear",False

@@ -12,6 +12,23 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
+### 2026-12-01: FP budget, sensitivity to people outside the tiles
+
+New: `zoo/zoo_fp_budget_inview.py`. The node curve in `zoo_fp_budget.py` uses M03's selection rule, which checks
+box size only; the narrow tilings cover a horizontal strip of the image, so people above, below or cut by it count
+as node misses while the rig sees the full image (YOLO11n, N = 18, t116: 85 of 1994 people less than 90 % inside any
+tile, recall 0.20 against 0.61, MEASURED). Refit without them, same thresholds (`results/zoo_fp_budget_inview.csv`,
+urban_50, overlap 1, DERIVED from MEASURED fits; cut-offs ASSUMED):
+- X = 0: still no consistent N for either model; with the 0.9 cut-off YOLO11n needs 1.5 to 2.0 times the budgeted
+  nodes for N = 12 to 32 (32 for N = 18, committed 42).
+- X = 0.05, smallest consistent N for YOLO11n: 34 (committed), 32 (0.5 cut-off), 26 (0.9 cut-off; N = 30 fails
+  again). ST YOLOX-nano: none. Overlap 2: none.
+- Reading: "no layout at X = 0" holds; the node counts (34 nodes, 2.0 to 2.6 times) depend on this choice. Dropping
+  the people favours the node: it assumes the layout covers the vertical band where pedestrians appear.
+- Found on the way: M03 `results/analytic/p2_rig_recall.csv` is rounded to 3 decimals; using it as the target
+  instead of the unrounded values changes node counts (plateaus sit a few thousandths above the target). The
+  committed M03 tables are correct (rerun reproduces them); the new script computes the target as M03 does.
+
 ### 2026-11-30: FP budget per vehicle and the two probes (what "model" is made of)
 
 New: `zoo/zoo_fp_budget.py`, `zoo/probes_nuscenes.py` (Autoware's YOLOX-s+ on the native 256 px node tiles in a
