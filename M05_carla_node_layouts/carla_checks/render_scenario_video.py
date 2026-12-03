@@ -41,7 +41,8 @@ def load_episode(ep):
         st = "det1280" if meta["arm"].startswith("REF") else "det"
         if not os.path.exists(os.path.join(d, f"detections_{st}.jsonl")):
             continue
-        kinds = {t: ("person" if meta["scenario"] in ("S1", "S6", "S7") else "vehicle") for t in meta["targets"]}
+        kinds = {t: ("person" if meta["scenario"] in ("S1", "S6", "S7", "SFP")        # same groups as metrics.py
+                     else "rider" if meta["scenario"] == "S2" else "vehicle") for t in meta["targets"]}
         meta, obs, fp, n = M.score_arm(d, st, kinds)
         poses = {r["frame"]: r for r in map(json.loads, open(os.path.join(d, "poses.jsonl")))}
         gt = {}

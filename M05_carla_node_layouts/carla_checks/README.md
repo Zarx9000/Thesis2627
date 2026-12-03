@@ -71,6 +71,7 @@ spaces). Python: the venv of the many-nodes study, `../../M03_offline_analysis/.
 | `render_scenario_video.py`, `render_aeb_video.py` | Tier 1 and Tier 2 side-by-side videos |
 | `render_episode_video.py`, `render_fusion_video.py`, `replay_multiview.py` | Tier 3 driving, fusion and multi-camera videos |
 | `render_bev_compare.py` | side-by-side bird's-eye video of two Tier 3 runs of the same cell (e.g. REF vs NOCAM), aligned on the scenario trigger |
+| `make_week8_figures.py` | graphs, tables and video copies for the REF / C / C90 results, written to `../reports/week8_logbook/` (git-ignored) |
 | `make_video_index.py` | hard links of every video into `../videos/` and `../videos/INDEX.md` |
 
 **Container helpers** (`wsl/`, run from WSL): `recreate.sh` (container up), `rebuild.sh` (rebuild the bridge and test),
