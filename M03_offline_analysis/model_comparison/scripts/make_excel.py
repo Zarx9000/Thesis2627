@@ -1,4 +1,4 @@
-"""Excel workbook of the STM32N6 vs Autoware detector comparison: one overview table and three charts.
+"""Excel workbook of the STM32N6 vs Autoware detector comparison: an overview table (size, latency) and three charts.
 
 Purpose : the preliminary comparison as a spreadsheet (size, latency, pedestrian recall), with a separate
           "Source" and "How it was obtained" column. The Jetson rows are left out on purpose.
@@ -66,7 +66,24 @@ def autoware_recall():
     return round(sum(int(r["n"]) * float(r[column]) for r in bins) / sum(int(r["n"]) for r in bins), 2)
 
 
+# Short label used in this script -> model name as on GitHub (ST model zoo folders, Autoware model files).
+GITHUB_NAMES = (("YOLOX-s+", "yolox-sPlus-opt-pseudoV2-T4-960x960-T4-seg16cls"),
+                ("YOLOX-tiny", "yolox-tiny"),
+                ("ST YOLOX-nano d033", "st_yoloxn_d033_w025"),
+                ("ST YOLOX-nano d050", "st_yoloxn_d050_w040"),
+                ("YOLO26n", "yolo26n"),
+                ("YOLOv8n", "yolov8n"),
+                ("YOLO11n", "yolov11n"))
+
+
+def github_name(label):
+    for short, full in GITHUB_NAMES:
+        label = label.replace(short, full)
+    return label
+
+
 def write_table(ws, headers, rows, widths):
+    rows = [[github_name(r[0])] + r[1:] for r in rows]
     ws.append(headers)
     for r in rows:
         ws.append(r)
@@ -130,7 +147,8 @@ for label, model, px in (("ST YOLOX-nano d033 256, STM32N6", "ST YOLOX-nano d033
     ms, runs, zoo_ms = board(model, px)
     latency.append([label, "STM32N6570-DK NPU, int8", ms, 33.3, "Measured",
                     f"ST Edge AI Developer Cloud, 26 Nov, {runs} run(s), network only (ST zoo: {zoo_ms:.2f} ms)"])
-for label, start in (("YOLOv8n 256, STM32N6", "YOLOv8n"), ("YOLO11n 256, STM32N6", "YOLO11n")):
+for label, start in (("YOLO26n 256, STM32N6", "YOLO26n"), ("YOLOv8n 256, STM32N6", "YOLOv8n"),
+                     ("YOLO11n 256, STM32N6", "YOLO11n")):
     latency.append([label, "STM32N6570-DK NPU, int8", float(row("n6", start, "256")["latency_ms"]), 33.3,
                     "Sourced [1]", zoo_how])
 latency = [[r[0], r[1], r[2], r[4], r[5]] for r in latency]
@@ -138,7 +156,7 @@ latency.append(["Frame budget at 30 fps", "", 33.3, "Assumed", "1000 ms / 30"])
 write_table(ws, ["Model", "Device, precision", "Latency (ms)", "Source", "How it was obtained"], latency,
             [46, 30, 14, 14, 70])
 bar_chart(ws, "Latency per frame (Autoware: end to end; STM32N6: network only)", "ms", 1, [3], len(latency),
-          "A13", "0.00")
+          "A14", "0.00")
 
 # Sheet 2: pedestrian recall
 ws = wb.create_sheet("Pedestrian recall")
@@ -174,56 +192,41 @@ for label, classes, r, how in (
 write_table(ws, ["Model", "Classes (training data)", "Params (M)", "GMACs per frame", "Source",
                  "How it was obtained"], size, [40, 40, 12, 16, 12, 70])
 ws.append([])
-ws.append(["Not yet profiled: ST YOLOX-nano d033 at 192 and 320, ST YOLOX-nano d050, YOLOv8n."])
+ws.append(["Not yet profiled: st_yoloxn_d033_w025 at 192 and 320, st_yoloxn_d050_w040, yolo26n, yolov8n."])
 bar_chart(ws, "Compute per frame", "GMACs", 1, [4], len(size), "A10", "0.00")
 
-# First sheet: everything in one table, built from the three tables below it.
+# First sheet: size and latency in one table. Recall is a separate test and stays on its own sheet.
 ws = wb.create_sheet("Overview", 0)
 lat = {r[0]: r for r in latency}
-rec = {r[0]: r for r in recall}
 siz = {r[0]: r for r in size}
-# (model, input, size row, latency row, recall row); None = that quantity is missing for this model
+# (model, input, size row, latency row); None = that quantity is missing for this model
 keys = [
     ("Autoware YOLOX-s+ (default, det + seg)", "960 x 960", "Autoware YOLOX-s+ 960, det + seg",
-     "Autoware YOLOX-s+ 960, RTX 3060 (end to end)", "Autoware YOLOX-s+ 960 (full image)"),
-    ("Autoware YOLOX-s+ (detection part only)", "960 x 960", "Autoware YOLOX-s+ 960, detection part", None, None),
-    ("Autoware YOLOX-tiny", "960 x 608", "Autoware YOLOX-tiny 960 x 608", None, None),
-    ("ST YOLOX-nano d033", "192 x 192", None, "ST YOLOX-nano d033 192, STM32N6", "ST YOLOX-nano d033 192"),
-    ("ST YOLOX-nano d033", "256 x 256", "ST YOLOX-nano d033 256", "ST YOLOX-nano d033 256, STM32N6",
-     "ST YOLOX-nano d033 256"),
-    ("ST YOLOX-nano d033", "320 x 320", None, "ST YOLOX-nano d033 320, STM32N6", "ST YOLOX-nano d033 320"),
-    ("ST YOLOX-nano d050", "256 x 256", None, "ST YOLOX-nano d050 256, STM32N6", None),
-    ("YOLOv8n", "256 x 256", None, "YOLOv8n 256, STM32N6", None),
-    ("YOLO11n", "256 x 256", "YOLO11n 256", "YOLO11n 256, STM32N6", "YOLO11n 256"),
+     "Autoware YOLOX-s+ 960, RTX 3060 (end to end)"),
+    ("Autoware YOLOX-s+ (detection part only)", "960 x 960", "Autoware YOLOX-s+ 960, detection part", None),
+    ("Autoware YOLOX-tiny", "960 x 608", "Autoware YOLOX-tiny 960 x 608", None),
+    ("ST YOLOX-nano d033", "192 x 192", None, "ST YOLOX-nano d033 192, STM32N6"),
+    ("ST YOLOX-nano d033", "256 x 256", "ST YOLOX-nano d033 256", "ST YOLOX-nano d033 256, STM32N6"),
+    ("ST YOLOX-nano d033", "320 x 320", None, "ST YOLOX-nano d033 320, STM32N6"),
+    ("ST YOLOX-nano d050", "256 x 256", None, "ST YOLOX-nano d050 256, STM32N6"),
+    ("YOLO26n", "256 x 256", None, "YOLO26n 256, STM32N6"),
+    ("YOLOv8n", "256 x 256", None, "YOLOv8n 256, STM32N6"),
+    ("YOLO11n", "256 x 256", "YOLO11n 256", "YOLO11n 256, STM32N6"),
 ]
 overview = []
-for model, px, s, l, c in keys:
+for model, px, s, l in keys:
     classes = siz[s][1] if s else "1, person (COCO)"
     params, gmacs, size_source = (siz[s][2], siz[s][3], siz[s][4]) if s else ("not yet profiled",) * 2 + ("",)
     device, ms, ms_source = (lat[l][1], lat[l][2], lat[l][3]) if l else ("", "not measured", "")
-    if c is None:
-        one, three, recall_source = "not yet measured", "not yet measured", ""
-    elif rec[c][1] is not None:      # Autoware: full image, no node layout
-        one, three, recall_source = rec[c][1], "not applicable", rec[c][4]
-    else:
-        one, three, recall_source = rec[c][2], rec[c][3], rec[c][4]
-    if model.startswith("Autoware") and c is None:
-        three = "not applicable"
-    if "detection part" in model:    # the recall in the default row comes from this part of the network
-        one = "see default row"
     how = [f"{name}: {table[key][column]}." for name, table, key, column in
-           (("Size", siz, s, 5), ("Latency", lat, l, 4), ("Recall", rec, c, 5)) if key]
-    overview.append([model, px, classes, params, gmacs, size_source, device, ms, ms_source, one, three,
-                     recall_source, "\n".join(how)])
+           (("Size", siz, s, 5), ("Latency", lat, l, 4)) if key]
+    overview.append([model, px, classes, params, gmacs, size_source, device, ms, ms_source, "\n".join(how)])
 write_table(ws, ["Model", "Input (px)", "Classes (training data)", "Params (M)", "GMACs per frame", "Size source",
-                 "Device, precision", "Latency (ms)", "Latency source", "Recall, 1 node per camera (Autoware: full image)",
-                 "Recall, 3 nodes per camera", "Recall source", "How it was obtained"], overview,
-            [26, 11, 18, 11, 11, 10, 18, 11, 11, 14, 14, 10, 62])
+                 "Device, precision", "Latency (ms)", "Latency source", "How it was obtained"], overview,
+            [38, 11, 22, 12, 12, 11, 22, 12, 12, 70])
 ws.append([])
 for note in ("Latency budget: 33.3 ms per frame (assumed target of 30 fps).",
-             "Recall: pedestrians 0 to 50 m, nuScenes mini, 2,424 camera images, IoU 0.3, visibility 2 or higher. "
-             "Node thresholds allow at most Autoware's 0.46 false positives per image, chosen on the same frames. "
-             "Not measured on the board.",
+             "Pedestrian recall is a separate test: see the Pedestrian recall sheet.",
              "[1] see the References sheet."):
     ws.append([note])
 wb.active = 0
