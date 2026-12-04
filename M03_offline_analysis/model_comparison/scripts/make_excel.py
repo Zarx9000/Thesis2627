@@ -162,15 +162,16 @@ bar_chart(ws, "Latency per frame (Autoware: end to end; STM32N6: network only)",
 # Sheet 2: pedestrian recall
 ws = wb.create_sheet("Pedestrian recall")
 emu = "onnxruntime int8 emulation on a laptop, not fine-tuned"
-recall = [["Autoware YOLOX-s+ 960 (full image)", autoware_recall(), None, None, "Measured",
+recall = [["Autoware YOLOX-s+ 960 (full image)", autoware_recall(), None, None, "TIER IV data, 8 classes", "Measured",
            "onnxruntime FP32 on a laptop, score above 0.35; not the deployed TensorRT int8 engine (difference not measured)"]]
 for px in (192, 256, 320):
     recall.append([f"ST YOLOX-nano d033 {px}", None, node_recall("ST YOLOX-nano", px, "n1"),
-                   node_recall("ST YOLOX-nano", px, "n3_o50"), "Measured", emu + ", ST's export"])
+                   node_recall("ST YOLOX-nano", px, "n3_o50"), "COCO person", "Measured", emu + ", ST's export"])
 recall.append(["YOLO11n 256", None, node_recall("YOLO11n", 256, "n1"), node_recall("YOLO11n", 256, "n3_o50"),
-               "Measured", emu + ", own quantisation of the Ultralytics model (not the ST file behind the latency)"])
-write_table(ws, ["Model", "Autoware, full image", "1 node per camera", "3 nodes per camera", "Source",
-                 "How it was obtained"], recall, [36, 20, 18, 20, 12, 70])
+               "COCO 80 classes (person output scored)", "Measured",
+               emu + ", own quantisation of the Ultralytics model (not the ST file behind the latency)"])
+write_table(ws, ["Model", "Autoware, full image", "1 node per camera", "3 nodes per camera", "Trained on", "Source",
+                 "How it was obtained"], recall, [36, 20, 18, 20, 24, 12, 70])
 ws.append([])
 ws.append(["nuScenes mini, 2,424 camera images, IoU 0.3, visibility 2 or higher, pedestrians 0 to 50 m. Node "
            "thresholds allow at most Autoware's 0.46 false positives per image, chosen on the same frames. Not "
@@ -188,7 +189,6 @@ graph = "Counted from the ONNX graph with onnx_profile.py"
 size = []
 qdq = graph + ", ST's int8 QDQ export"
 person = "1, person (COCO)"
-mixed = "size: 80 classes (COCO); latency: person only"
 for label, classes, r, how in (
         ("Autoware YOLOX-s+ 960, det + seg", "8 detection + 16 segmentation (TIER IV)", aw, graph),
         ("Autoware YOLOX-s+ 960, detection part", "8 (TIER IV)",
@@ -199,8 +199,7 @@ for label, classes, r, how in (
         ("ST YOLOX-nano d033 320", person, row("n6", "ST YOLOX-nano d033", "320"), qdq),
         ("ST YOLOX-nano d050 256", person, row("n6", "ST YOLOX-nano d050", "256"), qdq),
         ("YOLO26n 256", person, row("n6", "YOLO26n", "256"), graph + ", ST's person-only int8 export"),
-        ("YOLOv8n 256", mixed, row("n6", "YOLOv8n", "256"), graph + ", 80-class Ultralytics export"),
-        ("YOLO11n 256", mixed, row("n6", "YOLO11n", "256"), graph + ", 80-class Ultralytics export")):
+        ("YOLOv8n 256", person, row("n6", "YOLOv8n", "256"), graph + ", ST's person-only int8 export")):
     size.append([label, classes, float(r["params_M"]), float(r["gmacs"]), "Measured", how])
 write_table(ws, ["Model", "Classes (training data)", "Params (M)", "GMACs per frame", "Source",
                  "How it was obtained"], size, [40, 40, 12, 16, 12, 70])
@@ -224,7 +223,7 @@ keys = [
     ("ST YOLOX-nano d050", "256 x 256", "ST YOLOX-nano d050 256", "ST YOLOX-nano d050 256, STM32N6"),
     ("YOLO26n", "256 x 256", "YOLO26n 256", "YOLO26n 256, STM32N6"),
     ("YOLOv8n", "256 x 256", "YOLOv8n 256", "YOLOv8n 256, STM32N6"),
-    ("YOLO11n", "256 x 256", "YOLO11n 256", "YOLO11n 256, STM32N6"),
+    ("YOLO11n", "256 x 256", None, "YOLO11n 256, STM32N6"),
 ]
 overview = []
 for model, px, s, l in keys:
@@ -233,6 +232,9 @@ for model, px, s, l in keys:
     device, ms, ms_source = (lat[l][1], lat[l][2], lat[l][3]) if l else ("", "not measured", "")
     how = [f"{name}: {table[key][column]}." for name, table, key, column in
            (("Size", siz, s, 5), ("Latency", lat, l, 4)) if key]
+    if model == "YOLO11n":
+        params = gmacs = "not available"
+        how.insert(0, "Size: no person-only ONNX file found to count; the 80-class counts are left out.")
     overview.append([model, px, classes, params, gmacs, size_source, device, ms, ms_source, "\n".join(how)])
 write_table(ws, ["Model", "Input (px)", "Classes (training data)", "Params (M)", "GMACs per frame", "Size source",
                  "Device, precision", "Latency (ms)", "Latency source", "How it was obtained"], overview,
@@ -241,8 +243,7 @@ ws.append([])
 for note in ("Latency budget: 33.3 ms per frame (assumed target of 30 fps).",
              "Autoware and STM32N6 latencies differ in scope and are not directly comparable.",
              "The STM32N6 is a candidate node device; the node MCU/MPU is not chosen.",
-             "yolov8n and yolov11n: params and GMACs from the 80-class Ultralytics export, latency from ST's person-only "
-             "file. yolov11n recall is from an own quantisation.",
+             "Size and latency of the STM32N6 models are for person-only files; no 80-class results on this sheet.",
              "Pedestrian recall is a separate test: see the Pedestrian recall sheet.",
              "[1] see the References sheet."):
     ws.append([note])

@@ -51,7 +51,7 @@ note i.
 | YOLOX-tiny | TIER IV [10] | TIER IV data | 960 x 608 | 14.9 | 5.02 / 5.03 SOURCED (slide 49 / 38) | 10.75 / 10.85 DERIVED (21.5 / 21.7 GFLOPS SOURCED, slide 49 / 38) | Jetson AGX Xavier GPU, int8 / fp16 | 6.74 / 11 SOURCED | GPU | yes (DERIVED) |
 | **STM32N6 side (ST model zoo, note e)** | | | | | | | | | | |
 | YOLO11n (node detector) | Ultralytics, ST zoo | COCO (zoo: person) | 256 | 4.0 | 2.62 MEASURED (note a) | 0.52 MEASURED (note a) | STM32N6570-DK, int8 | 26.39 SOURCED, checked | 656 / 2535.83 SOURCED, checked (unit not stated in the README; assumed KiB) | yes |
-| YOLOv8n | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | 3.19 at 256 MEASURED (80-class export) | 0.700 at 256 MEASURED (80-class export) | STM32N6570-DK, int8 | 16.33 / 23.83 / 29.93 / 54.67 SOURCED, checked | 270 / 624 / 758.31 / 2067.88 RAM; 2936.52 to 2972.00 flash SOURCED, checked | yes / yes / marginal / no |
+| YOLOv8n | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | 3.04 at 256 MEASURED | 0.647 at 256 MEASURED | STM32N6570-DK, int8 | 16.33 / 23.83 / 29.93 / 54.67 SOURCED, checked | 270 / 624 / 758.31 / 2067.88 RAM; 2936.52 to 2972.00 flash SOURCED, checked | yes / yes / marginal / no |
 | YOLO26n | ST zoo | COCO person | 256 | 4.0 | 2.42 MEASURED | 0.417 MEASURED | STM32N6570-DK, int8 | 20.99 SOURCED | 722 / 2341 SOURCED | yes |
 | ST YOLOX-nano d033_w025 | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | 0.92 MEASURED | 0.110 / 0.196 / 0.307 at 192 / 256 / 320 MEASURED | STM32N6570-DK, int8 | 6.63 / 9.42 / 13.29 / 21.30 SOURCED, checked | 333 / 624 / 1125 / 2676.12 RAM; 877.66 to 904.03 flash SOURCED, checked | yes (all) |
 | ST YOLOX-nano d050_w040 | ST zoo | COCO person | 256 | 4.0 | 2.51 MEASURED | 0.509 MEASURED | STM32N6570-DK, int8 | 20.12 SOURCED, checked | 833 / 2414.64 SOURCED, checked | yes |
@@ -101,7 +101,7 @@ Notes:
   node thresholds set to at most Autoware's 0.46 false positives per image, 0.37 to 0.46 reached, on the evaluation frames): pedestrian recall
   Autoware YOLOX-s+ 960 px 0.67; YOLO11n int8 256 px 0.25 with one node per camera (4.0 px/deg) to 0.48 with 3 nodes
   per camera (11.9 px/deg); ST YOLOX-nano d033 int8 256 px 0.18 to 0.39, at 320 px with 3 nodes 0.46. Autoware minus
-  YOLO11n at 3 nodes: +0.19 (95 % scene-bootstrap interval 0.12 to 0.23). Both node models are COCO-person models
+  YOLO11n at 3 nodes: +0.19 (95 % scene-bootstrap interval 0.12 to 0.23). ST YOLOX-nano is a COCO-person model, YOLO11n the COCO 80-class model with its person output; both
   run in onnxruntime, not fine-tuned and not run on the board; the YOLO11n is M03's own int8 quantisation, not ST's
   person-only export of note a. Autoware's model also ran in onnxruntime (FP32 on the CPU), not as the deployed
   TensorRT int8 engine (delta not measured). Thresholds chosen on the evaluation frames (interim plan item P5).
