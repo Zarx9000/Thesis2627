@@ -1,4 +1,4 @@
-"""Excel workbook of the STM32N6 vs Autoware detector comparison: three tables, each with a chart.
+"""Excel workbook of the STM32N6 vs Autoware detector comparison: one overview table and three charts.
 
 Purpose : the preliminary comparison as a spreadsheet (size, latency, pedestrian recall), with a separate
           "Source" and "How it was obtained" column. The Jetson rows are left out on purpose.
@@ -77,7 +77,7 @@ def write_table(ws, headers, rows, widths):
         for cell in line:
             cell.alignment = Alignment(wrap_text=True, vertical="top")
     for i, width in enumerate(widths):
-        ws.column_dimensions["ABCDEFGHIJ"[i]].width = width
+        ws.column_dimensions["ABCDEFGHIJKLM"[i]].width = width
 
 
 def bar_chart(ws, title, axis_title, label_col, value_cols, n_rows, anchor, number_format):
@@ -177,6 +177,57 @@ ws.append([])
 ws.append(["Not yet profiled: ST YOLOX-nano d033 at 192 and 320, ST YOLOX-nano d050, YOLOv8n."])
 bar_chart(ws, "Compute per frame", "GMACs", 1, [4], len(size), "A10", "0.00")
 
+# First sheet: everything in one table, built from the three tables below it.
+ws = wb.create_sheet("Overview", 0)
+lat = {r[0]: r for r in latency}
+rec = {r[0]: r for r in recall}
+siz = {r[0]: r for r in size}
+# (model, input, size row, latency row, recall row); None = that quantity is missing for this model
+keys = [
+    ("Autoware YOLOX-s+ (default, det + seg)", "960 x 960", "Autoware YOLOX-s+ 960, det + seg",
+     "Autoware YOLOX-s+ 960, RTX 3060 (end to end)", "Autoware YOLOX-s+ 960 (full image)"),
+    ("Autoware YOLOX-s+ (detection part only)", "960 x 960", "Autoware YOLOX-s+ 960, detection part", None, None),
+    ("Autoware YOLOX-tiny", "960 x 608", "Autoware YOLOX-tiny 960 x 608", None, None),
+    ("ST YOLOX-nano d033", "192 x 192", None, "ST YOLOX-nano d033 192, STM32N6", "ST YOLOX-nano d033 192"),
+    ("ST YOLOX-nano d033", "256 x 256", "ST YOLOX-nano d033 256", "ST YOLOX-nano d033 256, STM32N6",
+     "ST YOLOX-nano d033 256"),
+    ("ST YOLOX-nano d033", "320 x 320", None, "ST YOLOX-nano d033 320, STM32N6", "ST YOLOX-nano d033 320"),
+    ("ST YOLOX-nano d050", "256 x 256", None, "ST YOLOX-nano d050 256, STM32N6", None),
+    ("YOLOv8n", "256 x 256", None, "YOLOv8n 256, STM32N6", None),
+    ("YOLO11n", "256 x 256", "YOLO11n 256", "YOLO11n 256, STM32N6", "YOLO11n 256"),
+]
+overview = []
+for model, px, s, l, c in keys:
+    classes = siz[s][1] if s else "1, person (COCO)"
+    params, gmacs, size_source = (siz[s][2], siz[s][3], siz[s][4]) if s else ("not yet profiled",) * 2 + ("",)
+    device, ms, ms_source = (lat[l][1], lat[l][2], lat[l][3]) if l else ("", "not measured", "")
+    if c is None:
+        one, three, recall_source = "not yet measured", "not yet measured", ""
+    elif rec[c][1] is not None:      # Autoware: full image, no node layout
+        one, three, recall_source = rec[c][1], "not applicable", rec[c][4]
+    else:
+        one, three, recall_source = rec[c][2], rec[c][3], rec[c][4]
+    if model.startswith("Autoware") and c is None:
+        three = "not applicable"
+    if "detection part" in model:    # the recall in the default row comes from this part of the network
+        one = "see default row"
+    how = [f"{name}: {table[key][column]}." for name, table, key, column in
+           (("Size", siz, s, 5), ("Latency", lat, l, 4), ("Recall", rec, c, 5)) if key]
+    overview.append([model, px, classes, params, gmacs, size_source, device, ms, ms_source, one, three,
+                     recall_source, "\n".join(how)])
+write_table(ws, ["Model", "Input (px)", "Classes (training data)", "Params (M)", "GMACs per frame", "Size source",
+                 "Device, precision", "Latency (ms)", "Latency source", "Recall, 1 node per camera (Autoware: full image)",
+                 "Recall, 3 nodes per camera", "Recall source", "How it was obtained"], overview,
+            [26, 11, 18, 11, 11, 10, 18, 11, 11, 14, 14, 10, 62])
+ws.append([])
+for note in ("Latency budget: 33.3 ms per frame (assumed target of 30 fps).",
+             "Recall: pedestrians 0 to 50 m, nuScenes mini, 2,424 camera images, IoU 0.3, visibility 2 or higher. "
+             "Node thresholds allow at most Autoware's 0.46 false positives per image, chosen on the same frames. "
+             "Not measured on the board.",
+             "[1] see the References sheet."):
+    ws.append([note])
+wb.active = 0
+
 ws = wb.create_sheet("References")
 ws.column_dimensions["A"].width = 110
 ws.append(['[1] STMicroelectronics, "STM32 model zoo," GitHub, commit 1423c78, Apr. 2026. [Online]. Available: '
@@ -189,7 +240,7 @@ for sheet in wb.worksheets:
     sheet.sheet_properties.pageSetUpPr.fitToPage = True
 
 wb.save(OUT)
-for name, table in (("latency", latency), ("recall", recall), ("size", size)):
+for name, table in (("overview", overview), ("latency", latency), ("recall", recall), ("size", size)):
     print(name)
     for r in table:
         print("  ", r[:4])
