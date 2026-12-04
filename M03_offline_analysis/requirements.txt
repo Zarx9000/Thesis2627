@@ -9,6 +9,7 @@ pandas
 scipy
 matplotlib
 pyyaml
+openpyxl     # model_comparison/scripts/make_excel.py
 opencv-python
 onnxruntime
 transformers   # SegFormer-B0 node masks (fusion/edge_seg.py)

@@ -3,6 +3,12 @@
 Dated log of the many-nodes study, newest first. Results up to 2026-11-16 and the full text of the longer entries
 below: [`PROGRESS_ARCHIVE.md`](PROGRESS_ARCHIVE.md). Write-up of the results: [`report.md`](report.md).
 
+## 2026-12-04: model comparison as an Excel workbook
+
+`model_comparison/scripts/make_excel.py` writes `results/model_comparison.xlsx` (three tables with charts; Jetson
+rows left out). `model_comparison.md`, its CSV and the Table 1 figure still contain the Jetson rows.
+Detail: [`model_comparison/README.md`](model_comparison/README.md).
+
 ## Current phase (updated 2026-11-30)
 
 Interim milestone: first draft of the interim report to the supervisors due Thu 17 Dec 07:00 (plan, task board and
