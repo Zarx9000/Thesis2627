@@ -51,10 +51,10 @@ note i.
 | YOLOX-tiny | TIER IV [10] | TIER IV data | 960 x 608 | 14.9 | 5.02 / 5.03 SOURCED (slide 49 / 38) | 10.75 / 10.85 DERIVED (21.5 / 21.7 GFLOPS SOURCED, slide 49 / 38) | Jetson AGX Xavier GPU, int8 / fp16 | 6.74 / 11 SOURCED | GPU | yes (DERIVED) |
 | **STM32N6 side (ST model zoo, note e)** | | | | | | | | | | |
 | YOLO11n (node detector) | Ultralytics, ST zoo | COCO (zoo: person) | 256 | 4.0 | 2.62 MEASURED (note a) | 0.52 MEASURED (note a) | STM32N6570-DK, int8 | 26.39 SOURCED, checked | 656 / 2535.83 SOURCED, checked (unit not stated in the README; assumed KiB) | yes |
-| YOLOv8n | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | not profiled | not profiled | STM32N6570-DK, int8 | 16.33 / 23.83 / 29.93 / 54.67 SOURCED, checked | 270 / 624 / 758.31 / 2067.88 RAM; 2936.52 to 2972.00 flash SOURCED, checked | yes / yes / marginal / no |
-| YOLO26n | ST zoo | COCO person | 256 | 4.0 | not profiled | not profiled | STM32N6570-DK, int8 | 20.99 SOURCED | 722 / 2341 SOURCED | yes |
-| ST YOLOX-nano d033_w025 | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | 0.92 MEASURED at 256 | 0.196 MEASURED at 256 | STM32N6570-DK, int8 | 6.63 / 9.42 / 13.29 / 21.30 SOURCED, checked | 333 / 624 / 1125 / 2676.12 RAM; 877.66 to 904.03 flash SOURCED, checked | yes (all) |
-| ST YOLOX-nano d050_w040 | ST zoo | COCO person | 256 | 4.0 | not profiled | not profiled | STM32N6570-DK, int8 | 20.12 SOURCED, checked | 833 / 2414.64 SOURCED, checked | yes |
+| YOLOv8n | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | 3.19 at 256 MEASURED (80-class export) | 0.700 at 256 MEASURED (80-class export) | STM32N6570-DK, int8 | 16.33 / 23.83 / 29.93 / 54.67 SOURCED, checked | 270 / 624 / 758.31 / 2067.88 RAM; 2936.52 to 2972.00 flash SOURCED, checked | yes / yes / marginal / no |
+| YOLO26n | ST zoo | COCO person | 256 | 4.0 | 2.42 MEASURED | 0.417 MEASURED | STM32N6570-DK, int8 | 20.99 SOURCED | 722 / 2341 SOURCED | yes |
+| ST YOLOX-nano d033_w025 | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | 0.92 MEASURED | 0.110 / 0.196 / 0.307 at 192 / 256 / 320 MEASURED | STM32N6570-DK, int8 | 6.63 / 9.42 / 13.29 / 21.30 SOURCED, checked | 333 / 624 / 1125 / 2676.12 RAM; 877.66 to 904.03 flash SOURCED, checked | yes (all) |
+| ST YOLOX-nano d050_w040 | ST zoo | COCO person | 256 | 4.0 | 2.51 MEASURED | 0.509 MEASURED | STM32N6570-DK, int8 | 20.12 SOURCED, checked | 833 / 2414.64 SOURCED, checked | yes |
 | ST YOLO-LC v1 | ST zoo | COCO person | 192 / 224 / 256 | 3.0 / 3.5 / 4.0 | not profiled | not profiled | STM32N6570-DK, int8 | 1.90 / 2.26 / 2.90 SOURCED | not extracted | yes |
 
 Notes:

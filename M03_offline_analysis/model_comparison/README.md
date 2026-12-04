@@ -47,6 +47,12 @@ python M03_offline_analysis/model_comparison/scripts/onnx_profile.py \
 
 The YOLO11n counter check uses the same command with `--size 640`.
 
+Profiles added on 2026-12-04 (`onnx_profile.py`, rows in `results/onnx_profile.csv`): the `st_yoloxn_d033_w025`
+192 / 256 / 320 `qdq_int8.onnx` files (M06 `data/models/st_zoo/`); in `models/downloaded/zoo_2026-12-04/` the
+`st_yoloxn_d050_w040_256_qdq_int8.onnx` (zoo commit 1423c78, sha256 equal to its LFS pointer) and
+`yolo26_256_qdq_int8_od_coco-person-st.onnx` (stm32-hotspot/ultralytics, main, sha256 8e319775...); and an
+Ultralytics `yolov8n.onnx` export in `../data/weights/`, profiled with `--size 256`.
+
 Board runs (needs the three git-ignored `models/downloaded/st_yoloxn_*_int8.tflite` from the ST zoo, commit 1423c78):
 
 ```

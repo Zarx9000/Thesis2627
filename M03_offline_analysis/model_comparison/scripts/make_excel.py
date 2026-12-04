@@ -186,21 +186,27 @@ bar_chart(ws, "Pedestrian recall, 0 to 50 m", "recall", 1, [2, 3, 4], len(recall
 ws = wb.create_sheet("Model size")
 graph = "Counted from the ONNX graph with onnx_profile.py"
 size = []
+qdq = graph + ", ST's int8 QDQ export"
+person = "1, person (COCO)"
+mixed = "size: 80 classes (COCO); latency: person only"
 for label, classes, r, how in (
         ("Autoware YOLOX-s+ 960, det + seg", "8 detection + 16 segmentation (TIER IV)", aw, graph),
         ("Autoware YOLOX-s+ 960, detection part", "8 (TIER IV)",
          row("autoware", "YOLOX-s+ opt (detection part only)", "960"), graph + ", backbone and detection head"),
         ("Autoware YOLOX-tiny 960 x 608", "not checked", row("autoware", "YOLOX-tiny", "960x608"), graph),
-        ("YOLO11n 256", "size: 80 classes (COCO); latency: person only", row("n6", "YOLO11n", "256"),
-         graph + ", 80-class Ultralytics export"),
-        ("ST YOLOX-nano d033 256", "1, person (COCO)", row("n6", "ST YOLOX-nano d033", "256"),
-         graph + ", ST's W4A8 export")):
+        ("ST YOLOX-nano d033 192", person, row("n6", "ST YOLOX-nano d033", "192"), qdq),
+        ("ST YOLOX-nano d033 256", person, row("n6", "ST YOLOX-nano d033", "256"), graph + ", ST's W4A8 export"),
+        ("ST YOLOX-nano d033 320", person, row("n6", "ST YOLOX-nano d033", "320"), qdq),
+        ("ST YOLOX-nano d050 256", person, row("n6", "ST YOLOX-nano d050", "256"), qdq),
+        ("YOLO26n 256", person, row("n6", "YOLO26n", "256"), graph + ", ST's person-only int8 export"),
+        ("YOLOv8n 256", mixed, row("n6", "YOLOv8n", "256"), graph + ", 80-class Ultralytics export"),
+        ("YOLO11n 256", mixed, row("n6", "YOLO11n", "256"), graph + ", 80-class Ultralytics export")):
     size.append([label, classes, float(r["params_M"]), float(r["gmacs"]), "Measured", how])
 write_table(ws, ["Model", "Classes (training data)", "Params (M)", "GMACs per frame", "Source",
                  "How it was obtained"], size, [40, 40, 12, 16, 12, 70])
 ws.append([])
-ws.append(["Not yet profiled: st_yoloxn_d033_w025 at 192 and 320, st_yoloxn_d050_w040, yolo26n, yolov8n."])
-bar_chart(ws, "Compute per frame", "GMACs", 1, [4], len(size), "A10", "0.00")
+ws.append(["Counts are graph counts of Conv, ConvTranspose, MatMul and Gemm, not measurements on the board."])
+bar_chart(ws, "Compute per frame", "GMACs", 1, [4], len(size), "A15", "0.00")
 
 # First sheet: size and latency in one table. Recall is a separate test and stays on its own sheet.
 ws = wb.create_sheet("Overview", 0)
@@ -212,12 +218,12 @@ keys = [
      "Autoware YOLOX-s+ 960, RTX 3060 (end to end)"),
     ("Autoware YOLOX-s+ (detection part only)", "960 x 960", "Autoware YOLOX-s+ 960, detection part", None),
     ("Autoware YOLOX-tiny", "960 x 608", "Autoware YOLOX-tiny 960 x 608", None),
-    ("ST YOLOX-nano d033", "192 x 192", None, "ST YOLOX-nano d033 192, STM32N6"),
+    ("ST YOLOX-nano d033", "192 x 192", "ST YOLOX-nano d033 192", "ST YOLOX-nano d033 192, STM32N6"),
     ("ST YOLOX-nano d033", "256 x 256", "ST YOLOX-nano d033 256", "ST YOLOX-nano d033 256, STM32N6"),
-    ("ST YOLOX-nano d033", "320 x 320", None, "ST YOLOX-nano d033 320, STM32N6"),
-    ("ST YOLOX-nano d050", "256 x 256", None, "ST YOLOX-nano d050 256, STM32N6"),
-    ("YOLO26n", "256 x 256", None, "YOLO26n 256, STM32N6"),
-    ("YOLOv8n", "256 x 256", None, "YOLOv8n 256, STM32N6"),
+    ("ST YOLOX-nano d033", "320 x 320", "ST YOLOX-nano d033 320", "ST YOLOX-nano d033 320, STM32N6"),
+    ("ST YOLOX-nano d050", "256 x 256", "ST YOLOX-nano d050 256", "ST YOLOX-nano d050 256, STM32N6"),
+    ("YOLO26n", "256 x 256", "YOLO26n 256", "YOLO26n 256, STM32N6"),
+    ("YOLOv8n", "256 x 256", "YOLOv8n 256", "YOLOv8n 256, STM32N6"),
     ("YOLO11n", "256 x 256", "YOLO11n 256", "YOLO11n 256, STM32N6"),
 ]
 overview = []
@@ -235,8 +241,8 @@ ws.append([])
 for note in ("Latency budget: 33.3 ms per frame (assumed target of 30 fps).",
              "Autoware and STM32N6 latencies differ in scope and are not directly comparable.",
              "The STM32N6 is a candidate node device; the node MCU/MPU is not chosen.",
-             "yolov11n: params and GMACs from the 80-class Ultralytics export, latency from ST's person-only file, "
-             "recall from an own quantisation.",
+             "yolov8n and yolov11n: params and GMACs from the 80-class Ultralytics export, latency from ST's person-only "
+             "file. yolov11n recall is from an own quantisation.",
              "Pedestrian recall is a separate test: see the Pedestrian recall sheet.",
              "[1] see the References sheet."):
     ws.append([note])

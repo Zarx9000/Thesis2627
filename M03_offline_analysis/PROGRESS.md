@@ -3,6 +3,12 @@
 Dated log of the many-nodes study, newest first. Results up to 2026-11-16 and the full text of the longer entries
 below: [`PROGRESS_ARCHIVE.md`](PROGRESS_ARCHIVE.md). Write-up of the results: [`report.md`](report.md).
 
+## 2026-12-04: params and GMACs of the remaining node models
+
+MEASURED graph counts: st_yoloxn_d033_w025 0.110 / 0.307 GMACs at 192 / 320 px, d050_w040 256 0.509, yolo26n 256
+0.417 (2.42 M), yolov8n 256 0.700 (3.19 M, 80-class export). The d033 256 int8 file repeats the earlier 0.196.
+Detail: [`model_comparison/README.md`](model_comparison/README.md).
+
 ## 2026-12-04: model comparison as an Excel workbook
 
 `model_comparison/scripts/make_excel.py` writes `results/model_comparison.xlsx` (three tables with charts; Jetson
