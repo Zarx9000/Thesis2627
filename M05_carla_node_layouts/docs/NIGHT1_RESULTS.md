@@ -27,6 +27,12 @@ the S2 and SFP episodes were rescored. Raw detections and renders were unchanged
   nodes), so wide-node misses reset the count between Cb's 10 Hz crop frames. Scored at its own crop rate, Cb trails C
   by a median 2.2 m (worst 13.0 m). Tier 2's Cb collisions likewise come mostly from the AEB tracker (ego-frame
   association without ego-motion compensation). See `carla_checks/runs/night1/multicrop_rate_check.md`.
+- **Note 2026-12-04 (clocks):** the ranges in this table are correct (taken from the pose at the same frame). The
+  times in `metrics.json` (`first_confirm_t`, `first_physical_visibility_t`, `vis_latency_s`) are on each arm's own
+  simulation clock: `gt.jsonl` t minus `poses.jsonl` t at the same frame is 3.43 to 4.18 s and differs by up to
+  0.58 s between the arms of one cell (MEASURED). Compare times between arms only after subtracting that offset.
+  `render_scenario_video.py` does not, so its arm panels are out of step with each other and its top view
+  (pose looked up with a camera-clock time) runs about 3.6 s ahead.
 
 ## 2. Redundancy, Tier 1 rescored with the unit that detects the target most often removed
 
@@ -76,6 +82,31 @@ Avoidance: REF 2/3, C90 2/3, C 3/3, Cb 2/3. CarlaNCAP reports 65.6 % vehicle-onl
 - **The cyclist cells (S2) end in a collision for every arm.** The cyclist crosses in 1.9 s (nearside), too fast
   for the AEB at 50 km/h.
 - 2 seeds only, so these are indications.
+- **Correction 2026-12-04: the Tier 2 outcomes above are not valid evidence for or against any arm.** Checked
+  what triggered each brake command (MEASURED: `run_aeb.py` brake_command event in `aeb/<cell>/<arm>/tracks.jsonl`,
+  converted to world coordinates with `poses.jsonl` at that tick; distance from the triggering track to the true
+  target, seed 0 / seed 1):
+
+  | Cell | REF | C | C90 |
+  |---|---|---|---|
+  | S1 occluded adult | 1.3 / 0.1 m | 10.5 / 9.5 m | 10.5 / 9.5 m |
+  | S1 occluded child | 13.4 / 1.1 m | 11.2 / 8.8 m | 10.4 / 8.8 m |
+  | S1E pedestrian | 13.4 / 13.7 m | 11.4 / 11.9 m | 11.4 / 11.9 m |
+  | SFP far-side pedestrian | 0.2 / 0.2 m | 0.3 / 0.0 m | 0.3 / 0.0 m |
+  | S2 cyclist nearside | 5.7 / 5.9 m | 6.3 / 6.1 m | 6.3 / 6.1 m |
+  | S2 cyclist farside | 3.7 / 5.2 m | 4.7 / 7.8 m | 4.7 / 7.8 m |
+  | S10 stationary car | 1.7 / 0.2 m | 1.6 / 0.4 m | 1.6 / 0.4 m |
+
+  Every C and C90 brake in the S1 cells came 0.1 to 0.6 s before the pedestrian started walking, from a track 2.3 to
+  3.9 m right of the lane centre (the row of parked vehicles) with a logged lateral speed of 1.2 to 4.1 m/s, which the
+  A8 crossing prediction put into the corridor. So "C90 avoided all 4" came from false triggers, and the reading
+  "the low and side-mounted nodes see around and under the parked van earlier" is not supported (Tier 1 confirms the
+  S1 pedestrian within 0.5 m for REF, C and C90). Every S1E stop is a false trigger too. Only SFP and S10 were braked
+  on the target (within 1.7 m). The L3 replication cells show the same pattern (20 / 40 km/h: 7 of the 8 stops from tracks
+  6.5 to 13.6 m away; 60 km/h: C's stop from a track 6.0 m away), so the L3 avoidance counts are not valid either.
+  Next: find why static objects get a lateral speed (ego-frame association without motion compensation, ranging
+  from the box bottom), fix `run_aeb.py`, rerun Tier 2. Videos with the triggering track marked:
+  `carla_checks/make_week8_media.py`.
 
 ## 4. Central compute and data rate (B4)
 
