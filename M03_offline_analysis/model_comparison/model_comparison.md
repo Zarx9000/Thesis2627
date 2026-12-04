@@ -76,8 +76,9 @@ Notes:
   1423c78 (ST Edge AI Core 4.0.0); the rows used are saved verbatim in
   [`results/yolov11n_readme_excerpt_1423c78.md`](results/yolov11n_readme_excerpt_1423c78.md),
   [`results/yolov8n_readme_excerpt_1423c78.md`](results/yolov8n_readme_excerpt_1423c78.md) and
-  [`results/st_yoloxn_readme_excerpt_1423c78.md`](results/st_yoloxn_readme_excerpt_1423c78.md). YOLO26n and YOLO-LC
-  come via the research note [8] and are not checked yet; the message does not depend on them. A different YOLOv8n
+  [`results/st_yoloxn_readme_excerpt_1423c78.md`](results/st_yoloxn_readme_excerpt_1423c78.md). YOLO26n was checked on
+  2026-12-04 ([`results/yolo26n_readme_excerpt_1423c78.md`](results/yolo26n_readme_excerpt_1423c78.md)); YOLO-LC
+  comes via the research note [8] and is not checked yet; the message does not depend on it. A different YOLOv8n
   256 px figure (35.6 ms, from a search summary, `../research_notes/Smart camera node research gaps/mcu_npu_camera_nodes.md`)
   is not in the README at this commit, which gives 23.83 ms. Cut from this table because they do not fit and add
   nothing to the message (still in `model_comparison.csv`): ST YOLOX-nano d100_w025 480 px, ST YOLOD v2 Tiny, SSD
@@ -180,8 +181,8 @@ FLOPs); one model checked. YOLOX-nano was profiled from ST's W4A8 QDQ export of 
     (accessed Nov. 29, 2026).
 [4] STMicroelectronics, "STM32 model zoo," `object_detection/{yolov8n, yolov11n, yolo26n, st_yoloxn, st_yololcv1}/README.md`,
     GitHub, commit 1423c78, Apr. 21, 2026. [Online]. Available: https://github.com/STMicroelectronics/stm32ai-modelzoo
-    (`yolov11n`, `yolov8n` and `st_yoloxn` READMEs checked Nov. 29, 2026, excerpts in `results/`; `yolo26n` and
-    `st_yololcv1` values transcribed Nov. 2026 via [8], to re-check).
+    (`yolov11n`, `yolov8n` and `st_yoloxn` READMEs checked Nov. 29, 2026, excerpts in `results/`; `yolo26n` checked
+    Dec. 4, 2026; `st_yololcv1` values transcribed Nov. 2026 via [8], to re-check).
 [5] STMicroelectronics, "STM32N657 product page" (Neural-ART NPU, 600 GOPS, 288 MAC/cycle, up to 1 GHz). [Online].
     Available: https://www.st.com/en/microcontrollers-microprocessors/stm32n657i0.html (accessed Nov. 2026, read via a
     search snippet; exact access date not recorded; to verify against datasheet DS14791 Rev 1).

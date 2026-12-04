@@ -137,7 +137,8 @@ ws.title = "Latency"
 aw = row("autoware", "YOLOX-s+ opt seg16cls", "960")
 latency = [["Autoware YOLOX-s+ 960, RTX 3060 (end to end)", "RTX 3060 Laptop, TensorRT int8",
             float(aw["latency_ms"]), 33.3, "Measured",
-            "nuScenes replay, 6 cameras sharing the GPU; end to end, not network only"]]
+            "nuScenes replay (scene-0061, about 11.5 Hz per camera), 6 cameras sharing the GPU; from image capture to 2D "
+            "detections, not network only"]]
 zoo_how = "ST model zoo benchmark, network only [1]"
 latency.append(["ST YOLOX-nano d033 192, STM32N6", "STM32N6570-DK NPU, int8",
                 float(row("n6", "ST YOLOX-nano d033", "192")["latency_ms"]), 33.3, "Sourced [1]", zoo_how])
@@ -162,19 +163,24 @@ bar_chart(ws, "Latency per frame (Autoware: end to end; STM32N6: network only)",
 ws = wb.create_sheet("Pedestrian recall")
 emu = "onnxruntime int8 emulation on a laptop, not fine-tuned"
 recall = [["Autoware YOLOX-s+ 960 (full image)", autoware_recall(), None, None, "Measured",
-           "onnxruntime FP32 on a laptop, score above 0.35"]]
+           "onnxruntime FP32 on a laptop, score above 0.35; not the deployed TensorRT int8 engine (difference not measured)"]]
 for px in (192, 256, 320):
     recall.append([f"ST YOLOX-nano d033 {px}", None, node_recall("ST YOLOX-nano", px, "n1"),
                    node_recall("ST YOLOX-nano", px, "n3_o50"), "Measured", emu + ", ST's export"])
 recall.append(["YOLO11n 256", None, node_recall("YOLO11n", 256, "n1"), node_recall("YOLO11n", 256, "n3_o50"),
-               "Measured", emu + ", own quantisation"])
+               "Measured", emu + ", own quantisation of the Ultralytics model (not the ST file behind the latency)"])
 write_table(ws, ["Model", "Autoware, full image", "1 node per camera", "3 nodes per camera", "Source",
                  "How it was obtained"], recall, [36, 20, 18, 20, 12, 70])
 ws.append([])
 ws.append(["nuScenes mini, 2,424 camera images, IoU 0.3, visibility 2 or higher, pedestrians 0 to 50 m. Node "
            "thresholds allow at most Autoware's 0.46 false positives per image, chosen on the same frames. Not "
            "measured on the board."])
-bar_chart(ws, "Pedestrian recall, 0 to 50 m", "recall", 1, [2, 3, 4], len(recall), "A11", "0.00")
+for note in ("Nodes are emulated as tiles cut from the nuScenes camera images (3 nodes: 50 % overlap, boxes merged "
+             "centrally).",
+             "Pilot result: 9 scenes with labelled pedestrians, wide intervals (Autoware minus YOLO11n at 3 nodes: "
+             "+0.19, 95 % interval 0.12 to 0.23)."):
+    ws.append([note])
+bar_chart(ws, "Pedestrian recall, 0 to 50 m", "recall", 1, [2, 3, 4], len(recall), "A15", "0.00")
 
 # Sheet 3: model size
 ws = wb.create_sheet("Model size")
@@ -185,7 +191,8 @@ for label, classes, r, how in (
         ("Autoware YOLOX-s+ 960, detection part", "8 (TIER IV)",
          row("autoware", "YOLOX-s+ opt (detection part only)", "960"), graph + ", backbone and detection head"),
         ("Autoware YOLOX-tiny 960 x 608", "not checked", row("autoware", "YOLOX-tiny", "960x608"), graph),
-        ("YOLO11n 256", "1, person (COCO)", row("n6", "YOLO11n", "256"), graph + ", 80-class Ultralytics export"),
+        ("YOLO11n 256", "size: 80 classes (COCO); latency: person only", row("n6", "YOLO11n", "256"),
+         graph + ", 80-class Ultralytics export"),
         ("ST YOLOX-nano d033 256", "1, person (COCO)", row("n6", "ST YOLOX-nano d033", "256"),
          graph + ", ST's W4A8 export")):
     size.append([label, classes, float(r["params_M"]), float(r["gmacs"]), "Measured", how])
@@ -226,6 +233,10 @@ write_table(ws, ["Model", "Input (px)", "Classes (training data)", "Params (M)",
             [38, 11, 22, 12, 12, 11, 22, 12, 12, 70])
 ws.append([])
 for note in ("Latency budget: 33.3 ms per frame (assumed target of 30 fps).",
+             "Autoware and STM32N6 latencies differ in scope and are not directly comparable.",
+             "The STM32N6 is a candidate node device; the node MCU/MPU is not chosen.",
+             "yolov11n: params and GMACs from the 80-class Ultralytics export, latency from ST's person-only file, "
+             "recall from an own quantisation.",
              "Pedestrian recall is a separate test: see the Pedestrian recall sheet.",
              "[1] see the References sheet."):
     ws.append([note])
@@ -233,7 +244,7 @@ wb.active = 0
 
 ws = wb.create_sheet("References")
 ws.column_dimensions["A"].width = 110
-ws.append(['[1] STMicroelectronics, "STM32 model zoo," GitHub, commit 1423c78, Apr. 2026. [Online]. Available: '
+ws.append(['[1] STMicroelectronics, "STM32 model zoo," GitHub, commit 1423c78, Apr. 2026, object_detection/{st_yoloxn, yolo26n, yolov8n, yolov11n}/README.md (accessed Nov. 29, 2026; yolo26n Dec. 4, 2026). [Online]. Available: '
            "https://github.com/STMicroelectronics/stm32ai-modelzoo"])
 ws["A1"].alignment = Alignment(wrap_text=True)
 
