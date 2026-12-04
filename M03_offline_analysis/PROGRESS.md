@@ -7,7 +7,8 @@ below: [`PROGRESS_ARCHIVE.md`](PROGRESS_ARCHIVE.md). Write-up of the results: [`
 
 MEASURED graph counts: st_yoloxn_d033_w025 0.110 / 0.307 GMACs at 192 / 320 px, d050_w040 256 0.509, yolo26n 256
 0.417 (2.42 M), yolov8n 256 0.647 (3.04 M, person-only file; 80-class export 0.700). The workbook
-holds person-only size and latency; yolov11n size is left out (no person-only ONNX found). The d033 256 int8 file repeats the earlier 0.196.
+holds person-only size and latency; yolov11n person-only: 2.58 M, 0.506 GMACs, counted from ST's `.tflite` with
+the new `model_comparison/scripts/tflite_profile.py`. The d033 256 int8 file repeats the earlier 0.196.
 Detail: [`model_comparison/README.md`](model_comparison/README.md).
 
 ## 2026-12-04: model comparison as an Excel workbook

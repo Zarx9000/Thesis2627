@@ -50,7 +50,7 @@ note i.
 | same | | | 960 x 960 | 14.9 | | | Jetson AGX Xavier DLA, int8 | 31.17 SOURCED | DLA | yes (DERIVED) |
 | YOLOX-tiny | TIER IV [10] | TIER IV data | 960 x 608 | 14.9 | 5.02 / 5.03 SOURCED (slide 49 / 38) | 10.75 / 10.85 DERIVED (21.5 / 21.7 GFLOPS SOURCED, slide 49 / 38) | Jetson AGX Xavier GPU, int8 / fp16 | 6.74 / 11 SOURCED | GPU | yes (DERIVED) |
 | **STM32N6 side (ST model zoo, note e)** | | | | | | | | | | |
-| YOLO11n (node detector) | Ultralytics, ST zoo | COCO (zoo: person) | 256 | 4.0 | 2.62 MEASURED (note a) | 0.52 MEASURED (note a) | STM32N6570-DK, int8 | 26.39 SOURCED, checked | 656 / 2535.83 SOURCED, checked (unit not stated in the README; assumed KiB) | yes |
+| YOLO11n (node detector) | Ultralytics, ST zoo | COCO (zoo: person) | 256 | 4.0 | 2.58 MEASURED (note a) | 0.506 MEASURED (note a) | STM32N6570-DK, int8 | 26.39 SOURCED, checked | 656 / 2535.83 SOURCED, checked (unit not stated in the README; assumed KiB) | yes |
 | YOLOv8n | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | 3.04 at 256 MEASURED | 0.647 at 256 MEASURED | STM32N6570-DK, int8 | 16.33 / 23.83 / 29.93 / 54.67 SOURCED, checked | 270 / 624 / 758.31 / 2067.88 RAM; 2936.52 to 2972.00 flash SOURCED, checked | yes / yes / marginal / no |
 | YOLO26n | ST zoo | COCO person | 256 | 4.0 | 2.42 MEASURED | 0.417 MEASURED | STM32N6570-DK, int8 | 20.99 SOURCED | 722 / 2341 SOURCED | yes |
 | ST YOLOX-nano d033_w025 | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | 0.92 MEASURED | 0.110 / 0.196 / 0.307 at 192 / 256 / 320 MEASURED | STM32N6570-DK, int8 | 6.63 / 9.42 / 13.29 / 21.30 SOURCED, checked | 333 / 624 / 1125 / 2676.12 RAM; 877.66 to 904.03 flash SOURCED, checked | yes (all) |
@@ -59,8 +59,9 @@ note i.
 
 Notes:
 
-- (a) YOLO11n params and MACs are MEASURED on the Ultralytics COCO-80 `yolo11n.onnx`; the 26.39 ms is SOURCED for ST's
-  person-only export, whose head is slightly smaller. The row combines two different exports.
+- (a) YOLO11n params and MACs in the table are MEASURED (2026-12-04, `scripts/tflite_profile.py`) on ST's person-only
+  `.tflite`, the file behind the 26.39 ms. The message and conclusions use 0.52 GMACs, counted on the Ultralytics
+  COCO-80 `yolo11n.onnx` (2.62 M params), about 3 % higher.
 - (b) The Autoware 27 ms is end to end in the M02 replay pipeline [6] (about 11.5 Hz per camera, 6 INT8 engines on one
   RTX 3060 Laptop GPU): it contains more than the network (decompression, pre- and post-processing, transport between
   nodes), while every N6 row is network only. The two are therefore not ranked against each other.

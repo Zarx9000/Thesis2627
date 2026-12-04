@@ -10,6 +10,7 @@ scipy
 matplotlib
 pyyaml
 openpyxl     # model_comparison/scripts/make_excel.py
+tflite       # model_comparison/scripts/tflite_profile.py (file parser only, not TensorFlow)
 opencv-python
 onnxruntime
 transformers   # SegFormer-B0 node masks (fusion/edge_seg.py)

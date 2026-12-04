@@ -199,7 +199,9 @@ for label, classes, r, how in (
         ("ST YOLOX-nano d033 320", person, row("n6", "ST YOLOX-nano d033", "320"), qdq),
         ("ST YOLOX-nano d050 256", person, row("n6", "ST YOLOX-nano d050", "256"), qdq),
         ("YOLO26n 256", person, row("n6", "YOLO26n", "256"), graph + ", ST's person-only int8 export"),
-        ("YOLOv8n 256", person, row("n6", "YOLOv8n", "256"), graph + ", ST's person-only int8 export")):
+        ("YOLOv8n 256", person, row("n6", "YOLOv8n", "256"), graph + ", ST's person-only int8 export"),
+        ("YOLO11n 256", person, row("n6", "YOLO11n", "256"),
+         "Counted from ST's person-only TFLite file with tflite_profile.py (same counting rule)")):
     size.append([label, classes, float(r["params_M"]), float(r["gmacs"]), "Measured", how])
 write_table(ws, ["Model", "Classes (training data)", "Params (M)", "GMACs per frame", "Source",
                  "How it was obtained"], size, [40, 40, 12, 16, 12, 70])
@@ -223,7 +225,7 @@ keys = [
     ("ST YOLOX-nano d050", "256 x 256", "ST YOLOX-nano d050 256", "ST YOLOX-nano d050 256, STM32N6"),
     ("YOLO26n", "256 x 256", "YOLO26n 256", "YOLO26n 256, STM32N6"),
     ("YOLOv8n", "256 x 256", "YOLOv8n 256", "YOLOv8n 256, STM32N6"),
-    ("YOLO11n", "256 x 256", None, "YOLO11n 256, STM32N6"),
+    ("YOLO11n", "256 x 256", "YOLO11n 256", "YOLO11n 256, STM32N6"),
 ]
 overview = []
 for model, px, s, l in keys:
@@ -232,9 +234,6 @@ for model, px, s, l in keys:
     device, ms, ms_source = (lat[l][1], lat[l][2], lat[l][3]) if l else ("", "not measured", "")
     how = [f"{name}: {table[key][column]}." for name, table, key, column in
            (("Size", siz, s, 5), ("Latency", lat, l, 4)) if key]
-    if model == "YOLO11n":
-        params = gmacs = "not available"
-        how.insert(0, "Size: no person-only ONNX file found to count; the 80-class counts are left out.")
     overview.append([model, px, classes, params, gmacs, size_source, device, ms, ms_source, "\n".join(how)])
 write_table(ws, ["Model", "Input (px)", "Classes (training data)", "Params (M)", "GMACs per frame", "Size source",
                  "Device, precision", "Latency (ms)", "Latency source", "How it was obtained"], overview,

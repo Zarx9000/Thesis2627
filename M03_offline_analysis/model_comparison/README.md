@@ -15,6 +15,7 @@ The STM32N6 is a candidate node device (promotor's request), not the chosen node
 | `model_comparison.md` | formatted table, conclusion bullets, IEEE references (draft) |
 | `scripts/onnx_profile.py` | params and MACs from an ONNX graph, split per output branch (e.g. detection vs segmentation head) |
 | `scripts/make_figures.py` | Table 1 and the GMACs-vs-latency chart as PNG and PDF in `figures/`, from `model_comparison.csv` and `results/onnx_profile.csv` |
+| `scripts/tflite_profile.py` | params and MACs of a `.tflite` model, same counting rule as `onnx_profile.py` (needs the `tflite` package); its MACs equal the ONNX counts on four ST models (2026-12-04), params 1 to 3.5 % lower |
 | `scripts/make_excel.py` | `results/model_comparison.xlsx`: an overview table of size and latency, then latency, pedestrian recall (kept separate) and model size with a chart each, without the Jetson rows (author's choice 2026-12-04: Japanese company slides) |
 | `scripts/ort_cpu_timing.py` | Autoware's YOLOX and CenterPoint (and two small detectors) timed on the CPU with onnxruntime; writes `results/ort_cpu_timing.csv` |
 | `results/autoware_cuda_packages_2026-11-29.txt` | Autoware Universe packages that declare a CUDA / TensorRT dependency, with the search command |

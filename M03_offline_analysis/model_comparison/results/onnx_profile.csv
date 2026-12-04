@@ -62,3 +62,4 @@ date,model,input_hw,branch,params_M,GMACs,label
 2026-12-04,yolov8n.onnx,256x256,TOTAL,3.1939,0.7,MEASURED (ONNX graph count)
 2026-12-04,yolov8_256_qdq_int8_od_coco-person.onnx,256x256,output0,3.0386,0.6466,MEASURED (ONNX graph count)
 2026-12-04,yolov8_256_qdq_int8_od_coco-person.onnx,256x256,TOTAL,3.0386,0.6466,MEASURED (ONNX graph count)
+2026-12-04,yolo11n_256_quant_pc_uf_od_coco-person-st.tflite,256x256,TOTAL,2.5823,0.5056,MEASURED (TFLite graph count)
