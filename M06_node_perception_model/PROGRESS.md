@@ -12,6 +12,20 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
+### 2026-12-05: can the int8 node models run on the GPU instead? (check, no code kept)
+
+Throwaway test outside the repository (separate venv on D:, `onnxruntime-gpu`, ST YOLOX-nano 256 px `qdq_int8.onnx`,
+CUDA and cuDNN DLLs borrowed from the M03 PyTorch 2.14 cu126 install; driver 595.97, MEASURED):
+- onnxruntime-gpu 1.31.1 (PyPI, built for CUDA 13) does not find `cudart64_13.dll` and silently falls back to the CPU
+  (session providers CPU only, identical outputs and speed): a run would look like a GPU run but is not.
+- onnxruntime-gpu 1.23.2 (CUDA 12) runs on the CUDA EP (warning: `nvrtc64_120_0.dll` missing, not fatal), 18 ms vs
+  60 ms per batch of 16 tiles, but the objectness scores differ from the CPU by up to 0.29 on real tiles (16 tiles of
+  one CAM_FRONT image): the CPU EP runs integer kernels (QLinearConv), the CUDA EP runs the QDQ graph with float
+  convolutions, so it is a different int8 emulation, not the same model faster.
+- Reading: keep the int8 runs on the CPU (closer to integer NPU arithmetic, and the cached results stay valid); the
+  CPU runs take 11 to 18 min, so speed is no reason to switch. TensorRT int8 (real int8 on the GPU) not tried: needs
+  the TensorRT libraries.
+
 ### 2026-12-05: example frames with detections (pictures for the weekly update)
 
 New: `zoo/example_frames.py` (cache only, no model run, CPU about 20 s). Five figures in `figures/examples_*.png` (the fifth, added the same day, `examples_tilings.png`, draws the four node layouts), frames
