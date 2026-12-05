@@ -12,6 +12,28 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
+### 2026-12-05: is Autoware's lead training or size? Two more full-image detectors
+
+New: `baseline/reference_detectors.py` (runner) and `baseline/reference_detectors_analyse.py`. Same images, labels and
+matching as step 1; equal-FP rule of step 2 (threshold on the evaluation frames, P5); 0 to 50 m; 95 % scene
+bootstrap (MEASURED; `results/reference_detectors*.csv`, `figures/reference_detectors.png`). Recall at YOLOX-s+'s FP
+rate (pedestrians 0.46, vehicles 1.85 FP per image):
+- Autoware YOLOX-s+ (automotive, 14.8 M params): pedestrians 0.67, vehicles 0.88.
+- Autoware YOLOX-tiny (automotive, 5.2 M, 960 x 608): 0.61 / 0.85; difference to YOLOX-s+ +0.05 (-0.03 to 0.15) /
+  +0.03 (-0.01 to 0.07).
+- YOLO11x (COCO, 57.0 M, 1280 px): 0.69 / 0.88; difference -0.02 (-0.08 to 0.03) / -0.00 (-0.02 to 0.01).
+- YOLO11n (COCO, 2.6 M, 1280 px): 0.58 / 0.78; difference +0.08 (0.02 to 0.13) / +0.10 (0.04 to 0.18).
+- Reading: a large COCO model matches Autoware's automotive-trained YOLOX-s+ on these frames, and the small
+  automotive model is not clearly better than the small COCO model (0.61 vs 0.58 pedestrians, 0.85 vs 0.78 vehicles,
+  differences not tested pairwise). On nuScenes mini, model size explains Autoware's lead at least as well as
+  automotive training; this weakens "a large part of the gap can be recovered by training on automotive data" (it is
+  not excluded: fine-tuning on nuScenes itself is a different, in-domain test). YOLO11x also sees 1280 px against
+  960 px. Not equal compute: YOLO11x is about 4x YOLOX-s+'s parameters.
+- Checks: YOLOX-s+ rows reproduce step 1 (0.666 / 0.881); YOLOX-tiny input BGR 0 to 255 (`--tiny-check 20`: person
+  17/20, vehicle 36/39; scaled to 0 to 1: nothing); box caps never reached (at most 76 boxes per image for tiny, 67
+  for YOLO). Code review (medium): image-count check, per-model VRAM, equal-FP edge cases fixed; YOLOX-tiny's NMS is
+  redone in Python (per class, IoU 0.3, max 100), not TensorRT's plugin.
+
 ### 2026-12-05: Autoware reference figure and the reasons for the evaluation choices
 
 New: `baseline/autoware_reference_figure.py` (`figures/baseline_autoware_reference.png`,

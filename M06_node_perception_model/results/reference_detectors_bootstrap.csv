@@ -1,0 +1,15 @@
+quantity,value,ci95_low,ci95_high,group,scenes
+recall Autoware YOLOX-s+,0.6660,0.5729,0.7705,person,9
+recall Autoware YOLOX-tiny,0.6145,0.4362,0.7572,person,9
+recall YOLO11x (COCO),0.6872,0.6057,0.7913,person,9
+recall YOLO11n (COCO),0.5826,0.4767,0.7150,person,9
+difference Autoware YOLOX-s+ minus Autoware YOLOX-tiny,0.0515,-0.0319,0.1483,person,9
+difference Autoware YOLOX-s+ minus YOLO11x (COCO),-0.0212,-0.0782,0.0282,person,9
+difference Autoware YOLOX-s+ minus YOLO11n (COCO),0.0834,0.0181,0.1265,person,9
+recall Autoware YOLOX-s+,0.8806,0.8382,0.9189,vehicle,10
+recall Autoware YOLOX-tiny,0.8483,0.7925,0.9043,vehicle,10
+recall YOLO11x (COCO),0.8833,0.8538,0.9107,vehicle,10
+recall YOLO11n (COCO),0.7830,0.6740,0.8607,vehicle,10
+difference Autoware YOLOX-s+ minus Autoware YOLOX-tiny,0.0323,-0.0122,0.0715,vehicle,10
+difference Autoware YOLOX-s+ minus YOLO11x (COCO),-0.0027,-0.0211,0.0112,vehicle,10
+difference Autoware YOLOX-s+ minus YOLO11n (COCO),0.0976,0.0364,0.1838,vehicle,10
