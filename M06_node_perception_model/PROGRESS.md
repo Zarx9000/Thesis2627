@@ -26,7 +26,8 @@ pedestrians / vehicles: primary (IoU 0.3, visibility >= 2) 0.67 / 0.88; IoU 0.5 
   the level is over all cameras, not per image.
 - 0 to 50 m: the nuScenes detection benchmark range is 50 m for vehicles and 40 m for pedestrians (devkit, SOURCED),
   so 50 m is the benchmark range for vehicles and stricter than it for pedestrians; beyond 50 m the pedestrian bins
-  are small (300 and 93 labels). The figure still shows 50 to 100 m.
+  are small (300 and 93 labels). The figure shows only the benchmark ranges (author's choice, same day); pedestrian
+  recall 0 to 40 m 0.68 (0 to 50 m 0.67), vehicles 0 to 50 m 0.88; the CSV keeps all bins to 100 m.
 
 ### 2026-12-05: can the int8 node models run on the GPU instead? (check, no code kept)
 
