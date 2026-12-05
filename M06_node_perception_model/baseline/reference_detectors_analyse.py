@@ -41,7 +41,10 @@ GNAME = {0: "person", 1: "vehicle"}
 AWS, AWT, Y11X, Y11N = "Autoware YOLOX-s+", "Autoware YOLOX-tiny", "YOLO11x (COCO)", "YOLO11n (COCO)"
 DEFAULT = {AWS: (0.35, True), AWT: (0.3, True), Y11X: (0.25, False), Y11N: (0.25, False)}   # (thr, strictly above)
 SIZE = {AWS: "14.8 M params, 51 GMACs\n960 px", AWT: "5.2 M params, 10.7 GMACs\n960 x 608 px"}
-TRAINING = {AWS: "automotive (TIER IV)", AWT: "automotive (Autoware)", Y11X: "COCO", Y11N: "COCO"}
+# Training data per the Autoware model card (Hugging Face AutowareFoundation/tensorrt_yolox, read 2026-12-05): "T4
+# finetuned variants" have undocumented training data; nothing is stated for yolox-tiny. Both output Autoware's 8 classes.
+TRAINING = {AWS: "Autoware 8 classes, T4 fine-tuned\n(data not public)", AWT: "Autoware 8 classes\n(data not documented)",
+            Y11X: "COCO", Y11N: "COCO"}
 
 
 def autoware_group(df):

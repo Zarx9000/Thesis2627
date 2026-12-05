@@ -1,15 +1,19 @@
 group,detector,training,size,default_threshold,recall_default,fp_per_image_default,threshold_equal_fp,fp_per_image_equal_fp,recall_equal_fp,recall_equal_fp_0_40m
-person,Autoware YOLOX-s+,automotive (TIER IV),"14.8 M params, 51 GMACs
+person,Autoware YOLOX-s+,"Autoware 8 classes, T4 fine-tuned
+(data not public)","14.8 M params, 51 GMACs
 960 px",0.3500,0.6660,0.4596,0.3500,0.4596,0.6660,0.6844
-person,Autoware YOLOX-tiny,automotive (Autoware),"5.2 M params, 10.7 GMACs
+person,Autoware YOLOX-tiny,"Autoware 8 classes
+(data not documented)","5.2 M params, 10.7 GMACs
 960 x 608 px",0.3000,0.5563,0.2224,0.1695,0.4592,0.6145,0.6306
 person,YOLO11x (COCO),COCO,"57.0 M params
 1280 px",0.2500,0.6558,0.3420,0.1675,0.4596,0.6872,0.7218
 person,YOLO11n (COCO),COCO,"2.6 M params
 1280 px",0.2500,0.5105,0.2141,0.1217,0.4592,0.5826,0.6218
-vehicle,Autoware YOLOX-s+,automotive (TIER IV),"14.8 M params, 51 GMACs
+vehicle,Autoware YOLOX-s+,"Autoware 8 classes, T4 fine-tuned
+(data not public)","14.8 M params, 51 GMACs
 960 px",0.3500,0.8806,1.8523,0.3500,1.8523,0.8806,0.8865
-vehicle,Autoware YOLOX-tiny,automotive (Autoware),"5.2 M params, 10.7 GMACs
+vehicle,Autoware YOLOX-tiny,"Autoware 8 classes
+(data not documented)","5.2 M params, 10.7 GMACs
 960 x 608 px",0.3000,0.8033,1.1638,0.1361,1.8523,0.8483,0.8536
 vehicle,YOLO11x (COCO),COCO,"57.0 M params
 1280 px",0.2500,0.8664,1.3238,0.1514,1.8519,0.8833,0.8897

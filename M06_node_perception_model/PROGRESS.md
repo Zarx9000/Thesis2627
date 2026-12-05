@@ -18,13 +18,16 @@ New: `baseline/reference_detectors.py` (runner) and `baseline/reference_detector
 matching as step 1; equal-FP rule of step 2 (threshold on the evaluation frames, P5); 0 to 50 m; 95 % scene
 bootstrap (MEASURED; `results/reference_detectors*.csv`, `figures/reference_detectors.png`). Recall at YOLOX-s+'s FP
 rate (pedestrians 0.46, vehicles 1.85 FP per image):
-- Autoware YOLOX-s+ (automotive, 14.8 M params): pedestrians 0.67, vehicles 0.88.
-- Autoware YOLOX-tiny (automotive, 5.2 M, 960 x 608): 0.61 / 0.85; difference to YOLOX-s+ +0.05 (-0.03 to 0.15) /
+- Autoware YOLOX-s+ (Autoware 8 classes, T4 fine-tuned, 14.8 M params): pedestrians 0.67, vehicles 0.88.
+- Autoware YOLOX-tiny (Autoware 8 classes, training data not documented, 5.2 M, 960 x 608): 0.61 / 0.85; difference to YOLOX-s+ +0.05 (-0.03 to 0.15) /
   +0.03 (-0.01 to 0.07).
 - YOLO11x (COCO, 57.0 M, 1280 px): 0.69 / 0.88; difference -0.02 (-0.08 to 0.03) / -0.00 (-0.02 to 0.01).
 - YOLO11n (COCO, 2.6 M, 1280 px): 0.58 / 0.78; difference +0.08 (0.02 to 0.13) / +0.10 (0.04 to 0.18).
-- Reading: a large COCO model matches Autoware's automotive-trained YOLOX-s+ on these frames, and the small
-  automotive model is not clearly better than the small COCO model (0.61 vs 0.58 pedestrians, 0.85 vs 0.78 vehicles,
+- Training data (Autoware Hugging Face model card, read 2026-12-05): "training datasets ... of the T4 finetuned
+  variants are not publicly documented"; nothing is stated for yolox-tiny. "Automotive training" is therefore likely
+  for YOLOX-s+ (T4 = TIER IV fine-tuned, 8 Autoware classes) but not documented, and unknown for YOLOX-tiny.
+- Reading: a large COCO model matches Autoware's YOLOX-s+ on these frames, and Autoware's small model is not clearly
+  better than the small COCO model (0.61 vs 0.58 pedestrians, 0.85 vs 0.78 vehicles,
   differences not tested pairwise). On nuScenes mini, model size explains Autoware's lead at least as well as
   automotive training; this weakens "a large part of the gap can be recovered by training on automotive data" (it is
   not excluded: fine-tuning on nuScenes itself is a different, in-domain test). YOLO11x also sees 1280 px against
