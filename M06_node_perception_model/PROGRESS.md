@@ -12,6 +12,16 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
+### 2026-12-05: example frames with detections (pictures for the weekly update)
+
+New: `zoo/example_frames.py` (cache only, no model run, CPU about 20 s). Four figures in `figures/examples_*.png`, frames
+chosen by fixed rules (`results/examples_frames.csv`), operating points as in the results (recalls asserted against
+`zoo_summary.csv` and `probes_summary.csv`; YOLO11n n3_o50 0.4802 against 0.4796, the same small difference as in
+`zoo_pixel_height_gap.csv`): far pedestrians (image 82, Autoware 14 of 19 target persons, YOLO11n int8 n3_o50 8 of 19);
+1 node per camera (image 1709, Autoware 12 of 14 on the full image, 1 of 14 on the image shrunk to x0.16); ST
+YOLOX-nano n3_o50 at 0.25 vs 0.893 (image 82, 15 of 19 with 23 false positives vs 1 of 19 with 0); Autoware's truck
+box over a trailer (image 989). Single frames chosen to show each problem at its worst: illustrations, not evidence.
+
 ### 2026-12-01: FP budget, sensitivity to people outside the tiles
 
 New: `zoo/zoo_fp_budget_inview.py`. The node curve in `zoo_fp_budget.py` uses M03's selection rule, which checks

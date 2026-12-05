@@ -16,6 +16,7 @@ of nuScenes mini, against Autoware (step 1) on identical pixels. This is the "be
 | [`probes_nuscenes.py`](probes_nuscenes.py) | runner: `--autoware-tiles` runs Autoware's YOLOX-s+ on the 256 px node tiles at native size (3 x 3 mosaic on its 960 px input); `--y11n-fp32` runs YOLO11n FP32 on the same tiles (GPU, TF32 off); caches in `../data/zoo_cache/` | CPU 50 min / GPU about 3 min (MEASURED) |
 | [`probes_analyse.py`](probes_analyse.py) | analysis: splits the gap to Autoware per tiling into pixel information, network input, capacity and training, quantisation (paired scene bootstrap); writes `../results/probes_*.csv` | CPU, about 25 s (MEASURED) |
 | [`zoo_distance_test.py`](zoo_distance_test.py) | analysis: at equal pixel height, are far pedestrians detected less often? (A) Autoware at four image scales, one threshold, no tiles; (B) within one configuration, far half minus near half of each pixel bin, scene bootstrap; writes `../results/zoo_distance_test_*.csv` | CPU, about 11 s (MEASURED) |
+| [`example_frames.py`](example_frames.py) | pictures: example nuScenes frames with detections at the equal-FP operating points (far pedestrians Autoware vs 3-node YOLO11n; Autoware at 1 node per camera pixel scale; ST YOLOX-nano at 0.25 vs equal FP; Autoware's truck box over a trailer), each frame chosen by a fixed rule; asserts the recalls match `../results/zoo_summary.csv` and `probes_summary.csv`; writes `../figures/examples_*.png` and `../results/examples_frames.csv` | CPU, about 20 s (MEASURED) |
 
 ```
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_nuscenes.py --download
@@ -31,6 +32,7 @@ M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/zoo_
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/probes_nuscenes.py --y11n-fp32
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/probes_nuscenes.py --autoware-tiles   # not in parallel with the line above
 M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/probes_analyse.py
+M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/example_frames.py      # after zoo_analyse.py and probes_analyse.py
 ```
 
 Pre- and post-processing follow ST's zoo config and `stm32ai-modelzoo-services` (RGB, /255; YOLOv2-style decode with

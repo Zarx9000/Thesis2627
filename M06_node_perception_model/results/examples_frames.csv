@@ -1,0 +1,5 @@
+figure,img,sample,cam,rule,count
+examples_far_pedestrians.png,82,07175443e8444b8c8c4802fd004e33c1,CAM_BACK_RIGHT,"max target persons >= 20 m found by Autoware, missed by YOLO11n n3_o50",9
+examples_one_node_per_camera.png,1709,b6c420c3a5bd4a219b1cb82ee5ea0aa7,CAM_BACK,"max target persons found by Autoware full, missed at x0.16",11
+examples_threshold_tradeoff.png,82,07175443e8444b8c8c4802fd004e33c1,CAM_BACK_RIGHT,"frames with >= 5 target persons: max persons lost from 0.25 to the equal-FP threshold, then max FP at 0.25",14
+examples_trailer.png,989,6f114ec641f8426399b69e844c0dfd62,CAM_BACK,largest trailer label box with visibility >= 2,1
