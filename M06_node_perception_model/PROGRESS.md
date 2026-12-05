@@ -14,7 +14,7 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ### 2026-12-05: example frames with detections (pictures for the weekly update)
 
-New: `zoo/example_frames.py` (cache only, no model run, CPU about 20 s). Four figures in `figures/examples_*.png`, frames
+New: `zoo/example_frames.py` (cache only, no model run, CPU about 20 s). Five figures in `figures/examples_*.png` (the fifth, added the same day, `examples_tilings.png`, draws the four node layouts), frames
 chosen by fixed rules (`results/examples_frames.csv`), operating points as in the results (recalls asserted against
 `zoo_summary.csv` and `probes_summary.csv`; YOLO11n n3_o50 0.4802 against 0.4796, the same small difference as in
 `zoo_pixel_height_gap.csv`): far pedestrians (image 82, Autoware 14 of 19 target persons, YOLO11n int8 n3_o50 8 of 19);

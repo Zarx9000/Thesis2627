@@ -19,13 +19,14 @@ Purpose: pictures for the weekly update and slides, drawn from the existing dete
            3 examples_threshold_tradeoff.png: ST YOLOX-nano int8 (256 px, n3_o50) at score 0.25 vs at its
              equal-false-positive threshold (0.893), both after cross-tile NMS. Frame: among frames with >= 5 target
              persons, the largest drop in persons found between the two thresholds (ties: most false positives at 0.25).
+           5 examples_tilings.png: the four node layouts (n1, n2, n3_o50, t116) drawn on the frame of figure 2.
            4 examples_trailer.png: Autoware vehicle boxes (score > 0.35) on the trailer label with the largest box
              among trailer labels with visibility >= 2. Truck labels blue, trailer labels purple, Autoware boxes orange.
          Panels 1 to 3 are cropped to the region around the target persons of the frame (same crop in both panels).
 Inputs:  M06 data/baseline_cache/{gt.csv, autoware_dets.csv, autoware_dets_down_f0.160.csv, run_log.json};
          data/zoo_cache/{y11n_int8_dets.csv, st_yoloxn_dets.csv}; results/{zoo_summary.csv, probes_summary.csv};
          nuScenes mini images and tables (path from M03 common.py).
-Outputs: M06 figures/examples_*.png (4 files); results/examples_frames.csv (chosen frame per figure: image index,
+Outputs: M06 figures/examples_*.png (5 files); results/examples_frames.csv (chosen frame per figure: image index,
          sample token, camera, counts that the selection rule used).
 Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/zoo/example_frames.py   (CPU, about 1 min)
 """
@@ -266,6 +267,45 @@ def main():
            os.path.join(FIG, "examples_trailer.png"))
     rows.append(dict(figure="examples_trailer.png", img=i, sample=meta[i][0], cam=meta[i][1],
                      rule="largest trailer label box with visibility >= 2", count=1))
+
+    # 5: the node layouts (tilings) on the frame of figure 2
+    i = rows[1]["img"]
+    bgr, cy = frame(i)
+    cols = [(230, 200, 0), (0, 140, 255), (60, 190, 60), (200, 60, 170)]
+    panels = []
+    for til, sub in (("n1", "n1: 1 node per camera, whole view (4.0 px/deg)"),
+                     ("n2", "n2: 3 nodes per camera, half the view each, 50 % overlap (7.9 px/deg)"),
+                     ("n3_o50", "n3_o50: 5 nodes per camera, a third of the view each, 50 % overlap (11.9 px/deg)"),
+                     ("t116", "t116: 12 narrow nodes per camera, 256 px native, 52 % overlap (24.8 px/deg)")):
+        img = bgr.copy()
+        rects = [(0.0, 0.0, 1600.0)] if til == "n1" else tile_rects(til, 1600, 900, cy)
+        for k, (x0, y0, w) in enumerate(rects):
+            hgt = 900 if til == "n1" else w
+            d = 6 * (k % 2)                                     # small inset so overlapping edges stay visible
+            cv2.rectangle(img, (int(x0) + d + 3, int(y0) + d + 3), (int(x0 + w) - d - 3, int(y0 + hgt) - d - 3),
+                          cols[k % len(cols)], 6)
+        panels.append((img, sub))
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(2, 2, figsize=(15, 10.5))
+    for ax, (img, sub) in zip(axes.ravel(), panels):
+        ax.imshow(img[..., ::-1])
+        ax.set_title(sub, fontsize=11)
+        ax.axis("off")
+    fig.suptitle("Node layouts emulated on one nuScenes camera image (each square becomes a 256 x 256 px node input)",
+                 fontsize=13)
+    fig.text(0.01, 0.005, textwrap.fill("Tiles are square crops of the 1600 x 900 image, spread evenly across it, 25 % of the tile "
+             "above the horizon row (M03 tile_rects); n1 is the whole image resized to 256 x 144 and padded. "
+             f"Overlap and px/deg DERIVED. Image {i}, {meta[i][1]}. Source: M06 zoo/example_frames.py", 180),
+             fontsize=8, color="0.4")
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.92, bottom=0.05, wspace=0.03, hspace=0.12)
+    path = os.path.join(FIG, "examples_tilings.png")
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+    print("wrote", path)
+    rows.append(dict(figure="examples_tilings.png", img=i, sample=meta[i][0], cam=meta[i][1],
+                     rule="same frame as examples_one_node_per_camera.png", count=0))
 
     pd.DataFrame(rows).to_csv(os.path.join(RES, "examples_frames.csv"), index=False)
     print("wrote", os.path.join(RES, "examples_frames.csv"))
