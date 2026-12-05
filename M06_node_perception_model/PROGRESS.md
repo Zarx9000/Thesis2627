@@ -12,6 +12,22 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
+### 2026-12-05: Autoware reference figure and the reasons for the evaluation choices
+
+New: `baseline/autoware_reference_figure.py` (`figures/baseline_autoware_reference.png`,
+`results/baseline_reference_variants.csv`): Autoware alone, recall per distance bin 0 to 100 m, MEASURED. 0 to 50 m
+pedestrians / vehicles: primary (IoU 0.3, visibility >= 2) 0.67 / 0.88; IoU 0.5 0.50 / 0.86; all visibilities
+0.53 / 0.73. Reasons for the choices (inherited from M03, written down here):
+- IoU 0.3: the labels are projected 3D cuboids, looser than the object (M03 report 4.2); the loss at IoU 0.5 falls
+  almost entirely on pedestrians (thin objects in loose boxes). The nuScenes benchmark itself uses no IoU but a 2 m
+  centre distance on the ground plane (devkit `detection_cvpr_2019.json`, SOURCED).
+- Visibility >= 2 (at least 40 % visible; nuScenes bins 0-40, 40-60, 60-80, 80-100 %, computed over all 6 cameras,
+  devkit `schema_nuscenes.md`, SOURCED): mostly hidden objects are not a fair target for any camera detector; caveat:
+  the level is over all cameras, not per image.
+- 0 to 50 m: the nuScenes detection benchmark range is 50 m for vehicles and 40 m for pedestrians (devkit, SOURCED),
+  so 50 m is the benchmark range for vehicles and stricter than it for pedestrians; beyond 50 m the pedestrian bins
+  are small (300 and 93 labels). The figure still shows 50 to 100 m.
+
 ### 2026-12-05: can the int8 node models run on the GPU instead? (check, no code kept)
 
 Throwaway test outside the repository (separate venv on D:, `onnxruntime-gpu`, ST YOLOX-nano 256 px `qdq_int8.onnx`,

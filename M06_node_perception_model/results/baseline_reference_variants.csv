@@ -1,0 +1,49 @@
+group,setting,dist_bin,n,recall
+person,"IoU 0.3, visibility >= 40 % (used)","(0, 10]",583,0.8010
+person,"IoU 0.3, visibility >= 40 % (used)","(10, 20]",1158,0.7280
+person,"IoU 0.3, visibility >= 40 % (used)","(20, 30]",936,0.6154
+person,"IoU 0.3, visibility >= 40 % (used)","(30, 40]",504,0.5774
+person,"IoU 0.3, visibility >= 40 % (used)","(40, 50]",355,0.5014
+person,"IoU 0.3, visibility >= 40 % (used)","(50, 70]",300,0.2933
+person,"IoU 0.3, visibility >= 40 % (used)","(70, 100]",93,0.4086
+person,"IoU 0.3, visibility >= 40 % (used)","(0, 50] all",3536,0.6660
+vehicle,"IoU 0.3, visibility >= 40 % (used)","(0, 10]",556,0.9658
+vehicle,"IoU 0.3, visibility >= 40 % (used)","(10, 20]",1438,0.8693
+vehicle,"IoU 0.3, visibility >= 40 % (used)","(20, 30]",1527,0.8867
+vehicle,"IoU 0.3, visibility >= 40 % (used)","(30, 40]",974,0.8665
+vehicle,"IoU 0.3, visibility >= 40 % (used)","(40, 50]",639,0.8388
+vehicle,"IoU 0.3, visibility >= 40 % (used)","(50, 70]",871,0.7796
+vehicle,"IoU 0.3, visibility >= 40 % (used)","(70, 100]",454,0.7885
+vehicle,"IoU 0.3, visibility >= 40 % (used)","(0, 50] all",5134,0.8806
+person,"IoU 0.5, visibility >= 40 %","(0, 10]",583,0.6295
+person,"IoU 0.5, visibility >= 40 %","(10, 20]",1158,0.5838
+person,"IoU 0.5, visibility >= 40 %","(20, 30]",936,0.4615
+person,"IoU 0.5, visibility >= 40 %","(30, 40]",504,0.4008
+person,"IoU 0.5, visibility >= 40 %","(40, 50]",355,0.2930
+person,"IoU 0.5, visibility >= 40 %","(50, 70]",300,0.1967
+person,"IoU 0.5, visibility >= 40 %","(70, 100]",93,0.3226
+person,"IoU 0.5, visibility >= 40 %","(0, 50] all",3536,0.5037
+vehicle,"IoU 0.5, visibility >= 40 %","(0, 10]",556,0.9658
+vehicle,"IoU 0.5, visibility >= 40 %","(10, 20]",1438,0.8567
+vehicle,"IoU 0.5, visibility >= 40 %","(20, 30]",1527,0.8677
+vehicle,"IoU 0.5, visibility >= 40 %","(30, 40]",974,0.8347
+vehicle,"IoU 0.5, visibility >= 40 %","(40, 50]",639,0.8075
+vehicle,"IoU 0.5, visibility >= 40 %","(50, 70]",871,0.7176
+vehicle,"IoU 0.5, visibility >= 40 %","(70, 100]",454,0.7093
+vehicle,"IoU 0.5, visibility >= 40 %","(0, 50] all",5134,0.8615
+person,"IoU 0.3, all visibilities","(0, 10]",641,0.7457
+person,"IoU 0.3, all visibilities","(10, 20]",1475,0.6346
+person,"IoU 0.3, all visibilities","(20, 30]",1453,0.4563
+person,"IoU 0.3, all visibilities","(30, 40]",817,0.4247
+person,"IoU 0.3, all visibilities","(40, 50]",529,0.3705
+person,"IoU 0.3, all visibilities","(50, 70]",499,0.2024
+person,"IoU 0.3, all visibilities","(70, 100]",126,0.3016
+person,"IoU 0.3, all visibilities","(0, 50] all",4915,0.5331
+vehicle,"IoU 0.3, all visibilities","(0, 10]",564,0.9574
+vehicle,"IoU 0.3, all visibilities","(10, 20]",1820,0.7637
+vehicle,"IoU 0.3, all visibilities","(20, 30]",2363,0.7232
+vehicle,"IoU 0.3, all visibilities","(30, 40]",1649,0.6659
+vehicle,"IoU 0.3, all visibilities","(40, 50]",1084,0.6661
+vehicle,"IoU 0.3, all visibilities","(50, 70]",1425,0.6533
+vehicle,"IoU 0.3, all visibilities","(70, 100]",667,0.6987
+vehicle,"IoU 0.3, all visibilities","(0, 50] all",7480,0.7298
