@@ -3,6 +3,13 @@
 Dated log of the many-nodes study, newest first. Results up to 2026-11-16 and the full text of the longer entries
 below: [`PROGRESS_ARCHIVE.md`](PROGRESS_ARCHIVE.md). Write-up of the results: [`report.md`](report.md).
 
+## 2026-12-06: node count of n3_o50 corrected in the model comparison
+
+`model_comparison/model_comparison.md` and the Excel workbook (`scripts/make_excel.py`, rebuilt) called the n3_o50
+tiling "3 nodes per camera". It is 5 nodes per camera, each seeing a third of the view with 50 % overlap (M03
+`TILINGS`: 1600 / 3 px wide, 5 tiles). Numbers unchanged (0.48, 0.46, +0.19); only the label. Found while checking
+the M06 weekly update, which uses 5.
+
 ## 2026-12-04: params and GMACs of the remaining node models
 
 MEASURED graph counts: st_yoloxn_d033_w025 0.110 / 0.307 GMACs at 192 / 320 px, d050_w040 256 0.509, yolo26n 256

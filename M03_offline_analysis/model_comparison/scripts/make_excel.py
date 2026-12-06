@@ -170,15 +170,15 @@ for px in (192, 256, 320):
 recall.append(["YOLO11n 256", None, node_recall("YOLO11n", 256, "n1"), node_recall("YOLO11n", 256, "n3_o50"),
                "COCO 80 classes (person output scored)", "Measured",
                emu + ", own quantisation of the Ultralytics model (not the ST file behind the latency)"])
-write_table(ws, ["Model", "Autoware, full image", "1 node per camera", "3 nodes per camera", "Trained on", "Source",
+write_table(ws, ["Model", "Autoware, full image", "1 node per camera", "5 nodes per camera", "Trained on", "Source",
                  "How it was obtained"], recall, [36, 20, 18, 20, 24, 12, 70])
 ws.append([])
 ws.append(["nuScenes mini, 2,424 camera images, IoU 0.3, visibility 2 or higher, pedestrians 0 to 50 m. Node "
            "thresholds allow at most Autoware's 0.46 false positives per image, chosen on the same frames. Not "
            "measured on the board."])
-for note in ("Nodes are emulated as tiles cut from the nuScenes camera images (3 nodes: 50 % overlap, boxes merged "
-             "centrally).",
-             "Pilot result: 9 scenes with labelled pedestrians, wide intervals (Autoware minus YOLO11n at 3 nodes: "
+for note in ("Nodes are emulated as tiles cut from the nuScenes camera images (5 nodes per camera, each a third of the "
+             "view, 50 % overlap, boxes merged centrally).",
+             "Pilot result: 9 scenes with labelled pedestrians, wide intervals (Autoware minus YOLO11n at 5 nodes: "
              "+0.19, 95 % interval 0.12 to 0.23)."):
     ws.append([note])
 bar_chart(ws, "Pedestrian recall, 0 to 50 m", "recall", 1, [2, 3, 4], len(recall), "A15", "0.00")

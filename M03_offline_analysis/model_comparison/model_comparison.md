@@ -100,9 +100,9 @@ Notes:
   Same-data test for pedestrians, done in M06 on 2026-11-30 (`../../M06_node_perception_model/PROGRESS.md`, steps 1
   and 2; MEASURED on nuScenes mini, 2,424 camera images, IoU 0.3 on projected 3D boxes, visibility >= 2, 0 to 50 m,
   node thresholds set to at most Autoware's 0.46 false positives per image, 0.37 to 0.46 reached, on the evaluation frames): pedestrian recall
-  Autoware YOLOX-s+ 960 px 0.67; YOLO11n int8 256 px 0.25 with one node per camera (4.0 px/deg) to 0.48 with 3 nodes
-  per camera (11.9 px/deg); ST YOLOX-nano d033 int8 256 px 0.18 to 0.39, at 320 px with 3 nodes 0.46. Autoware minus
-  YOLO11n at 3 nodes: +0.19 (95 % scene-bootstrap interval 0.12 to 0.23). ST YOLOX-nano is a COCO-person model, YOLO11n the COCO 80-class model with its person output; both
+  Autoware YOLOX-s+ 960 px 0.67; YOLO11n int8 256 px 0.25 with one node per camera (4.0 px/deg) to 0.48 with 5 nodes
+  per camera, each seeing a third of the view with 50 % overlap (n3_o50, 11.9 px/deg); ST YOLOX-nano d033 int8 256 px 0.18 to 0.39, at 320 px with 5 nodes 0.46. Autoware minus
+  YOLO11n at 5 nodes (n3_o50): +0.19 (95 % scene-bootstrap interval 0.12 to 0.23). ST YOLOX-nano is a COCO-person model, YOLO11n the COCO 80-class model with its person output; both
   run in onnxruntime, not fine-tuned and not run on the board; the YOLO11n is M03's own int8 quantisation, not ST's
   person-only export of note a. Autoware's model also ran in onnxruntime (FP32 on the CPU), not as the deployed
   TensorRT int8 engine (delta not measured). Thresholds chosen on the evaluation frames (interim plan item P5).
@@ -151,7 +151,7 @@ FLOPs); one model checked. YOLOX-nano was profiled from ST's W4A8 QDQ export of 
   zoo models detect 1 class, Autoware's 8; accuracy is compared for pedestrians only (note f). TIER IV's test used MAXN mode, about
   60 W nominal for Orin (SOURCED [10], not measured), with 8 cameras on one board; per-node power is not in this table.
 - Accuracy gap, pedestrians only (MEASURED, note f): Autoware 0.67 vs node models 0.25 to 0.48 at 256 px on the same
-  frames, without fine-tuning; Autoware minus YOLO11n at 3 nodes per camera +0.19 (0.12 to 0.23). This, not latency,
+  frames, without fine-tuning; Autoware minus YOLO11n at 5 nodes per camera (n3_o50) +0.19 (0.12 to 0.23). This, not latency,
   is the gap that semester 2 has to close.
 - Running Autoware's own weights on the N6 is out of scope (note c).
 - Reference caveat (interim plan test P4): the Autoware baseline is YOLOX at 960 px (14.9 px/deg), while the node tile
