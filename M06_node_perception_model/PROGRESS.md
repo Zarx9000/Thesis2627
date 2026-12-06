@@ -12,6 +12,14 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
+### 2026-12-06: node setups figure with all four layouts
+
+New: `baseline/node_setups_distance_figure.py` (`figures/node_setups_recall_vs_distance.png`,
+`results/node_setups_recall_vs_distance.csv`): the step 1 distance figure with n2 and n3_o50 added (it showed only
+n1 and t116, no reason recorded) and cut to the nuScenes benchmark ranges like the Autoware reference figure. Default
+thresholds (Autoware > 0.35, YOLO11n >= 0.25), not equal FP. The Autoware, YOLO11n 1280, n1 and t116 curves reproduce
+`baseline_recall_vs_distance.csv` (asserted). MEASURED, nuScenes mini.
+
 ### 2026-12-05: is Autoware's lead training or size? Two more full-image detectors
 
 New: `baseline/reference_detectors.py` (runner) and `baseline/reference_detectors_analyse.py`. Same images, labels and
