@@ -10,13 +10,15 @@ Purpose: zoo_pixel_height.py uses the downscaled Autoware runs (autoware_yolox_d
          reproduce results/zoo_pixel_height_gap.csv (autoware_downscaled).
 Inputs:  M06 data/baseline_cache/{gt.csv, run_log.json, autoware_dets.csv, autoware_dets_down_f*.csv};
          results/zoo_pixel_height_gap.csv (check).
-Outputs: M06 results/downscaled_by_group.csv (group, setup, factor, threshold, fp_per_image, recall; MEASURED).
+Outputs: M06 results/downscaled_by_group.csv (group, setup, factor, threshold, fp_per_image, recall; MEASURED);
+         figures/downscaled_by_group.png (bars per setup, plus the native-tile probe from results/probes_summary.csv).
 Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/baseline/downscaled_by_group.py
          CPU, under 1 min.
 """
 import json
 import os
 import sys
+import textwrap
 
 import pandas as pd
 
@@ -66,6 +68,41 @@ def main():
     print("pedestrian rows reproduce zoo_pixel_height_gap.csv")
     R.to_csv(os.path.join(STUDY, "results", "downscaled_by_group.csv"), index=False, float_format="%.4f")
     print(R.round(3).to_string(index=False))
+
+    # figure: grouped bars per setup, plus Autoware on the native 256 px n3_o50 tiles (probe, pedestrians only)
+    pr = pd.read_csv(os.path.join(STUDY, "results", "probes_summary.csv"))
+    tiles = float(pr[(pr.detector == "Autoware on 256 px tiles") & (pr.tiling == "n3_o50")].recall_0_50.iloc[0])
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    names = ["full image", "n3_o50\n(5 nodes per camera)", "n2\n(3 nodes per camera)", "n1\n(1 node per camera)"]
+    keys = ["full image", "n3_o50", "n2", "n1"]
+    x = np.array([0.0, 1.0, 2.6, 3.6])                                  # gap after n3_o50 for the tile bar
+    fig, ax = plt.subplots(figsize=(11, 5.5))
+    for off, (gname, col, lab) in zip((-0.2, 0.2), (("person", "#3aa35b", "pedestrians"),
+                                                    ("vehicle", "#2a7ab9", "vehicles"))):
+        v = [R[(R.group == gname) & (R.setup == k)].recall.iloc[0] for k in keys]
+        bars = ax.bar(x + off, v, 0.38, color=col, label=lab)
+        for b, val in zip(bars, v):
+            ax.text(b.get_x() + b.get_width() / 2, val + 0.015, f"{val * 100:.0f} %", ha="center", fontsize=10)
+    bx = 1.8
+    ax.bar(bx, tiles, 0.38, facecolor="white", edgecolor="#3aa35b", hatch="//", lw=1.5,
+           label="pedestrians, n3_o50 tiles at their own 256 px (no enlarging)")
+    ax.text(bx, tiles + 0.015, f"{tiles * 100:.0f} %", ha="center", fontsize=10)
+    ax.set_xticks(list(x) + [bx], names + ["n3_o50 tiles\nat 256 px"])
+    ax.set_ylim(0, 1.12)
+    ax.set_ylabel("recall 0 to 50 m (IoU 0.3, visibility >= 40 %)")
+    ax.set_title("Autoware with the pixel information of a node, at equal false positives (MEASURED)", fontsize=12)
+    ax.legend(loc="upper center", ncol=3, fontsize=9, frameon=False)
+    ax.grid(axis="y", alpha=0.3)
+    fig.text(0.01, 0.01, textwrap.fill("Image shrunk to the node's pixel scale (x0.48 / x0.32 / x0.16) and enlarged "
+             "again by Autoware's preprocessing; hatched: n3_o50 tiles fed at 256 px without enlarging (pedestrians "
+             "only). nuScenes mini. Source: M06 baseline/downscaled_by_group.py", 170), fontsize=7.5, color="0.4")
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    path = os.path.join(STUDY, "figures", "downscaled_by_group.png")
+    fig.savefig(path, dpi=130)
+    print("wrote", path)
 
 
 if __name__ == "__main__":
