@@ -1,0 +1,9 @@
+group,setup,factor,threshold,fp_per_image,recall
+person,full image,1.0000,0.3500,0.4596,0.6660
+person,n3_o50,0.4800,0.3441,0.4596,0.6657
+person,n2,0.3200,0.3420,0.4596,0.6462
+person,n1,0.1600,0.2698,0.4596,0.4748
+vehicle,full image,1.0000,0.3500,1.8523,0.8806
+vehicle,n3_o50,0.4800,0.3243,1.8523,0.8831
+vehicle,n2,0.3200,0.2907,1.8511,0.8859
+vehicle,n1,0.1600,0.1948,1.8519,0.8426

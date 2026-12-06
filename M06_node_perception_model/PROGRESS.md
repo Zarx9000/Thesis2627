@@ -12,6 +12,14 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
+### 2026-12-06: resolution test for vehicles too
+
+New: `baseline/downscaled_by_group.py` (`results/downscaled_by_group.csv`). The downscaled Autoware caches hold all
+classes, so the resolution test is now per group, at equal FP (MEASURED, recall 0 to 50 m, pedestrians / vehicles):
+full image 0.67 / 0.88, n3_o50 scale 0.67 / 0.88, n2 0.65 / 0.89, n1 0.47 / 0.84. Vehicles lose at most 4 points even
+at one node per camera; pedestrians lose 19 there. The native-tile probe (Autoware on 256 px tiles) stays pedestrian
+only (its cache stored persons only).
+
 ### 2026-12-06: node setups distance figure at equal false positives
 
 `baseline/node_setups_distance_figure.py` now uses the step 2 equal-FP rule for every curve (it used default
