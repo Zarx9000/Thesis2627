@@ -12,6 +12,12 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
+### 2026-12-06: gap chain chart
+
+New: `zoo/probes_chain_figure.py` (`figures/probes_chain_n3_o50.png`): the n3_o50 gap chain of 2026-11-30 as a
+staircase (66.6 -> 66.6 -> 61.3 -> 49.8 -> 48.0 %, steps 0 / 5 / 12 / 2 pp with their intervals); draws
+`probes_summary.csv` and `probes_chain.csv` only and asserts the two agree.
+
 ### 2026-12-06: resolution test for vehicles too
 
 New: `baseline/downscaled_by_group.py` (`results/downscaled_by_group.csv`). The downscaled Autoware caches hold all
