@@ -40,15 +40,15 @@ note i.
 | Model | Source | Trained on (classes) | Input px | px/deg, 1 node per camera (note g) | Params (M) | GMACs | Device / precision | Latency (ms) | RAM / weights flash (KiB) | Fits 33 ms? |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Autoware side** | | | | | | | | | | |
-| YOLOX-s+ opt seg16cls (default, det + seg) | Autoware `tensorrt_yolox` | TIER IV data (8 det, 16 seg) | 960 | 14.9 | 15.52 MEASURED | 60.60 MEASURED | RTX 3060 Laptop, TensorRT int8 | 27 MEASURED, end to end (note b) | GPU | n/a (scope differs) |
+| YOLOX-s+ opt seg16cls (default, det + seg) | Autoware `tensorrt_yolox` | Autoware's own data, not public (note k; 8 det, 16 seg) | 960 | 14.9 | 15.52 MEASURED | 60.60 MEASURED | RTX 3060 Laptop, TensorRT int8 | 27 MEASURED, end to end (note b) | GPU | n/a (scope differs) |
 | same, detection part only | | 8 classes | 960 | 14.9 | 14.82 MEASURED | 51.07 MEASURED | GPU, int8 | | | |
-| YOLOX-tiny | Autoware `tensorrt_yolox` | not checked (model card) | 960 x 608 | 14.9 | 5.21 MEASURED | 10.73 MEASURED | GPU, fp16 | | | |
+| YOLOX-tiny | Autoware `tensorrt_yolox` | not documented (note k; 8 classes) | 960 x 608 | 14.9 | 5.21 MEASURED | 10.73 MEASURED | GPU, fp16 | | | |
 | **Autoware detector on Jetson (TIER IV measurements, note j)** | | | | | | | | | | |
-| YOLOX-S+-Opt (detection; params and GMACs match the det part above, note j) | TIER IV [10] | TIER IV data | 960 x 960 | 14.9 | 14.8 SOURCED | 51.45 DERIVED (102.9 GFLOPS SOURCED) | Jetson AGX Orin GPU, int8 | 4.1 SOURCED, mapping to verify, network only ASSUMED (note j) | GPU | yes (DERIVED) |
+| YOLOX-S+-Opt (detection; params and GMACs match the det part above, note j) | TIER IV [10] | not public (note k) | 960 x 960 | 14.9 | 14.8 SOURCED | 51.45 DERIVED (102.9 GFLOPS SOURCED) | Jetson AGX Orin GPU, int8 | 4.1 SOURCED, mapping to verify, network only ASSUMED (note j) | GPU | yes (DERIVED) |
 | same | | | 960 x 960 | 14.9 | | | Jetson AGX Orin DLA, int8 | 11.69 SOURCED, mapping to verify, network only ASSUMED (note j) | DLA | yes (DERIVED) |
 | same | | | 960 x 960 | 14.9 | | | Jetson AGX Xavier GPU, int8 | 10.05 SOURCED | GPU | yes (DERIVED) |
 | same | | | 960 x 960 | 14.9 | | | Jetson AGX Xavier DLA, int8 | 31.17 SOURCED | DLA | yes (DERIVED) |
-| YOLOX-tiny | TIER IV [10] | TIER IV data | 960 x 608 | 14.9 | 5.02 / 5.03 SOURCED (slide 49 / 38) | 10.75 / 10.85 DERIVED (21.5 / 21.7 GFLOPS SOURCED, slide 49 / 38) | Jetson AGX Xavier GPU, int8 / fp16 | 6.74 / 11 SOURCED | GPU | yes (DERIVED) |
+| YOLOX-tiny | TIER IV [10] | not public (note k) | 960 x 608 | 14.9 | 5.02 / 5.03 SOURCED (slide 49 / 38) | 10.75 / 10.85 DERIVED (21.5 / 21.7 GFLOPS SOURCED, slide 49 / 38) | Jetson AGX Xavier GPU, int8 / fp16 | 6.74 / 11 SOURCED | GPU | yes (DERIVED) |
 | **STM32N6 side (ST model zoo, note e)** | | | | | | | | | | |
 | YOLO11n (node detector) | Ultralytics, ST zoo | COCO (zoo: person) | 256 | 4.0 | 2.58 MEASURED (note a) | 0.506 MEASURED (note a) | STM32N6570-DK, int8 | 26.39 SOURCED, checked | 656 / 2535.83 SOURCED, checked (unit not stated in the README; assumed KiB) | yes |
 | YOLOv8n | ST zoo | COCO person | 192 / 256 / 320 / 416 | 3.0 / 4.0 / 5.0 / 6.4 | 3.04 at 256 MEASURED | 0.647 at 256 MEASURED | STM32N6570-DK, int8 | 16.33 / 23.83 / 29.93 / 54.67 SOURCED, checked | 270 / 624 / 758.31 / 2067.88 RAM; 2936.52 to 2972.00 flash SOURCED, checked | yes / yes / marginal / no |
@@ -130,6 +130,10 @@ Notes:
   cameras on the GPU and 2 per DLA; whether they are per frame or per batch is not stated. YOLOX-tiny: slide 49 gives
   5.02 M params and 21.5 GFLOPS, slide 38 gives 5.03 M and 21.7 GFLOPS. Jetson Orin Nano / Orin NX: listed as Autoware-tested [11]; no latency for Autoware's detector found
   (searched 2026-11-30).
+- (k) Training data of the Autoware models: the model card says the training data of its TIER IV fine-tuned (T4)
+  variants is not publicly documented and states nothing for yolox-tiny [12] (read 2026-12-06). The default
+  model's file name contains T4, so training on TIER IV driving data is likely but not documented; earlier versions
+  of this table said "TIER IV data".
 
 Precision: the default Autoware model is configured as **int8** in TensorRT (`precision: "int8"`, Entropy
 calibration [1]), so the comparison is int8 NPU vs int8 GPU, not int8 vs FP16. Only YOLOX-tiny is configured as fp16
@@ -204,3 +208,6 @@ FLOPs); one model checked. YOLOX-nano was profiled from ST's W4A8 QDQ export of 
     Available: https://docs.autoware.org/main/reference-design/reference-hw/ad-computers/ (accessed Nov. 30, 2026;
     "Autoware Tested" = Y for Advantech AFE-R750 (AGX Orin), MIIVII APEX AD10 (AGX Orin), APEX ORIN NX, APEX ORIN NANO;
     the page names no recommended ECU).
+[12] Autoware Foundation, "tensorrt_yolox," Hugging Face model card. [Online]. Available:
+    https://huggingface.co/AutowareFoundation/tensorrt_yolox (accessed Dec. 5, 2026; "The training datasets,
+    schedules, and evaluation metrics of the T4 finetuned variants are not publicly documented").

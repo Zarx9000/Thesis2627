@@ -162,7 +162,7 @@ bar_chart(ws, "Latency per frame (Autoware: end to end; STM32N6: network only)",
 # Sheet 2: pedestrian recall
 ws = wb.create_sheet("Pedestrian recall")
 emu = "onnxruntime int8 emulation on a laptop, not fine-tuned"
-recall = [["Autoware YOLOX-s+ 960 (full image)", autoware_recall(), None, None, "TIER IV data, 8 classes", "Measured",
+recall = [["Autoware YOLOX-s+ 960 (full image)", autoware_recall(), None, None, "Autoware's own data (not public), 8 classes", "Measured",
            "onnxruntime FP32 on a laptop, score above 0.35; not the deployed TensorRT int8 engine (difference not measured)"]]
 for px in (192, 256, 320):
     recall.append([f"ST YOLOX-nano d033 {px}", None, node_recall("ST YOLOX-nano", px, "n1"),

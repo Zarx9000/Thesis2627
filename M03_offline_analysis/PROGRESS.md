@@ -9,6 +9,10 @@ below: [`PROGRESS_ARCHIVE.md`](PROGRESS_ARCHIVE.md). Write-up of the results: [`
 tiling "3 nodes per camera". It is 5 nodes per camera, each seeing a third of the view with 50 % overlap (M03
 `TILINGS`: 1600 / 3 px wide, 5 tiles). Numbers unchanged (0.48, 0.46, +0.19); only the label. Found while checking
 the M06 weekly update, which uses 5.
+Same day: the training data of the Autoware models is now "Autoware's own data, not public" (YOLOX-s+, the
+Jetson rows) and "not documented" (YOLOX-tiny) instead of "TIER IV data", with note k and reference [12] (Autoware's
+Hugging Face model card: training data of the T4 fine-tuned variants not publicly documented; nothing for yolox-tiny).
+Workbook rebuilt.
 
 ## 2026-12-04: params and GMACs of the remaining node models
 
