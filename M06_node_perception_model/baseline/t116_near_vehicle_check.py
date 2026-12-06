@@ -2,8 +2,10 @@
 """
 t116_near_vehicle_check.py -- why t116 misses near vehicles: do its nodes still put a box on part of the car?
 
-Purpose: t116 (12 narrow 256 px nodes per camera, YOLO11n int8 at score >= 0.25, as M03) finds only about 0.20 of the
-         vehicles at 0 to 10 m (visibility >= 2) while n1 finds 0.96. Hypothesis: these vehicles are larger than one
+Purpose: t116 (12 narrow 256 px nodes per camera, YOLO11n int8 at its equal-false-positive threshold, boxes after
+         cross-tile NMS, as node_setups_distance_figure.py) finds only 0.19 of the vehicles at 0 to 10 m
+         (visibility >= 2) while n1 finds 0.98 (MEASURED, results/node_setups_recall_vs_distance.csv).
+         Hypothesis: these vehicles are larger than one
          tile, so each node only sees a part and boxes that part; such a fragment box overlaps the full label by
          IoU < 0.3 and the vehicle counts as missed. Test, per vehicle at 0 to 10 m that t116 misses at IoU 0.3:
            - fragment: some t116 vehicle box lies mostly inside the label (intersection / box area >= 0.8) and covers
@@ -12,7 +14,8 @@ Purpose: t116 (12 narrow 256 px nodes per camera, YOLO11n int8 at score >= 0.25,
            - other: boxes touch the label but are not fragments.
          Also: share of these vehicles wider or taller than one t116 tile (256 image px, M03 tile_rects).
          The 0.8 and 0.1 cut-offs are ASSUMED.
-Inputs:  M03 data/emulation_cache/{gt.csv, preds.npy} via autoware_yolox_analyse.load() (read only).
+Inputs:  M06 data/baseline_cache/gt.csv; data/zoo_cache/y11n_int8_vehicle_dets.csv (node_vehicle_dets.py);
+         results/node_setups_equal_fp_thresholds.csv (node_setups_distance_figure.py, run it first).
 Outputs: M06 results/t116_near_vehicle_check.csv (one row per missed vehicle); printed summary.
 Usage:   M03_offline_analysis/.venv/Scripts/python.exe M06_node_perception_model/baseline/t116_near_vehicle_check.py
          CPU, a few seconds.
@@ -26,21 +29,32 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 STUDY = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from autoware_yolox_analyse import load, m03_hits                       # noqa: E402  (step 1)
-from nuscenes_detectors import DETECTORS, TILING_NAMES                  # noqa: E402  (M03)
+sys.path.insert(0, os.path.join(STUDY, "zoo"))
+from autoware_yolox_nuscenes import CACHE                               # noqa: E402  (step 1; sets M03 paths)
+from nuscenes_detectors import TILING_NAMES                             # noqa: E402  (M03)
+from zoo_analyse import cross_tile_nms, hits                            # noqa: E402  (step 2)
+from zoo_nuscenes import CACHE as ZOO_CACHE                             # noqa: E402
 
 TILE = 256.0
 IOA_MIN, COVER_MIN = 0.8, 0.1
 
 
 def main():
-    _, _, _, m3gt, m3 = load()
-    hit = m03_hits(m3gt, m3, "y11n_int8", "t116", 0.3)
-    sel = (m3gt.group == 1) & (m3gt.vis >= 2) & (m3gt.dist_m <= 10)
-    near = m3gt[sel].assign(hit=hit[sel.to_numpy()])
-    print(f"vehicles 0 to 10 m: {len(near)}, t116 recall {near.hit.mean():.3f}")
-    d = m3[(m3.det == DETECTORS.index("y11n_int8")) & (m3.til == TILING_NAMES.index("t116")) & (m3.group == 1)
-           & (m3.conf >= 0.25)]
+    gt = pd.read_csv(os.path.join(CACHE, "gt.csv"))
+    labels = gt[gt.group == 1].reset_index(drop=True)
+    T = pd.read_csv(os.path.join(STUDY, "results", "node_setups_equal_fp_thresholds.csv"))
+    thr = float(T[(T.group == "vehicle") & T.detector.str.startswith("t116")].threshold.iloc[0])
+    cache = os.path.join(ZOO_CACHE, "y11n_int8_vehicle_dets.csv")
+    if not np.isfinite(thr) or os.path.getmtime(cache) > os.path.getmtime(
+            os.path.join(STUDY, "results", "node_setups_equal_fp_thresholds.csv")):
+        raise SystemExit("threshold missing or older than the vehicle cache: run node_setups_distance_figure.py first")
+    v = pd.read_csv(cache)
+    d = cross_tile_nms(v[(v["size"] == 256) & (v.til == TILING_NAMES.index("t116"))])
+    d = d[d.score >= thr]
+    hit = hits(labels, d, 0.3)
+    sel = ((labels.vis >= 2) & (labels.dist_m <= 10)).to_numpy()
+    near = labels[sel].assign(hit=hit[sel])
+    print(f"t116 vehicle threshold {thr:.3f}; vehicles 0 to 10 m: {len(near)}, t116 recall {near.hit.mean():.3f}")
     dg = dict(tuple(d.groupby("img")))
     rows = []
     for _, g in near[~near.hit].iterrows():

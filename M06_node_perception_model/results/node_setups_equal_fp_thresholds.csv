@@ -1,0 +1,13 @@
+group,detector,threshold,fp_per_image
+person,Autoware YOLOX-s+ 960 px (full image),0.3500,0.4596
+person,YOLO11n 1280 px (full image),0.1217,0.4592
+person,n1: 1 node per camera (4.0 px/deg),0.0750,0.4105
+person,n2: 3 nodes per camera (7.9 px/deg),0.1140,0.4488
+person,n3_o50: 5 nodes per camera (11.9 px/deg),0.1570,0.4501
+person,t116: 12 nodes per camera (24.8 px/deg),0.3280,0.4517
+vehicle,Autoware YOLOX-s+ 960 px (full image),0.3500,1.8523
+vehicle,YOLO11n 1280 px (full image),0.1576,1.8502
+vehicle,n1: 1 node per camera (4.0 px/deg),0.0750,1.6976
+vehicle,n2: 3 nodes per camera (7.9 px/deg),0.1390,1.7933
+vehicle,n3_o50: 5 nodes per camera (11.9 px/deg),0.2430,1.7442
+vehicle,t116: 12 nodes per camera (24.8 px/deg),0.4670,1.7913

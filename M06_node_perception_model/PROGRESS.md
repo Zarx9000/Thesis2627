@@ -12,6 +12,20 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
+### 2026-12-06: node setups distance figure at equal false positives
+
+`baseline/node_setups_distance_figure.py` now uses the step 2 equal-FP rule for every curve (it used default
+thresholds), per group; for the vehicle panel the new runner `zoo/node_vehicle_dets.py` stores YOLO11n int8 vehicle
+boxes on the n1, n2, n3_o50 and t116 tiles down to 0.05 (7.6 min CPU). Recall 0 to 50 m, pedestrians / vehicles
+(MEASURED; thresholds and FP reached in `results/node_setups_equal_fp_thresholds.csv`): Autoware 0.67 / 0.88,
+YOLO11n full image 0.58 / 0.78, n1 0.25 / 0.70, n2 0.42 / 0.76, n3_o50 0.48 / 0.74, t116 0.45 / 0.53. t116 needs the
+strictest thresholds (0.33 / 0.47: 12 tiles share the per-image FP budget). n1 stays below the FP target (0.41 of
+0.46, 1.70 of 1.85), so its recall is a lower bound. Pedestrian node recalls reproduce step 2, full-image rows
+reproduce `reference_detectors.csv` (asserted). `baseline/t116_near_vehicle_check.py` redone at t116's equal-FP
+threshold: 453 of 556 near vehicles missed, all larger than a tile, 65 % with a fragment box (median IoU 0.19), 19 %
+other boxes, 17 % none. Code review (medium): edge cases, image-count and stale-threshold checks, FP range in the
+figure title.
+
 ### 2026-12-06: t116 near-vehicle dip checked on the detections
 
 New: `baseline/t116_near_vehicle_check.py` (`results/t116_near_vehicle_check.csv`). Vehicles 0 to 10 m, visibility
