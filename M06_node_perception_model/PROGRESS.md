@@ -12,6 +12,16 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
+### 2026-12-06: t116 near-vehicle dip checked on the detections
+
+New: `baseline/t116_near_vehicle_check.py` (`results/t116_near_vehicle_check.csv`). Vehicles 0 to 10 m, visibility
+>= 2, YOLO11n int8 t116 at >= 0.25 (as M03): recall 0.20 (556 vehicles, 443 missed; MEASURED). All 443 missed
+vehicles are wider or taller than one tile (256 px). 311 (70 %) have a fragment box (at least 80 % of the box inside
+the label, covering at least 10 % of it; cut-offs ASSUMED): best fragment IoU median 0.19, covering a median 0.19 of
+the label, so below the 0.3 match. 90 (20 %) have other touching boxes, 42 (9 %) none. The size explanation of the dip
+holds for most misses; it is a scoring effect of one node against the whole label, which a central merge of fragments
+would have to resolve.
+
 ### 2026-12-06: node setups figure with all four layouts
 
 New: `baseline/node_setups_distance_figure.py` (`figures/node_setups_recall_vs_distance.png`,
