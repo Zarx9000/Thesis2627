@@ -105,6 +105,9 @@ The YOLO11n FP32 and Autoware-tile recalls reproduce `probes_summary.csv` (asser
 Source: `results/checks_size_ladder.csv`. Params and GMACs are MEASURED with M03 `onnx_profile.py` (imported) and
 written to the new `results/checks_size_ladder_profile.csv`; the committed M03 `onnx_profile.csv` is untouched.
 
+Figure (interim report Figure 4.2): [`../figures/checks_size_ladder.png`](../figures/checks_size_ladder.png), drawn
+from these two CSVs by `checks/size_ladder_figure.py` (no new numbers).
+
 **Paired differences** (`results/checks_size_ladder_differences.csv`, scene bootstrap, 2,000 draws)
 
 | Difference | Value | 95 % CI |

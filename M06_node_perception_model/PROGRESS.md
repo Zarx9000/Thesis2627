@@ -12,6 +12,10 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
+### 2026-12-16: size ladder figure
+
+New: `checks/size_ladder_figure.py` (`figures/checks_size_ladder.png`, interim report Figure 4.2): the size ladder of check B as recall with 95 % intervals against GMACs per 256 px tile; draws `checks_size_ladder*.csv` only and asserts the two agree.
+
 ### 2026-12-16: held-out thresholds and size ladder
 
 New: `checks/` (summary [`docs/CHECKS_4.2.md`](docs/CHECKS_4.2.md)). (A) Equal-FP thresholds chosen on one fixed
