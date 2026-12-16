@@ -1,0 +1,6 @@
+detector,tiling,threshold,fp_per_image,recall_0_50,ci95_low,ci95_high,params_M_256,GMACs_256,profile_note
+Autoware full,full,0.35,0.4596,0.666,0.5729,0.7705,,,
+Autoware on 256 px tiles,n3_o50,0.428,0.4587,0.6134,0.5169,0.7316,14.8154,3.6319,detection only (shared + detection head) at 256 px; the probe ran it in a 3 x 3 mosaic on its 960 px input
+YOLO11n FP32,n3_o50,0.138,0.4554,0.4983,0.4009,0.6298,2.623,0.5193,
+YOLO11s FP32,n3_o50,0.126,0.4587,0.5625,0.4679,0.6888,9.4505,1.7189,
+YOLO11m FP32,n3_o50,0.129,0.4587,0.601,0.5126,0.7198,20.0985,5.4401,

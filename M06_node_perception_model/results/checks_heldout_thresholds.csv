@@ -1,0 +1,16 @@
+source,group,detector,tiling,threshold_in_sample,recall_in_sample,recall_in_sample_half_mean,recall_heldout_mean,recall_heldout_pooled,fp_heldout_mean,autoware_fp_half_mean,diff_heldout_mean_minus_in_sample,diff_heldout_mean_minus_in_sample_half_mean,diff_heldout_pooled_minus_in_sample,fp_in_sample,threshold_fit_A,threshold_fit_B
+probes_summary,person,Autoware full,full,0.35,0.666,0.6906,0.6906,0.666,0.4596,0.4596,0.0246,0.0,0.0,,,
+probes_summary,person,Autoware downscaled,n3_o50,0.3441,0.6657,0.6921,0.6911,0.6637,0.453,0.4596,0.0254,-0.001,-0.002,0.4596,0.3343,0.3592
+probes_summary,person,Autoware on 256 px tiles,n3_o50,0.428,0.6134,0.6392,0.6446,0.6151,0.455,0.4596,0.0312,0.0053,0.0017,0.4587,0.416,0.442
+probes_summary,person,YOLO11n FP32,n3_o50,0.138,0.4983,0.5183,0.5172,0.5037,0.4798,0.4596,0.0189,-0.0011,0.0054,0.4554,0.148,0.125
+probes_summary,person,YOLO11n int8,n3_o50,0.157,0.4796,0.4997,0.5016,0.4895,0.4691,0.4596,0.022,0.002,0.0099,0.4501,0.19,0.139
+probes_summary,person,Autoware downscaled,n1,0.2698,0.4748,0.4984,0.5004,0.4703,0.455,0.4596,0.0255,0.002,-0.0045,0.4596,0.2431,0.304
+probes_summary,person,Autoware on 256 px tiles,n1,0.271,0.4581,0.484,0.4866,0.4567,0.455,0.4596,0.0284,0.0026,-0.0014,0.4596,0.254,0.289
+probes_summary,person,YOLO11n FP32,n1,0.059,0.2661,0.2868,0.2874,0.2673,0.4604,0.4596,0.0213,0.0007,0.0011,0.4575,0.057,0.06
+probes_summary,person,YOLO11n int8,n1,0.075,0.2511,0.2766,0.2755,0.2571,0.4356,0.4596,0.0244,-0.0011,0.0059,0.4109,0.075,0.067
+downscaled_by_group,person,Autoware downscaled,n3_o50,0.3441,0.6657,0.6921,0.6911,0.6637,0.453,0.4596,0.0254,-0.001,-0.002,0.4596,0.3343,0.3592
+downscaled_by_group,person,Autoware downscaled,n2,0.342,0.6462,0.6715,0.6754,0.6462,0.4538,0.4596,0.0292,0.0039,0.0,0.4596,0.3222,0.3664
+downscaled_by_group,person,Autoware downscaled,n1,0.2698,0.4748,0.4984,0.5004,0.4703,0.455,0.4596,0.0255,0.002,-0.0045,0.4596,0.2431,0.304
+downscaled_by_group,vehicle,Autoware downscaled,n3_o50,0.3243,0.8831,0.8818,0.8825,0.8829,1.8296,1.8523,-0.0007,0.0006,-0.0002,1.8523,0.3409,0.3137
+downscaled_by_group,vehicle,Autoware downscaled,n2,0.2907,0.8859,0.8846,0.8852,0.8857,1.8403,1.8523,-0.0007,0.0006,-0.0002,1.8511,0.2976,0.2854
+downscaled_by_group,vehicle,Autoware downscaled,n1,0.1948,0.8426,0.8407,0.842,0.8424,1.8003,1.8523,-0.0006,0.0013,-0.0002,1.8519,0.2242,0.1778

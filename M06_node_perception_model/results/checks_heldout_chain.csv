@@ -1,0 +1,6 @@
+tiling,link,in_sample_drop,in_sample_ci95_low,in_sample_ci95_high,heldout_mean_drop,heldout_pooled_drop,heldout_pooled_ci95_low,heldout_pooled_ci95_high,diff_heldout_pooled_minus_in_sample
+n3_o50,pixel information,0.0003,-0.0081,0.0093,-0.0005,0.0023,-0.0076,0.0128,0.002
+n3_o50,network input (960 upsampled -> 256 native),0.0523,0.0404,0.0611,0.0465,0.0486,0.0356,0.0593,-0.0037
+n3_o50,capacity and training (Autoware -> YOLO11n FP32),0.1151,0.0603,0.1539,0.1274,0.1114,0.0484,0.1578,-0.0037
+n3_o50,quantisation (FP32 -> int8),0.0187,0.0107,0.024,0.0155,0.0141,0.0056,0.0229,-0.0046
+n3_o50,total (Autoware full -> YOLO11n int8),0.1864,0.1229,0.2348,0.189,0.1765,0.1086,0.2279,-0.0099

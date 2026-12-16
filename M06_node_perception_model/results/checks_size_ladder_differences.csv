@@ -1,0 +1,7 @@
+quantity,value,ci95_low,ci95_high
+difference Autoware on 256 px tiles minus YOLO11n FP32,0.1151,0.0603,0.1539
+difference Autoware on 256 px tiles minus YOLO11s FP32,0.0509,0.0014,0.0846
+difference Autoware on 256 px tiles minus YOLO11m FP32,0.0124,-0.0471,0.0591
+difference YOLO11s FP32 minus YOLO11n FP32,0.0642,0.046,0.094
+difference YOLO11m FP32 minus YOLO11n FP32,0.1027,0.0701,0.1445
+difference YOLO11m FP32 minus YOLO11s FP32,0.0385,0.0204,0.0602

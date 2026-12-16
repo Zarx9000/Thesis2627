@@ -1,0 +1,13 @@
+date,detector,model,input_hw,branch,params_M,GMACs,label
+2026-12-16,YOLO11n FP32,yolo11n.onnx,256x256,output0,2.623,0.5193,MEASURED (ONNX graph count)
+2026-12-16,YOLO11n FP32,yolo11n.onnx,256x256,TOTAL,2.623,0.5193,MEASURED (ONNX graph count)
+2026-12-16,YOLO11s FP32,yolo11s.onnx,256x256,output0,9.4505,1.7189,MEASURED (ONNX graph count)
+2026-12-16,YOLO11s FP32,yolo11s.onnx,256x256,TOTAL,9.4505,1.7189,MEASURED (ONNX graph count)
+2026-12-16,YOLO11m FP32,yolo11m.onnx,256x256,output0,20.0985,5.4401,MEASURED (ONNX graph count)
+2026-12-16,YOLO11m FP32,yolo11m.onnx,256x256,TOTAL,20.0985,5.4401,MEASURED (ONNX graph count)
+2026-12-16,check: M03 yolo11n.onnx,yolo11n.onnx,256x256,output0,2.6163,0.5193,MEASURED (ONNX graph count)
+2026-12-16,check: M03 yolo11n.onnx,yolo11n.onnx,256x256,TOTAL,2.6163,0.5193,MEASURED (ONNX graph count)
+2026-12-16,Autoware on 256 px tiles,yolox-sPlus-opt-pseudoV2-T4-960x960-T4-seg16cls.onnx,256x256,output,1.8911,0.8243,MEASURED (ONNX graph count)
+2026-12-16,Autoware on 256 px tiles,yolox-sPlus-opt-pseudoV2-T4-960x960-T4-seg16cls.onnx,256x256,segmenter,0.7041,0.6771,MEASURED (ONNX graph count)
+2026-12-16,Autoware on 256 px tiles,yolox-sPlus-opt-pseudoV2-T4-960x960-T4-seg16cls.onnx,256x256,shared,12.9243,2.8076,MEASURED (ONNX graph count)
+2026-12-16,Autoware on 256 px tiles,yolox-sPlus-opt-pseudoV2-T4-960x960-T4-seg16cls.onnx,256x256,TOTAL,15.5195,4.309,MEASURED (ONNX graph count)

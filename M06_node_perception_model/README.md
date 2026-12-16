@@ -29,6 +29,7 @@ Author: Michiel. Started 2026-11-30. Status: steps 1 (Autoware baseline) and 2 (
 | Folder | Role | README |
 |---|---|---|
 | `zoo/` | step 2: ST YOLOX-nano int8 as it is on the M03 node tiles (runner and analysis); results in `results/zoo_*`, figures `figures/zoo_*` | [zoo/README.md](zoo/README.md) |
+| `checks/` | robustness checks on step 2 (2026-12-16): equal-FP thresholds held out by scene half, COCO YOLO11 n/s/m size ladder on the n3_o50 tiles; results in `results/checks_*`, summary [`docs/CHECKS_4.2.md`](docs/CHECKS_4.2.md) | [checks/README.md](checks/README.md) |
 | `baseline/` | step 1: Autoware YOLOX-s+ on nuScenes mini (runner and analysis); results in `results/baseline_*`, figure `figures/baseline_recall_vs_distance.png` | [baseline/README.md](baseline/README.md) |
 
 Caches in `data/` (git-ignored, listed in `DATA.md`). Each script starts with a header (purpose, inputs, outputs,

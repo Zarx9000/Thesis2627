@@ -2,15 +2,23 @@
 
 Dated log, newest first. Plan: [`docs/PLAN.md`](docs/PLAN.md).
 
-## Current phase (updated 2026-11-30)
+## Current phase (updated 2026-12-16)
 
 Steps 1 and 2 done, plus the pixel-height analysis, the curves for M03's layout verdict, decision D4 (X = 0),
-the FP budget per vehicle and the two probes (all 2026-11-30, log below). Next gate before step 3: the held-out
-split (P5 / R2), with a sensitivity row that counts duplicate detections as FP. The order of the later steps
+the FP budget per vehicle and the two probes (all 2026-11-30, log below). Held-out thresholds by scene half done
+(2026-12-16, `checks/`). Still open before step 3: the sensitivity row that counts duplicate detections as FP (P5 / R2). The order of the later steps
 (board check of a YOLO11n-class model, fine-tuning, D3) is proposed in the promotor-style review of 2026-11-30
 and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
+
+### 2026-12-16: held-out thresholds and size ladder
+
+New: `checks/` (summary [`docs/CHECKS_4.2.md`](docs/CHECKS_4.2.md)). (A) Equal-FP thresholds chosen on one fixed
+half of the scenes and scored on the other: recall moves -0.005 to +0.010 on every probes and downscaled row
+(MEASURED); the n3_o50 gap chain keeps its order, total 0.186 in-sample, 0.176 held-out. (B) COCO YOLO11 FP32 on the
+n3_o50 tiles at Autoware's FP per image: n 0.498, s 0.562, m 0.601, Autoware on tiles 0.613; Autoware minus m 0.012
+[-0.047, 0.059] (MEASURED, scene bootstrap).
 
 ### 2026-12-06: gap chain chart
 
