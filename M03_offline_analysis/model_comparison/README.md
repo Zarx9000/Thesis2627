@@ -23,6 +23,7 @@ The STM32N6 is a candidate node device (promotor's request), not the chosen node
 | `results/onnx_profile.csv` | output of `onnx_profile.py` (MEASURED graph counts) |
 | `scripts/devcloud_summary.py` | the author's ST Edge AI Developer Cloud benchmark CSVs (STM32N6570-DK) per model, matched to the tflite file by sha256, next to the zoo values; writes `results/devcloud_summary.csv` |
 | `results/devcloud_summary.csv` | output of `devcloud_summary.py`: latency, cycles, clock and memory per model next to the zoo values (MEASURED / DERIVED) |
+| `results/devcloud_summary_yolo11n.csv` | YOLO11n (ST person tflite, 256 px) on the STM32N6570-DK from the 2026-12-16 Developer Cloud "reports" export (`results/devcloud_2026-12-16/`), matched by file name (that export has no sha256), next to the zoo value; written by `M06_node_perception_model/checks/devcloud_reports_yolo11n.py` |
 | `results/devcloud_2026-11-26/` | the benchmark CSVs as downloaded from the Developer Cloud on 2026-11-26 (MEASURED; exports overlap, 5 unique runs) |
 | `results/st_yoloxn_readme_excerpt_1423c78.md`, `results/yolov11n_readme_excerpt_1423c78.md`, `results/yolov8n_readme_excerpt_1423c78.md` | verbatim rows of the ST model zoo READMEs (commit 1423c78) behind the "checked" zoo values |
 | `models/` | generated ONNX files (git-ignored; rebuild with `make_bridge_onnx.py`) |

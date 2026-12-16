@@ -12,6 +12,10 @@ and is for the author to decide (plan section 8 not yet changed).
 
 ## Log
 
+### 2026-12-16: report figures, paired size differences, YOLO11n on the board
+
+New in `checks/`: `size_ladder_paired.py` (paired intervals, YOLO11m - n +0.103 [0.070, 0.144], Autoware tiles - m +0.012 [-0.047, 0.059], MEASURED); `devcloud_reports_yolo11n.py` (YOLO11n 20.02 ms on the STM32N6570-DK, Developer Cloud 2026-12-16, against 26.39 ms in the ST zoo; matched by file name); `report_figures_4_2.py` (report Figures 4.1 and 4.2). Details: [`docs/CHECKS_4.2.md`](docs/CHECKS_4.2.md).
+
 ### 2026-12-16: size ladder figure
 
 New: `checks/size_ladder_figure.py` (`figures/checks_size_ladder.png`, interim report Figure 4.2): the size ladder of check B as recall with 95 % intervals against GMACs per 256 px tile; draws `checks_size_ladder*.csv` only and asserts the two agree.

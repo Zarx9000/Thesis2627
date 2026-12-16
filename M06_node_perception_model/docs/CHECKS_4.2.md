@@ -158,3 +158,9 @@ values in `M06_node_perception_model/data/zoo_cache/size_ladder_run_log.json`).
   `checks_size_ladder{,_differences,_profile}.csv`.
 - Data (git-ignored): `data/zoo_cache/{y11n_fp32_rerun,y11s_fp32,y11m_fp32}_dets.csv`, `size_ladder_run_log.json`;
   `data/models/yolo11/` (weights and 256 px ONNX exports, 190 MB).
+
+## Follow-ups (2026-12-16)
+
+- Paired size differences: `results/checks_size_ladder_paired.csv` (`checks/size_ladder_paired.py`), the same values as the paired-differences table above.
+- YOLO11n on the STM32N6570-DK (Developer Cloud, author's run 2026-12-16, ST Edge AI 4.1.0, setting default): 20.02 ms, RAM 658 KB, flash 2643.84 KB, MACC 0.509 G (MEASURED), against the ST zoo's 26.39 ms (Core 4.0.0, SOURCED); matched by file name only. `M03_offline_analysis/model_comparison/results/devcloud_summary_yolo11n.csv` (`checks/devcloud_reports_yolo11n.py`).
+- Report figures 4.1 and 4.2: `figures/report_4_2_fig4_{1,2}.{png,pdf}` (`checks/report_figures_4_2.py`).
